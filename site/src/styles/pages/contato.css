@@ -1,202 +1,613 @@
-﻿@import "../legacy-shared.css";
+﻿
+@import "../legacy-shared.css";
 
-/*
-  Página Contato migrada.
+/* =========================================================
+   CONTATO — BASE
+   ========================================================= */
 
-  Este arquivo copia o visual antigo para dentro da estrutura nova.
-  Depois podemos limpar o que não for usado.
-*/
+.contact-page {
+    min-height: 100vh;
+    padding: 1px 24px 90px;
+    background: var(--gray-bg);
+}
 
-/* ================= CONTATO ANTIGO ================= */
-/* --- CONTATO.CSS --- */
+.page-wrapper {
+    width: min(1280px, 100%);
+    margin: 0 auto;
+}
 
-/* CABEÇALHO */
+
+/* =========================================================
+   CABEÇALHO
+   ========================================================= */
+
 .contact-header {
+    width: 100%;
+    max-width: 850px;
+
+    margin: 70px auto 55px;
+
     text-align: center;
-    max-width: 800px;
-    margin: 65px auto 60px;
 }
 
 .label-tiny {
-    font-size: 0.8rem; font-weight: 800; letter-spacing: 2px;
-    text-transform: uppercase; color: #999; margin-bottom: 15px; display: block;
+    display: inline-block;
+
+    margin-bottom: 18px;
+
+    color: #999;
+
+    font-size: 0.76rem;
+    font-weight: 900;
+
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
 }
 
 .headline-giant {
-    font-size: 3.5rem; font-weight: 900; line-height: 1;
-    color: var(--black); margin-bottom: 20px;
+    margin: 0 0 22px;
+
+    color: var(--black);
+
+    font-size: clamp(3.2rem, 7vw, 6.8rem);
+    font-weight: 950;
+
+    line-height: 0.86;
+    letter-spacing: -0.075em;
+}
+
+.headline-giant span {
+    color: var(--yellow);
 }
 
 .subtitle {
-    font-size: 1.1rem; color: #666; line-height: 1.6;
+    max-width: 650px;
+
+    margin: 0 auto;
+
+    color: #666;
+
+    font-size: 1.05rem;
+    line-height: 1.65;
 }
 
-/* GRID PRINCIPAL */
+
+/* =========================================================
+   GRID / ÁREA PRINCIPAL
+   ========================================================= */
+
 .contact-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.2fr; /* Coluna do form um pouco maior */
-    gap: 40px;
-    margin-bottom: 80px;
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+
+    margin-bottom: 70px;
 }
 
-/* LADO ESQUERDO (STACK DE CARDS) */
-.info-stack {
-    display: flex; flex-direction: column; gap: 20px;
+.contact-section {
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
 }
+
+
+/* =========================================================
+   STACK
+   ========================================================= */
+
+.info-stack {
+    width: min(700px, 100%);
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 16px;
+
+    margin: 0 auto;
+}
+
+
+/* =========================================================
+   CARDS
+   ========================================================= */
 
 .contact-card {
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 22px 24px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 20px;
+
     background: #fff;
-    padding: 30px;
+
+    border: 1px solid rgba(0, 0, 0, 0.055);
     border-radius: 24px;
-    display: flex; align-items: center; gap: 20px;
+
+    color: var(--black);
     text-decoration: none;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
-    border: 1px solid transparent;
-    transition: 0.3s ease;
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.035);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
 }
 
 .contact-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+
     border-color: var(--yellow);
+
+    box-shadow:
+        0 20px 45px rgba(0, 0, 0, 0.085);
 }
+
+
+/* =========================================================
+   ÍCONE
+   ========================================================= */
 
 .icon-circle {
-    width: 60px; height: 60px;
-    background: #FAFAFA;
+    width: 60px;
+    height: 60px;
+
+    flex: 0 0 60px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
     border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.5rem; color: var(--black);
-    flex-shrink: 0;
-}
-.contact-card:hover .icon-circle {
-    background: var(--yellow); color: var(--black);
+
+    background: #f7f7f7;
+
+    color: var(--black);
+
+    font-size: 1.4rem;
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease;
 }
 
-.card-info h3 { font-size: 1.1rem; font-weight: 800; color: var(--black); margin-bottom: 5px; }
-.card-info p { color: #666; font-size: 0.95rem; margin-bottom: 10px; }
+.contact-card:hover .icon-circle {
+    background: var(--yellow);
+
+    color: var(--black);
+
+    transform: scale(1.05);
+}
+
+
+/* =========================================================
+   INFORMAÇÕES DOS CARDS
+   ========================================================= */
+
+.card-info {
+    min-width: 0;
+
+    flex: 1;
+}
+
+.card-label {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: #999;
+
+    font-size: 0.67rem;
+    font-weight: 900;
+
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+}
+
+.card-info h2,
+.card-info h3 {
+    margin: 0 0 6px;
+
+    color: var(--black);
+
+    font-size: 1.12rem;
+    font-weight: 900;
+
+    line-height: 1.15;
+}
+
+.card-info p {
+    margin: 0 0 10px;
+
+    color: #666;
+
+    font-size: 0.92rem;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   LINK
+   ========================================================= */
 
 .link-text {
-    font-size: 0.85rem; font-weight: 700; color: var(--black);
-    display: flex; align-items: center; gap: 5px;
+    display: inline-flex;
+    align-items: center;
+
+    gap: 5px;
+
+    color: var(--black);
+
+    font-size: 0.82rem;
+    font-weight: 850;
+
+    transition:
+        gap 0.2s ease,
+        color 0.2s ease;
 }
-.contact-card:hover .link-text { color: #b89800; }
+
+.contact-card:hover .link-text {
+    gap: 9px;
+
+    color: #a88b00;
+}
+
+
+/* =========================================================
+   LOCALIZAÇÃO
+   ========================================================= */
+
+.contact-card--location {
+    cursor: default;
+}
+
+.contact-card--location:hover {
+    transform: translateY(-3px);
+}
+
+
+/* =========================================================
+   BOTÃO MAPA
+   ========================================================= */
 
 .btn-small-outline {
-    display: inline-block; padding: 5px 15px; border: 1px solid #ddd;
-    border-radius: 50px; font-size: 0.8rem; font-weight: 700;
-    color: #666; text-decoration: none; transition: 0.2s;
-}
-.btn-small-outline:hover { background: var(--black); color: #fff; border-color: var(--black); }
+    width: fit-content;
 
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 
-/* LADO DIREITO (FORMULÁRIO) */
-.form-box {
+    gap: 7px;
+
+    padding: 7px 15px;
+
+    border: 1px solid #ddd;
+    border-radius: 999px;
+
     background: #fff;
-    padding: 50px;
-    border-radius: 32px;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+
+    color: #666;
+
+    font-size: 0.78rem;
+    font-weight: 800;
+
+    text-decoration: none;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
 }
 
-.form-header-text {
-    font-size: 1.5rem; font-weight: 800; margin-bottom: 30px; color: var(--black);
+.btn-small-outline:hover {
+    background: var(--black);
+
+    border-color: var(--black);
+
+    color: #fff;
+
+    transform: translateY(-1px);
 }
 
-.input-group { margin-bottom: 20px; }
-.input-group label {
-    display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 8px; color: #444; margin-left: 5px;
+
+/* =========================================================
+   MENSAGEM FINAL
+   ========================================================= */
+
+.contact-bottom {
+    width: min(700px, 100%);
+
+    margin: 26px auto 0;
+    padding: 24px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 18px;
+
+    box-sizing: border-box;
+
+    background: var(--black);
+    color: #fff;
+
+    border-radius: 24px;
+
+    box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.12);
 }
 
-.form-input {
-    width: 100%; padding: 15px 20px;
-    background: #F8F8F8; border: 1px solid transparent;
-    border-radius: 16px; font-family: var(--font); font-size: 1rem;
-    transition: 0.3s;
-}
-.form-input:focus {
-    background: #fff; border-color: var(--yellow); outline: none;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-}
+.contact-bottom-icon {
+    width: 50px;
+    height: 50px;
 
-textarea.form-input { resize: vertical; }
+    flex: 0 0 50px;
 
-.btn-submit-contact {
-    width: 100%; padding: 18px; margin-top: 10px;
-    background: var(--black); color: var(--yellow);
-    font-weight: 800; text-transform: uppercase; letter-spacing: 1px;
-    border: none; border-radius: 50px; cursor: pointer;
-    display: flex; align-items: center; justify-content: center; gap: 10px;
-    transition: 0.3s;
-}
-.btn-submit-contact:hover {
-    transform: translateY(-3px);
-    background: var(--yellow); color: var(--black);
-    box-shadow: 0 10px 20px rgba(255, 213, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: var(--yellow);
+
+    color: var(--black);
+
+    font-size: 1.1rem;
 }
 
-/* RESPONSIVO */
-@media (max-width: 900px) {
-    .headline-giant { font-size: 2.5rem; }
-    .contact-grid { grid-template-columns: 1fr; gap: 40px; }
-    .form-box { padding: 30px; }
+.contact-bottom h2 {
+    margin: 0 0 6px;
+
+    color: #fff;
+
+    font-size: 1.05rem;
+    font-weight: 900;
 }
 
-/* Animação */
-.animate-on-scroll { opacity: 0; transform: translateY(30px); transition: 0.8s ease; }
-.animate-on-scroll.in-view { opacity: 1; transform: translateY(0); }
-.delay-1 { transition-delay: 0.2s; }
+.contact-bottom p {
+    margin: 0;
 
-/* ================= CSS INTERNO DO HTML ================= */
+    color: rgba(255, 255, 255, 0.68);
 
-
-/* ================= CORREÇÕES PARA O LAYOUT NOVO ================= */
-
-.smart-nav,
-.site-footer {
-  display: none !important;
+    font-size: 0.84rem;
+    line-height: 1.5;
 }
 
-.mises-nav {
-  display: grid !important;
-}
 
-.mises-footer {
-  display: block !important;
-}
-
-body {
-  zoom: var(--site-zoom) !important;
-}
-
-.page-wrapper {
-  max-width: 1280px;
-  width: 95%;
-  margin: 0 auto;
-}
+/* =========================================================
+   ANIMAÇÃO
+   ========================================================= */
 
 .animate-on-scroll {
-  opacity: 0;
-  transform: translateY(40px) scale(0.98);
-  transition:
-    opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1),
-    transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
-  will-change: opacity, transform;
+    opacity: 0;
+
+    transform:
+        translateY(35px)
+        scale(0.985);
+
+    transition:
+        opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1),
+        transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+
+    will-change: opacity, transform;
 }
 
 .animate-on-scroll.in-view {
-  opacity: 1;
-  transform: translateY(0) scale(1);
+    opacity: 1;
+
+    transform:
+        translateY(0)
+        scale(1);
 }
 
 .delay-1 {
-  transition-delay: 0.1s;
+    transition-delay: 0.1s;
 }
 
 .delay-2 {
-  transition-delay: 0.2s;
+    transition-delay: 0.2s;
 }
 
 .delay-3 {
-  transition-delay: 0.3s;
+    transition-delay: 0.3s;
 }
 
+
+/* =========================================================
+   CORREÇÕES DO LAYOUT
+   ========================================================= */
+
+.smart-nav,
+.site-footer {
+    display: none !important;
+}
+
+.mises-nav {
+    display: grid !important;
+}
+
+.mises-footer {
+    display: block !important;
+}
+
+body {
+    zoom: var(--site-zoom, 1) !important;
+}
+
+
+/* =========================================================
+   RESPONSIVO — TABLET
+   ========================================================= */
+
+@media screen and (max-width: 800px) {
+
+    .contact-page {
+        padding: 1px 18px 70px;
+    }
+
+    .contact-header {
+        margin-top: 55px;
+        margin-bottom: 42px;
+    }
+
+    .headline-giant {
+        font-size: clamp(3rem, 11vw, 5rem);
+    }
+
+    .subtitle {
+        font-size: 0.98rem;
+    }
+
+    .info-stack {
+        max-width: 650px;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVO — CELULAR
+   ========================================================= */
+
+@media screen and (max-width: 600px) {
+
+    .contact-page {
+        padding: 1px 14px 55px;
+    }
+
+    .contact-header {
+        margin: 42px auto 34px;
+    }
+
+    .label-tiny {
+        margin-bottom: 15px;
+
+        font-size: 0.68rem;
+    }
+
+    .headline-giant {
+        margin-bottom: 17px;
+
+        font-size: clamp(2.8rem, 15vw, 4.5rem);
+
+        line-height: 0.88;
+    }
+
+    .subtitle {
+        font-size: 0.9rem;
+        line-height: 1.55;
+    }
+
+    .subtitle br {
+        display: none;
+    }
+
+    .info-stack {
+        gap: 12px;
+    }
+
+    .contact-card {
+        padding: 17px;
+
+        gap: 14px;
+
+        border-radius: 19px;
+    }
+
+    .icon-circle {
+        width: 50px;
+        height: 50px;
+
+        flex-basis: 50px;
+
+        font-size: 1.15rem;
+    }
+
+    .card-label {
+        font-size: 0.6rem;
+    }
+
+    .card-info h2,
+    .card-info h3 {
+        font-size: 0.98rem;
+    }
+
+    .card-info p {
+        font-size: 0.81rem;
+
+        margin-bottom: 7px;
+    }
+
+    .link-text {
+        font-size: 0.75rem;
+    }
+
+    .btn-small-outline {
+        padding: 6px 12px;
+
+        font-size: 0.72rem;
+    }
+
+    .contact-bottom {
+        padding: 18px;
+
+        gap: 13px;
+
+        border-radius: 19px;
+    }
+
+    .contact-bottom-icon {
+        width: 42px;
+        height: 42px;
+
+        flex-basis: 42px;
+
+        font-size: 0.95rem;
+    }
+
+    .contact-bottom h2 {
+        font-size: 0.92rem;
+    }
+
+    .contact-bottom p {
+        font-size: 0.75rem;
+    }
+}
+
+
+/* =========================================================
+   CELULAR MUITO PEQUENO
+   ========================================================= */
+
+@media screen and (max-width: 380px) {
+
+    .contact-card {
+        padding: 15px;
+    }
+
+    .icon-circle {
+        width: 44px;
+        height: 44px;
+
+        flex-basis: 44px;
+    }
+
+    .card-info h2,
+    .card-info h3 {
+        font-size: 0.9rem;
+    }
+
+    .card-info p {
+        font-size: 0.76rem;
+    }
+}

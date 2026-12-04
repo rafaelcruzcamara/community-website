@@ -59,21 +59,21 @@ import "../styles/pages/hallel.css";
 
       <div class="bento-grid animate-on-scroll">
         <div class="media-card big">
-          <img src="legacy/img/hallel.jpg" alt="Hallel Palco" />
+          <img src="legacy/img/hallel.jpg" alt="Hallel Palco" loading="lazy" decoding="async" />
           <div class="card-overlay">
             <span class="label-tape">youth 2025</span>
           </div>
         </div>
 
         <div class="media-card tall video-card">
-          <video src="legacy/hallel/lual.mp4" muted loop autoplay playsinline></video>
+          <video src="legacy/hallel/lual.mp4" muted loop playsinline preload="none" data-autoplay-when-visible></video>
           <div class="card-overlay">
             <span class="label-tape">Lual</span>
           </div>
         </div>
 
         <div class="media-card">
-          <img src="legacy/hallel/abraço.jpeg" alt="Galera" />
+          <img src="legacy/hallel/abraço.jpeg" alt="Galera" loading="lazy" decoding="async" />
         </div>
 
         <div class="media-card video-card">
@@ -81,24 +81,25 @@ import "../styles/pages/hallel.css";
             src="legacy/hallel/WhatsApp Video 2026-01-10 at 5.36.56 PM.mp4"
             muted
             loop
-            autoplay
             playsinline
+            preload="none"
+            data-autoplay-when-visible
           ></video>
         </div>
 
         <div class="media-card wide">
-          <img src="legacy/hallel/felipe poster.png" alt="Show Luzes" />
+          <img src="legacy/hallel/felipe poster.png" alt="Show Luzes" loading="lazy" decoding="async" />
           <div class="card-overlay">
             <span class="label-tape">Adoração e alegria</span>
           </div>
         </div>
 
         <div class="media-card">
-          <img src="legacy/hallel/abarço2.jpeg" alt="Oração" />
+          <img src="legacy/hallel/abarço2.jpeg" alt="Oração" loading="lazy" decoding="async" />
         </div>
 
         <div class="media-card video-card">
-          <img src="legacy/hallel/cruz.jpeg" alt="Cruz" />
+          <img src="legacy/hallel/cruz.jpeg" alt="Cruz" loading="lazy" decoding="async" />
         </div>
       </div>
 
@@ -123,6 +124,21 @@ import "../styles/pages/hallel.css";
     document
       .querySelectorAll(".animate-on-scroll")
       .forEach((element) => observer.observe(element));
+
+    const videoObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const video = entry.target;
+        if (entry.isIntersecting) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      });
+    }, { rootMargin: "100px 0px", threshold: 0.25 });
+
+    document
+      .querySelectorAll("video[data-autoplay-when-visible]")
+      .forEach((video) => videoObserver.observe(video));
   </script>
 </SiteLayout>
 

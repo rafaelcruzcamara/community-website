@@ -3,101 +3,241 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 import "../styles/pages/contato.css";
 ---
 
-<SiteLayout title="Contato | Missão Servos">
-<div class="page-wrapper">
 
-        
-        
-        <header class="contact-header ">
-            <span class="label-tiny">Canais de Atendimento</span>
-            <h1 class="headline-giant animate-on-scroll">Estamos aqui <br>para <span style="color: var(--yellow);">você.</span></h1>
-            <p class="subtitle animate-on-scroll">Dúvidas, informações sobre eventos ou pedidos de oração. <br>Escolha a melhor forma de falar com a gente.</p>
-        </header>
+<SiteLayout title="Contato | Missão Servos" active="contato">
+  <main class="contact-page">
+    
 
-        <div class="contact-grid animate-on-scroll delay-1">
-            
-            <div class="info-stack">
-                
-                <a href="https://wa.me/5565992237716" target="_blank" class="contact-card">
-                    <div class="icon-circle"><i class="fa-brands fa-whatsapp"></i></div>
-                    <div class="card-info">
-                        <h3>WhatsApp Oficial</h3>
-                        <p>(65) 99223-7716</p>
-                        <span class="link-text">Iniciar conversa <i class="fa-solid fa-arrow-right"></i></span>
-                    </div>
-                </a>
+    <div class="page-wrapper">
 
-                <a href="mailto:missaoservosdoespiritosanto@gmail.com" class="contact-card">
-                    <div class="icon-circle"><i class="fa-regular fa-envelope"></i></div>
-                    <div class="card-info">
-                        <h3>E-mail</h3>
-                        <p>missaoservosdoespiritosanto@gmail.com</p>
-                        <span class="link-text">Enviar mensagem</span>
-                    </div>
-                </a>
+      <!-- =====================================================
+           CABEÇALHO
+           ===================================================== -->
 
-                <div class="contact-card">
-                    <div class="icon-circle"><i class="fa-solid fa-location-dot"></i></div>
-                    <div class="card-info">
-                        <h3>Nossa Casa</h3>
-                        <p>Chácara São José - Santana<br>N. S. do Livramento - MT</p>
-                        <a href="https://google.com/maps/place/Missão+Servos+do+Espírito+Santo/@-15.7810688,-56.3707904,28104m/data=!3m1!1e3!4m6!3m5!1s0x939c577ba26a0a8b:0xd16c11e8058ae2aa!8m2!3d-15.7848115!4d-56.3753373!16s%2Fg%2F11fxwq9ntx?entry=ttu&g_ep=EgoyMDI2MDEwNy4wIKXMDSoKLDEwMDc5MjA3M0gBUAM%3D" target="_blank" class="btn-small-outline">Ver no Mapa</a>
-                    </div>
-                </div>
+      <header class="contact-header">
+
+        <span class="label-tiny animate-on-scroll">
+          Canais de Atendimento
+        </span>
+
+        <h1 class="headline-giant animate-on-scroll delay-1">
+          Estamos aqui
+          <br />
+          para <span>você.</span>
+        </h1>
+
+        <p class="subtitle animate-on-scroll delay-2">
+          Dúvidas, informações sobre eventos ou pedidos de oração.
+          <br />
+          Escolha a melhor forma de falar com a gente.
+        </p>
+
+      </header>
+
+
+      <!-- =====================================================
+           CONTATOS
+           ===================================================== -->
+
+      <section
+        class="contact-section animate-on-scroll delay-2"
+        aria-label="Canais de contato"
+      >
+
+        <div class="info-stack">
+
+
+          <!-- WhatsApp -->
+
+          <a
+            href="https://wa.me/5565992237716"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-card"
+          >
+
+            <div class="icon-circle">
+              <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+            </div>
+
+            <div class="card-info">
+
+              <span class="card-label">
+                Atendimento
+              </span>
+
+              <h2>
+                WhatsApp Oficial
+              </h2>
+
+              <p>
+                (65) 99223-7716
+              </p>
+
+              <span class="link-text">
+                Iniciar conversa
+                <i
+                  class="fa-solid fa-arrow-right"
+                  aria-hidden="true"
+                ></i>
+              </span>
 
             </div>
 
-            <div class="form-box">
-                <h3 class="form-header-text">Envie uma mensagem</h3>
-                
-                <form action="https://formsubmit.co/ins.servos@gmail.com" method="POST">
-                    
-                    <input type="hidden" name="_next" value="https://servosdoespiritosanto.com/obrigado.html">
-                    <input type="hidden" name="_subject" value="Nova Mensagem do Site!">
-                    <input type="hidden" name="_captcha" value="false">
+          </a>
 
-                    <div class="input-group">
-                        <label>Seu Nome</label>
-                        <input type="text" name="nome" class="form-input" placeholder="Como podemos te chamar?" required>
-                    </div>
 
-                    <div class="input-group">
-                        <label>E-mail / Telefone</label>
-                        <input type="text" name="contato" class="form-input" placeholder="Para te respondermos" required>
-                    </div>
+          <!-- E-mail -->
 
-                    <div class="input-group">
-                        <label>Assunto</label>
-                        <select name="assunto" class="form-input">
-                            <option>Dúvidas Gerais</option>
-                            <option>Eventos e Inscrições</option>
-                            <option>Pedido de Oração</option>
-                            <option>Vocacional</option>
-                        </select>
-                    </div>
+          <a
+            href="mailto:missaoservosdoespiritosanto@gmail.com"
+            class="contact-card"
+          >
 
-                    <div class="input-group">
-                        <label>Mensagem</label>
-                        <textarea name="mensagem" class="form-input" rows="5" placeholder="Escreva aqui..." required></textarea>
-                    </div>
-
-                    <button type="submit" class="btn-submit-contact">
-                        Enviar Mensagem
-                    </button>
-                </form>
+            <div class="icon-circle">
+              <i
+                class="fa-regular fa-envelope"
+                aria-hidden="true"
+              ></i>
             </div>
+
+            <div class="card-info">
+
+              <span class="card-label">
+                Correspondência
+              </span>
+
+              <h2>
+                E-mail
+              </h2>
+
+              <p>
+                missaoservosdoespiritosanto@gmail.com
+              </p>
+
+              <span class="link-text">
+                Enviar mensagem
+                <i
+                  class="fa-solid fa-arrow-right"
+                  aria-hidden="true"
+                ></i>
+              </span>
+
+            </div>
+
+          </a>
+
+
+          <!-- Localização -->
+
+          <div class="contact-card contact-card--location">
+
+            <div class="icon-circle">
+              <i
+                class="fa-solid fa-location-dot"
+                aria-hidden="true"
+              ></i>
+            </div>
+
+            <div class="card-info">
+
+              <span class="card-label">
+                Onde estamos
+              </span>
+
+              <h2>
+                Nossa Casa
+              </h2>
+
+              <p>
+                Chácara São José - Santana
+                <br />
+                N. S. do Livramento - MT
+              </p>
+
+              <a
+                href="https://google.com/maps/place/Missão+Servos+do+Espírito+Santo/@-15.7810688,-56.3707904,28104m/data=!3m1!1e3!4m6!3m5!1s0x939c577ba26a0a8b:0xd16c11e8058ae2aa!8m2!3d-15.7848115!4d-56.3753373!16s%2Fg%2F11fxwq9ntx?entry=ttu"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-small-outline"
+              >
+                <i
+                  class="fa-solid fa-map-location-dot"
+                  aria-hidden="true"
+                ></i>
+
+                Ver localização
+              </a>
+
+            </div>
+
+          </div>
+
 
         </div>
 
+      </section>
+
+
+      <!-- =====================================================
+           MENSAGEM FINAL
+           ===================================================== -->
+
+      <section class="contact-bottom animate-on-scroll delay-3">
+
+        <div class="contact-bottom-icon">
+          <i
+            class="fa-solid fa-comments"
+            aria-hidden="true"
+          ></i>
+        </div>
+
+        <div>
+
+          <h2>
+            Será um prazer falar com você.
+          </h2>
+
+          <p>
+            Entre em contato conosco. Estamos à disposição
+            para ajudar, tirar dúvidas e receber você.
+          </p>
+
+        </div>
+
+      </section>
+
     </div>
 
-     
+  </main>
 
-    <script is:inline>
-        // Animação Simples
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in-view')});
+
+  <!-- =======================================================
+       ANIMAÇÃO
+       ======================================================= -->
+
+  <script is:inline>
+    const contactObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in-view");
+            contactObserver.unobserve(entry.target);
+          }
+
         });
-        document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
-    </script>
+      },
+      {
+        threshold: 0.12
+      }
+    );
+
+    document
+      .querySelectorAll(".animate-on-scroll")
+      .forEach((element) => {
+        contactObserver.observe(element);
+      });
+  </script>
+
 </SiteLayout>

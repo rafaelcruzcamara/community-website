@@ -4,10 +4,9 @@
     alt: "Banner principal da Missão Servos",
   },
   {
-    image: "legacy/img/MISES LOJA.png",
+    image: "legacy/img/post pent.jpg",
     alt: "Loja MISES",
-    href: "https://www.instagram.com/stories/highlights/17928686050498173/",
-    external: true,
+   
   },
   {
     image: "legacy/hallel/hallel 2026 poster.png",
