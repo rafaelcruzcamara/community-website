@@ -10,204 +10,332 @@
 /* ================= STYLE ANTIGO ================= */
 /* --- CONFIGURAÇÕES PREMIUM --- */
 :root {
-    --yellow: #FFD500; /* Amarelo Vibrante */
-    --black: #111;
-    --white: #fff;
-    --gray-bg: #FAFAFA; /* Fundo levemente off-white para descanso visual */
-    
-    --radius-lg: 32px; /* Curva suave (Apple style) */
-    --radius-sm: 50px; /* Pílulas */
-    
-    --font: 'Red Hat Display', sans-serif;
-    --ease: cubic-bezier(0.23, 1, 0.32, 1); /* Animação suave */
+  --yellow: #ffd500; /* Amarelo Vibrante */
+  --black: #111;
+  --white: #fff;
+  --gray-bg: #fafafa; /* Fundo levemente off-white para descanso visual */
+
+  --radius-lg: 32px; /* Curva suave (Apple style) */
+  --radius-sm: 50px; /* Pílulas */
+
+  --font: "Red Hat Display", sans-serif;
+  --ease: cubic-bezier(0.23, 1, 0.32, 1); /* Animação suave */
 }
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
 body {
-    background-color: var(--gray-bg);
-    color: var(--black);
-    font-family: var(--font);
-    padding: 20px;
-    overflow-x: hidden;
+  background-color: var(--gray-bg);
+  color: var(--black);
+  font-family: var(--font);
+  padding: 20px;
+  overflow-x: hidden;
 }
 
 .page-wrapper {
-    max-width: 1280px;
-    margin: 0 auto;
+  max-width: 1280px;
+  margin: 0 auto;
 }
 
 /* --- NAVBAR MELHORADA (Glassmorphism) --- */
 .smart-nav {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr; /* Esquerda - Logo - Direita */
-    align-items: center;
-    padding: 15px 40px;
-    margin-bottom: 40px;
-    
-    /* O Toque Especial: Fundo de vidro */
-    background: rgba(255, 255, 255, 0.8);
-    backdrop-filter: blur(12px);
-    border-radius: 100px;
-    border: 1px solid rgba(0,0,0,0.05);
-    position: sticky; top: 20px; z-index: 100;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr; /* Esquerda - Logo - Direita */
+  align-items: center;
+  padding: 15px 40px;
+  margin-bottom: 40px;
+
+  /* O Toque Especial: Fundo de vidro */
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  border-radius: 100px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 20px;
+  z-index: 100;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
 }
 
 .nav-brand {
-    width: 60px; height: 60px;
-    display: flex; align-items: center; justify-content: center;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-.nav-brand img { width: 100%; height: auto; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1)); }
+.nav-brand img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+}
 
-.nav-links { display: flex; gap: 40px; align-items: center; }
-.nav-links.right { justify-content: flex-end; }
-.nav-links.left { justify-content: flex-start; }
+.nav-links {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+}
+.nav-links.right {
+  justify-content: flex-end;
+}
+.nav-links.left {
+  justify-content: flex-start;
+}
 
 .nav-links a {
-    text-decoration: none; color: var(--black); font-weight: 500; font-size: 1rem;
-    position: relative; transition: 0.3s;
+  text-decoration: none;
+  color: var(--black);
+  font-weight: 500;
+  font-size: 1rem;
+  position: relative;
+  transition: 0.3s;
 }
 
 /* Hover no link: linha amarela aparece */
-.nav-links a:not(.btn-highlight):hover { color: #555; }
-.nav-links a:not(.btn-highlight)::after {
-    content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px;
-    background: var(--yellow); transition: 0.3s var(--ease);
+.nav-links a:not(.btn-highlight):hover {
+  color: #555;
 }
-.nav-links a:not(.btn-highlight):hover::after { width: 100%; }
+.nav-links a:not(.btn-highlight)::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--yellow);
+  transition: 0.3s var(--ease);
+}
+.nav-links a:not(.btn-highlight):hover::after {
+  width: 100%;
+}
 
 /* Botão de Destaque */
 .btn-highlight {
-    background: var(--black); color: var(--yellow) !important;
-    padding: 10px 24px; border-radius: var(--radius-sm);
-    font-weight: 700; font-size: 0.9rem;
-    transition: 0.3s var(--ease);
+  background: var(--black);
+  color: var(--yellow) !important;
+  padding: 10px 24px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: 0.3s var(--ease);
 }
-.btn-highlight:hover { transform: scale(1.05); background: var(--yellow); color: var(--black) !important; }
-
+.btn-highlight:hover {
+  transform: scale(1.05);
+  background: var(--yellow);
+  color: var(--black) !important;
+}
 
 /* --- GRID PRINCIPAL --- */
 .grid-container {
-    display: grid;
-    grid-template-columns: 4fr 6fr; /* Proporção 40% / 60% */
-    gap: 24px;
-    height: 600px; /* Altura fixa para alinhar tudo */
+  display: grid;
+  grid-template-columns: 4fr 6fr; /* Proporção 40% / 60% */
+  gap: 24px;
+  height: 600px; /* Altura fixa para alinhar tudo */
 }
 
 /* --- CLASSE MESTRA DOS CARDS --- */
 .card {
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    position: relative;
-    cursor: pointer;
-    background: #fff;
-    /* Sombra suave e elegante */
-    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  background: #fff;
+  /* Sombra suave e elegante */
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
 }
 
 /* Animação de Zoom na Imagem de Fundo */
 .bg-image {
-    position: absolute; inset: 0;
-    background-size: cover; background-position: center;
-    transition: transform 0.6s var(--ease);
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.6s var(--ease);
 }
-.card:hover .bg-image { transform: scale(1.08); }
+.card:hover .bg-image {
+  transform: scale(1.08);
+}
 
 /* Conteúdo sobreposto na imagem */
 .card-content {
-    position: absolute; inset: 0;
-    background: linear-gradient(to top, rgba(0,0,0,0.6), transparent 50%);
-    padding: 40px;
-    display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent 50%);
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
 }
 
 /* Tipografia dentro dos cards */
 .card h2 {
-    color: var(--white); font-size: 2.2rem; line-height: 1.1; margin-bottom: 20px;
-    text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  color: var(--white);
+  font-size: 2.2rem;
+  line-height: 1.1;
+  margin-bottom: 20px;
+  text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
 
 .tag {
-    background: rgba(255,255,255,0.2); backdrop-filter: blur(5px);
-    color: var(--white); padding: 5px 12px; border-radius: 20px;
-    font-size: 0.75rem; font-weight: 700; margin-bottom: 10px; border: 1px solid rgba(255,255,255,0.3);
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(5px);
+  color: var(--white);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 /* --- CARD ESQUERDO (Alto) --- */
-.card-tall { height: 100%; }
+.card-tall {
+  height: 100%;
+}
 
 .btn-circle {
-    width: 50px; height: 50px; background: var(--yellow); border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    color: var(--black); font-size: 1.2rem; transition: 0.3s;
+  width: 50px;
+  height: 50px;
+  background: var(--yellow);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--black);
+  font-size: 1.2rem;
+  transition: 0.3s;
 }
-.card:hover .btn-circle { transform: rotate(-45deg); background: var(--white); }
+.card:hover .btn-circle {
+  transform: rotate(-45deg);
+  background: var(--white);
+}
 
 /* --- COLUNA DIREITA (Pilha) --- */
 .col-stack {
-    display: flex; flex-direction: column; gap: 24px; height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  height: 100%;
 }
 
-.card-wide { flex: 1; }
+.card-wide {
+  flex: 1;
+}
 
 .btn-pill {
-    background: var(--white); color: var(--black); padding: 10px 25px; border-radius: 50px;
-    font-weight: 700; text-decoration: none; transition: 0.3s;
+  background: var(--white);
+  color: var(--black);
+  padding: 10px 25px;
+  border-radius: 50px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: 0.3s;
 }
-.btn-pill:hover { background: var(--yellow); }
+.btn-pill:hover {
+  background: var(--yellow);
+}
 
 /* --- CARD FEATURE (O "Missionários") --- */
 .card-feature {
-    flex: 1;
-    background: var(--white); /* Fundo Branco Limpo */
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 0;
-    border: 1px solid rgba(0,0,0,0.05);
+  flex: 1;
+  background: var(--white); /* Fundo Branco Limpo */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0;
+  border: 1px solid rgba(0, 0, 0, 0.05);
 }
 
 /* Texto Bolha */
 .feature-text {
-    padding: 40px;
-    z-index: 2;
-    width: 50%;
+  padding: 40px;
+  z-index: 2;
+  width: 50%;
 }
 .feature-text h2 {
-    color: var(--black); text-shadow: none; font-size: 2rem; margin-bottom: 10px;
+  color: var(--black);
+  text-shadow: none;
+  font-size: 2rem;
+  margin-bottom: 10px;
 }
-.feature-text p { color: #666; font-size: 1rem; }
+.feature-text p {
+  color: #666;
+  font-size: 1rem;
+}
 
 /* Imagem Recortada */
 .feature-img {
-    width: 50%; height: 100%;
-    position: relative;
-    overflow: hidden;
+  width: 50%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
 }
 /* Recorte diagonal estiloso */
 .feature-img img {
-    width: 100%; height: 100%; object-fit: cover;
-    clip-path: polygon(20% 0%, 100% 0, 100% 100%, 0% 100%);
-    transition: 0.5s var(--ease);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: polygon(20% 0%, 100% 0, 100% 100%, 0% 100%);
+  transition: 0.5s var(--ease);
 }
-.card-feature:hover .feature-img img { transform: scale(1.1); }
+.card-feature:hover .feature-img img {
+  transform: scale(1.1);
+}
 
 /* --- RESPONSIVIDADE --- */
 @media (max-width: 1024px) {
-    .grid-container { grid-template-columns: 1fr; height: auto; }
-    .card-tall { height: 500px; }
-    .col-stack { height: auto; }
-    .card-wide, .card-feature { height: 350px; }
+  .grid-container {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+  .card-tall {
+    height: 500px;
+  }
+  .col-stack {
+    height: auto;
+  }
+  .card-wide,
+  .card-feature {
+    height: 350px;
+  }
 }
 
 @media (max-width: 600px) {
-    .smart-nav { grid-template-columns: 1fr; gap: 15px; border-radius: 20px; padding: 20px; top: 10px;}
-    .nav-links { gap: 20px; justify-content: center !important; font-size: 0.9rem; }
-    .nav-brand { margin: 0 auto; order: -1; }
-    
-    .card-feature { flex-direction: column; align-items: flex-start; }
-    .feature-text { width: 100%; }
-    .feature-img { width: 100%; height: 200px; }
-    .feature-img img { clip-path: none; }
+  .smart-nav {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    border-radius: 20px;
+    padding: 20px;
+    top: 10px;
+  }
+  .nav-links {
+    gap: 20px;
+    justify-content: center !important;
+    font-size: 0.9rem;
+  }
+  .nav-brand {
+    margin: 0 auto;
+    order: -1;
+  }
+
+  .card-feature {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .feature-text {
+    width: 100%;
+  }
+  .feature-img {
+    width: 100%;
+    height: 200px;
+  }
+  .feature-img img {
+    clip-path: none;
+  }
 }
 
 /* --- SEÇÃO BENFEITOR (Correção de Grid) --- */
@@ -215,762 +343,970 @@ body {
 /* Ajuste para o grid de baixo ter altura automática (se adaptar ao texto) 
    mas manter a largura e colunas IDÊNTICAS ao de cima */
 .grid-auto-height {
-    height: auto !important; /* Sobrescreve os 600px fixos do grid de cima */
-    min-height: 500px;       /* Altura mínima para ficar bonito */
-    margin-top: 24px;        /* Espaço exato entre o grid de cima e este */
+  height: auto !important; /* Sobrescreve os 600px fixos do grid de cima */
+  min-height: 500px; /* Altura mínima para ficar bonito */
+  margin-top: 24px; /* Espaço exato entre o grid de cima e este */
 }
 
 /* LADO ESQUERDO (Preto) */
 .card-mission-dark {
-    background-color: var(--black);
-    color: var(--white);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 60px;
+  background-color: var(--black);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px;
 }
 
 .mission-text {
-    font-size: 1.8rem;
-    line-height: 1.5;
-    font-weight: 400;
+  font-size: 1.8rem;
+  line-height: 1.5;
+  font-weight: 400;
 }
 
 .mission-text .highlight {
-    color: var(--yellow);
-    font-weight: 700;
-    display: block;
-    margin-bottom: 15px;
+  color: var(--yellow);
+  font-weight: 700;
+  display: block;
+  margin-bottom: 15px;
 }
 
 .mission-text .underline {
-    border-bottom: 3px solid var(--yellow);
-    font-weight: 700;
+  border-bottom: 3px solid var(--yellow);
+  font-weight: 700;
 }
 
 /* LADO DIREITO (Amarelo) */
 .card-mission-yellow {
-    background-color: var(--yellow);
-    color: var(--black);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 60px 80px; /* Padding generoso para alinhar o texto */
+  background-color: var(--yellow);
+  color: var(--black);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px 80px; /* Padding generoso para alinhar o texto */
 }
 
-.card-mission-yellow h1 {
-    font-size: 3.5rem;
-    line-height: 1;
-    font-weight: 900;
-    margin-bottom: 24px;
-    letter-spacing: -1px;
+.card-mission-yellow h1,
+.card-mission-yellow h2 {
+  font-size: 3.5rem;
+  line-height: 1;
+  font-weight: 900;
+  margin-bottom: 24px;
+  letter-spacing: -1px;
 }
 
 .card-mission-yellow p {
-    font-size: 1.1rem;
-    font-weight: 500;
-    margin-bottom: 40px;
-    line-height: 1.5;
-    max-width: 450px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-bottom: 40px;
+  line-height: 1.5;
+  max-width: 450px;
 }
 
 /* Botão Preto Específico desta área */
 .btn-black-action {
-    background: var(--black);
-    color: var(--white);
-    padding: 18px 32px;
-    border-radius: 50px;
-    font-weight: 700;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    width: fit-content;
-    transition: transform 0.2s;
+  background: var(--black);
+  color: var(--white);
+  padding: 18px 32px;
+  border-radius: 50px;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  transition: transform 0.2s;
 }
 
 .btn-black-action:hover {
-    transform: scale(1.05);
+  transform: scale(1.05);
 }
 
 /* --- ESTILOS DA PÁGINA EVANGELIZAÇÃO --- */
 
 .tags-wrapper {
-    display: flex;
-    flex-wrap: wrap; /* Permite quebrar linha se não couber */
-    gap: 10px;
+  display: flex;
+  flex-wrap: wrap; /* Permite quebrar linha se não couber */
+  gap: 10px;
 }
 
 .mission-tag {
-    background-color: #f0f0f0;
-    color: var(--black);
-    padding: 10px 20px;
-    border-radius: 50px;
-    font-weight: 600;
-    font-size: 0.95rem;
-    border: 1px solid transparent;
-    transition: 0.3s;
-    cursor: default;
+  background-color: #f0f0f0;
+  color: var(--black);
+  padding: 10px 20px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+  transition: 0.3s;
+  cursor: default;
 }
 
 /* Efeito ao passar o mouse nas tags */
 .mission-tag:hover {
-    background-color: var(--white);
-    border-color: var(--black);
-    transform: translateY(-2px);
+  background-color: var(--white);
+  border-color: var(--black);
+  transform: translateY(-2px);
 }
 
 /* Ajuste Mobile para o card de citação largo */
 @media (max-width: 900px) {
-    .card[style*="grid-column: span 2"] {
-        grid-column: span 1 !important; /* No celular vira coluna única */
-    }
+  .card[style*="grid-column: span 2"] {
+    grid-column: span 1 !important; /* No celular vira coluna única */
+  }
 }
 
 /* --- PÁGINA MISSÕES --- */
 
 /* Pequenos blocos de estatística no texto */
 .stat-box {
-    border: 1px solid #eee;
-    padding: 10px 20px;
-    border-radius: 15px;
-    text-align: center;
+  border: 1px solid #eee;
+  padding: 10px 20px;
+  border-radius: 15px;
+  text-align: center;
 }
-.stat-num { display: block; font-weight: 900; font-size: 1.5rem; color: var(--black); }
-.stat-label { font-size: 0.8rem; text-transform: uppercase; color: #999; font-weight: 700; }
+.stat-num {
+  display: block;
+  font-weight: 900;
+  font-size: 1.5rem;
+  color: var(--black);
+}
+.stat-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: #999;
+  font-weight: 700;
+}
 
 /* --- GALERIA DE 3 COLUNAS --- */
 .missions-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr); /* 3 colunas iguais */
-    gap: 24px; /* Mesmo gap do resto do site */
-    margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 colunas iguais */
+  gap: 24px; /* Mesmo gap do resto do site */
+  margin-top: 24px;
 }
 
 .mission-card {
-    height: 350px;
-    position: relative;
-    overflow: hidden;
-    background-color: #000; /* Fundo padrão */
+  height: 350px;
+  position: relative;
+  overflow: hidden;
+  background-color: #000; /* Fundo padrão */
 }
 
 /* Imagem com Zoom no Hover */
 .mission-img {
-    position: absolute; inset: 0;
-    background-size: cover; background-position: center;
-    transition: transform 0.6s ease;
-    opacity: 0.8;
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.6s ease;
+  opacity: 0.8;
 }
 .mission-card:hover .mission-img {
-    transform: scale(1.1);
-    opacity: 0.6; /* Escurece um pouco pra ler o texto */
+  transform: scale(1.1);
+  opacity: 0.6; /* Escurece um pouco pra ler o texto */
 }
 
 /* Texto sobre a imagem */
 .mission-overlay {
-    position: absolute; inset: 0;
-    padding: 30px;
-    display: flex; flex-direction: column; justify-content: flex-end;
-    color: var(--white);
-    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+  position: absolute;
+  inset: 0;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: var(--white);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
 }
 
 .mission-overlay h3 {
-    font-size: 1.8rem; font-weight: 800; margin-bottom: 5px;
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin-bottom: 5px;
 }
 .mission-overlay p {
-    font-size: 1rem; opacity: 0.8; margin-bottom: 0;
+  font-size: 1rem;
+  opacity: 0.8;
+  margin-bottom: 0;
 }
 
 /* Botãozinho no canto */
 .btn-icon-corner {
-    position: absolute; top: 20px; right: 20px;
-    width: 40px; height: 40px;
-    background: var(--white); color: var(--black);
-    border: none; border-radius: 50%;
-    cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    transition: 0.3s;
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  background: var(--white);
+  color: var(--black);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s;
 }
 .mission-card:hover .btn-icon-corner {
-    background: var(--yellow); transform: rotate(-45deg);
+  background: var(--yellow);
+  transform: rotate(-45deg);
 }
 
 /* Card Amarelo de Chamado */
 .join-mission {
-    height: 100%;
-    display: flex; flex-direction: column; justify-content: center; align-items: center;
-    text-align: center; padding: 30px;
-    color: var(--black);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px;
+  color: var(--black);
 }
-.join-mission h2 { font-size: 2.2rem; line-height: 1; font-weight: 900; margin-bottom: 15px; }
-.join-mission p { margin-bottom: 30px; font-weight: 500; }
+.join-mission h2 {
+  font-size: 2.2rem;
+  line-height: 1;
+  font-weight: 900;
+  margin-bottom: 15px;
+}
+.join-mission p {
+  margin-bottom: 30px;
+  font-weight: 500;
+}
 
 .btn-black-outline {
-    border: 2px solid var(--black);
-    color: var(--black);
-    padding: 10px 25px;
-    border-radius: 50px;
-    font-weight: 700;
-    text-decoration: none;
-    text-transform: uppercase;
-    font-size: 0.9rem;
-    transition: 0.3s;
+  border: 2px solid var(--black);
+  color: var(--black);
+  padding: 10px 25px;
+  border-radius: 50px;
+  font-weight: 700;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  transition: 0.3s;
 }
 .btn-black-outline:hover {
-    background: var(--black); color: var(--white);
+  background: var(--black);
+  color: var(--white);
 }
 
 /* Responsivo Mobile */
 @media (max-width: 900px) {
-    .missions-grid { grid-template-columns: 1fr; } /* Vira pilha no celular */
-    .mission-card { height: 300px; }
+  .missions-grid {
+    grid-template-columns: 1fr;
+  } /* Vira pilha no celular */
+  .mission-card {
+    height: 300px;
+  }
 }
 
 /* Classe para cards que são apenas imagem de fundo */
 .card-visual {
-    position: relative;
-    overflow: hidden;
-    border-radius: 32px;
-    
-    /* AQUI ESTÁ A CORREÇÃO DA ALTURA: */
-    height: 100%;         /* Ocupa a altura total disponível na linha do grid */
-    min-height: 300px;    /* Altura mínima de segurança (bem menor que antes) */
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
+  position: relative;
+  overflow: hidden;
+  border-radius: 32px;
+
+  /* AQUI ESTÁ A CORREÇÃO DA ALTURA: */
+  height: 100%; /* Ocupa a altura total disponível na linha do grid */
+  min-height: 300px; /* Altura mínima de segurança (bem menor que antes) */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
 }
 
 /* Garante que a imagem cubra tudo sem esticar */
 .bg-img {
-    position: absolute; inset: 0;
-    width: 100%; height: 100%;
-    object-fit: cover;    /* Corta as bordas para encaixar */
-    object-position: center;
-    z-index: 0;
-    transition: transform 0.7s ease;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Corta as bordas para encaixar */
+  object-position: center;
+  z-index: 0;
+  transition: transform 0.7s ease;
 }
 
 /* Efeito de Zoom leve */
 .card-visual:hover .bg-img {
-    transform: scale(1.05);
+  transform: scale(1.05);
 }
 
 /* --- PÁGINA LIVES & DIGITAL --- */
 
 /* Badge "Ao Vivo" Pulsante */
 .live-badge {
-    display: flex; align-items: center; gap: 10px;
-    font-weight: 700; color: #ff4444; letter-spacing: 1px;
-    margin-bottom: 20px; font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: #ff4444;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+  font-size: 0.8rem;
 }
 .dot {
-    width: 10px; height: 10px; background-color: #ff4444;
-    border-radius: 50%;
-    animation: pulse-red 1.5s infinite;
+  width: 10px;
+  height: 10px;
+  background-color: #ff4444;
+  border-radius: 50%;
+  animation: pulse-red 1.5s infinite;
 }
 @keyframes pulse-red {
-    0% { transform: scale(1); opacity: 1; }
-    50% { transform: scale(1.5); opacity: 0.5; }
-    100% { transform: scale(1); opacity: 1; }
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.5);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
 
 /* Botão Outline Amarelo */
 .btn-yellow-outline {
-    border: 2px solid var(--yellow); color: var(--yellow);
-    padding: 12px 30px; border-radius: 50px;
-    text-decoration: none; font-weight: 700; width: fit-content;
-    display: flex; gap: 10px; align-items: center; transition: 0.3s;
+  border: 2px solid var(--yellow);
+  color: var(--yellow);
+  padding: 12px 30px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 700;
+  width: fit-content;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  transition: 0.3s;
 }
 .btn-yellow-outline:hover {
-    background: var(--yellow); color: var(--black);
+  background: var(--yellow);
+  color: var(--black);
 }
 
 /* Faixa de Estatísticas */
 .stats-row {
-    display: flex; justify-content: space-around; align-items: center;
-    flex-wrap: wrap; gap: 20px; text-align: center;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  text-align: center;
 }
-.stat-item { display: flex; flex-direction: column; }
-.stat-big { font-size: 3.5rem; font-weight: 900; line-height: 1; letter-spacing: -2px; }
-.stat-desc { font-weight: 600; text-transform: uppercase; font-size: 0.9rem; opacity: 0.8; margin-top: 5px; }
+.stat-item {
+  display: flex;
+  flex-direction: column;
+}
+.stat-big {
+  font-size: 3.5rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+.stat-desc {
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  opacity: 0.8;
+  margin-top: 5px;
+}
 
 .stat-divider {
-    width: 2px; height: 50px; background-color: var(--black); opacity: 0.1;
+  width: 2px;
+  height: 50px;
+  background-color: var(--black);
+  opacity: 0.1;
 }
 
 /* Galeria de Lives (Grid de 3) */
 .lives-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
 }
 
 .live-card {
-    height: 280px; position: relative; overflow: hidden; border-radius: 24px;
-    cursor: pointer;
+  height: 280px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  cursor: pointer;
 }
 
 /* Overlay Escuro Fixo na base */
 .live-info {
-    position: absolute; bottom: 0; left: 0; right: 0;
-    padding: 20px;
-    background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
-    color: var(--white); z-index: 2;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+  color: var(--white);
+  z-index: 2;
 }
 .live-tag {
-    background: var(--yellow); color: var(--black); padding: 4px 10px;
-    border-radius: 4px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase;
+  background: var(--yellow);
+  color: var(--black);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
 }
-.live-info h4 { font-size: 1.2rem; margin-top: 10px; font-weight: 700; }
+.live-info h4 {
+  font-size: 1.2rem;
+  margin-top: 10px;
+  font-weight: 700;
+}
 
 /* Botão de Play no Meio */
 .play-overlay {
-    position: absolute; inset: 0;
-    display: flex; align-items: center; justify-content: center;
-    z-index: 1; opacity: 0; transition: 0.3s;
-    background: rgba(0,0,0,0.3);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  opacity: 0;
+  transition: 0.3s;
+  background: rgba(0, 0, 0, 0.3);
 }
 .play-btn {
-    width: 60px; height: 60px; background: var(--white); border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    color: var(--black); font-size: 1.2rem; transform: scale(0.8); transition: 0.3s;
+  width: 60px;
+  height: 60px;
+  background: var(--white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--black);
+  font-size: 1.2rem;
+  transform: scale(0.8);
+  transition: 0.3s;
 }
 
-.live-card:hover .play-overlay { opacity: 1; }
-.live-card:hover .play-btn { transform: scale(1); }
+.live-card:hover .play-overlay {
+  opacity: 1;
+}
+.live-card:hover .play-btn {
+  transform: scale(1);
+}
 
 /* Responsivo */
 @media (max-width: 900px) {
-    .stats-row { flex-direction: column; gap: 40px; }
-    .stat-divider { width: 50px; height: 2px; }
-    .lives-grid { grid-template-columns: 1fr; }
+  .stats-row {
+    flex-direction: column;
+    gap: 40px;
+  }
+  .stat-divider {
+    width: 50px;
+    height: 2px;
+  }
+  .lives-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* --- BOTÕES FLUTUANTES --- */
 .floating-social-bar {
-    position: fixed;
-    right: 20px;
-    top: 50%;
-    transform: translateY(-50%); /* Centraliza verticalmente */
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    z-index: 1000; /* Garante que fique acima de tudo */
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%); /* Centraliza verticalmente */
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  z-index: 1000; /* Garante que fique acima de tudo */
 }
 
 .float-btn {
-    width: 50px;
-    height: 50px;
-    background-color: var(--black);
-    color: var(--white);
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    text-decoration: none;
-    font-size: 1.2rem;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Efeito elástico */
-    position: relative;
+  width: 50px;
+  height: 50px;
+  background-color: var(--black);
+  color: var(--white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 1.2rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Efeito elástico */
+  position: relative;
 }
 
 /* Tooltip (Texto que aparece ao passar o mouse) */
 .float-btn::after {
-    content: attr(title);
-    position: absolute;
-    right: 60px; /* Joga para a esquerda do botão */
-    background: var(--black);
-    color: var(--white);
-    padding: 5px 10px;
-    border-radius: 5px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    white-space: nowrap;
-    opacity: 0;
-    pointer-events: none;
-    transition: 0.3s;
-    transform: translateX(10px);
+  content: attr(title);
+  position: absolute;
+  right: 60px; /* Joga para a esquerda do botão */
+  background: var(--black);
+  color: var(--white);
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.3s;
+  transform: translateX(10px);
 }
 
 .float-btn:hover::after {
-    opacity: 1;
-    transform: translateX(0);
+  opacity: 1;
+  transform: translateX(0);
 }
 
 /* Cores Individuais no Hover */
-.float-btn:hover { transform: scale(1.15); color: var(--white); }
-.float-btn.instagram:hover { background: #E1306C; }
-.float-btn.facebook:hover { background: #1877F2; }
-.float-btn.youtube:hover { background: #FF0000; }
-.float-btn.location:hover { background: var(--yellow); color: var(--black); }
-
+.float-btn:hover {
+  transform: scale(1.15);
+  color: var(--white);
+}
+.float-btn.instagram:hover {
+  background: #e1306c;
+}
+.float-btn.facebook:hover {
+  background: #1877f2;
+}
+.float-btn.youtube:hover {
+  background: #ff0000;
+}
+.float-btn.location:hover {
+  background: var(--yellow);
+  color: var(--black);
+}
 
 /* --- RODAPÉ (FOOTER) --- */
 .site-footer {
-    background-color: var(--black);
-    color: var(--white);
-    margin-top: 80px; /* Espaço para desgrudar do conteúdo */
-    border-radius: 40px 40px 0 0; /* Arredonda só em cima */
-    padding: 80px 40px 20px;
-    position: relative;
+  background-color: var(--black);
+  color: var(--white);
+  margin-top: 80px; /* Espaço para desgrudar do conteúdo */
+  border-radius: 40px 40px 0 0; /* Arredonda só em cima */
+  padding: 80px 40px 20px;
+  position: relative;
 }
 
 .footer-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1.5fr; /* Colunas assimétricas */
-    gap: 40px;
-    padding-bottom: 60px;
-    border-bottom: 1px solid rgba(255,255,255,0.1);
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr; /* Colunas assimétricas */
+  gap: 40px;
+  padding-bottom: 60px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 /* Marca */
 .footer-logo {
-    font-family: var(--font);
-    font-weight: 900;
-    font-size: 2.5rem;
-    letter-spacing: -2px;
-    color: var(--yellow);
-    margin-bottom: 15px;
+  font-family: var(--font);
+  font-weight: 900;
+  font-size: 2.5rem;
+  letter-spacing: -2px;
+  color: var(--yellow);
+  margin-bottom: 15px;
 }
-.brand-col p { opacity: 0.7; line-height: 1.6; }
+.brand-col p {
+  opacity: 0.7;
+  line-height: 1.6;
+}
 
 /* Títulos das Colunas */
 .footer-col h4 {
-    font-size: 1.1rem; margin-bottom: 25px;
-    color: var(--white);
+  font-size: 1.1rem;
+  margin-bottom: 25px;
+  color: var(--white);
 }
 
 /* Links */
-.footer-col ul { list-style: none; padding: 0; }
-.footer-col ul li { margin-bottom: 15px; }
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+.footer-col ul li {
+  margin-bottom: 15px;
+}
 
 .footer-col ul li a {
-    color: #999; text-decoration: none; transition: 0.3s;
-    font-size: 0.95rem;
+  color: #999;
+  text-decoration: none;
+  transition: 0.3s;
+  font-size: 0.95rem;
 }
 .footer-col ul li a:hover {
-    color: var(--yellow); padding-left: 5px; /* Efeito de mover pro lado */
+  color: var(--yellow);
+  padding-left: 5px; /* Efeito de mover pro lado */
 }
 
 /* Lista de Contato */
 .contact-list li {
-    display: flex; gap: 10px; align-items: center; color: #999;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: #999;
 }
-.contact-list i { color: var(--yellow); }
+.contact-list i {
+  color: var(--yellow);
+}
 
 /* Barra final */
 .footer-bottom {
-    max-width: 1200px; margin: 20px auto 0;
-    display: flex; justify-content: space-between;
-    font-size: 0.8rem; color: #555;
+  max-width: 1200px;
+  margin: 20px auto 0;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: #555;
 }
 
 /* Responsivo para Celular */
 @media (max-width: 900px) {
-    .floating-social-bar {
-        bottom: 20px; top: auto; right: 20px; transform: none;
-        flex-direction: row; /* Vira horizontal no celular */
-    }
-    
-    .footer-container {
-        grid-template-columns: 1fr; /* Tudo em uma coluna */
-        text-align: center;
-        gap: 40px;
-    }
-    
-    .contact-list li { justify-content: center; }
-    
-    .footer-bottom {
-        flex-direction: column; align-items: center; gap: 10px;
-    }
+  .floating-social-bar {
+    bottom: 20px;
+    top: auto;
+    right: 20px;
+    transform: none;
+    flex-direction: row; /* Vira horizontal no celular */
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr; /* Tudo em uma coluna */
+    text-align: center;
+    gap: 40px;
+  }
+
+  .contact-list li {
+    justify-content: center;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
 }
 
 /* --- CARD MISSIONÁRIOS (Estilo Clean) --- */
 
 .card-clean {
-    background-color: #fff; /* Fundo Branco Puro */
-    display: flex; /* Coloca texto e imagem lado a lado */
-    align-items: center; /* Centraliza verticalmente */
-    justify-content: space-between;
-    padding: 0; /* Remove padding padrão para a imagem encostar na borda */
-    border: 1px solid rgba(0,0,0,0.05); /* Borda muito sutil */
-    overflow: hidden; /* Garante que nada saia das bordas arredondadas */
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background-color: #fff; /* Fundo Branco Puro */
+  display: flex; /* Coloca texto e imagem lado a lado */
+  align-items: center; /* Centraliza verticalmente */
+  justify-content: space-between;
+  padding: 0; /* Remove padding padrão para a imagem encostar na borda */
+  border: 1px solid rgba(0, 0, 0, 0.05); /* Borda muito sutil */
+  overflow: hidden; /* Garante que nada saia das bordas arredondadas */
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .card-clean:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 15px 30px rgba(0,0,0,0.08); /* Sombra suave ao passar o mouse */
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08); /* Sombra suave ao passar o mouse */
 }
 
 /* Área de Texto */
 .feature-content {
-    flex: 1; /* Ocupa o espaço que sobrar */
-    padding: 40px; /* Bastante espaço interno */
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    z-index: 2;
+  flex: 1; /* Ocupa o espaço que sobrar */
+  padding: 40px; /* Bastante espaço interno */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  z-index: 2;
 }
 
 .label-tiny {
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    color: #999; /* Cinza claro */
-    margin-bottom: 10px;
-    letter-spacing: 1px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #999; /* Cinza claro */
+  margin-bottom: 10px;
+  letter-spacing: 1px;
 }
 
 .feature-content h2 {
-    font-size: 1.8rem;
-    line-height: 1.1;
-    font-weight: 800;
-    color: var(--black);
-    margin-bottom: 15px;
+  font-size: 1.8rem;
+  line-height: 1.1;
+  font-weight: 800;
+  color: var(--black);
+  margin-bottom: 15px;
 }
 
 .feature-content p {
-    font-size: 1rem;
-    line-height: 1.5;
-    color: #666; /* Texto cinza para não pesar */
-    margin-bottom: 25px;
-    max-width: 250px; /* Limita largura para não ficar muito comprido */
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #666; /* Texto cinza para não pesar */
+  margin-bottom: 25px;
+  max-width: 250px; /* Limita largura para não ficar muito comprido */
 }
 
 /* Botão Link com Seta */
 .btn-link-arrow {
-    text-decoration: none;
-    color: var(--black);
-    font-weight: 700;
-    font-size: 0.95rem;
-    display: flex; align-items: center; gap: 10px;
-    transition: 0.3s;
-    border-bottom: 2px solid transparent; /* Prepara para o sublinhado */
+  text-decoration: none;
+  color: var(--black);
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: 0.3s;
+  border-bottom: 2px solid transparent; /* Prepara para o sublinhado */
 }
 
 .btn-link-arrow i {
-    color: var(--yellow); /* Seta amarela */
-    transition: transform 0.3s;
+  color: var(--yellow); /* Seta amarela */
+  transition: transform 0.3s;
 }
 
 .btn-link-arrow:hover {
-    border-bottom: 2px solid var(--yellow); /* Sublinhado amarelo ao passar o mouse */
+  border-bottom: 2px solid var(--yellow); /* Sublinhado amarelo ao passar o mouse */
 }
 .btn-link-arrow:hover i {
-    transform: translateX(5px); /* Seta move para direita */
+  transform: translateX(5px); /* Seta move para direita */
 }
-
 
 /* Área da Imagem */
 .feature-image-box {
-    width: 45%; /* A imagem ocupa 45% do card */
-    height: 100%; /* Altura total do card */
-    position: relative;
-    overflow: hidden;
+  width: 45%; /* A imagem ocupa 45% do card */
+  height: 100%; /* Altura total do card */
+  position: relative;
+  overflow: hidden;
 }
 
 .feature-image-box img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover; /* Corta e preenche perfeitamente */
-    object-position: center;
-    transition: transform 0.7s ease;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Corta e preenche perfeitamente */
+  object-position: center;
+  transition: transform 0.7s ease;
 }
 
 /* Efeito Zoom na foto ao passar o mouse no card */
 .card-clean:hover .feature-image-box img {
-    transform: scale(1.08);
+  transform: scale(1.08);
 }
-
 
 /* --- RESPONSIVO --- */
 @media (max-width: 768px) {
-    .card-clean {
-        flex-direction: column-reverse; /* Foto em cima, texto em baixo no celular */
-        height: auto !important; /* Reseta altura fixa se houver */
-        text-align: left;
-    }
-    
-    .feature-image-box {
-        width: 100%;
-        height: 200px; /* Altura fixa para a foto no celular */
-    }
-    
-    .feature-content {
-        width: 100%;
-        padding: 30px;
-    }
+  .card-clean {
+    flex-direction: column-reverse; /* Foto em cima, texto em baixo no celular */
+    height: auto !important; /* Reseta altura fixa se houver */
+    text-align: left;
+  }
+
+  .feature-image-box {
+    width: 100%;
+    height: 200px; /* Altura fixa para a foto no celular */
+  }
+
+  .feature-content {
+    width: 100%;
+    padding: 30px;
+  }
 }
 
 /* --- AJUSTE PARA FICAR IGUAL AOS OUTROS --- */
 
 /* Garante que o card ocupe o espaço e tenha bordas arredondadas */
 .card-visual {
-    position: relative;
-    border-radius: 32px;
-    overflow: hidden;
-    /* Se estiver na pilha (stack), garante que preencha a altura */
-    flex: 1; 
-    min-height: 300px; 
+  position: relative;
+  border-radius: 32px;
+  overflow: hidden;
+  /* Se estiver na pilha (stack), garante que preencha a altura */
+  flex: 1;
+  min-height: 300px;
 }
 
 /* O Gradiente padrão dos cards (já deve ter no seu CSS, mas reforçando) */
 .card-content {
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    padding: 30px;
-    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
-    color: #fff;
-    z-index: 2;
-    display: flex; flex-direction: column; justify-content: flex-end;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 30px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  color: #fff;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
 }
 
 .card-content h2 {
-    font-size: 2rem;
-    font-weight: 800;
-    line-height: 1;
-    color: #fff;
-    margin: 10px 0;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #fff;
+  margin: 10px 0;
 }
 
 /* O Botão Amarelo no Canto Inferior Direito */
 .btn-circle-corner {
-    position: absolute;
-    bottom: 30px;
-    right: 30px;
-    width: 50px;
-    height: 50px;
-    background-color: var(--yellow);
-    color: var(--black);
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    text-decoration: none;
-    font-size: 1.2rem;
-    z-index: 10; /* Fica acima do texto e da imagem */
-    transition: transform 0.3s ease;
+  position: absolute;
+  bottom: 30px;
+  right: 30px;
+  width: 50px;
+  height: 50px;
+  background-color: var(--yellow);
+  color: var(--black);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 1.2rem;
+  z-index: 10; /* Fica acima do texto e da imagem */
+  transition: transform 0.3s ease;
 }
 
 .btn-circle-corner:hover {
-    transform: scale(1.1) rotate(-45deg);
-    background-color: #fff;
+  transform: scale(1.1) rotate(-45deg);
+  background-color: #fff;
 }
-
 
 /* --- EFEITO DEGRADÊ COM RUÍDO (IGUAL REFERÊNCIA) --- */
 
 .bg-yellow-gradient {
-    position: relative;
-    z-index: 1; /* Garante que o conteúdo fique por cima */
-    overflow: hidden; /* Para o ruído não vazar */
-    
-    /* 1. O Degradê (Laranja suave para Amarelo Vibrante) */
-    background: linear-gradient(110deg, #FFAA00 0%, var(--yellow) 100%) !important;
-    color: var(--black);
+  position: relative;
+  z-index: 1; /* Garante que o conteúdo fique por cima */
+  overflow: hidden; /* Para o ruído não vazar */
+
+  /* 1. O Degradê (Laranja suave para Amarelo Vibrante) */
+  background: linear-gradient(
+    110deg,
+    #ffaa00 0%,
+    var(--yellow) 100%
+  ) !important;
+  color: var(--black);
 }
 
 /* 2. A Textura de Ruído (Noise) via Pseudo-elemento */
 .bg-yellow-gradient::before {
-    content: "";
-    position: absolute;
-    inset: 0; /* Ocupa todo o card */
-    z-index: -1; /* Fica atrás do texto, mas na frente do fundo */
-    
-    /* Geração do Ruído via SVG (Não precisa baixar imagem) */
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.4'/%3E%3C/svg%3E");
-    
-    /* Mistura o ruído com o amarelo */
-    opacity: 0.25; /* Controla a intensidade da "sujeira/grão" */
-    mix-blend-mode: overlay;
-    pointer-events: none;
+  content: "";
+  position: absolute;
+  inset: 0; /* Ocupa todo o card */
+  z-index: -1; /* Fica atrás do texto, mas na frente do fundo */
+
+  /* Geração do Ruído via SVG (Não precisa baixar imagem) */
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.4'/%3E%3C/svg%3E");
+
+  /* Mistura o ruído com o amarelo */
+  opacity: 0.25; /* Controla a intensidade da "sujeira/grão" */
+  mix-blend-mode: overlay;
+  pointer-events: none;
 }
 
-
-
-
-
-
-
-
-
 /* --- gran finale --- */
-
 
 /* --- ENGINE DE ANIMAÇÃO --- */
 
 /* Estado Inicial (Invisível e deslocado para baixo) */
 .animate-on-scroll {
-    opacity: 0;
-    transform: translateY(40px) scale(0.98);
-    transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), 
-                transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
-    will-change: opacity, transform; /* Otimização de performance */
+  opacity: 0;
+  transform: translateY(40px) scale(0.98);
+  transition:
+    opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1),
+    transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: opacity, transform; /* Otimização de performance */
 }
 
 /* Estado Final (Quando o JS adiciona a classe .in-view) */
 .animate-on-scroll.in-view {
-    opacity: 1;
-    transform: translateY(0) scale(1);
+  opacity: 1;
+  transform: translateY(0) scale(1);
 }
 
 /* Delays para criar efeito cascata (um card depois do outro) */
-.delay-1 { transition-delay: 0.1s; }
-.delay-2 { transition-delay: 0.2s; }
-.delay-3 { transition-delay: 0.3s; }
+.delay-1 {
+  transition-delay: 0.1s;
+}
+.delay-2 {
+  transition-delay: 0.2s;
+}
+.delay-3 {
+  transition-delay: 0.3s;
+}
 
 /* --- TEXT REVEAL --- */
 
 /* Wrapper necessário para mascarar o texto */
 .text-mask {
-    overflow: hidden; /* O segredo: esconde o que está "fora" da caixa */
-    display: block;
+  overflow: hidden; /* O segredo: esconde o que está "fora" da caixa */
+  display: block;
 }
 
 .text-reveal {
-    display: block;
-    transform: translateY(100%); /* Começa escondido lá embaixo */
-    opacity: 0;
-    transition: transform 1s cubic-bezier(0.23, 1, 0.32, 1), opacity 1s ease;
+  display: block;
+  transform: translateY(100%); /* Começa escondido lá embaixo */
+  opacity: 0;
+  transition:
+    transform 1s cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 1s ease;
 }
 
 /* Quando entra na tela */
 .in-view .text-reveal {
-    transform: translateY(0);
-    opacity: 1;
+  transform: translateY(0);
+  opacity: 1;
 }
 
 /* Adicione isso para animar o ruído estático */
 @keyframes noise-move {
-    0% { transform: translate(0, 0); }
-    10% { transform: translate(-5%, -5%); }
-    20% { transform: translate(-10%, 5%); }
-    30% { transform: translate(5%, -10%); }
-    40% { transform: translate(-5%, 15%); }
-    50% { transform: translate(-10%, 5%); }
-    60% { transform: translate(15%, 0); }
-    70% { transform: translate(0, 10%); }
-    80% { transform: translate(-15%, 0); }
-    90% { transform: translate(10%, 5%); }
-    100% { transform: translate(5%, 0); }
+  0% {
+    transform: translate(0, 0);
+  }
+  10% {
+    transform: translate(-5%, -5%);
+  }
+  20% {
+    transform: translate(-10%, 5%);
+  }
+  30% {
+    transform: translate(5%, -10%);
+  }
+  40% {
+    transform: translate(-5%, 15%);
+  }
+  50% {
+    transform: translate(-10%, 5%);
+  }
+  60% {
+    transform: translate(15%, 0);
+  }
+  70% {
+    transform: translate(0, 10%);
+  }
+  80% {
+    transform: translate(-15%, 0);
+  }
+  90% {
+    transform: translate(10%, 5%);
+  }
+  100% {
+    transform: translate(5%, 0);
+  }
 }
 
 /* Atualize sua classe .bg-yellow-gradient::before com isso: */
 .bg-yellow-gradient::before {
-    /* ... mantenha o código anterior (background-image, etc) ... */
-    
-    /* ADICIONE ISSO: */
-    animation: noise-move 0.5s steps(10) infinite; /* Steps faz parecer frame-a-frame */
+  /* ... mantenha o código anterior (background-image, etc) ... */
+
+  /* ADICIONE ISSO: */
+  animation: noise-move 0.5s steps(10) infinite; /* Steps faz parecer frame-a-frame */
 }
 
 /* linha amarela --- */
 .nav-links a.active {
-    color: var(--black);
-    font-weight: 800; /* Negrito */
+  color: var(--black);
+  font-weight: 800; /* Negrito */
 }
 
 /* Faz o traço amarelo ficar fixo (100% de largura) */
 .nav-links a.active::after {
-    width: 100%;
+  width: 100%;
 }
 
 /* linha amarela --- */
@@ -978,204 +1314,227 @@ body {
 /* --- BANNER VÍDEO CINEMÁTICO (GRANDE) --- */
 
 .banner-slim {
-    width: 100%;
-    background: #000;
-    color: var(--white);
-    
-    /* AQUI ESTÁ A MUDANÇA: ALTURA GRANDE */
-    min-height: 500px !important; /* Altura de cinema */
-    padding: 20px !important;
-    
-    display: flex;
-    align-items: center; /* Centraliza o texto verticalmente */
-    justify-content: center;
-    text-align: center;
-    
-    position: relative;
-    overflow: hidden;
-    
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 32px; /* Bordas bem arredondadas */
-    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  width: 100%;
+  background: #000;
+  color: var(--white);
+
+  /* AQUI ESTÁ A MUDANÇA: ALTURA GRANDE */
+  min-height: 500px !important; /* Altura de cinema */
+  padding: 20px !important;
+
+  display: flex;
+  align-items: center; /* Centraliza o texto verticalmente */
+  justify-content: center;
+  text-align: center;
+
+  position: relative;
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 32px; /* Bordas bem arredondadas */
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
 }
 
 /* O resto continua igual para garantir o visual */
 .video-bg {
-    position: absolute; top: 0; left: 0;
-    width: 100%; height: 100%;
-    object-fit: cover;
-    z-index: 0; opacity: 0.8;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  opacity: 0.8;
 }
 
 .video-overlay {
-    position: absolute; inset: 0;
-    background: rgba(0, 0, 0, 0.6); /* Escurece 60% */
-    z-index: 1;
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6); /* Escurece 60% */
+  z-index: 1;
 }
 
 .slim-content {
-    position: relative; z-index: 2;
-    display: flex; flex-direction: column;
-    align-items: center; gap: 15px;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
 }
 
 /* Texto Intro (Cinza/Branco) */
 .slim-intro {
-    font-family: var(--font);
-    font-size: 1rem;
-    font-weight: 700;
-    letter-spacing: 6px; /* Bem espaçado */
-    color: rgba(255,255,255,0.8);
-    text-transform: uppercase;
-    margin: 0 !important;
+  font-family: var(--font);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 6px; /* Bem espaçado */
+  color: rgba(255, 255, 255, 0.8);
+  text-transform: uppercase;
+  margin: 0 !important;
 }
 
 /* Título Principal */
 .slim-title {
-    font-family: var(--font);
-    font-size: 3rem; /* Fonte Gigante */
-    font-weight: 900;
-    text-transform: uppercase;
-    color: #fff;
-    margin: 0 !important;
-    line-height: 1 !important;
-    display: flex; flex-direction: column; align-items: center;
+  font-family: var(--font);
+  font-size: 3rem; /* Fonte Gigante */
+  font-weight: 900;
+  text-transform: uppercase;
+  color: #fff;
+  margin: 0 !important;
+  line-height: 1 !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .text-yellow {
-    color: var(--yellow);
-    font-size: 3.5rem; /* A parte amarela ainda maior */
-    text-shadow: 0 0 30px rgba(255, 213, 0, 0.4);
+  color: var(--yellow);
+  font-size: 3.5rem; /* A parte amarela ainda maior */
+  text-shadow: 0 0 30px rgba(255, 213, 0, 0.4);
 }
 
 /* --- MOBILE (Adaptar para não ficar gigante no celular) --- */
 @media (max-width: 900px) {
-    .banner-slim { 
-        min-height: 300px !important; /* Menor no celular */
-    }
-    .slim-intro { font-size: 0.8rem; letter-spacing: 3px; }
-    .slim-title { font-size: 1.8rem; }
-    .text-yellow { font-size: 2rem; }
+  .banner-slim {
+    min-height: 300px !important; /* Menor no celular */
+  }
+  .slim-intro {
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+  }
+  .slim-title {
+    font-size: 1.8rem;
+  }
+  .text-yellow {
+    font-size: 2rem;
+  }
 }
 
 /* Esconde o botão hambúrguer no PC */
 .hamburger-menu {
-    display: none; 
-    background: transparent;
-    border: none;
-    font-size: 1.8rem;
-    color: var(--black);
-    cursor: pointer;
+  display: none;
+  background: transparent;
+  border: none;
+  font-size: 1.8rem;
+  color: var(--black);
+  cursor: pointer;
 }
 /* Se a página for dark (como Hallel e Caminho), a cor do ícone deve ser branca */
-.dark-mode .hamburger-menu, 
+.dark-mode .hamburger-menu,
 .urban-hero ~ .smart-nav .hamburger-menu {
-    color: #fff;
+  color: #fff;
 }
-
 
 /* CARD CESSÃO ONEROSA - VERSÃO INDEX */
 .banner-slim-rental {
-    grid-column: span 2; /* Ocupa as duas colunas do grid principal */
-    height: 380px !important; /* Altura menor que o banner do topo */
-    display: flex;
-    align-items: center;
-    position: relative;
-    overflow: hidden;
-    border-radius: var(--radius-lg);
+  grid-column: span 2; /* Ocupa as duas colunas do grid principal */
+  height: 380px !important; /* Altura menor que o banner do topo */
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
 }
 
 /* AJUSTE PARA PADRONIZAR O TEXTO DO CARD */
 .banner-slim-rental .card-content {
-    max-width: 650px;
-    background: linear-gradient(90deg, rgba(0,0,0,0.8) 40%, transparent 100%) !important;
-    z-index: 2;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end; /* Alinha o conteúdo na base como os outros cards */
-    align-items: flex-start;
-    padding: 40px 60px !important; /* Ajusta o respiro interno */
+  max-width: 650px;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.8) 40%,
+    transparent 100%
+  ) !important;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; /* Alinha o conteúdo na base como os outros cards */
+  align-items: flex-start;
+  padding: 40px 60px !important; /* Ajusta o respiro interno */
 }
 
-.banner-slim-rental h1 {
-    font-size: 2.8rem !important;
-    line-height: 1 !important;
-    font-weight: 900;
-    margin-bottom: 15px;
-    color: #fff;
+.banner-slim-rental h1,
+.banner-slim-rental h2 {
+  font-size: 2.8rem !important;
+  line-height: 1 !important;
+  font-weight: 900;
+  margin-bottom: 15px;
+  color: #fff;
 }
 
 .banner-slim-rental p {
-    color: rgba(255,255,255,0.8);
-    margin-bottom: 25px;
-    font-size: 1.1rem;
-    max-width: 450px;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 25px;
+  font-size: 1.1rem;
+  max-width: 450px;
 }
 
 /* ====================================================
    CARROSSEL BANNER PRINCIPAL (SLIDER)
    ==================================================== */
 .carousel-container {
-    padding: 0 !important; /* Tira o padding para a imagem colar nas bordas */
+  padding: 0 !important; /* Tira o padding para a imagem colar nas bordas */
 }
 
 .carousel-slides {
-    position: absolute; /* Mudança principal: Força a esticar */
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+  position: absolute; /* Mudança principal: Força a esticar */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
 }
 
 .carousel-slide {
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    opacity: 0; 
-    visibility: hidden;
-    transition: opacity 0.8s ease-in-out, visibility 0.8s ease-in-out;
-    z-index: 1;
-    display: block; 
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.8s ease-in-out,
+    visibility 0.8s ease-in-out;
+  z-index: 1;
+  display: block;
 }
 
 /* Mostra apenas o slide ativo */
 .carousel-slide.active {
-    opacity: 1;
-    visibility: visible;
-    z-index: 2;
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
 }
 
 /* Bolinhas de Navegação */
 /* Bolinhas de Navegação */
 .carousel-dots {
-    position: absolute;
-    bottom: 25px; 
-    left: 50%;
-    transform: translateX(-50%); 
-    display: flex;
-    gap: 12px; 
-    z-index: 10;
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  z-index: 10;
 }
 
 /* Nome novo: .carousel-dot (para não dar conflito com o pisca-pisca vermelho) */
 .carousel-dots .carousel-dot {
-    width: 12px;
-    height: 12px;
-    background-color: rgba(255, 255, 255, 0.3); 
-    border-radius: 50%;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    backdrop-filter: blur(2px); 
+  width: 12px;
+  height: 12px;
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(2px);
 }
 
 .carousel-dots .carousel-dot.active {
-    background-color: var(--yellow); 
-    transform: scale(1.3); 
-    box-shadow: 0 0 10px rgba(0,0,0,0.5); 
+  background-color: var(--yellow);
+  transform: scale(1.3);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
 }
-
-
 
 /* ================= MOBILE ANTIGO ================= */
 /* ==========================================================================
@@ -1184,1079 +1543,1150 @@ body {
    ========================================================================== */
 
 @media screen and (max-width: 900px) {
+  /* 1. TRAVA MESTRA: Impede o scroll horizontal (vazamento) */
+  html,
+  body {
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden !important;
+    padding: 0 !important;
+  }
 
-    /* 1. TRAVA MESTRA: Impede o scroll horizontal (vazamento) */
-    html, body {
-        width: 100%;
-        max-width: 100vw;
-        overflow-x: hidden !important;
-        padding: 0 !important;
+  /* --- PREPARA O ÍCONE DO HAMBÚRGUER PARA ANIMAR --- */
+  .hamburger-menu i {
+    display: inline-block; /* Obrigatório para o ícone conseguir girar */
+    transition:
+      transform 0.2s ease-in-out,
+      opacity 0.2s ease-in-out !important;
+  }
+
+  .page-wrapper {
+    padding: 10px 15px !important;
+    overflow-x: hidden !important;
+  }
+
+  /* 2. MENU DE NAVEGAÇÃO (NAVBAR) - CORRIGIDO */
+  .smart-nav {
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 15px 20px !important;
+    border-radius: 16px !important;
+    position: relative !important;
+    align-items: flex-start !important;
+    background: #ffffff !important; /* Fundo branco pra não misturar com o site */
+  }
+
+  /* Logo na Esquerda */
+  .nav-brand {
+    margin: 0 !important;
+    padding: 0 !important;
+    order: -1;
+    align-self: flex-start !important;
+    height: 50px !important; /* Trava a altura para alinhar com o botão */
+    display: flex !important;
+    align-items: center !important;
+  }
+
+  /* Botão Hambúrguer (Retinho) */
+  .hamburger-menu {
+    display: flex !important;
+    position: absolute !important;
+    top: 15px !important; /* Acompanha o padding da nav */
+    right: 20px !important;
+    height: 50px !important; /* Exatamente a MESMA altura da logo */
+    align-items: center !important; /* O segredo: centraliza o ícone perfeitamente no meio */
+    justify-content: center !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Oculta os links por padrão e tira os buracos */
+  .nav-links {
+    display: none !important;
+    flex-direction: column !important;
+    width: 100%;
+    text-align: left !important;
+    align-items: flex-start !important;
+    gap: 15px !important; /* Espaço igual entre todos os links */
+    padding: 0 !important; /* Zera paddings malucos */
+    margin-top: 20px !important; /* Distância da logo */
+  }
+
+  /* Tira a margem do 2º bloco pra ele grudar no 1º e parecer uma lista só */
+  .nav-links.right {
+    margin-top: 0 !important;
+    padding-bottom: 10px !important;
+  }
+
+  /* Quando clicar no botão, eles aparecem */
+  .nav-links.menu-aberto {
+    display: flex !important;
+    animation: fadeIn 0.3s ease forwards;
+  }
+
+  /* Botão Amarelo na largura certa */
+  .btn-highlight {
+    width: fit-content !important;
+    text-align: left !important;
+    margin-top: 10px !important;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-5px);
     }
-   
-
-    /* --- PREPARA O ÍCONE DO HAMBÚRGUER PARA ANIMAR --- */
-    .hamburger-menu i {
-        display: inline-block; /* Obrigatório para o ícone conseguir girar */
-        transition: transform 0.2s ease-in-out, opacity 0.2s ease-in-out !important;
+    to {
+      opacity: 1;
+      transform: translateY(0);
     }
+  }
 
-    .page-wrapper {
-        padding: 10px 15px !important;
-        overflow-x: hidden !important;
-    }
+  /* 3. DERRUBANDO TODOS OS GRIDS (Tudo vira 1 coluna) */
+  .grid-container,
+  .col-stack,
+  .missions-grid,
+  .lives-grid,
+  .founders-grid,
+  .quick-action-grid,
+  .contact-grid,
+  .bento-grid,
+  .masonry-gallery,
+  .stats-row {
+    display: flex !important;
+    flex-direction: column !important;
+    height: auto !important;
+    gap: 20px !important;
+  }
 
-   /* 2. MENU DE NAVEGAÇÃO (NAVBAR) - CORRIGIDO */
-    .smart-nav {
-        display: flex !important;
-        flex-direction: column !important;
-        padding: 15px 20px !important;
-        border-radius: 16px !important;
-        position: relative !important;
-        align-items: flex-start !important;
-        background: #ffffff !important; /* Fundo branco pra não misturar com o site */
-    }
-    
-    /* Logo na Esquerda */
-    .nav-brand { 
-        margin: 0 !important;
-        padding: 0 !important;
-        order: -1; 
-        align-self: flex-start !important;
-        height: 50px !important; /* Trava a altura para alinhar com o botão */
-        display: flex !important;
-        align-items: center !important;
-    }
+  /* 4. REDIMENSIONAMENTO DE CARDS E IMAGENS */
+  .card,
+  .card-tall,
+  .card-wide,
+  .mission-card,
+  .live-card,
+  .card-profile,
+  .media-card {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 280px !important; /* Altura segura para caber o conteúdo */
+  }
 
-    /* Botão Hambúrguer (Retinho) */
-    .hamburger-menu {
-        display: flex !important;
-        position: absolute !important;
-        top: 15px !important; /* Acompanha o padding da nav */
-        right: 20px !important;
-        height: 50px !important; /* Exatamente a MESMA altura da logo */
-        align-items: center !important; /* O segredo: centraliza o ícone perfeitamente no meio */
-        justify-content: center !important;
-        padding: 0 !important;
-        margin: 0 !important;
-    }
+  /* Cards com texto e foto lado a lado (Feature, Clean, Story) */
+  .card-feature,
+  .card-clean,
+  .story-block {
+    display: flex !important;
+    flex-direction: column !important; /* Força a foto ficar em cima ou embaixo do texto */
+    height: auto !important;
+  }
 
-    /* Oculta os links por padrão e tira os buracos */
-    .nav-links {
-        display: none !important; 
-        flex-direction: column !important;
-        width: 100%;
-        text-align: left !important;
-        align-items: flex-start !important;
-        gap: 15px !important; /* Espaço igual entre todos os links */
-        padding: 0 !important; /* Zera paddings malucos */
-        margin-top: 20px !important; /* Distância da logo */
-    }
+  .story-block.left,
+  .story-block.right {
+    flex-direction: column !important;
+  }
 
-    /* Tira a margem do 2º bloco pra ele grudar no 1º e parecer uma lista só */
-    .nav-links.right {
-        margin-top: 0 !important;
-        padding-bottom: 10px !important;
-    }
+  .feature-img,
+  .feature-image-box,
+  .story-visual {
+    width: 100% !important;
+    height: 250px !important;
+    clip-path: none !important; /* Tira cortes diagonais que quebram no celular */
+  }
 
-    /* Quando clicar no botão, eles aparecem */
-    .nav-links.menu-aberto {
-        display: flex !important;
-        animation: fadeIn 0.3s ease forwards;
-    }
+  .feature-text,
+  .feature-content,
+  .story-text {
+    width: 100% !important;
+    padding: 25px !important;
+  }
 
-    /* Botão Amarelo na largura certa */
-    .btn-highlight { 
-        width: fit-content !important;
-        text-align: left !important; 
-        margin-top: 10px !important;
-    }
+  /* 5. REDUZINDO TEXTOS GIGANTES (Typography) */
+  .headline-giant {
+    font-size: 2.5rem !important;
+  }
+  .card h2 {
+    font-size: 1.8rem !important;
+  }
+  .card-mission-yellow h1,
+  .card-mission-yellow h2 {
+    font-size: 2rem !important;
+  }
+  .mission-text {
+    font-size: 1.3rem !important;
+  }
+  .slim-title {
+    font-size: 2rem !important;
+  }
+  .text-yellow {
+    font-size: 2.2rem !important;
+  }
+  .glitch-title {
+    font-size: 3.5rem !important;
+  }
+  .outline-subtitle {
+    font-size: 1.8rem !important;
+  }
+  .title-editorial {
+    font-size: 3rem !important;
+    line-height: 1 !important;
+  }
 
-    @keyframes fadeIn {
-        from { opacity: 0; transform: translateY(-5px); }
-        to { opacity: 1; transform: translateY(0); }
-    }
+  /* Ajuste de respiro nos blocos de texto */
+  .card-content,
+  .card-mission-dark,
+  .card-mission-yellow,
+  .mission-overlay,
+  .form-box {
+    padding: 25px !important;
+  }
 
-    /* 3. DERRUBANDO TODOS OS GRIDS (Tudo vira 1 coluna) */
-    .grid-container,
-    .col-stack,
-    .missions-grid,
-    .lives-grid,
-    .founders-grid,
-    .quick-action-grid,
-    .contact-grid,
-    .bento-grid,
-    .masonry-gallery,
-    .stats-row {
-        display: flex !important;
-        flex-direction: column !important;
-        height: auto !important;
-        gap: 20px !important;
-    }
+  /* 6. CORREÇÃO DOS FORMULÁRIOS (Sócio e Contato) */
+  .double-input,
+  .form-grid-3 {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 15px !important;
+  }
+  .form-input {
+    padding: 12px 15px !important;
+  }
+  .card-mission-yellow {
+    padding: 40px 25px !important;
+  }
 
-    /* 4. REDIMENSIONAMENTO DE CARDS E IMAGENS */
-    .card, .card-tall, .card-wide, .mission-card, .live-card, .card-profile, .media-card {
-        width: 100% !important;
-        height: auto !important;
-        min-height: 280px !important; /* Altura segura para caber o conteúdo */
-    }
+  /* 7. BARRA SOCIAL FLUTUANTE (Vira horizontal no rodapé) */
+  .floating-social-bar {
+    position: fixed !important;
+    top: auto !important;
+    bottom: 20px !important;
+    right: 50% !important;
+    transform: translateX(50%) !important;
+    flex-direction: row !important;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 10px 20px;
+    border-radius: 50px;
+    backdrop-filter: blur(10px);
+  }
 
-    /* Cards com texto e foto lado a lado (Feature, Clean, Story) */
-    .card-feature, .card-clean, .story-block {
-        display: flex !important;
-        flex-direction: column !important; /* Força a foto ficar em cima ou embaixo do texto */
-        height: auto !important;
-    }
-    
-    .story-block.left, .story-block.right { flex-direction: column !important; }
+  .float-btn::after {
+    display: none !important;
+  } /* Esconde o tooltip no celular */
 
-    .feature-img, .feature-image-box, .story-visual {
-        width: 100% !important;
-        height: 250px !important;
-        clip-path: none !important; /* Tira cortes diagonais que quebram no celular */
-    }
+  /* 8. RODAPÉ (FOOTER) */
+  .footer-container {
+    display: flex !important;
+    flex-direction: column !important;
+    text-align: center;
+    gap: 40px !important;
+    padding: 30px 20px !important;
+  }
+  .contact-list li {
+    justify-content: center !important;
+  }
+  .footer-bottom {
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
 
-    .feature-text, .feature-content, .story-text {
-        width: 100% !important;
-        padding: 25px !important;
-    }
+  /* 9. CORREÇÃO DAS FITAS DO HALLEL (Para não dar Scroll) */
+  .tape-strip {
+    width: 150% !important; /* Garante que cubra tudo mesmo girado */
+    left: -25% !important;
+  }
+  .marquee-container {
+    width: 150% !important;
+    margin-left: -25% !important;
+  }
 
+  /* 10. BOTÕES E TAGS */
+  .tags-wrapper,
+  .tags-container {
+    justify-content: center !important;
+  }
+  .btn-black-action,
+  .btn-urban,
+  .btn-submit-wide {
+    width: 100% !important;
+    justify-content: center !important;
+  }
 
-    /* 5. REDUZINDO TEXTOS GIGANTES (Typography) */
-    .headline-giant { font-size: 2.5rem !important; }
-    .card h2 { font-size: 1.8rem !important; }
-    .card-mission-yellow h1 { font-size: 2rem !important; }
-    .mission-text { font-size: 1.3rem !important; }
-    .slim-title { font-size: 2rem !important; }
-    .text-yellow { font-size: 2.2rem !important; }
-    .glitch-title { font-size: 3.5rem !important; }
-    .outline-subtitle { font-size: 1.8rem !important; }
-    .title-editorial { font-size: 3rem !important; line-height: 1 !important; }
-    
-    /* Ajuste de respiro nos blocos de texto */
-    .card-content, .card-mission-dark, .card-mission-yellow, .mission-overlay, .form-box {
-        padding: 25px !important;
-    }
-
-
-    /* 6. CORREÇÃO DOS FORMULÁRIOS (Sócio e Contato) */
-    .double-input, .form-grid-3 {
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 15px !important;
-    }
-    .form-input { padding: 12px 15px !important; }
-    .card-mission-yellow { padding: 40px 25px !important; }
-
-
-    /* 7. BARRA SOCIAL FLUTUANTE (Vira horizontal no rodapé) */
-    .floating-social-bar {
-        position: fixed !important;
-        top: auto !important;
-        bottom: 20px !important;
-        right: 50% !important;
-        transform: translateX(50%) !important;
-        flex-direction: row !important;
-        background: rgba(0,0,0,0.8);
-        padding: 10px 20px;
-        border-radius: 50px;
-        backdrop-filter: blur(10px);
-    }
-    
-    .float-btn::after { display: none !important; } /* Esconde o tooltip no celular */
-
-
-    /* 8. RODAPÉ (FOOTER) */
-    .footer-container {
-        display: flex !important;
-        flex-direction: column !important;
-        text-align: center;
-        gap: 40px !important;
-        padding: 30px 20px !important;
-    }
-    .contact-list li { justify-content: center !important; }
-    .footer-bottom {
-        flex-direction: column !important;
-        align-items: center !important;
-        gap: 10px !important;
-    }
-
-    /* 9. CORREÇÃO DAS FITAS DO HALLEL (Para não dar Scroll) */
-    .tape-strip {
-        width: 150% !important; /* Garante que cubra tudo mesmo girado */
-        left: -25% !important; 
-    }
-    .marquee-container {
-        width: 150% !important;
-        margin-left: -25% !important;
-    }
-    
-    /* 10. BOTÕES E TAGS */
-    .tags-wrapper, .tags-container { justify-content: center !important; }
-    .btn-black-action, .btn-urban, .btn-submit-wide { 
-        width: 100% !important; 
-        justify-content: center !important; 
-    }
-
-   /* ====================================================
+  /* ====================================================
        CORREÇÃO: BANNER DO INDEX INTEIRO E CARD ESTICADO
        ==================================================== */
-    
-    /* 1. Faz a imagem do banner (CRISTO) aparecer 100% sem cortar nenhuma letra */
-    .grid-container .banner-slim {
-        display: block !important;
-        min-height: 0 !important;
-        height: auto !important;
-        padding: 0 !important;
-        margin-bottom: 0 !important;
-    }
-    
-    .grid-container .banner-slim .video-bg {
-        position: relative !important; /* Tira o efeito de fundo */
-        display: block !important;
-        width: 100% !important;
-        height: auto !important; /* A altura se adapta à foto perfeitamente */
-        object-fit: contain !important; /* Garante que nada seja cortado */
-    }
 
-    /* Reduz aquele buraco branco gigante entre o banner e o card de baixo */
-    div[style*="margin-bottom: 40px"] {
-        margin-bottom: 15px !important; 
-    }
+  /* 1. Faz a imagem do banner (CRISTO) aparecer 100% sem cortar nenhuma letra */
+  .grid-container .banner-slim {
+    display: block !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin-bottom: 0 !important;
+  }
 
-    /* 2. Estica o card "Caminho de São José" para ser o principal da tela */
-    main.grid-container .card-tall {
-        height: 65vh !important; /* Vai ocupar 65% da altura da tela do celular */
-        min-height: 450px !important;
-        display: flex !important;
-        flex-direction: column !important;
-        justify-content: flex-end !important; /* Mantém o texto lá embaixo */
-    }
+  .grid-container .banner-slim .video-bg {
+    position: relative !important; /* Tira o efeito de fundo */
+    display: block !important;
+    width: 100% !important;
+    height: auto !important; /* A altura se adapta à foto perfeitamente */
+    object-fit: contain !important; /* Garante que nada seja cortado */
+  }
 
-    main.grid-container .card-tall .bg-image {
-        height: 100% !important;
-    }
-/* ====================================================
+  /* Reduz aquele buraco branco gigante entre o banner e o card de baixo */
+  div[style*="margin-bottom: 40px"] {
+    margin-bottom: 15px !important;
+  }
+
+  /* 2. Estica o card "Caminho de São José" para ser o principal da tela */
+  main.grid-container .card-tall {
+    height: 65vh !important; /* Vai ocupar 65% da altura da tela do celular */
+    min-height: 450px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-end !important; /* Mantém o texto lá embaixo */
+  }
+
+  main.grid-container .card-tall .bg-image {
+    height: 100% !important;
+  }
+  /* ====================================================
        MATA O BURACO INVISÍVEL EMBAIXO DO BANNER 
        ==================================================== */
-    .grid-container.grid-auto-height {
-        min-height: 0 !important; /* O grande culpado do buraco branco */
-        height: auto !important;
-        margin-bottom: 15px !important; /* Esmaga a margem de 40px que estava no HTML */
-    }
-    
-    /* Arredonda as pontas da foto pra ficar elegante e gruda nela */
-    .grid-container .banner-slim .video-bg {
-        border-radius: 16px !important;
-    }
+  .grid-container.grid-auto-height {
+    min-height: 0 !important; /* O grande culpado do buraco branco */
+    height: auto !important;
+    margin-bottom: 15px !important; /* Esmaga a margem de 40px que estava no HTML */
+  }
 
-    /* ====================================================
+  /* Arredonda as pontas da foto pra ficar elegante e gruda nela */
+  .grid-container .banner-slim .video-bg {
+    border-radius: 16px !important;
+  }
+
+  /* ====================================================
        AJUSTE DOS CARTÕES DE VIDRO (Página Caminho)
        ==================================================== */
-    
-    /* 1. Aumenta a altura da foto para ela aparecer mais */
-    .story-visual {
-        height: 350px !important; 
-        border-radius: 20px !important;
-        width: 100% !important;
-    }
 
-    /* 2. Desce o cartão e dá espaço para o texto respirar */
-    .story-text.glass-card {
-        margin-top: -60px !important; /* Desce o bloco (controla o quanto ele sobrepõe a foto) */
-        padding: 40px 30px !important; /* Muito mais espaço interno (tira o espremido) */
-        width: 92% !important; /* Deixa uma margem elegante nas laterais */
-        margin-left: auto !important; /* Centraliza a caixa */
-        margin-right: auto !important;
-        border-radius: 24px !important;
-        backdrop-filter: blur(15px) !important; /* Reforça o efeito de vidro */
-    }
+  /* 1. Aumenta a altura da foto para ela aparecer mais */
+  .story-visual {
+    height: 350px !important;
+    border-radius: 20px !important;
+    width: 100% !important;
+  }
 
-    /* 3. Proporção e leitura do texto perfeitas */
-    .story-text.glass-card h2 {
-        font-size: 2.2rem !important;
-        margin-bottom: 15px !important;
-        line-height: 1.1 !important;
-    }
+  /* 2. Desce o cartão e dá espaço para o texto respirar */
+  .story-text.glass-card {
+    margin-top: -60px !important; /* Desce o bloco (controla o quanto ele sobrepõe a foto) */
+    padding: 40px 30px !important; /* Muito mais espaço interno (tira o espremido) */
+    width: 92% !important; /* Deixa uma margem elegante nas laterais */
+    margin-left: auto !important; /* Centraliza a caixa */
+    margin-right: auto !important;
+    border-radius: 24px !important;
+    backdrop-filter: blur(15px) !important; /* Reforça o efeito de vidro */
+  }
 
-    .story-text.glass-card p {
-        font-size: 1.1rem !important;
-        line-height: 1.6 !important; /* Espaço ideal entre as linhas de texto */
-        opacity: 0.9 !important;
-    }
+  /* 3. Proporção e leitura do texto perfeitas */
+  .story-text.glass-card h2 {
+    font-size: 2.2rem !important;
+    margin-bottom: 15px !important;
+    line-height: 1.1 !important;
+  }
 
-    /* Ajuste fino daquele número gigante de fundo (ex: 01, 02) */
-    .chapter-num {
-        top: 20px !important;
-        right: 20px !important;
-        font-size: 4rem !important;
-    }
+  .story-text.glass-card p {
+    font-size: 1.1rem !important;
+    line-height: 1.6 !important; /* Espaço ideal entre as linhas de texto */
+    opacity: 0.9 !important;
+  }
 
-   /* ====================================================
+  /* Ajuste fino daquele número gigante de fundo (ex: 01, 02) */
+  .chapter-num {
+    top: 20px !important;
+    right: 20px !important;
+    font-size: 4rem !important;
+  }
+
+  /* ====================================================
        DESCOMPRESSÃO DE TEXTOS (Salvando a Leitura)
        ==================================================== */
-    
-    /* 1. Títulos Gigantes ("O continente digital" e "Aonde Mandar") */
-    /* O !important vai forçar o celular a ignorar o esmagamento que está no HTML */
-    .card-tall h1, .card h1 {
-        font-size: 2.3rem !important;      /* Diminui um pouco para caber bonito na tela */
-        line-height: 1.25 !important;      /* A MÁGICA: Desgruda as linhas de cima e de baixo */
-        letter-spacing: 0px !important;    /* Tira o esmagamento lateral das letras */
-        margin-bottom: 20px !important;
-    }
 
-    /* 2. Parágrafos em geral */
-    .card-tall p, .card p, .card-content p {
-        font-size: 1.05rem !important;
-        line-height: 1.6 !important;       /* Dá respiro entre as linhas de texto longo */
-    }
+  /* 1. Títulos Gigantes ("O continente digital" e "Aonde Mandar") */
+  /* O !important vai forçar o celular a ignorar o esmagamento que está no HTML */
+  .card-tall h1,
+  .card h1,
+  .card .home-card-heading {
+    font-size: 2.3rem !important; /* Diminui um pouco para caber bonito na tela */
+    line-height: 1.25 !important; /* A MÁGICA: Desgruda as linhas de cima e de baixo */
+    letter-spacing: 0px !important; /* Tira o esmagamento lateral das letras */
+    margin-bottom: 20px !important;
+  }
 
-    /* 3. O Cartão de Vidro ("A Partida", etc) */
-    .story-text.glass-card {
-        padding: 35px 25px !important;     /* Ajusta a margem interna */
-        display: flex !important;
-        flex-direction: column !important;
-    }
-    
-    .story-text.glass-card h2 {
-        font-size: 2rem !important;
-        line-height: 1.2 !important;
-        margin-bottom: 15px !important;
-        position: relative !important;
-        z-index: 2 !important;             /* Garante que o texto fique por cima do número */
-    }
+  /* 2. Parágrafos em geral */
+  .card-tall p,
+  .card p,
+  .card-content p {
+    font-size: 1.05rem !important;
+    line-height: 1.6 !important; /* Dá respiro entre as linhas de texto longo */
+  }
 
-    .story-text.glass-card p {
-        position: relative !important;
-        z-index: 2 !important;
-    }
+  /* 3. O Cartão de Vidro ("A Partida", etc) */
+  .story-text.glass-card {
+    padding: 35px 25px !important; /* Ajusta a margem interna */
+    display: flex !important;
+    flex-direction: column !important;
+  }
 
-    /* 4. Encolhe o número (01, 02) do fundo pra não sobrepor o texto */
-    .chapter-num {
-        font-size: 3rem !important;
-        top: 20px !important;
-        right: 20px !important;
-        opacity: 0.15 !important;          /* Deixa bem transparente, apenas como marca d'água */
-        z-index: 1 !important;
-    }
+  .story-text.glass-card h2 {
+    font-size: 2rem !important;
+    line-height: 1.2 !important;
+    margin-bottom: 15px !important;
+    position: relative !important;
+    z-index: 2 !important; /* Garante que o texto fique por cima do número */
+  }
 
-    
+  .story-text.glass-card p {
+    position: relative !important;
+    z-index: 2 !important;
+  }
 
-    
-
+  /* 4. Encolhe o número (01, 02) do fundo pra não sobrepor o texto */
+  .chapter-num {
+    font-size: 3rem !important;
+    top: 20px !important;
+    right: 20px !important;
+    opacity: 0.15 !important; /* Deixa bem transparente, apenas como marca d'água */
+    z-index: 1 !important;
+  }
 } /* <- Essa chave fecha a regra principal do mobile.css, não apague ela! */
 
- /* ====================================================
+/* ====================================================
    CSS DEFINITIVO: PÁGINA QUEM SOMOS (SOBRE.HTML)
    ==================================================== */
 @media screen and (max-width: 900px) {
+  /* 1. HERO: Foto com respiro e bordas */
+  .hero-3d {
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 0 15px 30px 15px !important; /* Espaçamento padrão nas laterais */
+    gap: 20px !important;
+  }
 
-    /* 1. HERO: Foto com respiro e bordas */
-    .hero-3d {
-        display: flex !important;
-        flex-direction: column !important;
-        padding: 0 15px 30px 15px !important; /* Espaçamento padrão nas laterais */
-        gap: 20px !important;
-    }
+  .hero-text {
+    padding: 30px 10px !important;
+    text-align: center !important; /* Centralizado combina mais com hero mobile */
+    align-items: center !important;
+  }
 
-    .hero-text {
-        padding: 30px 10px !important;
-        text-align: center !important; /* Centralizado combina mais com hero mobile */
-        align-items: center !important;
-    }
+  .headline-giant {
+    font-size: 2.2rem !important;
+    line-height: 1.2 !important;
+    margin-bottom: 20px !important;
+    letter-spacing: 0px !important;
+  }
 
-    .headline-giant {
-        font-size: 2.2rem !important;
-        line-height: 1.2 !important;
-        margin-bottom: 20px !important;
-        letter-spacing: 0px !important;
-    }
+  .hero-visual-container {
+    width: 100% !important;
+    height: 420px !important;
+    position: relative !important;
+    /* Puxa a imagem um pouco para baixo como você pediu */
+    margin-top: 10px !important;
+    border-radius: 32px !important; /* Devolve as bordas arredondadas */
+    overflow: hidden !important;
+  }
 
-    .hero-visual-container {
-        width: 100% !important;
-        height: 420px !important; 
-        position: relative !important;
-        /* Puxa a imagem um pouco para baixo como você pediu */
-        margin-top: 10px !important; 
-        border-radius: 32px !important; /* Devolve as bordas arredondadas */
-        overflow: hidden !important;
-    }
+  .hero-cutout-img {
+    height: 100% !important;
+    width: 100% !important;
+    object-fit: cover !important;
+    object-position: top center !important;
+    /* Fade suave para não ficar um corte seco embaixo */
+    mask-image: linear-gradient(
+      to bottom,
+      black 90%,
+      transparent 100%
+    ) !important;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      black 90%,
+      transparent 100%
+    ) !important;
+  }
+  /* 1. TOPO DA PÁGINA: Tudo para a esquerda */
+  .hero-text {
+    text-align: left !important;
+    align-items: flex-start !important;
+    padding: 30px 20px !important;
+  }
 
-    .hero-cutout-img {
-        height: 100% !important;
-        width: 100% !important;
-        object-fit: cover !important;
-        object-position: top center !important;
-        /* Fade suave para não ficar um corte seco embaixo */
-        mask-image: linear-gradient(to bottom, black 90%, transparent 100%) !important;
-        -webkit-mask-image: linear-gradient(to bottom, black 90%, transparent 100%) !important;
-    }
-/* 1. TOPO DA PÁGINA: Tudo para a esquerda */
-    .hero-text {
-        text-align: left !important;
-        align-items: flex-start !important;
-        padding: 30px 20px !important;
-    }
+  .hero-desc {
+    text-align: left !important;
+    margin-left: 0 !important;
+  }
 
-    .hero-desc {
-        text-align: left !important;
-        margin-left: 0 !important;
-    }
+  /* 2. BOTÃO: Texto em uma linha só sem quebra */
+  .btn-glow {
+    white-space: nowrap !important; /* Impede a quebra de linha */
+    width: fit-content !important; /* Ajusta ao tamanho do texto */
+    padding: 15px 25px !important;
+    font-size: 0.95rem !important;
+  }
 
-    /* 2. BOTÃO: Texto em uma linha só sem quebra */
-    .btn-glow {
-        white-space: nowrap !important; /* Impede a quebra de linha */
-        width: fit-content !important;  /* Ajusta ao tamanho do texto */
-        padding: 15px 25px !important;
-        font-size: 0.95rem !important;
-    }
+  /* 2. MOSAICO: Padronização de Espaços */
+  .identity-mosaic {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 20px !important; /* Espaçamento padrão entre blocos */
+    padding: 0 15px !important;
+    margin-bottom: 40px !important;
+  }
 
-    /* 2. MOSAICO: Padronização de Espaços */
-    .identity-mosaic {
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 20px !important; /* Espaçamento padrão entre blocos */
-        padding: 0 15px !important;
-        margin-bottom: 40px !important;
-    }
+  .mosaic-card {
+    border-radius: 28px !important; /* Bordas arredondadas padrão */
+    padding: 35px 25px !important;
+    min-height: auto !important;
+  }
 
-    .mosaic-card {
-        border-radius: 28px !important; /* Bordas arredondadas padrão */
-        padding: 35px 25px !important;
-        min-height: auto !important;
-    }
+  /* 3. PERTENÇAS (VIDA, ELO, AMIGOS): Bordas e Sombras */
+  .life-highlight-card,
+  .elo-highlight-card {
+    display: flex !important;
+    flex-direction: column !important;
+    border-radius: 32px !important; /* Arredondado igual ao PC */
+    margin: 0 15px 25px 15px !important; /* Margem lateral para não encostar na tela */
+    overflow: hidden !important;
+    border: 1px solid rgba(0, 0, 0, 0.05) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08) !important;
+  }
 
-    /* 3. PERTENÇAS (VIDA, ELO, AMIGOS): Bordas e Sombras */
-    .life-highlight-card, .elo-highlight-card {
-        display: flex !important;
-        flex-direction: column !important;
-        border-radius: 32px !important; /* Arredondado igual ao PC */
-        margin: 0 15px 25px 15px !important; /* Margem lateral para não encostar na tela */
-        overflow: hidden !important;
-        border: 1px solid rgba(0,0,0,0.05) !important;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.08) !important;
-    }
+  .life-content {
+    padding: 35px 25px !important;
+  }
 
-    .life-content {
-        padding: 35px 25px !important;
-    }
+  .life-img {
+    width: 100% !important;
+    height: 320px !important; /* Imagem imponente */
+    object-fit: cover !important;
+    border-radius: 0 0 32px 32px !important; /* Arredonda só a base da foto */
+  }
 
-    .life-img {
-        width: 100% !important;
-        height: 320px !important; /* Imagem imponente */
-        object-fit: cover !important;
-        border-radius: 0 0 32px 32px !important; /* Arredonda só a base da foto */
-    }
+  /* 4. PASSOS (COMO FUNCIONA) */
+  .how-it-works {
+    padding: 0 15px !important;
+  }
 
-    /* 4. PASSOS (COMO FUNCIONA) */
-    .how-it-works {
-        padding: 0 15px !important;
-    }
-    
-    .step-card {
-        border-radius: 28px !important;
-        margin-bottom: 15px !important;
-    }
+  .step-card {
+    border-radius: 28px !important;
+    margin-bottom: 15px !important;
+  }
 
-    /* 5. BANNER FINAL: Proporções e Bordas */
-    .cta-visual {
-        margin: 20px 15px 60px 15px !important; /* Espaço do rodapé */
-        border-radius: 32px !important;
-        min-height: 420px !important;
-    }
-    
-    .headline-cta { 
-        font-size: 2.3rem !important; 
-        line-height: 1.1 !important;
-    }
-.life-content p, 
-    .details-text p, 
-    .details-text-dark p {
-        font-size: 0.95rem !important; /* Texto menor para reduzir altura */
-        line-height: 1.5 !important;
-        margin-bottom: 12px !important;
-    }
+  /* 5. BANNER FINAL: Proporções e Bordas */
+  .cta-visual {
+    margin: 20px 15px 60px 15px !important; /* Espaço do rodapé */
+    border-radius: 32px !important;
+    min-height: 420px !important;
+  }
 
-    /* Diminui o título do card para ganhar espaço */
-    .life-content h2, 
-    .text-dark {
-        font-size: 2.2rem !important;
-        margin: 15px 0 8px !important;
-    }
+  .headline-cta {
+    font-size: 2.3rem !important;
+    line-height: 1.1 !important;
+  }
+  .life-content p,
+  .details-text p,
+  .details-text-dark p {
+    font-size: 0.95rem !important; /* Texto menor para reduzir altura */
+    line-height: 1.5 !important;
+    margin-bottom: 12px !important;
+  }
 
-    /* Diminui a descrição curta (subtítulo) */
-    .big-desc, 
-    .big-desc-dark {
-        font-size: 1.2rem !important;
-        margin-bottom: 20px !important;
-    }
+  /* Diminui o título do card para ganhar espaço */
+  .life-content h2,
+  .text-dark {
+    font-size: 2.2rem !important;
+    margin: 15px 0 8px !important;
+  }
 
-    /* Reduz o preenchimento interno dos cards */
-    .life-content {
-        padding: 30px 20px !important;
-    }
+  /* Diminui a descrição curta (subtítulo) */
+  .big-desc,
+  .big-desc-dark {
+    font-size: 1.2rem !important;
+    margin-bottom: 20px !important;
+  }
+
+  /* Reduz o preenchimento interno dos cards */
+  .life-content {
+    padding: 30px 20px !important;
+  }
 }
 /* ====================================================
    CARD DA MISSA: CÓPIA EXATA DO PC (RETO E ALINHADO)
    ==================================================== */
 @media screen and (max-width: 900px) {
-    
-    /* 1. O Retângulo */
-    .banner-recurrent {
-        display: flex !important;
-        flex-direction: row !important;
-        flex-wrap: nowrap !important;
-        align-items: center !important;
-        height: auto !important;
-        min-height: 85px !important; 
-        padding: 12px 15px !important;
-        margin: 0 15px 40px !important;
-        border-radius: 12px !important;
-        background-color: #111 !important; /* Fundo preto pra cobrir qualquer buraco */
-        background-size: 140% !important; /* Aumente para 150% ou 160% se precisar de mais zoom */
-        background-position: right center !important;
-        background-position: right center !important;
-        position: relative !important;
-        overflow: hidden !important;
-    }
+  /* 1. O Retângulo */
+  .banner-recurrent {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    height: auto !important;
+    min-height: 85px !important;
+    padding: 12px 15px !important;
+    margin: 0 15px 40px !important;
+    border-radius: 12px !important;
+    background-color: #111 !important; /* Fundo preto pra cobrir qualquer buraco */
+    background-size: 140% !important; /* Aumente para 150% ou 160% se precisar de mais zoom */
+    background-position: right center !important;
+    background-position: right center !important;
+    position: relative !important;
+    overflow: hidden !important;
+  }
 
-    /* 2. Degradê de fundo escuro */
-    .banner-recurrent .banner-overlay {
-        position: absolute !important;
-        inset: 0 !important;
-        background: linear-gradient(90deg, rgba(17,17,17,1) 45%, rgba(17,17,17,0.85) 65%, transparent 100%) !important;
-        z-index: 1 !important;
-    }
+  /* 2. Degradê de fundo escuro */
+  .banner-recurrent .banner-overlay {
+    position: absolute !important;
+    inset: 0 !important;
+    background: linear-gradient(
+      90deg,
+      rgba(17, 17, 17, 1) 45%,
+      rgba(17, 17, 17, 0.85) 65%,
+      transparent 100%
+    ) !important;
+    z-index: 1 !important;
+  }
 
-    /* 3. A caixa que segura o Ícone e o Texto */
-    .banner-recurrent .banner-content {
-        position: relative !important;
-        z-index: 2 !important;
-        display: flex !important;
-        flex-direction: row !important;
-        align-items: center !important;
-        gap: 12px !important;
-        flex: 1 !important; 
-        min-width: 0 !important; 
-        padding: 0 !important;
-    }
+  /* 3. A caixa que segura o Ícone e o Texto */
+  .banner-recurrent .banner-content {
+    position: relative !important;
+    z-index: 2 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 12px !important;
+    flex: 1 !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+  }
 
-    /* 4. O Ícone Amarelo */
-    .banner-recurrent .icon-box-big {
-        width: 40px !important;
-        height: 40px !important;
-        min-width: 40px !important; 
-        flex-shrink: 0 !important; 
-        font-size: 1rem !important;
-        background: var(--yellow) !important;
-        color: #000 !important;
-        border-radius: 50% !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        margin: 0 !important;
-    }
+  /* 4. O Ícone Amarelo */
+  .banner-recurrent .icon-box-big {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    flex-shrink: 0 !important;
+    font-size: 1rem !important;
+    background: var(--yellow) !important;
+    color: #000 !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+  }
 
-    /* 5. Os Textos */
-    .banner-recurrent .banner-text {
-        display: flex !important;
-        flex-direction: column !important;
-        justify-content: center !important;
-        text-align: left !important;
-        min-width: 0 !important;
-    }
+  /* 5. Os Textos */
+  .banner-recurrent .banner-text {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    text-align: left !important;
+    min-width: 0 !important;
+  }
 
-    .banner-recurrent .banner-text h3 {
-        font-size: 0.9rem !important; 
-        line-height: 1.1 !important;
-        font-weight: 900 !important;
-        color: #fff !important;
-        margin: 0 0 2px 0 !important;
-        white-space: nowrap !important; 
-    }
+  .banner-recurrent .banner-text h3 {
+    font-size: 0.9rem !important;
+    line-height: 1.1 !important;
+    font-weight: 900 !important;
+    color: #fff !important;
+    margin: 0 0 2px 0 !important;
+    white-space: nowrap !important;
+  }
 
-    .banner-recurrent .banner-text p {
-        font-size: 0.65rem !important;
-        line-height: 1.2 !important;
-        color: #ccc !important;
-        margin: 0 !important;
-        white-space: nowrap !important; 
-    }
+  .banner-recurrent .banner-text p {
+    font-size: 0.65rem !important;
+    line-height: 1.2 !important;
+    color: #ccc !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+  }
 
-    /* 6. Botão "Mensal" (AGORA TRAVADO E PEQUENO) */
-    .banner-recurrent .banner-tag {
-        position: relative !important;
-        z-index: 2 !important;
-        width: max-content !important; /* MATA A LARGURA DE 100% QUE TAVA BUGANDO */
-        max-width: max-content !important; 
-        flex: 0 0 auto !important; /* Impede o botão de esticar */
-        margin-left: auto !important; /* Joga pra direita */
-        font-size: 0.65rem !important;
-        padding: 5px 10px !important;
-        background: rgba(0,0,0,0.6) !important; /* Fundo levemente escuro */
-        border: 1px solid var(--yellow) !important;
-        color: var(--yellow) !important;
-        border-radius: 50px !important;
-        display: flex !important;
-        align-items: center !important;
-        gap: 5px !important;
-    }
+  /* 6. Botão "Mensal" (AGORA TRAVADO E PEQUENO) */
+  .banner-recurrent .banner-tag {
+    position: relative !important;
+    z-index: 2 !important;
+    width: max-content !important; /* MATA A LARGURA DE 100% QUE TAVA BUGANDO */
+    max-width: max-content !important;
+    flex: 0 0 auto !important; /* Impede o botão de esticar */
+    margin-left: auto !important; /* Joga pra direita */
+    font-size: 0.65rem !important;
+    padding: 5px 10px !important;
+    background: rgba(0, 0, 0, 0.6) !important; /* Fundo levemente escuro */
+    border: 1px solid var(--yellow) !important;
+    color: var(--yellow) !important;
+    border-radius: 50px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+  }
 
-    /* ====================================================
+  /* ====================================================
        O BANNER DA FESTA DE SÃO JOSÉ (TEXTOS E RELÓGIO MENORES)
        ==================================================== */
-    .events-hero {
-        padding: 40px 15px !important;
-        min-height: 350px !important;
-        display: flex !important;
-        flex-direction: column !important;
-        justify-content: center !important;
-    }
+  .events-hero {
+    padding: 40px 15px !important;
+    min-height: 350px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
 
-    /* Tag "Próximo Evento" reduzida */
-    .label-yellow {
-        font-size: 0.65rem !important;
-        padding: 5px 14px !important;
-        margin-bottom: 15px !important;
-    }
-    
-    /* Texto Branco (Festa de São José) */
-    .hero-title {
-        font-size: 1.5rem !important; /* Texto branco bem menor */
-        line-height: 1.2 !important;
-        margin: 10px 0 25px !important;
-        letter-spacing: 0 !important;
-    }
-    
-    /* Texto Amarelo */
-    .hero-title span {
-        font-size: 1.05rem !important; /* Texto amarelo encolhido */
-        display: block !important;
-        margin-top: 5px !important;
-    }
+  /* Tag "Próximo Evento" reduzida */
+  .label-yellow {
+    font-size: 0.65rem !important;
+    padding: 5px 14px !important;
+    margin-bottom: 15px !important;
+  }
 
-    /* --- CONTAGEM REGRESSIVA (MINIATURA) --- */
-    .countdown-wrapper {
-        gap: 6px !important; /* Mais juntos para não vazar na tela */
-        margin-bottom: 10px !important;
-    }
-    
-    .time-box {
-        width: 50px !important; /* Caixinha mais estreita */
-        min-width: 50px !important;
-        padding: 8px 4px !important; 
-        border-radius: 12px !important;
-    }
-    
-    .time-num {
-        font-size: 1.2rem !important; /* Número do relógio menor */
-    }
-    
-    .time-label {
-        font-size: 0.55rem !important; /* Dias/Horas bem miudinho */
-        margin-top: 3px !important;
-    }
-    
-    .separator {
-        font-size: 1rem !important;
-        margin-top: -12px !important;
-        margin-left: 2px !important;
-        margin-right: 2px !important;
-    }
-    /* Coluna de Texto (Adicione/Substitua por estas regras) */
-.hero-text {
+  /* Texto Branco (Festa de São José) */
+  .hero-title {
+    font-size: 1.5rem !important; /* Texto branco bem menor */
+    line-height: 1.2 !important;
+    margin: 10px 0 25px !important;
+    letter-spacing: 0 !important;
+  }
+
+  /* Texto Amarelo */
+  .hero-title span {
+    font-size: 1.05rem !important; /* Texto amarelo encolhido */
+    display: block !important;
+    margin-top: 5px !important;
+  }
+
+  /* --- CONTAGEM REGRESSIVA (MINIATURA) --- */
+  .countdown-wrapper {
+    gap: 6px !important; /* Mais juntos para não vazar na tela */
+    margin-bottom: 10px !important;
+  }
+
+  .time-box {
+    width: 50px !important; /* Caixinha mais estreita */
+    min-width: 50px !important;
+    padding: 8px 4px !important;
+    border-radius: 12px !important;
+  }
+
+  .time-num {
+    font-size: 1.2rem !important; /* Número do relógio menor */
+  }
+
+  .time-label {
+    font-size: 0.55rem !important; /* Dias/Horas bem miudinho */
+    margin-top: 3px !important;
+  }
+
+  .separator {
+    font-size: 1rem !important;
+    margin-top: -12px !important;
+    margin-left: 2px !important;
+    margin-right: 2px !important;
+  }
+  /* Coluna de Texto (Adicione/Substitua por estas regras) */
+  .hero-text {
     z-index: 2;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: flex-start !important; /* Força todos os itens para a esquerda */
-    text-align: left !important;        /* Força o texto para a esquerda */
-}
+    text-align: left !important; /* Força o texto para a esquerda */
+  }
 
-/* Garante que o botãozinho "Nossa Essência" não fique centralizado */
-.pill-label {
-    margin: 0 0 25px 0 !important; 
-}
+  /* Garante que o botãozinho "Nossa Essência" não fique centralizado */
+  .pill-label {
+    margin: 0 0 25px 0 !important;
+  }
 
-.headline-giant {
+  .headline-giant {
     text-align: left !important;
     width: 100%;
-}
-
+  }
 }
 
 /* ====================================================
    PÁGINA HALLEL (MOBILE) - ALTA RESPONSIVIDADE
    ==================================================== */
 @media screen and (max-width: 900px) {
-    
-    /* 1. HERO URBANO (Capa) */
-    .urban-hero {
-        height: 100vh !important;
-        padding: 0 15px !important;
-    }
+  /* 1. HERO URBANO (Capa) */
+  .urban-hero {
+    height: 100vh !important;
+    padding: 0 15px !important;
+  }
 
-    /* MATA O BURACO GIGANTE DO TOPO */
-    .hero-content {
-        padding-top: 0 !important; 
-        margin-top: -40px !important; /* Puxa o título mais pra cima */
-        width: 100% !important;
-    }
+  /* MATA O BURACO GIGANTE DO TOPO */
+  .hero-content {
+    padding-top: 0 !important;
+    margin-top: -40px !important; /* Puxa o título mais pra cima */
+    width: 100% !important;
+  }
 
-    .glitch-title {
-        font-size: 3.5rem !important; 
-        letter-spacing: -1px !important;
-        margin-bottom: 5px !important;
-    }
+  .glitch-title {
+    font-size: 3.5rem !important;
+    letter-spacing: -1px !important;
+    margin-bottom: 5px !important;
+  }
 
-    .outline-subtitle {
-        font-size: 2rem !important;
-        letter-spacing: 2px !important;
-        -webkit-text-stroke: 1px var(--neon-yellow) !important;
-        margin-bottom: 20px !important;
-    }
+  .outline-subtitle {
+    font-size: 2rem !important;
+    letter-spacing: 2px !important;
+    -webkit-text-stroke: 1px var(--neon-yellow) !important;
+    margin-bottom: 20px !important;
+  }
 
-    .hero-desc {
-        font-size: 1rem !important;
-        line-height: 1.5 !important;
-        padding: 0 10px !important;
-        margin-bottom: 30px !important;
-    }
+  .hero-desc {
+    font-size: 1rem !important;
+    line-height: 1.5 !important;
+    padding: 0 10px !important;
+    margin-bottom: 30px !important;
+  }
 
-    .btn-urban {
-        padding: 15px 30px !important;
-        font-size: 1rem !important;
-        width: 100% !important;
-        max-width: 320px !important;
-        text-align: center !important;
-    }
+  .btn-urban {
+    padding: 15px 30px !important;
+    font-size: 1rem !important;
+    width: 100% !important;
+    max-width: 320px !important;
+    text-align: center !important;
+  }
 
-    /* 2. FITAS E LETREIRO (Antivazamento) */
-    .tape-strip {
-        width: 200% !important; 
-        left: -50% !important;
-        font-size: 0.9rem !important;
-        padding: 8px 0 !important;
-    }
+  /* 2. FITAS E LETREIRO (Antivazamento) */
+  .tape-strip {
+    width: 200% !important;
+    left: -50% !important;
+    font-size: 0.9rem !important;
+    padding: 8px 0 !important;
+  }
 
-    .marquee-container {
-        width: 200% !important;
-        margin-left: -50% !important;
-        padding: 10px 0 !important;
-    }
+  .marquee-container {
+    width: 200% !important;
+    margin-left: -50% !important;
+    padding: 10px 0 !important;
+  }
 
-    .marquee-content {
-        font-size: 1.1rem !important;
-    }
+  .marquee-content {
+    font-size: 1.1rem !important;
+  }
 
-    /* 3. GALERIA DE FOTOS (DEVOLVENDO AS PROPORÇÕES) */
-    .mixed-gallery {
-        padding: 50px 15px !important;
-    }
+  /* 3. GALERIA DE FOTOS (DEVOLVENDO AS PROPORÇÕES) */
+  .mixed-gallery {
+    padding: 50px 15px !important;
+  }
 
-    .gallery-title {
-        font-size: 2.2rem !important;
-    }
+  .gallery-title {
+    font-size: 2.2rem !important;
+  }
 
-    /* A Mágica: Recria o Grid no mobile com 2 colunas */
-    .bento-grid {
-        display: grid !important;
-        grid-template-columns: repeat(2, 1fr) !important; /* 2 colunas para caber na tela */
-        grid-auto-rows: 150px !important; /* Altura base menor pro celular */
-        gap: 10px !important;
-    }
+  /* A Mágica: Recria o Grid no mobile com 2 colunas */
+  .bento-grid {
+    display: grid !important;
+    grid-template-columns: repeat(
+      2,
+      1fr
+    ) !important; /* 2 colunas para caber na tela */
+    grid-auto-rows: 150px !important; /* Altura base menor pro celular */
+    gap: 10px !important;
+  }
 
-    .media-card {
-        width: 100% !important;
-        height: 100% !important;
-        min-height: 0 !important; /* Anula o 280px que estava cortando tudo */
-        border-radius: 12px !important;
-    }
+  .media-card {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important; /* Anula o 280px que estava cortando tudo */
+    border-radius: 12px !important;
+  }
 
-    /* Devolve as proporções originais para fotos específicas */
-    .wide { grid-column: span 2 !important; }
-    .tall { grid-row: span 2 !important; }
-    .big  { grid-column: span 2 !important; grid-row: span 2 !important; }
+  /* Devolve as proporções originais para fotos específicas */
+  .wide {
+    grid-column: span 2 !important;
+  }
+  .tall {
+    grid-row: span 2 !important;
+  }
+  .big {
+    grid-column: span 2 !important;
+    grid-row: span 2 !important;
+  }
 
-    /* 4. BLOCO FINAL (CTA) */
-    .cta-section {
-        padding: 40px 15px !important;
-        margin-top: 30px !important;
-    }
+  /* 4. BLOCO FINAL (CTA) */
+  .cta-section {
+    padding: 40px 15px !important;
+    margin-top: 30px !important;
+  }
 
-    .tape-box {
-        padding: 30px 20px !important;
-        width: 100% !important;
-        border-width: 3px !important;
-    }
+  .tape-box {
+    padding: 30px 20px !important;
+    width: 100% !important;
+    border-width: 3px !important;
+  }
 
-    .tape-box h2 {
-        font-size: 2rem !important;
-        margin-bottom: 20px !important;
-    }
+  .tape-box h2 {
+    font-size: 2rem !important;
+    margin-bottom: 20px !important;
+  }
 
-    .btn-big {
-        font-size: 1rem !important;
-        padding: 15px !important;
-        width: 100% !important;
-    }
+  .btn-big {
+    font-size: 1rem !important;
+    padding: 15px !important;
+    width: 100% !important;
+  }
 
-    /* 5. FIX: DEVOLVER O BOTÃO AMARELO DE VOLTAR */
-    /* Força a div que segura o botão a aparecer, anulando o bloqueio do menu hambúrguer */
-    .nav-links.left:has(.fa-arrow-left) {
-        display: flex !important;
-        flex-direction: row !important;
-        margin-top: 0 !important;
-        padding: 0 !important;
-        opacity: 1 !important;
-    }
+  /* 5. FIX: DEVOLVER O BOTÃO AMARELO DE VOLTAR */
+  /* Força a div que segura o botão a aparecer, anulando o bloqueio do menu hambúrguer */
+  .nav-links.left:has(.fa-arrow-left) {
+    display: flex !important;
+    flex-direction: row !important;
+    margin-top: 0 !important;
+    padding: 0 !important;
+    opacity: 1 !important;
+  }
 
-    /* Devolve o visual do botão amarelo redondo */
-    .nav-links.left:has(.fa-arrow-left) .btn-circle {
-        background: var(--neon-yellow) !important;
-        width: 45px !important;
-        height: 45px !important;
-        border-radius: 50% !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        text-decoration: none !important;
-        box-shadow: 0 4px 10px rgba(0,0,0,0.5) !important;
-    }
+  /* Devolve o visual do botão amarelo redondo */
+  .nav-links.left:has(.fa-arrow-left) .btn-circle {
+    background: var(--neon-yellow) !important;
+    width: 45px !important;
+    height: 45px !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-decoration: none !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5) !important;
+  }
 
-    /* 6. FIX: ALINHAMENTO PERFEITO DA NAVBAR DO HALLEL */
-    .smart-nav:has(.fa-arrow-left) {
-        flex-direction: row !important; /* Força ficar tudo na mesma linha */
-        justify-content: center !important; /* Prepara para centralizar a logo */
-        align-items: center !important;
-        min-height: 80px !important;
-    }
+  /* 6. FIX: ALINHAMENTO PERFEITO DA NAVBAR DO HALLEL */
+  .smart-nav:has(.fa-arrow-left) {
+    flex-direction: row !important; /* Força ficar tudo na mesma linha */
+    justify-content: center !important; /* Prepara para centralizar a logo */
+    align-items: center !important;
+    min-height: 80px !important;
+  }
 
-    /* Trava o botão amarelo na esquerda */
-    .smart-nav:has(.fa-arrow-left) .nav-links.left {
-        position: absolute !important;
-        left: -150px !important; 
-        top: 50% !important;
-        transform: translateY(-50%) !important;
-        margin: 0 !important;
-    }
+  /* Trava o botão amarelo na esquerda */
+  .smart-nav:has(.fa-arrow-left) .nav-links.left {
+    position: absolute !important;
+    left: -150px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    margin: 0 !important;
+  }
 
-    /* Traz a logo para o centro exato */
-    .smart-nav:has(.fa-arrow-left) .nav-brand {
-        order: 0 !important; /* Tira a regra antiga que jogava ela pra esquerda */
-        margin: 0 auto !important; /* Centraliza */
-        align-self: center !important;
-    }
+  /* Traz a logo para o centro exato */
+  .smart-nav:has(.fa-arrow-left) .nav-brand {
+    order: 0 !important; /* Tira a regra antiga que jogava ela pra esquerda */
+    margin: 0 auto !important; /* Centraliza */
+    align-self: center !important;
+  }
 }
 
 @media screen and (max-width: 900px) {
-    /* Navbar padrão (Branca para as outras páginas) */
-    .smart-nav {
-        display: flex !important;
-        flex-direction: column !important;
-        padding: 15px 20px !important;
-        border-radius: 16px !important;
-        background: #ffffff !important; 
-        position: relative !important;
-    }
+  /* Navbar padrão (Branca para as outras páginas) */
+  .smart-nav {
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 15px 20px !important;
+    border-radius: 16px !important;
+    background: #ffffff !important;
+    position: relative !important;
+  }
 
-    /* Navbar específica para o Caminho (Efeito Vidro) */
-    .smart-nav.nav-glass {
-        background: rgba(255, 255, 255, 0.1) !important; /* Transparência */
-        backdrop-filter: blur(15px) !important; /* Desfoque */
-        -webkit-backdrop-filter: blur(15px) !important;
-        border: 1px solid rgba(255, 255, 255, 0.2) !important;
-    }
+  /* Navbar específica para o Caminho (Efeito Vidro) */
+  .smart-nav.nav-glass {
+    background: rgba(255, 255, 255, 0.1) !important; /* Transparência */
+    backdrop-filter: blur(15px) !important; /* Desfoque */
+    -webkit-backdrop-filter: blur(15px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  }
 
-    /* Garante que os links fiquem brancos apenas na barra de vidro */
-    .nav-glass .nav-links a, 
-    .nav-glass .hamburger-menu {
-        color: #ffffff !important;
-    }
+  /* Garante que os links fiquem brancos apenas na barra de vidro */
+  .nav-glass .nav-links a,
+  .nav-glass .hamburger-menu {
+    color: #ffffff !important;
+  }
 }
 @media screen and (max-width: 900px) {
-    .banner-slim-rental {
-        height: auto !important;
-        min-height: 350px !important;
-        margin: 0 !important; /* Remove margens que empurram cards vizinhos */
-        padding: 30px 20px !important;
-    }
-    
-    /* Remove qualquer vácuo vindo de sections vizinhas */
-    section[style*="margin-top: 40px"] {
-        margin-top: 20px !important;
-    }
+  .banner-slim-rental {
+    height: auto !important;
+    min-height: 350px !important;
+    margin: 0 !important; /* Remove margens que empurram cards vizinhos */
+    padding: 30px 20px !important;
+  }
+
+  /* Remove qualquer vácuo vindo de sections vizinhas */
+  section[style*="margin-top: 40px"] {
+    margin-top: 20px !important;
+  }
 }
 
 /* ====================================================
    CARROSSEL PRINCIPAL (MOBILE) - AJUSTE FINO (SEM BORDAS)
    ==================================================== */
 @media screen and (max-width: 900px) {
-    
-    /* 1. Ajusta o formato da caixa para o tamanho exato do seu banner (mais deitado) */
-    .grid-container .carousel-container {
-        aspect-ratio: 2.2 / 1 !important; /* Proporção ideal para imagens bem largas */
-        height: auto !important; 
-        min-height: auto !important;
-        display: block !important;
-        padding: 0 !important;
-        margin-bottom: 20px !important;
-        background: transparent !important; /* Remove o fundo preto! */
-        border-radius: 24px !important;
-        overflow: hidden !important; /* Força o arredondamento perfeito nas pontas */
-    }
+  /* 1. Ajusta o formato da caixa para o tamanho exato do seu banner (mais deitado) */
+  .grid-container .carousel-container {
+    aspect-ratio: 2.2 / 1 !important; /* Proporção ideal para imagens bem largas */
+    height: auto !important;
+    min-height: auto !important;
+    display: block !important;
+    padding: 0 !important;
+    margin-bottom: 20px !important;
+    background: transparent !important; /* Remove o fundo preto! */
+    border-radius: 24px !important;
+    overflow: hidden !important; /* Força o arredondamento perfeito nas pontas */
+  }
 
-    /* 2. Mantém os slides ocupando o espaço todo */
-    .carousel-slides {
-        position: absolute !important;
-        top: 0 !important;
-        left: 0 !important;
-        width: 100% !important;
-        height: 100% !important;
-    }
+  /* 2. Mantém os slides ocupando o espaço todo */
+  .carousel-slides {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
 
-    /* 3. Imagem esticada na medida certa sem sobras */
-    .grid-container .carousel-container .carousel-slide img.video-bg {
-        position: absolute !important;
-        top: 0 !important;
-        left: 0 !important;
-        width: 100% !important;
-        height: 100% !important;
-        object-fit: cover !important; /* Como a caixa agora tem o tamanho certo, o cover não vai mais cortar as letras! */
-    }
+  /* 3. Imagem esticada na medida certa sem sobras */
+  .grid-container .carousel-container .carousel-slide img.video-bg {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important; /* Como a caixa agora tem o tamanho certo, o cover não vai mais cortar as letras! */
+  }
 
-    /* 4. Bolinhas levemente mais acima para não sumirem */
-    .carousel-dots {
-        bottom: 8px !important;
-        gap: 8px !important;
-    }
+  /* 4. Bolinhas levemente mais acima para não sumirem */
+  .carousel-dots {
+    bottom: 8px !important;
+    gap: 8px !important;
+  }
 
-    .carousel-dots .carousel-dot {
-        width: 8px !important;
-        height: 8px !important;
-    }
+  .carousel-dots .carousel-dot {
+    width: 8px !important;
+    height: 8px !important;
+  }
 }
 
 /* ====================================================
    RESPONSIVIDADE MOBILE (CELULAR) - CESSÃO ONEROSA
    ==================================================== */
 @media screen and (max-width: 900px) {
-    
-    /* 1. Ajuste do Banner Principal */
-    .premium-hero {
-        height: 70vh;
-        min-height: 500px;
-        padding: 40px 20px;
-        border-radius: 30px; /* Menos arredondado no celular */
-        margin-top: 15px;
-    }
-    
-    .hero-premium-content h1 {
-        font-size: 2.8rem; /* Texto menor para não quebrar */
-        margin: 10px 0 15px 0;
-    }
+  /* 1. Ajuste do Banner Principal */
+  .premium-hero {
+    height: 70vh;
+    min-height: 500px;
+    padding: 40px 20px;
+    border-radius: 30px; /* Menos arredondado no celular */
+    margin-top: 15px;
+  }
 
-    .hero-premium-content p {
-        font-size: 1.05rem !important;
-    }
+  .hero-premium-content h1 {
+    font-size: 2.8rem; /* Texto menor para não quebrar */
+    margin: 10px 0 15px 0;
+  }
 
-    /* 2. Seção "A Estrutura" (Split) */
-    .premium-split {
-        grid-template-columns: 1fr !important; /* Força tudo a ficar em 1 coluna */
-        gap: 40px;
-        padding: 60px 20px;
-    }
+  .hero-premium-content p {
+    font-size: 1.05rem !important;
+  }
 
-    .split-image {
-        height: 350px; /* Foto mais baixa no celular */
-        border-radius: 24px;
-        order: -1; /* Opcional: Faz a foto aparecer ANTES do texto no celular */
-    }
+  /* 2. Seção "A Estrutura" (Split) */
+  .premium-split {
+    grid-template-columns: 1fr !important; /* Força tudo a ficar em 1 coluna */
+    gap: 40px;
+    padding: 60px 20px;
+  }
 
-    .split-text h2 {
-        font-size: 2.4rem;
-    }
+  .split-image {
+    height: 350px; /* Foto mais baixa no celular */
+    border-radius: 24px;
+    order: -1; /* Opcional: Faz a foto aparecer ANTES do texto no celular */
+  }
 
-    .mini-cards-grid {
-        grid-template-columns: 1fr 1fr; /* 2 cartõezinhos por linha */
-    }
+  .split-text h2 {
+    font-size: 2.4rem;
+  }
 
-    /* 3. Galeria e Filtros */
-    .gallery-filters {
-        gap: 8px;
-        padding: 0 10px;
-    }
+  .mini-cards-grid {
+    grid-template-columns: 1fr 1fr; /* 2 cartõezinhos por linha */
+  }
 
-    .filter-btn {
-        padding: 8px 16px;
-        font-size: 0.85rem;
-    }
+  /* 3. Galeria e Filtros */
+  .gallery-filters {
+    gap: 8px;
+    padding: 0 10px;
+  }
 
-    .premium-gallery-grid {
-        grid-template-columns: 1fr; /* 1 foto por linha, ocupando a tela toda (Fica lindo!) */
-        gap: 15px;
-        padding: 0 15px;
-        margin-bottom: 60px;
-    }
+  .filter-btn {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+  }
 
-    /* No celular, a legenda preta aparece sempre para a pessoa saber o que é a foto */
-    .gallery-item .overlay {
-        bottom: 0; 
-        padding: 15px;
-        font-size: 1rem;
-    }
+  .premium-gallery-grid {
+    grid-template-columns: 1fr; /* 1 foto por linha, ocupando a tela toda (Fica lindo!) */
+    gap: 15px;
+    padding: 0 15px;
+    margin-bottom: 60px;
+  }
 
-    .play-indicator {
-        font-size: 2rem; /* Ícone de vídeo ligeiramente menor */
-    }
+  /* No celular, a legenda preta aparece sempre para a pessoa saber o que é a foto */
+  .gallery-item .overlay {
+    bottom: 0;
+    padding: 15px;
+    font-size: 1rem;
+  }
 
-    /* 4. Dúvidas Frequentes (FAQ) */
-    .premium-faq-section {
-        padding: 0 20px;
-        margin-bottom: 80px;
-    }
+  .play-indicator {
+    font-size: 2rem; /* Ícone de vídeo ligeiramente menor */
+  }
 
-    .faq-title {
-        font-size: 2.2rem;
-        margin-bottom: 30px;
-    }
+  /* 4. Dúvidas Frequentes (FAQ) */
+  .premium-faq-section {
+    padding: 0 20px;
+    margin-bottom: 80px;
+  }
 
-    .faq-question {
-        font-size: 1.1rem;
-    }
+  .faq-title {
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+  }
 
-    /* 5. Novo CTA Final (Card Imersivo) */
-    .premium-cta-card {
-        padding: 60px 20px;
-        border-radius: 30px;
-        margin: 0 15px 60px 15px;
-    }
+  .faq-question {
+    font-size: 1.1rem;
+  }
 
-    .cta-content h2 {
-        font-size: 2.5rem;
-        margin-bottom: 25px;
-    }
+  /* 5. Novo CTA Final (Card Imersivo) */
+  .premium-cta-card {
+    padding: 60px 20px;
+    border-radius: 30px;
+    margin: 0 15px 60px 15px;
+  }
 
-    .cta-info-box {
-        flex-direction: column; /* Endereço fica um em cima do outro */
-        text-align: center;
-        gap: 15px;
-        padding: 20px;
-        border-radius: 20px;
-    }
+  .cta-content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 25px;
+  }
 
-    .cta-info-box i {
-        font-size: 2.2rem;
-    }
+  .cta-info-box {
+    flex-direction: column; /* Endereço fica um em cima do outro */
+    text-align: center;
+    gap: 15px;
+    padding: 20px;
+    border-radius: 20px;
+  }
 
-    .cta-buttons {
-        flex-direction: column; /* Botões um em cima do outro */
-        gap: 15px;
-    }
+  .cta-info-box i {
+    font-size: 2.2rem;
+  }
 
-    .cta-buttons a {
-        width: 100%; /* Botões ocupam 100% da largura, fácil de clicar */
-        justify-content: center;
-    }
+  .cta-buttons {
+    flex-direction: column; /* Botões um em cima do outro */
+    gap: 15px;
+  }
+
+  .cta-buttons a {
+    width: 100%; /* Botões ocupam 100% da largura, fácil de clicar */
+    justify-content: center;
+  }
 }
-
-

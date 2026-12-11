@@ -1,21 +1,17 @@
 ﻿---
 import type { Event } from "../../types/event";
+import { formatEventDate } from "../../lib/dates";
 
 interface Props {
   event: Event;
 }
 
 const { event } = Astro.props;
-const href = `/eventos/${event.slug}`;
+const href = `/eventos/${event.slug}.html`;
 const label = event.label ?? event.location.name;
 
 function formatDate(dateString: string) {
-  if (!dateString) return "";
-  const date = new Date(dateString);
-  return date.toLocaleDateString("pt-BR", {
-    day: "2-digit",
-    month: "2-digit",
-  });
+  return formatEventDate(dateString);
 }
 
 const dateLabel = event.endDate
@@ -29,7 +25,14 @@ const place = [event.location.city, event.location.state]
 
 <a href={href} class="event-card">
   <div class="event-card__image">
-    <img src={event.cover} alt={event.title} />
+    <img
+      src={event.cover || "/legacy/img/download-removebg-preview.png"}
+      alt={event.title}
+      loading="lazy"
+      decoding="async"
+      width="640"
+      height="460"
+    />
   </div>
 
   <div class="event-card__content">

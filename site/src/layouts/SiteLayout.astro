@@ -5,7 +5,17 @@ import "../styles/global.css";
 
 interface Props {
   title: string;
-  active?: "index" | "fundacao" | "caminho" | "sobre" | "eventos" | "socio";
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+  active?:
+    | "index"
+    | "fundacao"
+    | "caminho"
+    | "sobre"
+    | "eventos"
+    | "socio"
+    | "contato";
   showHeader?: boolean;
   showFooter?: boolean;
   theme?: "light" | "dark";
@@ -14,6 +24,9 @@ interface Props {
 
 const {
   title,
+  description = "Conheça a Missão Servos do Espírito Santo, sua história, eventos e formas de participar da evangelização.",
+  image = "/legacy/img/og-banner.jpg",
+  noindex = false,
   active,
   showHeader = true,
   showFooter = true,
@@ -22,9 +35,13 @@ const {
 } = Astro.props;
 
 const bodyClass =
-  theme === "dark"
-    ? "mises-layout mises-layout--dark"
-    : "mises-layout";
+  theme === "dark" ? "mises-layout mises-layout--dark" : "mises-layout";
+const pathname =
+  Astro.url.pathname === "/" || Astro.url.pathname === "/index.html"
+    ? "/"
+    : `${Astro.url.pathname.replace(/\/$/, "").replace(/\.html$/, "")}.html`;
+const canonical = new URL(pathname, Astro.site);
+const socialImage = new URL(image, Astro.site);
 ---
 
 <!doctype html>
@@ -34,10 +51,61 @@ const bodyClass =
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={socialImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <noscript>
+      <style is:global>
+        .mises-nav .mises-nav__links {
+          display: flex !important;
+        }
+        .mises-nav .mises-nav__toggle,
+        [data-carousel-pause],
+        .carousel-dots {
+          display: none !important;
+        }
+        [data-home-carousel] {
+          height: auto !important;
+          aspect-ratio: auto !important;
+        }
+        [data-home-carousel] .carousel-slides {
+          position: static !important;
+          display: flex !important;
+          flex-direction: column;
+          gap: 16px;
+          height: auto !important;
+        }
+        [data-home-carousel] .carousel-slide,
+        [data-donation-carousel] .impact-img {
+          position: static !important;
+          opacity: 1 !important;
+          visibility: visible !important;
+          pointer-events: auto !important;
+          height: auto !important;
+        }
+        [data-home-carousel] .carousel-slide img.video-bg {
+          position: static !important;
+          height: auto !important;
+        }
+        [data-donation-carousel] {
+          display: flex !important;
+          flex-direction: column;
+          gap: 12px;
+          height: auto !important;
+        }
+      </style>
+    </noscript>
 
     <link
       rel="shortcut icon"
-      href="legacy/img/download-removebg-preview.png"
+      href="/legacy/img/download-removebg-preview.png"
       type="image/png"
     />
 
@@ -52,13 +120,19 @@ const bodyClass =
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
     />
   </head>
 
   <body class={bodyClass}>
+    <a class="skip-link" href="#conteudo">
+      Pular para o conteúdo
+    </a>
     {showHeader && <Header active={active} variant={navVariant} />}
 
-    <main class="mises-layout__content">
+    <main id="conteudo" class="mises-layout__content" tabindex="-1">
       <slot />
     </main>
 

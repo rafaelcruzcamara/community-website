@@ -1,8 +1,17 @@
 ﻿---
+import { Image } from "astro:assets";
+import logoImg from "../assets/img/logo.png";
 import "../styles/components/header.css";
 
 interface Props {
-  active?: "index" | "fundacao" | "caminho" | "sobre" | "eventos" | "socio";
+  active?:
+    | "index"
+    | "fundacao"
+    | "caminho"
+    | "sobre"
+    | "eventos"
+    | "socio"
+    | "contato";
   variant?: "default" | "glass-dark";
 }
 
@@ -18,24 +27,66 @@ const ctaClass =
   active === "socio" ? "mises-nav__cta is-active" : "mises-nav__cta";
 ---
 
-<nav class={navClass} data-mises-nav>
+<nav class={navClass} data-mises-nav aria-label="Navegação principal">
   <div class="mises-nav__links mises-nav__links--left">
-    <a href="/" class={linkClass("index")}>Início</a>
-    <a href="/fundacao" class={linkClass("fundacao")}>Fundação</a>
-    <a href="/caminho" class={linkClass("caminho")}>Caminho de São José</a>
+    <a
+      href="/"
+      class={linkClass("index")}
+      aria-current={active === "index" ? "page" : undefined}
+    >
+      Início
+    </a>
+    <a
+      href="/fundacao.html"
+      class={linkClass("fundacao")}
+      aria-current={active === "fundacao" ? "page" : undefined}
+    >
+      Fundação
+    </a>
+    <a
+      href="/caminho.html"
+      class={linkClass("caminho")}
+      aria-current={active === "caminho" ? "page" : undefined}
+    >
+      Caminho de São José
+    </a>
   </div>
 
   <a class="mises-nav__brand" href="/" aria-label="Ir para a página inicial">
-    <img
-      src="legacy/img/download-removebg-preview.png"
+    <Image
+      src={logoImg}
       alt="Logo Missão Servos"
+      widths={[60, 120, 180]}
+      sizes="60px"
+      format="webp"
+      quality={90}
+      loading="eager"
+      decoding="async"
     />
   </a>
 
   <div class="mises-nav__links mises-nav__links--right">
-    <a href="/sobre" class={linkClass("sobre")}>Quem Somos</a>
-    <a href="/eventos" class={linkClass("eventos")}>Agenda e Eventos</a>
-    <a href="/socio" class={ctaClass}>Ajude a Obra</a>
+    <a
+      href="/sobre.html"
+      class={linkClass("sobre")}
+      aria-current={active === "sobre" ? "page" : undefined}
+    >
+      Quem Somos
+    </a>
+    <a
+      href="/eventos.html"
+      class={linkClass("eventos")}
+      aria-current={active === "eventos" ? "page" : undefined}
+    >
+      Agenda e Eventos
+    </a>
+    <a
+      href="/socio.html"
+      class={ctaClass}
+      aria-current={active === "socio" ? "page" : undefined}
+    >
+      Ajude a Obra
+    </a>
   </div>
 
   <button
@@ -45,19 +96,11 @@ const ctaClass =
     aria-label="Abrir menu"
     aria-expanded="false"
   >
-    <i class="fa-solid fa-bars"></i>
+    <i class="fa-solid fa-bars" aria-hidden="true"></i>
   </button>
 </nav>
 
-<script is:inline>
-  document.addEventListener("click", (event) => {
-    const toggle = event.target.closest("[data-mises-nav-toggle]");
-    if (!toggle) return;
-
-    const nav = toggle.closest("[data-mises-nav]");
-    if (!nav) return;
-
-    const isOpen = nav.classList.toggle("is-open");
-    toggle.setAttribute("aria-expanded", String(isOpen));
-  });
+<script>
+  import { initializeNavigation } from "../lib/nav";
+  initializeNavigation();
 </script>

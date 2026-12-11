@@ -1,6 +1,8 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
-import { getAllEvents } from "../../services/events";
+import { getPublishedEvents } from "../../services/events";
+import { formatEventDate } from "../../lib/dates";
+import { registrationState as getRegistrationState } from "../../lib/registration";
 import type { Event } from "../../types/event";
 import "../../styles/pages/eventos.css";
 
@@ -9,7 +11,7 @@ interface Props {
 }
 
 export async function getStaticPaths() {
-  const events = await getAllEvents();
+  const events = await getPublishedEvents();
   return events.map((event) => ({
     params: { slug: event.slug },
     props: { event },
@@ -19,85 +21,42 @@ export async function getStaticPaths() {
 const { event } = Astro.props;
 
 function formatDate(dateString: string) {
-  if (!dateString) return "";
-  const date = new Date(dateString);
-  if (Number.isNaN(date.getTime())) return "";
-  return date.toLocaleDateString("pt-BR", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-  });
+  return formatEventDate(dateString);
 }
 
 const eventStart = formatDate(event.startsAt || event.startDate);
 const eventEnd = formatDate(event.endsAt || event.endDate);
 
-const registrationState = (() => {
-  function toDayKey(value: string | undefined): string | undefined {
-    if (!value) return undefined;
-    const date = new Date(value);
-    if (Number.isNaN(date.getTime())) return undefined;
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, "0");
-    const day = String(date.getDate()).padStart(2, "0");
-    return `${year}-${month}-${day}`;
-  }
-
-  function getTodayDateKey(): string {
-    const today = new Date();
-    const year = today.getFullYear();
-    const month = String(today.getMonth() + 1).padStart(2, "0");
-    const day = String(today.getDate()).padStart(2, "0");
-    return `${year}-${month}-${day}`;
-  }
-
-  const today = getTodayDateKey();
-  const starts = toDayKey(event.registrationStartsAt);
-  const ends = toDayKey(event.registrationEndsAt);
-
-  if (!event.registrationUrl || event.registrationUrl === "#") {
-    return { open: false, label: "Inscrição indisponível" };
-  }
-
-  if (starts && today && today < starts) {
-    return {
-      open: false,
-      label: `Inscrições abrem em ${formatDate(event.registrationStartsAt)}`,
-    };
-  }
-
-  if (ends && today && today > ends) {
-    return { open: false, label: "Inscrições encerradas" };
-  }
-
-  return { open: true, label: "Inscrever-se" };
-})();
+const registrationState = getRegistrationState(
+  event.registrationUrl,
+  event.registrationStartsAt,
+  event.registrationEndsAt,
+);
 ---
 
 <SiteLayout
   title={`${event.title} | Missão Servos`}
+  description={event.summary || `Informações e inscrições para ${event.title}.`}
+  image={event.cover || undefined}
   active="eventos"
   showHeader={false}
 >
-  <main class="event-detail-page">
+  <div class="event-detail-page">
     <div class="event-detail-shell">
       <nav class="event-detail-topbar" aria-label="Navegação do evento">
-        <button
-          type="button"
-          class="event-detail-back"
-          onClick="history.back()"
-        >
+        <a href="/eventos.html" class="event-detail-back">
           <i class="fa-solid fa-arrow-left"></i>
           Voltar
-        </button>
+        </a>
       </nav>
 
       <article class="event-detail-hero">
         <figure class="event-detail-media-card">
-          <img src={event.cover} alt={event.title} />
-          <figcaption class="event-detail-media-badge">
-            
-          </figcaption>
+          <img
+            src={event.cover || "/legacy/img/download-removebg-preview.png"}
+            alt={event.title}
+          />
+          <figcaption class="event-detail-media-badge"></figcaption>
         </figure>
 
         <div class="event-detail-header-card">
@@ -108,7 +67,9 @@ const registrationState = (() => {
           <div class="event-detail-meta-grid">
             <div class="event-detail-meta-box">
               <span>Data</span>
-              <strong>{eventStart} <br> {eventEnd}</strong>
+              <strong>
+                {eventStart} <br /> {eventEnd}
+              </strong>
             </div>
             <div class="event-detail-meta-box">
               <span>Local</span>
@@ -117,29 +78,38 @@ const registrationState = (() => {
             </div>
           </div>
 
-          <div class="event-detail-header-actions">
-            {
-              registrationState.open ? (
-                <a
-                  class="btn-highlight"
-                  href={event.registrationUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {registrationState.label}
-                </a>
-              ) : (
-                <button
-                  class="btn-white-outline btn-disabled"
-                  type="button"
-                  disabled
-                >
-                  {registrationState.label}
-                </button>
-              )
-            }
-            <a class="btn-white-outline" href="/eventos">Ver outros eventos</a>
+          <div
+            class="event-detail-header-actions"
+            data-registration
+            data-starts={event.registrationStartsAt}
+            data-ends={event.registrationEndsAt}
+          >
+            <a
+              data-registration-link
+              class="btn-highlight"
+              href={event.registrationUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              hidden={!registrationState.open}
+            >
+              Inscrever-se
+            </a>
+            <span
+              data-registration-status
+              class="btn-white-outline btn-disabled"
+              role="status"
+              hidden={registrationState.open}
+            >
+              {registrationState.label}
+            </span>
+            <a class="btn-white-outline" href="/eventos.html">
+              Ver outros eventos
+            </a>
           </div>
+          <p>
+            Vagas e confirmação são informadas pelo sistema de inscrições.{" "}
+            <a href="/contato.html">Consulte a equipe</a> em caso de dúvida.
+          </p>
         </div>
       </article>
 
@@ -149,17 +119,24 @@ const registrationState = (() => {
           <dl class="event-detail-fields">
             <div class="event-detail-field">
               <dt>Datas</dt>
-              <dd>{eventStart} — {eventEnd}</dd>
+              <dd>
+                {eventStart} — {eventEnd}
+              </dd>
             </div>
             <div class="event-detail-field">
               <dt>Local</dt>
               <dd>{event.location.name}</dd>
               <dd>{event.location.address}</dd>
-              <dd>{event.location.city}, {event.location.state}</dd>
+              <dd>
+                {event.location.city}, {event.location.state}
+              </dd>
             </div>
             <div class="event-detail-field">
               <dt>Inscrições</dt>
-              <dd>{event.registrationStarts} até {event.registrationEnds}</dd>
+              <dd>
+                {formatDate(event.registrationStarts)} até{" "}
+                {formatDate(event.registrationEnds)}
+              </dd>
             </div>
           </dl>
         </article>
@@ -172,13 +149,40 @@ const registrationState = (() => {
 
           <div class="event-detail-card event-detail-card--secondary">
             <h2>Detalhes rápidos</h2>
-            <p>{event.location.city}, {event.location.state}</p>
+            <p>
+              {event.location.city}, {event.location.state}
+            </p>
             <p>{event.location.address}</p>
           </div>
         </aside>
       </section>
-
-     
     </div>
-  </main>
+  </div>
+  <script>
+    import { registrationState } from "../../lib/registration";
+    document
+      .querySelectorAll<HTMLElement>("[data-registration]")
+      .forEach((container) => {
+        const link = container.querySelector<HTMLAnchorElement>(
+          "[data-registration-link]",
+        );
+        const status = container.querySelector<HTMLElement>(
+          "[data-registration-status]",
+        );
+        if (!link || !status) return;
+        const update = () => {
+          const state = registrationState(
+            link.getAttribute("href") || "",
+            container.dataset.starts || "",
+            container.dataset.ends || "",
+          );
+          link.hidden = !state.open;
+          status.hidden = state.open;
+          status.textContent = state.label;
+        };
+        update();
+        setInterval(update, 1000);
+        document.addEventListener("visibilitychange", update);
+      });
+  </script>
 </SiteLayout>

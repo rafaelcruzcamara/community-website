@@ -1,109 +1,42 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inscrição</title>
-    <link rel="shortcut icon" href="legacy/img/download-removebg-preview.png" type="image/png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="legacy/zom.css">
-    <link rel="stylesheet" href="legacy/style.css">
-    <link rel="stylesheet" href="legacy/inscricao.css">
-    <link rel="stylesheet" href="legacy/mobile.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-</head>
-<body>
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import ButtonLink from "../components/ui/ButtonLink.astro";
+---
 
-    <div class="page-wrapper">
-        
-        <nav class="smart-nav" style="margin-bottom: 20px;">
-            <div class="nav-links left">
-                
-                <a href="eventos.html" class="btn-circle"><i class="fa-solid fa-arrow-left" style="color: #000;"></i></a>
-            </div>
-            <div class="nav-brand">
-                <img src="legacy/img/download-removebg-preview.png" alt="Logo">
-            </div>
-            <div class="nav-links right"></div>
-        </nav>
+<SiteLayout
+  title="Informações sobre inscrições | Missão Servos"
+  description="Consulte a missão sobre vagas e inscrições para os próximos encontros."
+  noindex
+>
+  <section class="mises-container registration-help">
+    <h1>Informações sobre inscrições</h1>
+    <p>
+      Para consultar vagas, valores e o canal de inscrição do seu evento, fale
+      com a equipe da Missão Servos.
+    </p>
+    <p>
+      Esta página não recebe inscrições ou pagamentos. O atendimento poderá
+      orientar você sobre os próximos passos.
+    </p>
+    <ButtonLink href="https://wa.me/5565992237716" external>
+      Consultar inscrições pelo WhatsApp
+    </ButtonLink>
+    <p>
+      <a href="/eventos.html">Ver a agenda de eventos</a>
+    </p>
+  </section>
+</SiteLayout>
 
-        <main class="form-card animate-entry">
-            
-            <div class="banner-area">
-                <img id="eventBanner" src="" alt="Capa do Evento" class="banner-img">
-            </div>
-
-            <div class="form-content">
-                <header class="form-header">
-                    <span class="event-tag">Inscrição Aberta</span>
-                    <h1 id="pageTitle">Carregando Evento...</h1>
-                    
-                    <div id="pageDesc" class="description-box"></div>
-                </header>
-
-                <hr class="divider">
-
-                <form id="dynamicForm" class="registration-grid">
-                    <input type="hidden" id="eventoId" name="evento_id">
-
-                    <h3 class="section-label">Seus Dados</h3>
-                    
-                    <div class="input-group full-width">
-                        <label>Nome Completo</label>
-                        <input type="text" name="nome" placeholder="Digite seu nome completo" required>
-                    </div>
-
-                    <div class="input-group">
-                        <label>WhatsApp</label>
-                        <input type="tel" name="whatsapp" placeholder="(00) 00000-0000" required>
-                    </div>
-
-                    <div class="input-group">
-                        <label>Data de Nascimento</label>
-                        <input type="date" name="nascimento" required>
-                    </div>
-
-                    <div class="input-group full-width">
-                        <label>E-mail</label>
-                        <input type="email" name="email" placeholder="seu@email.com" required>
-                    </div>
-
-                    <div id="customFieldsContainer" class="custom-section full-width">
-                        </div>
-
-                    <div class="payment-card full-width">
-                        <div class="pay-header">
-                            <i class="fa-brands fa-pix"></i>
-                            <span>Dados do Pagamento</span>
-                        </div>
-                        <div class="pay-body">
-                            <div class="price-tag">
-                                <small>Valor da Inscrição</small>
-                                <span id="valorPix">R$ 0,00</span>
-                            </div>
-                            <div class="pix-info">
-                                <p>Chave Pix (CNPJ):</p>
-                                <strong id="chavePix" class="copy-key">...</strong>
-                            </div>
-                        </div>
-                        <div class="pay-footer">
-                            <i class="fa-solid fa-circle-info"></i> Envie o comprovante para o WhatsApp da Missão.
-                        </div>
-                    </div>
-
-                    <button type="submit" class="btn-submit-large">
-                        Confirmar Minha Inscrição <i class="fa-solid fa-check"></i>
-                    </button>
-
-                </form>
-            </div>
-        </main>
-
-    </div>
-
-    <script is:inline src="legacy/motor-inscricao.js"></script>
-
-</body>
-</html>
+<style>
+  .registration-help {
+    max-width: 760px;
+    padding: 48px 24px 80px;
+  }
+  h1 {
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    line-height: 1.15;
+  }
+  p {
+    margin-block: 24px;
+  }
+</style>

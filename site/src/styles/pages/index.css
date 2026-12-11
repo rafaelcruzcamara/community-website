@@ -114,7 +114,12 @@
 }
 
 .home-hidden-link {
-  display: none;
+  display: inline-block;
+  position: relative;
+  z-index: 3;
+  margin-top: 12px;
+  color: #fff;
+  text-underline-offset: 4px;
 }
 
 .carousel-dot {

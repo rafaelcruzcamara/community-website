@@ -151,14 +151,7 @@ body {
 
   transition: 0.2s;
 
-  clip-path: polygon(
-    10% 0,
-    100% 0,
-    100% 80%,
-    90% 100%,
-    0 100%,
-    0 20%
-  );
+  clip-path: polygon(10% 0, 100% 0, 100% 80%, 90% 100%, 0 100%, 0 20%);
 }
 
 .btn-urban:hover {

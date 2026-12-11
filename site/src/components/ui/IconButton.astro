@@ -8,12 +8,7 @@ interface Props {
   class?: string;
 }
 
-const {
-  href,
-  label,
-  external = false,
-  class: className = "",
-} = Astro.props;
+const { href, label, external = false, class: className = "" } = Astro.props;
 ---
 
 <a

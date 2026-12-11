@@ -9,11 +9,11 @@ const events = await getEvents();
 ---
 
 <SiteLayout title="Agenda e Eventos | Missão Servos" active="eventos">
-  <main class="events-page">
+  <div class="events-page">
     <section class="events-list-section">
       <div class="events-section-heading">
         <span class="events-kicker">Participe</span>
-        <h2>Eventos e experiências</h2>
+        <h1>Eventos e experiências</h1>
         <p>
           Escolha um evento para conhecer melhor, ver detalhes e acompanhar as
           próximas informações.
@@ -21,15 +21,20 @@ const events = await getEvents();
       </div>
 
       <div class="events-grid">
-        {events.map((event) => <EventCard event={event} />)}
+        {events.map((event) => (
+          <EventCard event={event} />
+        ))}
       </div>
       {events.length === 0 && (
         <p class="events-empty" role="status">
-          Nenhum evento disponível no momento. Tente novamente mais tarde.
+          Nenhum evento publicado no momento.{" "}
+          <a href="/contato.html">
+            Fale com a missão para consultar a programação.
+          </a>
         </p>
       )}
     </section>
 
     <!-- <EventsCalendar events={events} /> -->
-  </main>
+  </div>
 </SiteLayout>

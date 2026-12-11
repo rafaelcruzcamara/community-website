@@ -1,428 +1,408 @@
-﻿
-@import "../legacy-shared.css";
+﻿@import "../legacy-shared.css";
 
 /* =========================================================
    CONTATO — BASE
    ========================================================= */
 
 .contact-page {
-    min-height: 100vh;
-    padding: 1px 24px 90px;
-    background: var(--gray-bg);
+  min-height: 100vh;
+  padding: 1px 24px 90px;
+  background: var(--gray-bg);
 }
 
 .page-wrapper {
-    width: min(1280px, 100%);
-    margin: 0 auto;
+  width: min(1280px, 100%);
+  margin: 0 auto;
 }
-
 
 /* =========================================================
    CABEÇALHO
    ========================================================= */
 
 .contact-header {
-    width: 100%;
-    max-width: 850px;
+  width: 100%;
+  max-width: 850px;
 
-    margin: 70px auto 55px;
+  margin: 70px auto 55px;
 
-    text-align: center;
+  text-align: center;
 }
 
 .label-tiny {
-    display: inline-block;
+  display: inline-block;
 
-    margin-bottom: 18px;
+  margin-bottom: 18px;
 
-    color: #999;
+  color: #999;
 
-    font-size: 0.76rem;
-    font-weight: 900;
+  font-size: 0.76rem;
+  font-weight: 900;
 
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
 }
 
 .headline-giant {
-    margin: 0 0 22px;
+  margin: 0 0 22px;
 
-    color: var(--black);
+  color: var(--black);
 
-    font-size: clamp(3.2rem, 7vw, 6.8rem);
-    font-weight: 950;
+  font-size: clamp(3.2rem, 7vw, 6.8rem);
+  font-weight: 950;
 
-    line-height: 0.86;
-    letter-spacing: -0.075em;
+  line-height: 0.86;
+  letter-spacing: -0.075em;
 }
 
 .headline-giant span {
-    color: var(--yellow);
+  color: var(--yellow);
 }
 
 .subtitle {
-    max-width: 650px;
+  max-width: 650px;
 
-    margin: 0 auto;
+  margin: 0 auto;
 
-    color: #666;
+  color: #666;
 
-    font-size: 1.05rem;
-    line-height: 1.65;
+  font-size: 1.05rem;
+  line-height: 1.65;
 }
-
 
 /* =========================================================
    GRID / ÁREA PRINCIPAL
    ========================================================= */
 
 .contact-grid {
-    width: 100%;
+  width: 100%;
 
-    display: flex;
-    justify-content: center;
+  display: flex;
+  justify-content: center;
 
-    margin-bottom: 70px;
+  margin-bottom: 70px;
 }
 
 .contact-section {
-    width: 100%;
+  width: 100%;
 
-    display: flex;
-    justify-content: center;
+  display: flex;
+  justify-content: center;
 }
-
 
 /* =========================================================
    STACK
    ========================================================= */
 
 .info-stack {
-    width: min(700px, 100%);
+  width: min(700px, 100%);
 
-    display: flex;
-    flex-direction: column;
+  display: flex;
+  flex-direction: column;
 
-    gap: 16px;
+  gap: 16px;
 
-    margin: 0 auto;
+  margin: 0 auto;
 }
-
 
 /* =========================================================
    CARDS
    ========================================================= */
 
 .contact-card {
-    width: 100%;
-    box-sizing: border-box;
+  width: 100%;
+  box-sizing: border-box;
 
-    padding: 22px 24px;
+  padding: 22px 24px;
 
-    display: flex;
-    align-items: center;
+  display: flex;
+  align-items: center;
 
-    gap: 20px;
+  gap: 20px;
 
-    background: #fff;
+  background: #fff;
 
-    border: 1px solid rgba(0, 0, 0, 0.055);
-    border-radius: 24px;
+  border: 1px solid rgba(0, 0, 0, 0.055);
+  border-radius: 24px;
 
-    color: var(--black);
-    text-decoration: none;
+  color: var(--black);
+  text-decoration: none;
 
-    box-shadow:
-        0 10px 30px rgba(0, 0, 0, 0.035);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.035);
 
-    transition:
-        transform 0.25s ease,
-        box-shadow 0.25s ease,
-        border-color 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .contact-card:hover {
-    transform: translateY(-5px);
+  transform: translateY(-5px);
 
-    border-color: var(--yellow);
+  border-color: var(--yellow);
 
-    box-shadow:
-        0 20px 45px rgba(0, 0, 0, 0.085);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.085);
 }
-
 
 /* =========================================================
    ÍCONE
    ========================================================= */
 
 .icon-circle {
-    width: 60px;
-    height: 60px;
+  width: 60px;
+  height: 60px;
 
-    flex: 0 0 60px;
+  flex: 0 0 60px;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-    border-radius: 50%;
+  border-radius: 50%;
 
-    background: #f7f7f7;
+  background: #f7f7f7;
 
-    color: var(--black);
+  color: var(--black);
 
-    font-size: 1.4rem;
+  font-size: 1.4rem;
 
-    transition:
-        background 0.25s ease,
-        color 0.25s ease,
-        transform 0.25s ease;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
 }
 
 .contact-card:hover .icon-circle {
-    background: var(--yellow);
+  background: var(--yellow);
 
-    color: var(--black);
+  color: var(--black);
 
-    transform: scale(1.05);
+  transform: scale(1.05);
 }
-
 
 /* =========================================================
    INFORMAÇÕES DOS CARDS
    ========================================================= */
 
 .card-info {
-    min-width: 0;
+  min-width: 0;
 
-    flex: 1;
+  flex: 1;
 }
 
 .card-label {
-    display: block;
+  display: block;
 
-    margin-bottom: 5px;
+  margin-bottom: 5px;
 
-    color: #999;
+  color: #999;
 
-    font-size: 0.67rem;
-    font-weight: 900;
+  font-size: 0.67rem;
+  font-weight: 900;
 
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
 }
 
 .card-info h2,
 .card-info h3 {
-    margin: 0 0 6px;
+  margin: 0 0 6px;
 
-    color: var(--black);
+  color: var(--black);
 
-    font-size: 1.12rem;
-    font-weight: 900;
+  font-size: 1.12rem;
+  font-weight: 900;
 
-    line-height: 1.15;
+  line-height: 1.15;
 }
 
 .card-info p {
-    margin: 0 0 10px;
+  margin: 0 0 10px;
 
-    color: #666;
+  color: #666;
 
-    font-size: 0.92rem;
-    line-height: 1.5;
+  font-size: 0.92rem;
+  line-height: 1.5;
 
-    overflow-wrap: anywhere;
+  overflow-wrap: anywhere;
 }
-
 
 /* =========================================================
    LINK
    ========================================================= */
 
 .link-text {
-    display: inline-flex;
-    align-items: center;
+  display: inline-flex;
+  align-items: center;
 
-    gap: 5px;
+  gap: 5px;
 
-    color: var(--black);
+  color: var(--black);
 
-    font-size: 0.82rem;
-    font-weight: 850;
+  font-size: 0.82rem;
+  font-weight: 850;
 
-    transition:
-        gap 0.2s ease,
-        color 0.2s ease;
+  transition:
+    gap 0.2s ease,
+    color 0.2s ease;
 }
 
 .contact-card:hover .link-text {
-    gap: 9px;
+  gap: 9px;
 
-    color: #a88b00;
+  color: #a88b00;
 }
-
 
 /* =========================================================
    LOCALIZAÇÃO
    ========================================================= */
 
 .contact-card--location {
-    cursor: default;
+  cursor: default;
 }
 
 .contact-card--location:hover {
-    transform: translateY(-3px);
+  transform: translateY(-3px);
 }
-
 
 /* =========================================================
    BOTÃO MAPA
    ========================================================= */
 
 .btn-small-outline {
-    width: fit-content;
+  width: fit-content;
 
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 
-    gap: 7px;
+  gap: 7px;
 
-    padding: 7px 15px;
+  padding: 7px 15px;
 
-    border: 1px solid #ddd;
-    border-radius: 999px;
+  border: 1px solid #ddd;
+  border-radius: 999px;
 
-    background: #fff;
+  background: #fff;
 
-    color: #666;
+  color: #666;
 
-    font-size: 0.78rem;
-    font-weight: 800;
+  font-size: 0.78rem;
+  font-weight: 800;
 
-    text-decoration: none;
+  text-decoration: none;
 
-    transition:
-        background 0.2s ease,
-        color 0.2s ease,
-        border-color 0.2s ease,
-        transform 0.2s ease;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .btn-small-outline:hover {
-    background: var(--black);
+  background: var(--black);
 
-    border-color: var(--black);
+  border-color: var(--black);
 
-    color: #fff;
+  color: #fff;
 
-    transform: translateY(-1px);
+  transform: translateY(-1px);
 }
-
 
 /* =========================================================
    MENSAGEM FINAL
    ========================================================= */
 
 .contact-bottom {
-    width: min(700px, 100%);
+  width: min(700px, 100%);
 
-    margin: 26px auto 0;
-    padding: 24px;
+  margin: 26px auto 0;
+  padding: 24px;
 
-    display: flex;
-    align-items: center;
+  display: flex;
+  align-items: center;
 
-    gap: 18px;
+  gap: 18px;
 
-    box-sizing: border-box;
+  box-sizing: border-box;
 
-    background: var(--black);
-    color: #fff;
+  background: var(--black);
+  color: #fff;
 
-    border-radius: 24px;
+  border-radius: 24px;
 
-    box-shadow:
-        0 18px 45px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.12);
 }
 
 .contact-bottom-icon {
-    width: 50px;
-    height: 50px;
+  width: 50px;
+  height: 50px;
 
-    flex: 0 0 50px;
+  flex: 0 0 50px;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-    border-radius: 50%;
+  border-radius: 50%;
 
-    background: var(--yellow);
+  background: var(--yellow);
 
-    color: var(--black);
+  color: var(--black);
 
-    font-size: 1.1rem;
+  font-size: 1.1rem;
 }
 
 .contact-bottom h2 {
-    margin: 0 0 6px;
+  margin: 0 0 6px;
 
-    color: #fff;
+  color: #fff;
 
-    font-size: 1.05rem;
-    font-weight: 900;
+  font-size: 1.05rem;
+  font-weight: 900;
 }
 
 .contact-bottom p {
-    margin: 0;
+  margin: 0;
 
-    color: rgba(255, 255, 255, 0.68);
+  color: rgba(255, 255, 255, 0.68);
 
-    font-size: 0.84rem;
-    line-height: 1.5;
+  font-size: 0.84rem;
+  line-height: 1.5;
 }
-
 
 /* =========================================================
    ANIMAÇÃO
    ========================================================= */
 
 .animate-on-scroll {
-    opacity: 0;
+  opacity: 0;
 
-    transform:
-        translateY(35px)
-        scale(0.985);
+  transform: translateY(35px) scale(0.985);
 
-    transition:
-        opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1),
-        transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+  transition:
+    opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1),
+    transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
 
-    will-change: opacity, transform;
+  will-change: opacity, transform;
 }
 
 .animate-on-scroll.in-view {
-    opacity: 1;
+  opacity: 1;
 
-    transform:
-        translateY(0)
-        scale(1);
+  transform: translateY(0) scale(1);
 }
 
 .delay-1 {
-    transition-delay: 0.1s;
+  transition-delay: 0.1s;
 }
 
 .delay-2 {
-    transition-delay: 0.2s;
+  transition-delay: 0.2s;
 }
 
 .delay-3 {
-    transition-delay: 0.3s;
+  transition-delay: 0.3s;
 }
-
 
 /* =========================================================
    CORREÇÕES DO LAYOUT
@@ -430,184 +410,174 @@
 
 .smart-nav,
 .site-footer {
-    display: none !important;
-}
-
-.mises-nav {
-    display: grid !important;
+  display: none !important;
 }
 
 .mises-footer {
-    display: block !important;
+  display: block !important;
 }
 
 body {
-    zoom: var(--site-zoom, 1) !important;
+  zoom: var(--site-zoom, 1) !important;
 }
-
 
 /* =========================================================
    RESPONSIVO — TABLET
    ========================================================= */
 
 @media screen and (max-width: 800px) {
+  .contact-page {
+    padding: 1px 18px 70px;
+  }
 
-    .contact-page {
-        padding: 1px 18px 70px;
-    }
+  .contact-header {
+    margin-top: 55px;
+    margin-bottom: 42px;
+  }
 
-    .contact-header {
-        margin-top: 55px;
-        margin-bottom: 42px;
-    }
+  .headline-giant {
+    font-size: clamp(3rem, 11vw, 5rem);
+  }
 
-    .headline-giant {
-        font-size: clamp(3rem, 11vw, 5rem);
-    }
+  .subtitle {
+    font-size: 0.98rem;
+  }
 
-    .subtitle {
-        font-size: 0.98rem;
-    }
-
-    .info-stack {
-        max-width: 650px;
-    }
+  .info-stack {
+    max-width: 650px;
+  }
 }
-
 
 /* =========================================================
    RESPONSIVO — CELULAR
    ========================================================= */
 
 @media screen and (max-width: 600px) {
+  .contact-page {
+    padding: 1px 14px 55px;
+  }
 
-    .contact-page {
-        padding: 1px 14px 55px;
-    }
+  .contact-header {
+    margin: 42px auto 34px;
+  }
 
-    .contact-header {
-        margin: 42px auto 34px;
-    }
+  .label-tiny {
+    margin-bottom: 15px;
 
-    .label-tiny {
-        margin-bottom: 15px;
+    font-size: 0.68rem;
+  }
 
-        font-size: 0.68rem;
-    }
+  .headline-giant {
+    margin-bottom: 17px;
 
-    .headline-giant {
-        margin-bottom: 17px;
+    font-size: clamp(2.8rem, 15vw, 4.5rem);
 
-        font-size: clamp(2.8rem, 15vw, 4.5rem);
+    line-height: 0.88;
+  }
 
-        line-height: 0.88;
-    }
+  .subtitle {
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
 
-    .subtitle {
-        font-size: 0.9rem;
-        line-height: 1.55;
-    }
+  .subtitle br {
+    display: none;
+  }
 
-    .subtitle br {
-        display: none;
-    }
+  .info-stack {
+    gap: 12px;
+  }
 
-    .info-stack {
-        gap: 12px;
-    }
+  .contact-card {
+    padding: 17px;
 
-    .contact-card {
-        padding: 17px;
+    gap: 14px;
 
-        gap: 14px;
+    border-radius: 19px;
+  }
 
-        border-radius: 19px;
-    }
+  .icon-circle {
+    width: 50px;
+    height: 50px;
 
-    .icon-circle {
-        width: 50px;
-        height: 50px;
+    flex-basis: 50px;
 
-        flex-basis: 50px;
+    font-size: 1.15rem;
+  }
 
-        font-size: 1.15rem;
-    }
+  .card-label {
+    font-size: 0.6rem;
+  }
 
-    .card-label {
-        font-size: 0.6rem;
-    }
+  .card-info h2,
+  .card-info h3 {
+    font-size: 0.98rem;
+  }
 
-    .card-info h2,
-    .card-info h3 {
-        font-size: 0.98rem;
-    }
+  .card-info p {
+    font-size: 0.81rem;
 
-    .card-info p {
-        font-size: 0.81rem;
+    margin-bottom: 7px;
+  }
 
-        margin-bottom: 7px;
-    }
+  .link-text {
+    font-size: 0.75rem;
+  }
 
-    .link-text {
-        font-size: 0.75rem;
-    }
+  .btn-small-outline {
+    padding: 6px 12px;
 
-    .btn-small-outline {
-        padding: 6px 12px;
+    font-size: 0.72rem;
+  }
 
-        font-size: 0.72rem;
-    }
+  .contact-bottom {
+    padding: 18px;
 
-    .contact-bottom {
-        padding: 18px;
+    gap: 13px;
 
-        gap: 13px;
+    border-radius: 19px;
+  }
 
-        border-radius: 19px;
-    }
+  .contact-bottom-icon {
+    width: 42px;
+    height: 42px;
 
-    .contact-bottom-icon {
-        width: 42px;
-        height: 42px;
+    flex-basis: 42px;
 
-        flex-basis: 42px;
+    font-size: 0.95rem;
+  }
 
-        font-size: 0.95rem;
-    }
+  .contact-bottom h2 {
+    font-size: 0.92rem;
+  }
 
-    .contact-bottom h2 {
-        font-size: 0.92rem;
-    }
-
-    .contact-bottom p {
-        font-size: 0.75rem;
-    }
+  .contact-bottom p {
+    font-size: 0.75rem;
+  }
 }
-
 
 /* =========================================================
    CELULAR MUITO PEQUENO
    ========================================================= */
 
 @media screen and (max-width: 380px) {
+  .contact-card {
+    padding: 15px;
+  }
 
-    .contact-card {
-        padding: 15px;
-    }
+  .icon-circle {
+    width: 44px;
+    height: 44px;
 
-    .icon-circle {
-        width: 44px;
-        height: 44px;
+    flex-basis: 44px;
+  }
 
-        flex-basis: 44px;
-    }
+  .card-info h2,
+  .card-info h3 {
+    font-size: 0.9rem;
+  }
 
-    .card-info h2,
-    .card-info h3 {
-        font-size: 0.9rem;
-    }
-
-    .card-info p {
-        font-size: 0.76rem;
-    }
+  .card-info p {
+    font-size: 0.76rem;
+  }
 }

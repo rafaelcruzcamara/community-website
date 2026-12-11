@@ -1,5 +1,11 @@
 ﻿---
+import { Image } from "astro:assets";
 import SiteLayout from "../layouts/SiteLayout.astro";
+import hallelPalcoImg from "../assets/img/hallel.jpg";
+import abracoImg from "../assets/hallel/abraco.jpeg";
+import felipePosterImg from "../assets/hallel/felipe-poster.png";
+import abraco2Img from "../assets/hallel/abraco-2.jpeg";
+import cruzImg from "../assets/hallel/cruz.jpeg";
 import "../styles/pages/hallel.css";
 ---
 
@@ -8,8 +14,12 @@ import "../styles/pages/hallel.css";
   showHeader={false}
   showFooter={false}
 >
-  <a href="index.html" class="hallel-back-button" aria-label="Voltar para a página inicial">
-    <i class="fa-solid fa-arrow-left"></i>
+  <a
+    href="/"
+    class="hallel-back-button"
+    aria-label="Voltar para a página inicial"
+  >
+    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
   </a>
 
   <div class="hallel-page">
@@ -21,7 +31,9 @@ import "../styles/pages/hallel.css";
       </div>
 
       <div class="hero-content">
-        <h1 class="glitch-title" data-text="HALLEL">HALLEL</h1>
+        <h1 class="glitch-title" data-text="HALLEL">
+          HALLEL
+        </h1>
         <h2 class="outline-subtitle">O RESGATE</h2>
 
         <p class="hero-desc">
@@ -30,7 +42,7 @@ import "../styles/pages/hallel.css";
         </p>
 
         <a href="#galeria" class="btn-urban">
-          VER A VIBE <i class="fa-solid fa-arrow-down"></i>
+          VER A VIBE <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
         </a>
       </div>
 
@@ -41,11 +53,11 @@ import "../styles/pages/hallel.css";
 
     <div class="marquee-container">
       <div class="marquee-content">
-        MÚSICA • ADORAÇÃO • CAMPING • AMIZADE • FOGO DO ESPÍRITO •
-        MÚSICA • ADORAÇÃO • CAMPING • AMIZADE • FOGO DO ESPÍRITO •
-        MÚSICA • ADORAÇÃO • CAMPING • AMIZADE • FOGO DO ESPÍRITO •
-        MÚSICA • ADORAÇÃO • CAMPING • AMIZADE • FOGO DO ESPÍRITO •
-        MÚSICA • ADORAÇÃO • CAMPING • AMIZADE • FOGO DO ESPÍRITO •
+        MÚSICA • ADORAÇÃO • CAMPING • AMIZADE • FOGO DO ESPÍRITO • MÚSICA •
+        ADORAÇÃO • CAMPING • AMIZADE • FOGO DO ESPÍRITO • MÚSICA • ADORAÇÃO •
+        CAMPING • AMIZADE • FOGO DO ESPÍRITO • MÚSICA • ADORAÇÃO • CAMPING •
+        AMIZADE • FOGO DO ESPÍRITO • MÚSICA • ADORAÇÃO • CAMPING • AMIZADE •
+        FOGO DO ESPÍRITO •
       </div>
     </div>
 
@@ -59,26 +71,51 @@ import "../styles/pages/hallel.css";
 
       <div class="bento-grid animate-on-scroll">
         <div class="media-card big">
-          <img src="legacy/img/hallel.jpg" alt="Hallel Palco" loading="lazy" decoding="async" />
+          <Image
+            src={hallelPalcoImg}
+            alt="Hallel Palco"
+            widths={[400, 760, 1080]}
+            sizes="(max-width: 900px) 95vw, 640px"
+            format="webp"
+            quality={82}
+            loading="lazy"
+            decoding="async"
+          />
           <div class="card-overlay">
             <span class="label-tape">youth 2025</span>
           </div>
         </div>
 
         <div class="media-card tall video-card">
-          <video src="legacy/hallel/lual.mp4" muted loop playsinline preload="none" data-autoplay-when-visible></video>
+          <video
+            src="/legacy/hallel/lual.mp4"
+            muted
+            loop
+            playsinline
+            preload="none"
+            data-autoplay-when-visible
+          ></video>
           <div class="card-overlay">
             <span class="label-tape">Lual</span>
           </div>
         </div>
 
         <div class="media-card">
-          <img src="legacy/hallel/abraço.jpeg" alt="Galera" loading="lazy" decoding="async" />
+          <Image
+            src={abracoImg}
+            alt="Galera"
+            widths={[360, 640]}
+            sizes="(max-width: 900px) 95vw, 420px"
+            format="webp"
+            quality={82}
+            loading="lazy"
+            decoding="async"
+          />
         </div>
 
         <div class="media-card video-card">
           <video
-            src="legacy/hallel/WhatsApp Video 2026-01-10 at 5.36.56 PM.mp4"
+            src="/legacy/hallel/WhatsApp Video 2026-01-10 at 5.36.56 PM.mp4"
             muted
             loop
             playsinline
@@ -88,57 +125,66 @@ import "../styles/pages/hallel.css";
         </div>
 
         <div class="media-card wide">
-          <img src="legacy/hallel/felipe poster.png" alt="Show Luzes" loading="lazy" decoding="async" />
+          <Image
+            src={felipePosterImg}
+            alt="Show Luzes"
+            widths={[480, 960, 1440]}
+            sizes="(max-width: 900px) 95vw, 900px"
+            format="webp"
+            quality={84}
+            loading="lazy"
+            decoding="async"
+          />
           <div class="card-overlay">
             <span class="label-tape">Adoração e alegria</span>
           </div>
         </div>
 
         <div class="media-card">
-          <img src="legacy/hallel/abarço2.jpeg" alt="Oração" loading="lazy" decoding="async" />
+          <Image
+            src={abraco2Img}
+            alt="Oração"
+            widths={[360, 640]}
+            sizes="(max-width: 900px) 95vw, 420px"
+            format="webp"
+            quality={82}
+            loading="lazy"
+            decoding="async"
+          />
         </div>
 
         <div class="media-card video-card">
-          <img src="legacy/hallel/cruz.jpeg" alt="Cruz" loading="lazy" decoding="async" />
+          <Image
+            src={cruzImg}
+            alt="Cruz"
+            widths={[360, 640]}
+            sizes="(max-width: 900px) 95vw, 420px"
+            format="webp"
+            quality={82}
+            loading="lazy"
+            decoding="async"
+          />
         </div>
       </div>
 
       <div class="cta-section animate-on-scroll">
         <div class="tape-box">
           <h2>VAI FICAR DE FORA?</h2>
-          <a href="inscricao.html?id=hallel" class="btn-urban btn-big">
-            GARANTIR MINHA VAGA
+          <a
+            href="https://wa.me/5565992237716?text=Ol%C3%A1%2C%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20as%20inscri%C3%A7%C3%B5es%20do%20Hallel."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-urban btn-big"
+          >
+            CONSULTAR INSCRIÇÕES
           </a>
         </div>
       </div>
     </section>
   </div>
 
-  <script is:inline>
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) entry.target.classList.add("in-view");
-      });
-    });
-
-    document
-      .querySelectorAll(".animate-on-scroll")
-      .forEach((element) => observer.observe(element));
-
-    const videoObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        const video = entry.target;
-        if (entry.isIntersecting) {
-          video.play().catch(() => {});
-        } else {
-          video.pause();
-        }
-      });
-    }, { rootMargin: "100px 0px", threshold: 0.25 });
-
-    document
-      .querySelectorAll("video[data-autoplay-when-visible]")
-      .forEach((video) => videoObserver.observe(video));
+  <script>
+    import { initializeVisibleVideos } from "../lib/video-autoplay";
+    initializeVisibleVideos();
   </script>
 </SiteLayout>
-

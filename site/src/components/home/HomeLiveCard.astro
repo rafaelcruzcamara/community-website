@@ -1,6 +1,9 @@
 ﻿---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+
 interface Props {
-  image: string;
+  image: ImageMetadata;
   alt: string;
   tag: string;
   title: string;
@@ -11,18 +14,33 @@ const { image, alt, tag, title, href } = Astro.props;
 ---
 
 <article class="card live-card">
-  <img src={image} class="bg-img" alt={alt} />
+  <Image
+    src={image}
+    class="bg-img"
+    alt={alt}
+    widths={[360, 640, 960]}
+    sizes="(max-width: 900px) 95vw, 420px"
+    format="webp"
+    quality={82}
+    loading="lazy"
+    decoding="async"
+  />
 
   <div class="play-overlay">
     <div class="play-btn">
-      <i class="fa-solid fa-play"></i>
+      <i class="fa-solid fa-play" aria-hidden="true"></i>
     </div>
   </div>
 
   <div class="live-info">
     <span class="live-tag">{tag}</span>
     <h4>{title}</h4>
-    <a href={href} target="_blank" rel="noopener noreferrer" class="home-hidden-link">
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="home-hidden-link"
+    >
       Ver mais
     </a>
   </div>

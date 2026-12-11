@@ -1,5 +1,6 @@
 import type { Event } from "../types/event";
 import { API_URL } from "../lib/api";
+import { dateKey, timestamp, todayKey } from "../lib/dates";
 
 const EVENTS_API_URL = `${API_URL}/events`;
 const API_TIMEOUT_MS = 10_000;
@@ -40,7 +41,9 @@ function safeExternalUrl(value: unknown): string {
 
   try {
     const url = new URL(text);
-    return url.protocol === "http:" || url.protocol === "https:" ? url.href : "";
+    return url.protocol === "http:" || url.protocol === "https:"
+      ? url.href
+      : "";
   } catch {
     return "";
   }
@@ -56,7 +59,11 @@ function safeImageSource(value: unknown): string {
     return safeExternalUrl(text);
   }
 
-  return text;
+  try {
+    return new URL(text, `${API_URL}/`).href;
+  } catch {
+    return "";
+  }
 }
 
 function normalizeSlug(value: string | undefined | null): string {
@@ -71,16 +78,7 @@ function normalizeSlug(value: string | undefined | null): string {
 }
 
 function parseTimestamp(value: string | undefined | null): number | undefined {
-  if (!value) return undefined;
-
-  const trimmed = String(value).trim();
-  if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) {
-    const localDate = new Date(`${trimmed}T00:00:00`);
-    return Number.isNaN(localDate.getTime()) ? undefined : localDate.getTime();
-  }
-
-  const time = Date.parse(trimmed);
-  return Number.isNaN(time) ? undefined : time;
+  return timestamp(value);
 }
 
 function asDateText(value: unknown): string {
@@ -98,22 +96,11 @@ function firstDateText(...values: unknown[]): string {
 }
 
 function toDateKey(value: string | undefined | null): string | undefined {
-  const timestamp = parseTimestamp(value);
-  if (timestamp === undefined) return undefined;
-
-  const date = new Date(timestamp);
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
+  return dateKey(value);
 }
 
 function getTodayDateKey(): string {
-  const today = new Date();
-  const year = today.getFullYear();
-  const month = String(today.getMonth() + 1).padStart(2, "0");
-  const day = String(today.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
+  return todayKey();
 }
 
 function isPublished(status: string | undefined): boolean {
@@ -128,6 +115,12 @@ function eventIsVisible(event: Event): boolean {
   const today = getTodayDateKey();
   const displayStarts = toDateKey(event.displayStartsAt);
   const displayEnds = toDateKey(event.displayEndsAt);
+
+  if (
+    (event.displayStartsAt && !displayStarts) ||
+    (event.displayEndsAt && !displayEnds)
+  )
+    return false;
 
   if (displayStarts && today < displayStarts) {
     return false;
@@ -161,6 +154,15 @@ function mapEvent(value: unknown): Event | undefined {
     apiEvent.registrationEndAt,
   );
 
+  if (startsAt && endsAt && timestamp(endsAt)! < timestamp(startsAt)!)
+    return undefined;
+  if (
+    registrationStartsAt &&
+    registrationEndsAt &&
+    timestamp(registrationEndsAt)! < timestamp(registrationStartsAt)!
+  )
+    return undefined;
+
   return {
     id,
     slug,
@@ -177,8 +179,8 @@ function mapEvent(value: unknown): Event | undefined {
       state: firstText(apiEvent.state, location?.state) ?? "",
       maps: safeExternalUrl(firstText(apiEvent.maps_url, location?.maps)),
     },
-    startDate: startsAt.slice(0, 10),
-    endDate: endsAt.slice(0, 10),
+    startDate: dateKey(startsAt) ?? "",
+    endDate: dateKey(endsAt) ?? "",
     startsAt,
     endsAt,
     displayStartsAt:
@@ -186,44 +188,88 @@ function mapEvent(value: unknown): Event | undefined {
     displayEndsAt:
       firstText(apiEvent.display_ends_at, apiEvent.display_end_at) ?? "",
     registrationUrl:
-      safeExternalUrl(firstText(apiEvent.registration_url, apiEvent.registrationUrl)) ||
-      "#",
-    registrationStarts: registrationStartsAt.slice(0, 10),
-    registrationEnds: registrationEndsAt.slice(0, 10),
-    registrationStartsAt,
-    registrationEndsAt,
-    status: firstText(apiEvent.status, apiEvent.state) ?? "published",
+      safeExternalUrl(
+        firstText(apiEvent.registration_url, apiEvent.registrationUrl),
+      ) || "#",
+    registrationStarts: dateKey(registrationStartsAt) ?? "",
+    registrationEnds: dateKey(registrationEndsAt) ?? "",
+    registrationStartsAt:
+      registrationStartsAt ||
+      firstText(
+        apiEvent.registration_starts_at,
+        apiEvent.registrationStartAt,
+      ) ||
+      "",
+    registrationEndsAt:
+      registrationEndsAt ||
+      firstText(apiEvent.registration_ends_at, apiEvent.registrationEndAt) ||
+      "",
+    status: asText(apiEvent.status)?.toLowerCase() ?? "draft",
     featured: asBoolean(apiEvent.is_featured),
     fixed: asBoolean(apiEvent.is_fixed),
     label: firstText(apiEvent.category, apiEvent.venue_name),
   };
 }
 
+export class EventsUnavailableError extends Error {
+  constructor(public readonly reason: string) {
+    super(`Events API unavailable (${reason})`);
+    this.name = "EventsUnavailableError";
+  }
+}
+
 async function fetchEventsFromApi(): Promise<Event[]> {
+  const startedAt = performance.now();
+  let reason = "network";
   try {
     const response = await fetch(EVENTS_API_URL, {
       signal: AbortSignal.timeout(API_TIMEOUT_MS),
     });
     if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
+      reason = `HTTP ${response.status}`;
+      throw new Error(reason);
     }
 
+    reason = "invalid-json";
     const data: unknown = await response.json();
     const envelope = asRecord(data);
     const rows: unknown = Array.isArray(data) ? data : envelope?.events;
     if (!Array.isArray(rows)) {
+      reason = "invalid-shape";
       throw new Error("Invalid response shape");
     }
 
-    const events = rows.map(mapEvent).filter((event): event is Event => Boolean(event));
+    const events = rows
+      .map(mapEvent)
+      .filter((event): event is Event => Boolean(event));
     if (rows.length > 0 && events.length === 0) {
+      reason = "invalid-records";
       throw new Error("Response did not contain valid events");
     }
 
+    const slugs = new Set<string>();
+    for (const event of events) {
+      if (slugs.has(event.slug)) {
+        reason = "duplicate-slug";
+        throw new Error(reason);
+      }
+      slugs.add(event.slug);
+    }
+
     return events;
-  } catch {
-    console.warn("Could not load events; continuing without event data.");
-    return [];
+  } catch (error) {
+    if (
+      error instanceof Error &&
+      (error.name === "TimeoutError" || error.name === "AbortError")
+    )
+      reason = "timeout";
+    console.error(
+      `Events API failed: ${reason}. Build cannot publish incomplete event data.`,
+      {
+        durationMs: Math.round(performance.now() - startedAt),
+      },
+    );
+    throw new EventsUnavailableError(reason);
   }
 }
 
@@ -240,15 +286,17 @@ export async function getAllEvents(): Promise<Event[]> {
   return loadEvents();
 }
 
+export async function getPublishedEvents(): Promise<Event[]> {
+  return (await loadEvents()).filter((event) => isPublished(event.status));
+}
+
 export async function getEvents(): Promise<Event[]> {
   const events = await loadEvents();
-  return [...events]
-    .filter(eventIsVisible)
-    .sort((a, b) => {
-      const aDate = parseTimestamp(a.startsAt || a.startDate) ?? Infinity;
-      const bDate = parseTimestamp(b.startsAt || b.startDate) ?? Infinity;
-      return aDate - bDate;
-    });
+  return [...events].filter(eventIsVisible).sort((a, b) => {
+    const aDate = parseTimestamp(a.startsAt || a.startDate) ?? Infinity;
+    const bDate = parseTimestamp(b.startsAt || b.startDate) ?? Infinity;
+    return aDate - bDate;
+  });
 }
 
 export async function getFeaturedEvent(): Promise<Event | undefined> {
@@ -257,7 +305,7 @@ export async function getFeaturedEvent(): Promise<Event | undefined> {
 }
 
 export async function getEventBySlug(slug: string): Promise<Event | undefined> {
-  const events = await getAllEvents();
+  const events = await getPublishedEvents();
   const normalizedSlug = normalizeSlug(slug);
   return events.find(
     (event) =>

@@ -1,5 +1,6 @@
 ﻿---
 import type { Event } from "../../types/event";
+import { dateKey } from "../../lib/dates";
 
 interface Props {
   events: Event[];
@@ -9,13 +10,16 @@ const { events } = Astro.props;
 const featuredEvents = events.filter((event) => event.featured);
 
 function formatMonth(dateString: string) {
-  const date = new Date(dateString);
-  return date.toLocaleString("pt-BR", { month: "short" }).toUpperCase();
+  const key = dateKey(dateString);
+  return key
+    ? new Date(`${key}T12:00:00Z`)
+        .toLocaleString("pt-BR", { month: "short", timeZone: "UTC" })
+        .toUpperCase()
+    : "A confirmar";
 }
 
 function formatDay(dateString: string) {
-  const date = new Date(dateString);
-  return String(date.getDate()).padStart(2, "0");
+  return dateKey(dateString)?.slice(8) ?? "—";
 }
 ---
 
@@ -31,34 +35,37 @@ function formatDay(dateString: string) {
 
   <div class="events-spotlight__carousel">
     <div class="events-feature-track">
-      {
-        featuredEvents.map((event) => (
-          <a href={`/eventos/${event.slug}`} class="event-feature-card">
-            <div class="event-feature-card__image">
-              <img src={event.cover} alt={event.title} />
+      {featuredEvents.map((event) => (
+        <a href={`/eventos/${event.slug}.html`} class="event-feature-card">
+          <div class="event-feature-card__image">
+            <img
+              src={event.cover || "/legacy/img/download-removebg-preview.png"}
+              alt={event.title}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+
+          <div class="event-feature-card__body">
+            <div class="event-feature-card__date">
+              <span>{formatMonth(event.startDate)}</span>
+              <strong>{formatDay(event.startDate)}</strong>
             </div>
 
-            <div class="event-feature-card__body">
-              <div class="event-feature-card__date">
-                <span>{formatMonth(event.startDate)}</span>
-                <strong>{formatDay(event.startDate)}</strong>
-              </div>
-
-              <div>
-                <span class="event-feature-card__tag">
-                  {event.label ?? event.location.name}
-                </span>
-                <h2>{event.title}</h2>
-                <p>{event.summary}</p>
-                <span class="event-feature-card__location">
-                  <i class="fa-solid fa-location-dot" />
-                  {event.location.city} - {event.location.state}
-                </span>
-              </div>
+            <div>
+              <span class="event-feature-card__tag">
+                {event.label ?? event.location.name}
+              </span>
+              <h2>{event.title}</h2>
+              <p>{event.summary}</p>
+              <span class="event-feature-card__location">
+                <i class="fa-solid fa-location-dot" />
+                {event.location.city} - {event.location.state}
+              </span>
             </div>
-          </a>
-        ))
-      }
+          </div>
+        </a>
+      ))}
     </div>
   </div>
 </section>

@@ -1,5 +1,9 @@
 ﻿site/node_modules/
 site/.astro/
 site/dist/
+site/dist-test/
 .env
 .env.*
+!.env.example
+site/test-results/
+site/playwright-report/

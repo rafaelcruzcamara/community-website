@@ -3,22 +3,15 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 import "../styles/pages/contato.css";
 ---
 
-
 <SiteLayout title="Contato | Missão Servos" active="contato">
-  <main class="contact-page">
-    
-
+  <div class="contact-page">
     <div class="page-wrapper">
-
       <!-- =====================================================
            CABEÇALHO
            ===================================================== -->
 
       <header class="contact-header">
-
-        <span class="label-tiny animate-on-scroll">
-          Canais de Atendimento
-        </span>
+        <span class="label-tiny animate-on-scroll">Canais de Atendimento</span>
 
         <h1 class="headline-giant animate-on-scroll delay-1">
           Estamos aqui
@@ -31,9 +24,7 @@ import "../styles/pages/contato.css";
           <br />
           Escolha a melhor forma de falar com a gente.
         </p>
-
       </header>
-
 
       <!-- =====================================================
            CONTATOS
@@ -43,10 +34,7 @@ import "../styles/pages/contato.css";
         class="contact-section animate-on-scroll delay-2"
         aria-label="Canais de contato"
       >
-
         <div class="info-stack">
-
-
           <!-- WhatsApp -->
 
           <a
@@ -55,37 +43,23 @@ import "../styles/pages/contato.css";
             rel="noopener noreferrer"
             class="contact-card"
           >
-
             <div class="icon-circle">
               <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
             </div>
 
             <div class="card-info">
+              <span class="card-label">Atendimento</span>
 
-              <span class="card-label">
-                Atendimento
-              </span>
+              <h2>WhatsApp Oficial</h2>
 
-              <h2>
-                WhatsApp Oficial
-              </h2>
-
-              <p>
-                (65) 99223-7716
-              </p>
+              <p>(65) 99223-7716</p>
 
               <span class="link-text">
                 Iniciar conversa
-                <i
-                  class="fa-solid fa-arrow-right"
-                  aria-hidden="true"
-                ></i>
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
               </span>
-
             </div>
-
           </a>
-
 
           <!-- E-mail -->
 
@@ -93,61 +67,35 @@ import "../styles/pages/contato.css";
             href="mailto:missaoservosdoespiritosanto@gmail.com"
             class="contact-card"
           >
-
             <div class="icon-circle">
-              <i
-                class="fa-regular fa-envelope"
-                aria-hidden="true"
-              ></i>
+              <i class="fa-regular fa-envelope" aria-hidden="true"></i>
             </div>
 
             <div class="card-info">
+              <span class="card-label">Correspondência</span>
 
-              <span class="card-label">
-                Correspondência
-              </span>
+              <h2>E-mail</h2>
 
-              <h2>
-                E-mail
-              </h2>
-
-              <p>
-                missaoservosdoespiritosanto@gmail.com
-              </p>
+              <p>missaoservosdoespiritosanto@gmail.com</p>
 
               <span class="link-text">
                 Enviar mensagem
-                <i
-                  class="fa-solid fa-arrow-right"
-                  aria-hidden="true"
-                ></i>
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
               </span>
-
             </div>
-
           </a>
-
 
           <!-- Localização -->
 
           <div class="contact-card contact-card--location">
-
             <div class="icon-circle">
-              <i
-                class="fa-solid fa-location-dot"
-                aria-hidden="true"
-              ></i>
+              <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
             </div>
 
             <div class="card-info">
+              <span class="card-label">Onde estamos</span>
 
-              <span class="card-label">
-                Onde estamos
-              </span>
-
-              <h2>
-                Nossa Casa
-              </h2>
+              <h2>Nossa Casa</h2>
 
               <p>
                 Chácara São José - Santana
@@ -161,83 +109,32 @@ import "../styles/pages/contato.css";
                 rel="noopener noreferrer"
                 class="btn-small-outline"
               >
-                <i
-                  class="fa-solid fa-map-location-dot"
-                  aria-hidden="true"
-                ></i>
-
+                <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>
                 Ver localização
               </a>
-
             </div>
-
           </div>
-
-
         </div>
-
       </section>
-
 
       <!-- =====================================================
            MENSAGEM FINAL
            ===================================================== -->
 
       <section class="contact-bottom animate-on-scroll delay-3">
-
         <div class="contact-bottom-icon">
-          <i
-            class="fa-solid fa-comments"
-            aria-hidden="true"
-          ></i>
+          <i class="fa-solid fa-comments" aria-hidden="true"></i>
         </div>
 
         <div>
-
-          <h2>
-            Será um prazer falar com você.
-          </h2>
+          <h2>Será um prazer falar com você.</h2>
 
           <p>
-            Entre em contato conosco. Estamos à disposição
-            para ajudar, tirar dúvidas e receber você.
+            Entre em contato conosco. Estamos à disposição para ajudar, tirar
+            dúvidas e receber você.
           </p>
-
         </div>
-
       </section>
-
     </div>
-
-  </main>
-
-
-  <!-- =======================================================
-       ANIMAÇÃO
-       ======================================================= -->
-
-  <script is:inline>
-    const contactObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in-view");
-            contactObserver.unobserve(entry.target);
-          }
-
-        });
-      },
-      {
-        threshold: 0.12
-      }
-    );
-
-    document
-      .querySelectorAll(".animate-on-scroll")
-      .forEach((element) => {
-        contactObserver.observe(element);
-      });
-  </script>
-
+  </div>
 </SiteLayout>

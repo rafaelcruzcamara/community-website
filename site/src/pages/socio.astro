@@ -1,144 +1,271 @@
 ---
+import { Image } from "astro:assets";
 import SiteLayout from "../layouts/SiteLayout.astro";
+import socios7Img from "../assets/img/socios-7.jpg";
+import socioLuanaImg from "../assets/img/socio-luana.jpg";
+import socioImg from "../assets/img/socio.jpg";
+import socio3Img from "../assets/img/socio-3.jpg";
+import socio5Img from "../assets/img/socio-5.jpg";
+import qrcodeImg from "../assets/img/qrcode.jpg";
 import "../styles/pages/socio.css";
 ---
 
-<SiteLayout
-  title="Ajude a Obra | Missão Servos"
-  active="socio"
->
-<div class="page-wrapper">
-        
-        
+<SiteLayout title="Ajude a Obra | Missão Servos" active="socio">
+  <div class="page-wrapper">
+    <header class="socio-header">
+      <span class="label-tiny">Sustente a Obra</span>
+      <h1 class="headline-donation animate-on-scroll">
+        Seu <strong style="color: var(--yellow);">sim</strong> sustenta
+        <br />
+        nossa missão.
+      </h1>
+      <p class="donation-text">
+        Ao se tornar um benfeitor, você assume um compromisso de amor. A missão
+        se faz com os pés dos que partem, com a oração dos que ficam e as mãos
+        dos que contribuem.
+      </p>
+    </header>
 
-        <header class="socio-header ">
-            <span class="label-tiny ">Sustente a Obra</span>
-            <h1 class="headline-donation animate-on-scroll">Seu <strong style="color: var(--yellow);">sim</strong> sustenta<br>nossa missão.</h1>
-            <p class="donation-text">
-                Ao se tornar um benfeitor, você assume um compromisso de amor. A missão se faz com os pés dos que partem, com a oração dos que ficam e as mãos dos que contribuem.
-            </p>
-        </header>
+    <div class="quick-action-grid animate-on-scroll delay-1">
+      <div
+        class="impact-img-box carousel-container"
+        data-donation-carousel
+        aria-label="Fotos da missão"
+        aria-roledescription="carrossel"
+      >
+        <Image
+          src={socios7Img}
+          class="impact-img active"
+          alt="Missão 1"
+          widths={[400, 760, 1080]}
+          sizes="(max-width: 900px) 95vw, 720px"
+          format="webp"
+          quality={82}
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+          data-slide
+        />
+        <Image
+          src={socioLuanaImg}
+          class="impact-img"
+          alt="Missão 2"
+          widths={[400, 760, 1080]}
+          sizes="(max-width: 900px) 95vw, 720px"
+          format="webp"
+          quality={82}
+          loading="lazy"
+          decoding="async"
+          data-slide
+        />
+        <Image
+          src={socioImg}
+          class="impact-img"
+          alt="Missão 3"
+          widths={[400, 760, 1080]}
+          sizes="(max-width: 900px) 95vw, 720px"
+          format="webp"
+          quality={82}
+          loading="lazy"
+          decoding="async"
+          data-slide
+        />
+        <Image
+          src={socio3Img}
+          class="impact-img"
+          alt="Missão 4"
+          widths={[400, 760, 1080]}
+          sizes="(max-width: 900px) 95vw, 720px"
+          format="webp"
+          quality={82}
+          loading="lazy"
+          decoding="async"
+          data-slide
+        />
+        <Image
+          src={socio5Img}
+          class="impact-img"
+          alt="Missão 5"
+          widths={[400, 760, 1080]}
+          sizes="(max-width: 900px) 95vw, 720px"
+          format="webp"
+          quality={82}
+          loading="lazy"
+          decoding="async"
+          data-slide
+        />
+        <button
+          type="button"
+          data-carousel-pause
+          class="carousel-pause donation-pause"
+        >
+          Pausar carrossel
+        </button>
 
-        <div class="quick-action-grid animate-on-scroll delay-1">
-            
-            <div class="impact-img-box carousel-container">
-                <img src="legacy/img/socios7.jpg" class="impact-img active" alt="Missão 1">
-                <img src="legacy/img/socio luana.jpg" class="impact-img" alt="Missão 2">
-                <img src="legacy/img/socio.jpg" class="impact-img" alt="Missão 3">
-                <img src="legacy/img/socio3.jpg" class="impact-img" alt="Missão 4">
-                <img src="legacy/img/socio5.jpg" class="impact-img" alt="Missão 5">
-                
-                <div class="overlay-caption">
-                    <i class="fa-solid fa-heart"></i> Nossos Frutos
-                </div>
-            </div>
-
-            <div class="pix-card-hero">
-                <div class="pix-header">
-                    <i class="fa-brands fa-pix"></i>
-                    <h3>Doação Rápida via PIX</h3>
-                </div>
-                
-                <div class="pix-content">
-                    <p class="pix-desc">Use o QR Code ou copie a chave abaixo para contribuir com qualquer valor.</p>
-                    
-                    <div class="qr-code-wrapper">
-                         <img src="legacy/img/qrcode.jpg" alt="QR Code Pix" class="qr-img">
-                    </div>
-
-                    <div class="key-wrapper">
-                        <span class="key-label">Chave CNPJ</span>
-                        <div class="key-value" id="pixKey">20.763.459/0001-54</div>
-                        <button class="btn-copy-hero" onclick="copyPix()">
-                            <i class="fa-regular fa-copy"></i> Copiar Chave
-                        </button>
-                    </div>
-                </div>
-                <div class="pix-footer-hero">Favorecido: Missão Servos do Espírito Santo</div>
-            </div>
-
+        <div class="overlay-caption">
+          <i class="fa-solid fa-heart"></i> Nossos Frutos
         </div>
-<div class="donation-card-wide">
-        <form action="https://formsubmit.co/ins.servos@gmail.com" method="POST" class="smart-form">
+      </div>
 
-    <input type="hidden" name="_next" value="https://servosdoespiritosanto.com">
-    <input type="hidden" name="_subject" value="Novo Benfeitor Cadastrado!">
-    <input type="hidden" name="_template" value="table">
-
-    <div class="form-group">
-        <label>Nome Completo *</label>
-        <div class="double-input">
-            <input type="text" name="nome" class="form-input" placeholder="Primeiro Nome" required>
-            <input type="text" name="sobrenome" class="form-input" placeholder="Último Nome" required>
+      <div class="pix-card-hero">
+        <div class="pix-header">
+          <i class="fa-brands fa-pix"></i>
+          <h3>Doação Rápida via PIX</h3>
         </div>
+
+        <div class="pix-content">
+          <p class="pix-desc">
+            Use o QR Code ou copie a chave abaixo para contribuir com qualquer
+            valor.
+          </p>
+
+          <div class="qr-code-wrapper">
+            <Image
+              src={qrcodeImg}
+              alt="QR Code Pix"
+              class="qr-img"
+              format="png"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+
+          <div class="key-wrapper">
+            <span class="key-label">Chave CNPJ</span>
+            <div class="key-value" id="pixKey">
+              20.763.459/0001-54
+            </div>
+            <button type="button" class="btn-copy-hero" data-copy-pix>
+              <i class="fa-regular fa-copy" aria-hidden="true"></i>{" "}
+              <span data-copy-label>Copiar Chave</span>
+            </button>
+            <p
+              class="sr-only"
+              role="status"
+              aria-live="polite"
+              data-pix-status
+            ></p>
+          </div>
+        </div>
+        <div class="pix-footer-hero">
+          Favorecido: Missão Servos do Espírito Santo
+        </div>
+      </div>
     </div>
+    <div class="donation-card-wide">
+      <form
+        action="https://formsubmit.co/ins.servos@gmail.com"
+        method="POST"
+        class="smart-form"
+      >
+        <input
+          type="hidden"
+          name="_next"
+          value="https://servosdoespiritosanto.com"
+        />
+        <input
+          type="hidden"
+          name="_subject"
+          value="Novo Benfeitor Cadastrado!"
+        />
+        <input type="hidden" name="_template" value="table" />
+        <input
+          type="text"
+          name="_honey"
+          class="sr-only"
+          tabindex="-1"
+          autocomplete="off"
+          aria-hidden="true"
+        />
 
-    <div class="form-group">
-        <label>WhatsApp</label>
-        <input type="tel" name="whatsapp" class="form-input" placeholder="(00) 90000-0000" onkeyup="mascaraTel(this)">
+        <div class="form-group">
+          <span>Nome completo *</span>
+          <div class="double-input">
+            <div>
+              <label for="nome">Nome *</label>
+              <input
+                id="nome"
+                type="text"
+                name="nome"
+                autocomplete="given-name"
+                maxlength="100"
+                class="form-input"
+                required
+              />
+            </div>
+            <div>
+              <label for="sobrenome">Sobrenome *</label>
+              <input
+                id="sobrenome"
+                type="text"
+                name="sobrenome"
+                autocomplete="family-name"
+                maxlength="100"
+                class="form-input"
+                required
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="whatsapp">WhatsApp</label>
+          <input
+            id="whatsapp"
+            type="tel"
+            name="whatsapp"
+            autocomplete="tel"
+            maxlength="20"
+            class="form-input"
+            placeholder="(00) 90000-0000"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="email">E-mail *</label>
+          <input
+            id="email"
+            type="email"
+            name="email"
+            autocomplete="email"
+            maxlength="254"
+            class="form-input"
+            placeholder="seu@email.com"
+            required
+          />
+        </div>
+
+        <div class="form-group" style="margin-top: 20px;">
+          <label for="mensagem">Mensagem (opcional)</label>
+          <textarea
+            id="mensagem"
+            name="mensagem"
+            maxlength="3000"
+            class="form-input"
+            rows="3"
+            placeholder="Gostaria de dizer algo?"
+          ></textarea>
+        </div>
+
+        <p>
+          Os dados deste formulário são enviados pelo serviço FormSubmit à
+          equipe da missão para contato sobre seu cadastro de benfeitor. O envio
+          não realiza uma doação.
+        </p>
+        <button type="submit" class="btn-submit-wide">
+          Enviar cadastro
+        </button>
+      </form>
     </div>
+  </div>
 
-    <div class="form-group">
-        <label>E-mail *</label>
-        <input type="email" name="email" class="form-input" placeholder="seu@email.com" required>
-    </div>
+  <script>
+    import { initializeCarousel } from "../lib/carousel";
+    import { initializeSocioPage } from "../lib/socio-page";
 
-    <div class="form-group" style="margin-top: 20px;">
-        <label>Mensagem (Opcional)</label>
-        <textarea name="mensagem" class="form-input" rows="3" placeholder="Gostaria de dizer algo?"></textarea>
-    </div>
-
-    <button type="submit" class="btn-submit-wide">
-        Concluir Cadastro
-    </button>
-
-</form>
-</div>
-    </div>
-
-    
-
-
-    <script is:inline>
-        async function copyPix() {
-            const pixKey = document.getElementById('pixKey')?.innerText;
-            if (!pixKey || !navigator.clipboard?.writeText) {
-                alert("Não foi possível copiar a chave PIX. Copie-a manualmente.");
-                return;
-            }
-
-            try {
-                await navigator.clipboard.writeText(pixKey);
-                alert("Chave PIX copiada!");
-            } catch {
-                alert("Não foi possível copiar a chave PIX. Copie-a manualmente.");
-            }
-        }
-        
-        // Animação Scroll
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in-view')});
-        });
-        document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
-        
-        // Carrossel Automático
-        const carouselImages = document.querySelectorAll('.carousel-container .impact-img');
-        let currentImgIndex = 0;
-        if (carouselImages.length > 0) {
-            setInterval(() => {
-                carouselImages[currentImgIndex].classList.remove('active');
-                currentImgIndex = (currentImgIndex + 1) % carouselImages.length;
-                carouselImages[currentImgIndex].classList.add('active');
-            }, 3000); 
-        }
-
-    // Telefone
-    function mascaraTel(input) {
-        let v = input.value.replace(/\D/g, "");
-        v = v.replace(/^(\d{2})(\d)/g, "($1) $2");
-        v = v.replace(/(\d)(\d{4})$/, "$1-$2");
-        input.value = v.substring(0, 15);
-    }
-
-    </script>
+    initializeSocioPage();
+    document
+      .querySelectorAll<HTMLElement>("[data-donation-carousel]")
+      .forEach(initializeCarousel);
+  </script>
 </SiteLayout>

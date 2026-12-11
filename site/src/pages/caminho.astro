@@ -1,5 +1,16 @@
 ﻿---
+import { Image } from "astro:assets";
 import SiteLayout from "../layouts/SiteLayout.astro";
+import cmn10Img from "../assets/imgcaminho/cmn10.webp";
+import img12 from "../assets/imgcaminho/12.webp";
+import cmn7Img from "../assets/imgcaminho/cmn7.webp";
+import cmh2Img from "../assets/imgcaminho/cmh2.jpg";
+import cmn1Img from "../assets/imgcaminho/cmn1.jpg";
+import cmnh9Img from "../assets/imgcaminho/cmnh9.jpg";
+import img16 from "../assets/imgcaminho/16.jpg";
+import cmn3Img from "../assets/imgcaminho/cmn3.jpg";
+import img14 from "../assets/imgcaminho/14.jpg";
+import cmnh5Img from "../assets/imgcaminho/cmnh5.jpg";
 import "../styles/pages/caminho.css";
 ---
 
@@ -9,280 +20,217 @@ import "../styles/pages/caminho.css";
   theme="dark"
   navVariant="glass-dark"
 >
-<div class="page-wrapper">
-        
-        <nav class="smart-nav nav-glass">
-            <div class="nav-links left">
-                <a href="index.html">Inicio</a>
-                <a href="fundacao.html">Fundação</a>
-                <a href="caminho.html" class="active">Caminho de São José</a>
-            </div>
-            <div class="nav-brand">
-                <img src="legacy/img/download-removebg-preview.png" alt="Logo">
-            </div>
-            <button class="hamburger-menu">
-          <i class="fa-solid fa-bars"></i>
-        </button>
-            <div class="nav-links right">
-                <a href="sobre.html">Quem Somos</a>
-                <a href="eventos.html">Agenda e Eventos</a>
-                <a href="socio.html" class="btn-highlight">Ajude a Obra</a>
-            </div>
-        </nav>
+  <div class="page-wrapper">
+    <header class="hero-editorial">
+      <div class="hero-content">
+        <span class="label-gold">Retiro Itinerante</span>
+        <h1 class="title-editorial animate-on-scroll">
+          Caminho de
+          <br />
+          <span class="text-stroke animate-on-scroll">São José</span>
+        </h1>
+      </div>
+      <div class="hero-image-container animate-on-scroll">
+        <Image
+          src={cmn10Img}
+          alt="Estrada Infinita"
+          class="hero-img"
+          widths={[480, 960, 1440]}
+          sizes="(max-width: 900px) 95vw, 1280px"
+          format="webp"
+          quality={82}
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+        <div class="hero-gradient"></div>
+      </div>
+    </header>
 
-        <header class="hero-editorial ">
-            <div class="hero-content">
-                <span class="label-gold">Retiro Itinerante</span>
-                <h1 class="title-editorial animate-on-scroll">
-                    Caminho de<br><span class="text-stroke animate-on-scroll">São José</span>
-                </h1>
-            </div>
-            <div class="hero-image-container animate-on-scroll">
-                <img src="legacy/imgcaminho/cmn10.webp" alt="Estrada Infinita" class="hero-img">
-                <div class="hero-gradient"></div>
-            </div>
-        </header>
+    <section class="stats-editorial animate-on-scroll">
+      <div class="stat-group">
+        <span class="giant-number count-up" data-target="56">
+          56
+        </span>
+        <div class="stat-info">
+          <h3>Quilômetros</h3>
+          <p>De silêncio e superação física.</p>
+        </div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-group">
+        <span class="giant-number count-up" data-target="3">
+          3
+        </span>
+        <div class="stat-info">
+          <h3>Dias</h3>
+          <p>De encontro profundo com Deus.</p>
+        </div>
+      </div>
+    </section>
 
-        <section class="stats-editorial animate-on-scroll">
-            <div class="stat-group">
-                <span class="giant-number count-up" data-target="56">0</span>
-                <div class="stat-info">
-                    <h3>Quilômetros</h3>
-                    <p>De silêncio e superação física.</p>
-                </div>
-            </div>
-            <div class="stat-divider"></div>
-            <div class="stat-group">
-                <span class="giant-number count-up" data-target="3">0</span>
-                <div class="stat-info">
-                    <h3>Dias</h3>
-                    <p>De encontro profundo com Deus.</p>
-                </div>
-            </div>
-        </section>
+    <section class="story-flow">
+      <div class="story-block left animate-on-scroll">
+        <div class="story-visual">
+          <Image
+            src={img12}
+            alt="Peregrino"
+            widths={[400, 760, 1080]}
+            sizes="(max-width: 900px) 95vw, 600px"
+            format="webp"
+            quality={82}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="story-text glass-card">
+          <span class="chapter-num">01</span>
+          <h2>A Partida</h2>
+          <p>
+            Tudo começa na Chácara São José. É o momento de deixar o conforto
+            para trás. Entregamos nossas malas e ficamos apenas com o essencial,
+            confiando que a Providência nos guiará.
+          </p>
+        </div>
+      </div>
 
-        <section class="story-flow">
-            
-            <div class="story-block left animate-on-scroll">
-                <div class="story-visual">
-                    <img src="legacy/imgcaminho/12.webp" alt="Peregrino">
-                </div>
-                <div class="story-text glass-card">
-                    <span class="chapter-num">01</span>
-                    <h2>A Partida</h2>
-                    <p>Tudo começa na Chácara São José. É o momento de deixar o conforto para trás. Entregamos nossas malas e ficamos apenas com o essencial, confiando que a Providência nos guiará.</p>
-                </div>
-            </div>
+      <div class="story-block right animate-on-scroll">
+        <div class="story-text glass-card">
+          <span class="chapter-num">02</span>
+          <h2>O Trajeto</h2>
+          <p>
+            Não é apenas andar. É rezar com os pés. O silêncio é obrigatório
+            para ouvirmos a voz de Deus. A cada passo no asfalto ou na terra,
+            entregamos nossas intenções amarradas no cajado.
+          </p>
+        </div>
+        <div class="story-visual">
+          <Image
+            src={cmn7Img}
+            alt="Crucifixo na mão"
+            widths={[400, 760, 1080]}
+            sizes="(max-width: 900px) 95vw, 600px"
+            format="webp"
+            quality={82}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
 
-            <div class="story-block left animate-on-scroll">
-                <div class="story-visual">
-                    <img src="legacy/imgcaminho/cmh2.jpg" alt="Chegada celebração">
-                </div>
-                <div class="story-text glass-card">
-                    <span class="chapter-num">03</span>
-                    <h2>A Graça</h2>
-                    <p>A chegada no Vale de Nossa Senhora Mãe da Divina Providência é o ápice. O cansaço físico dá lugar a uma alegria sobrenatural. É a vitória do espírito sobre a carne.</p>
-                </div>
-            </div>
+      <div class="story-block left animate-on-scroll">
+        <div class="story-visual">
+          <Image
+            src={cmh2Img}
+            alt="Chegada celebração"
+            widths={[400, 760, 1080]}
+            sizes="(max-width: 900px) 95vw, 600px"
+            format="webp"
+            quality={82}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="story-text glass-card">
+          <span class="chapter-num">03</span>
+          <h2>A Graça</h2>
+          <p>
+            A chegada no Vale de Nossa Senhora Mãe da Divina Providência é o
+            ápice. O cansaço físico dá lugar a uma alegria sobrenatural. É a
+            vitória do espírito sobre a carne.
+          </p>
+        </div>
+      </div>
 
+      <div class="quote-editorial animate-on-scroll">
+        <p>
+          "Vi claramente que este pai e senhor meu me tirou com maior bem do que
+          eu lhe sabia pedir."
+        </p>
+        <span class="author">— Santa Teresa D'Ávila</span>
+      </div>
+    </section>
 
-            <div class="story-block right animate-on-scroll">
-                <div class="story-text glass-card">
-                    <span class="chapter-num">02</span>
-                    <h2>O Trajeto</h2>
-                    <p>Não é apenas andar. É rezar com os pés. O silêncio é obrigatório para ouvirmos a voz de Deus. A cada passo no asfalto ou na terra, entregamos nossas intenções amarradas no cajado.</p>
-                </div>
-                <div class="story-visual">
-                    <img src="legacy/imgcaminho/cmn7.webp" alt="Crucifixo na mão">
-                </div>
-            </div>
-
-            <div class="quote-editorial animate-on-scroll">
-                <p>"Vi claramente que este pai e senhor meu me tirou com maior bem do que eu lhe sabia pedir."</p>
-                <span class="author">— Santa Teresa D'Ávila</span>
-            </div>
-
-            
-
-        </section>
-
-         <section class="compact-album-section animate-on-scroll">
-    
-
-    <div class="masonry-gallery">
+    <section class="compact-album-section animate-on-scroll">
+      <div class="masonry-gallery">
         <div class="photo-card">
-            <img src="legacy/imgcaminho/cmn1.jpg" alt="Caminho">
+          <Image
+            src={cmn1Img}
+            alt="Caminho"
+            widths={[360, 640]}
+            sizes="(max-width: 900px) 90vw, 420px"
+            format="webp"
+            quality={80}
+            loading="lazy"
+            decoding="async"
+          />
         </div>
         <div class="photo-card">
-            <img src="legacy/imgcaminho/cmnh9.jpg" alt="Peregrino">
+          <Image
+            src={cmnh9Img}
+            alt="Peregrino"
+            widths={[360, 640]}
+            sizes="(max-width: 900px) 90vw, 420px"
+            format="webp"
+            quality={80}
+            loading="lazy"
+            decoding="async"
+          />
         </div>
         <div class="photo-card">
-            <img src="legacy/imgcaminho/16.jpg" alt="Grupo">
+          <Image
+            src={img16}
+            alt="Grupo"
+            widths={[360, 640]}
+            sizes="(max-width: 900px) 90vw, 420px"
+            format="webp"
+            quality={80}
+            loading="lazy"
+            decoding="async"
+          />
         </div>
         <div class="photo-card">
-            <img src="legacy/imgcaminho/cmn3.jpg" alt="Cruz">
+          <Image
+            src={cmn3Img}
+            alt="Cruz"
+            widths={[360, 640]}
+            sizes="(max-width: 900px) 90vw, 420px"
+            format="webp"
+            quality={80}
+            loading="lazy"
+            decoding="async"
+          />
         </div>
-     
-        
         <div class="photo-card">
-            <img src="legacy/imgcaminho/14.jpg" alt="Fogueira">
+          <Image
+            src={img14}
+            alt="Fogueira"
+            widths={[360, 640]}
+            sizes="(max-width: 900px) 90vw, 420px"
+            format="webp"
+            quality={80}
+            loading="lazy"
+            decoding="async"
+          />
         </div>
         <div class="photo-card">
-            <img src="legacy/imgcaminho/cmnh5.jpg" alt="Estrada">
+          <Image
+            src={cmnh5Img}
+            alt="Estrada"
+            widths={[360, 640]}
+            sizes="(max-width: 900px) 90vw, 420px"
+            format="webp"
+            quality={80}
+            loading="lazy"
+            decoding="async"
+          />
         </div>
-    </div>
-</section> 
+      </div>
+    </section>
+  </div>
 
-
-       
-
-
- <!--      <section class="testimonials-section animate-on-scroll">
-    <div class="section-header">
-        <h2 class="title-editorial" style="font-size: 3rem;">Ecos da Fé</h2>
-        <p style="color: #888;">Relatos de quem viveu o extraordinário.</p>
-    </div>
-    
-    <div class="testimonials-grid">
-        
-        <div class="portal-card">
-            <div class="portal-img">
-                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Peregrino">
-            </div>
-            <div class="portal-content">
-                <i class="fa-solid fa-quote-left quote-mark"></i>
-                <div class="text-scroll-area">
-                    <p>"Eu achava que não conseguiria andar 56km. Minhas pernas tremiam, o sol estava forte e eu pensei em desistir no km 30. Mas quando olhei para o lado e vi um irmão de 70 anos sorrindo, senti uma força que não era minha. A oração do terço ritmada com os passos me levou a um estado de graça que eu nunca tinha vivido na cidade. Cheguei no Vale chorando, não de dor, mas de uma alegria que lavou minha alma."</p>
-                </div>
-                <div class="portal-footer">
-                    <h4>João Paulo</h4>
-                    <span>Caminho 2023</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="portal-card">
-            <div class="portal-img">
-                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Peregrina">
-            </div>
-            <div class="portal-content">
-                <i class="fa-solid fa-quote-left quote-mark"></i>
-                <div class="text-scroll-area">
-                    <p>"O silêncio... ah, o silêncio! No segundo dia, nos proibiram de conversar por 4 horas. No começo foi agoniante, minha mente não parava. Mas depois, comecei a ouvir o vento, os pássaros e, finalmente, Deus. Ele falou comigo sobre perdão, sobre meu casamento, sobre coisas que eu tinha enterrado. Voltei para casa decidida a mudar. Esse retiro salvou minha família."</p>
-                </div>
-                <div class="portal-footer">
-                    <h4>Maria Clara</h4>
-                    <span>Caminho 2024</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="portal-card">
-            <div class="portal-img">
-                <img src="https://randomuser.me/api/portraits/men/85.jpg" alt="Peregrino">
-            </div>
-            <div class="portal-content">
-                <i class="fa-solid fa-quote-left quote-mark"></i>
-                <div class="text-scroll-area">
-                    <p>"A chegada no Vale é inexplicável. A gente vem se arrastando, sujo de poeira, com bolhas no pé... mas quando avista a imagem de Nossa Senhora lá embaixo, a dor física simplesmente desaparece. É uma experiência de ressurreição. Você morre para o mundo lá fora e nasce de novo ali. Quem não foi, precisa ir. Não dá pra explicar, tem que viver."</p>
-                </div>
-                <div class="portal-footer">
-                    <h4>Rafael Souza</h4>
-                    <span>Caminho 2022</span>
-                </div>
-            </div>
-        </div>
-
-    </div>
-</section>--> 
-
-<!--<section class="banner-wide animate-on-scroll" id="inccm">
-    <div class="banner-bg" style="background-image: url('legacy/imgcaminho/11.jpg');"></div>
-    
-    <div class="banner-content">
-        <div class="banner-text">
-            <span class="banner-tag closed-tag">Inscrições em Breve</span>
-            <h2>Próxima Saída: <span style="color: var(--yellow);">01 de Maio</span></h2>
-            <p>As vagas para a proxima edição estarão dinponíveis em breve. <br> Fique atento às próximas datas.</p>
-        </div>
-        <div class="banner-action">
-            <a href="#" class="btn-cta-giant closed">
-                EM BREVE <i class="fa-solid fa-lock"></i>
-            </a>
-        </div>
-    </div>
-</section> -->
-
-
-<!--<section class="banner-wide animate-on-scroll">
-    <div class="banner-bg" style="background-image: url('legacy/imgcaminho/11.jpg');"></div>
-    
-    <div class="banner-content">
-        <div class="banner-text">
-            <span class="banner-tag">inscrições encerradas</span>
-            <h2>Próxima Saída: <span style="color: var(--yellow);">12 de Outubro</span></h2>
-            <p>Garanta seu lugar nessa jornada de fé. O kit peregrino (camiseta + chapéu) está incluso na inscrição.</p>
-        </div>
-        <div class="banner-action">
-            <a href="inscricao.html?id=caminho" class="btn-cta-giant btn-black-action">
-                FAZER INSCRIÇÃO <i class="fa-solid fa-arrow-right"></i>
-            </a>
-        </div>
-    </div>
-</section> -->
-
-
-            
-
-    </div>
-
-    
-
-        
-
-
-    <script is:inline>
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('in-view');
-                    
-                    // CORREÇÃO AQUI: Usar querySelectorAll para pegar TODOS os contadores
-                    // dentro do bloco que apareceu na tela
-                    const counters = entry.target.querySelectorAll('.count-up');
-                    
-                    counters.forEach(counter => {
-                        if (counter && !counter.classList.contains('counted')) {
-                            // Inicia a animação individualmente para cada número encontrado
-                            animateValue(counter, 0, +counter.getAttribute('data-target'), 2000);
-                            counter.classList.add('counted');
-                        }
-                    });
-                }
-            });
-        }, { threshold: 0.15 });
-
-        document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
-
-        // Função de contagem (mantida a lógica de tempo que estava correta)
-        function animateValue(obj, start, end, duration) {
-            let startTimestamp = null;
-            const step = (timestamp) => {
-                if (!startTimestamp) startTimestamp = timestamp;
-                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-                
-                // Easing suave
-                const easeProgress = 1 - Math.pow(1 - progress, 3);
-                
-                obj.innerHTML = Math.floor(easeProgress * (end - start) + start);
-                
-                if (progress < 1) {
-                    window.requestAnimationFrame(step);
-                } else {
-                    obj.innerHTML = end;
-                }
-            };
-            window.requestAnimationFrame(step);
-        }
-    </script>
+  <script>
+    import { initializeCounters } from "../lib/counters";
+    initializeCounters(".count-up", 0.15);
+  </script>
 </SiteLayout>

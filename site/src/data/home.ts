@@ -1,52 +1,84 @@
-﻿export const carouselSlides = [
+﻿import type { ImageMetadata } from "astro";
+
+import bannerPrincipalImg from "../assets/img/banner-principal-site.png";
+import postPentImg from "../assets/img/post-pent.jpg";
+import hallelPosterImg from "../assets/hallel/hallel-2026-poster.png";
+import hallelImg from "../assets/img/hallel.jpg";
+import caminhoImg from "../assets/img/caminho.jpg";
+import bmDiaImg from "../assets/img/bm-dia.jpg";
+import tercoImg from "../assets/img/terco.jpg";
+import liveEspecialImg from "../assets/img/live-especial.jpg";
+
+export interface CarouselSlide {
+  image: ImageMetadata;
+  alt: string;
+  href?: string;
+  external?: boolean;
+}
+
+export interface MissionCardItem {
+  title: string;
+  description: string;
+  image: ImageMetadata;
+  href: string;
+}
+
+export interface LiveCardItem {
+  image: ImageMetadata;
+  alt: string;
+  tag: string;
+  title: string;
+  href: string;
+}
+
+export const carouselSlides: CarouselSlide[] = [
   {
-    image: "legacy/img/banner principal site.png",
+    image: bannerPrincipalImg,
     alt: "Banner principal da Missão Servos",
   },
   {
-    image: "legacy/img/post pent.jpg",
-    alt: "Loja MISES",
-   
+    image: postPentImg,
+    alt: "Novidades da Missão Servos",
   },
   {
-    image: "legacy/hallel/hallel 2026 poster.png",
+    image: hallelPosterImg,
     alt: "Hallel 2026",
-    href: "hallel.html",
+    href: "/hallel.html",
   },
 ];
 
-export const missionCards = [
+export const missionCards: MissionCardItem[] = [
   {
     title: "Hallel",
     description: "Resgatando a juventude.",
-    image: "legacy/img/hallel.jpg",
-    href: "hallel.html",
+    image: hallelImg,
+    href: "/hallel.html",
   },
   {
     title: "Caminho de São José",
     description: "Peregrinação de fé e conversão.",
-    image: "legacy/img/caminho.jpg",
-    href: "caminho.html#inccm",
+    image: caminhoImg,
+    href: "/caminho.html",
   },
 ];
 
-export const liveCards = [
+export const liveCards: LiveCardItem[] = [
   {
-    image: "legacy/img/bm dia.jpg",
+    image: bmDiaImg,
     alt: "Live de Oração",
     tag: "Toda Terça",
     title: "Bom dia com São José",
     href: "https://www.youtube.com/c/Miss%C3%A3oServosdoEsp%C3%ADritoSanto/streams",
   },
   {
-    image: "legacy/img/terço.jpg",
+    image: tercoImg,
     alt: "Pregação",
     tag: "Aos Sábados",
     title: "Terço das Famílias",
     href: "https://www.youtube.com/c/Miss%C3%A3oServosdoEsp%C3%ADritoSanto/streams",
   },
   {
-    image: "legacy/img/live especial.jpg",
+    image: liveEspecialImg,
     alt: "Podcast",
     tag: "Lives especiais",
     title: "XIII Aniversário",

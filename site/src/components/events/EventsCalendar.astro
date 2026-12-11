@@ -1,30 +1,21 @@
 ﻿---
 import type { Event } from "../../types/event";
+import { calendarMonth } from "../../lib/calendar";
+import { todayKey } from "../../lib/dates";
 
 interface Props {
   events: Event[];
+  year?: number;
+  month?: number;
 }
 
-const { events } = Astro.props;
-
-const calendarEvents = events.map((event) => {
-  const date = new Date(event.startDate);
-  return {
-    day: String(date.getDate()),
-    title: event.title,
-    type: event.featured ? "yellow" : "dark",
-  };
-});
-
-const days = Array.from({ length: 35 }, (_, index) => {
-  const day = String(index + 1);
-  const event = calendarEvents.find((item) => item.day === day);
-
-  return {
-    day,
-    event,
-  };
-});
+const today = todayKey().split("-").map(Number);
+const { events, year = today[0], month = today[1] } = Astro.props;
+const days = calendarMonth(year, month, events);
+const monthName = new Intl.DateTimeFormat("pt-BR", {
+  month: "long",
+  timeZone: "UTC",
+}).format(new Date(Date.UTC(year, month - 1, 1)));
 ---
 
 <section class="events-calendar-section">
@@ -39,15 +30,17 @@ const days = Array.from({ length: 35 }, (_, index) => {
   <div class="events-calendar">
     <div class="events-calendar__top">
       <div>
-        <span>2026</span>
-        <h3>Janeiro</h3>
+        <span>{year}</span>
+        <h3>{monthName}</h3>
       </div>
 
       <div class="events-calendar__legend">
-        <span
-          ><i class="legend-dot legend-dot--yellow"></i> Evento principal</span
-        >
-        <span><i class="legend-dot legend-dot--dark"></i> Encontro</span>
+        <span>
+          <i class="legend-dot legend-dot--yellow"></i> Evento principal
+        </span>
+        <span>
+          <i class="legend-dot legend-dot--dark"></i> Encontro
+        </span>
       </div>
     </div>
 
@@ -62,21 +55,23 @@ const days = Array.from({ length: 35 }, (_, index) => {
     </div>
 
     <div class="events-calendar__grid">
-      {
-        days.map((item) => (
-          <div
-            class={`calendar-day ${item.event ? "calendar-day--active" : ""}`}
-          >
-            <strong>{item.day}</strong>
+      {days.map((item) => (
+        <div
+          class={`calendar-day ${item.events.length ? "calendar-day--active" : ""}`}
+          aria-hidden={item.day === null ? "true" : undefined}
+        >
+          <strong>{item.day}</strong>
 
-            {item.event && (
-              <span class={`calendar-event calendar-event--${item.event.type}`}>
-                {item.event.title}
-              </span>
-            )}
-          </div>
-        ))
-      }
+          {item.events.map((event) => (
+            <a
+              href={`/eventos/${event.slug}.html`}
+              class={`calendar-event calendar-event--${event.featured ? "yellow" : "dark"}`}
+            >
+              {event.title}
+            </a>
+          ))}
+        </div>
+      ))}
     </div>
   </div>
 </section>

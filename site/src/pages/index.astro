@@ -1,4 +1,5 @@
 ﻿---
+import { Image, getImage } from "astro:assets";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import ButtonLink from "../components/ui/ButtonLink.astro";
 import IconButton from "../components/ui/IconButton.astro";
@@ -10,6 +11,13 @@ import HomeStatsRow from "../components/home/HomeStatsRow.astro";
 import FloatingSocialBar from "../components/home/FloatingSocialBar.astro";
 import HomePageScripts from "../components/home/HomePageScripts.astro";
 
+import downloadImg from "../assets/img/download.jpg";
+import missionario3Img from "../assets/img/missionario-3.jpg";
+import missionariosVeteranosImg from "../assets/img/missionarios-veteranos.jpg";
+import retirosImg from "../assets/img/retiros.png";
+import grupoImg from "../assets/img/grupo.jpg";
+import liveNiverImg from "../assets/img/live-niver.jpg";
+
 import {
   carouselSlides,
   missionCards,
@@ -18,25 +26,36 @@ import {
 } from "../data/home";
 
 import "../styles/pages/index.css";
+
+const [caminhoCardBg, vidaMissaoBg, retirosBg] = await Promise.all([
+  getImage({ src: downloadImg, width: 960, format: "webp", quality: 82 }),
+  getImage({ src: missionario3Img, width: 960, format: "webp", quality: 82 }),
+  getImage({ src: retirosImg, width: 1440, format: "webp", quality: 84 }),
+]);
 ---
 
 <SiteLayout title="Missão Servos do Espírito Santo" active="index">
   <div class="page-wrapper home-page">
+    <h1 class="sr-only">Missão Servos do Espírito Santo</h1>
     <HomeCarousel slides={carouselSlides} />
 
-    <main class="grid-container animate-on-scroll delay-1">
+    <div class="grid-container animate-on-scroll delay-1">
       <article class="card card-tall">
         <div
           class="bg-image"
-          style="background-image: url('legacy/img/download.jpg')"
+          style={`background-image: url('${caminhoCardBg.src}')`}
         ></div>
 
         <div class="card-content">
           <span class="tag">Passos de conversão</span>
-          <h2>Caminho de<br />São José</h2>
+          <h2>
+            Caminho de
+            <br />
+            São José
+          </h2>
 
           <IconButton
-            href="caminho.html"
+            href="/caminho.html"
             label="Ir para Caminho de São José"
             class="btn-circle"
           />
@@ -47,11 +66,15 @@ import "../styles/pages/index.css";
         <article class="card card-wide">
           <div
             class="bg-image"
-            style="background-image: url('legacy/img/missionario 3.jpg')"
+            style={`background-image: url('${vidaMissaoBg.src}')`}
           ></div>
 
           <div class="card-content">
-            <h2>Como é a vida<br />na missão?</h2>
+            <h2>
+              Como é a vida
+              <br />
+              na missão?
+            </h2>
 
             <ButtonLink
               href="https://www.instagram.com/stories/highlights/17958444134217497/"
@@ -66,15 +89,25 @@ import "../styles/pages/index.css";
         </article>
 
         <article class="card card-feature card-visual">
-          <img
-            src="legacy/img/missionarios veternaros.jpg"
+          <Image
+            src={missionariosVeteranosImg}
             class="bg-img"
             alt="Missionários"
+            widths={[400, 720, 1080]}
+            sizes="(max-width: 900px) 95vw, 640px"
+            format="webp"
+            quality={82}
+            loading="lazy"
+            decoding="async"
           />
 
           <div class="card-content">
             <span class="tag">Quem Somos</span>
-            <h2>Conheça os<br />missionários</h2>
+            <h2>
+              Conheça os
+              <br />
+              missionários
+            </h2>
             <p class="home-small-white">Rostos de uma entrega total.</p>
           </div>
 
@@ -85,25 +118,25 @@ import "../styles/pages/index.css";
             class="btn-circle-corner"
             aria-label="Ver missionários no Instagram"
           >
-            <i class="fa-solid fa-arrow-right"></i>
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
           </a>
         </article>
       </div>
-    </main>
+    </div>
 
     <section class="home-banner-section animate-on-scroll">
       <article class="card banner-slim-rental">
         <div
           class="bg-image"
-          style="background-image: url('legacy/img/retiros.png');"
+          style={`background-image: url('${retirosBg.src}');`}
         ></div>
 
         <div class="card-content">
           <span class="tag">Espaço para Retiros</span>
-          <h1>
+          <h2 class="home-card-heading">
             FAÇA o seu RETIRO <br />
             <span class="text-yellow">CONOSCO.</span>
-          </h1>
+          </h2>
 
           <p>
             Ambiente de silêncio, oração e estrutura completa para sua
@@ -111,13 +144,13 @@ import "../styles/pages/index.css";
           </p>
 
           <ButtonLink
-            href="cessao.html"
+            href="/cessao.html"
             variant="dark"
             size="md"
             class="btn-black-action"
           >
             Saiba Mais
-            <i class="fa-solid fa-arrow-right"></i>
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
           </ButtonLink>
         </div>
       </article>
@@ -127,25 +160,43 @@ import "../styles/pages/index.css";
       <article class="card card-tall home-text-card">
         <span class="pill-badge-black">Nossa Missão</span>
 
-        <h1 class="home-title-large">
-          Aonde<br />Mandar<br />Eu irei.
-        </h1>
+        <h2 class="home-title-large home-card-heading">
+          Aonde
+          <br />
+          Mandar
+          <br />
+          Eu irei.
+        </h2>
 
         <p class="home-description">
-          A ordem dada aos doze, "Ide por tudo mundo, anunciai a Boa Nova a
+          A ordem dada aos doze, "Ide por todo o mundo, anunciai a Boa Nova a
           toda criatura” (Mc 16,15), nos impulsiona, a inspirados pelo Espírito
-          Santo, respondera esse mandato do Senhor através de: grupos de oração,
-          retiros, encontros, atendimento de oração, oração nas casas,
+          Santo, responder a esse mandato do Senhor através de: grupos de
+          oração, retiros, encontros, atendimento de oração, oração nas casas,
           evangelização nas escolas, projetos com crianças e adultos etc.
         </p>
       </article>
 
       <article class="card card-tall card-visual">
-        <img src="legacy/img/grupo.jpg" class="bg-img" alt="Grupo Missão" />
+        <Image
+          src={grupoImg}
+          class="bg-img"
+          alt="Grupo Missão"
+          widths={[400, 720, 1080]}
+          sizes="(max-width: 900px) 95vw, 640px"
+          format="webp"
+          quality={82}
+          loading="lazy"
+          decoding="async"
+        />
 
         <div class="card-content">
           <span class="tag">Grupo de Oração</span>
-          <h2>Evangelizando os que mais<br />Necessitam.</h2>
+          <h2>
+            Evangelizando os que mais
+            <br />
+            Necessitam.
+          </h2>
           <a
             href="https://www.instagram.com/s/aGlnaGxpZ2h0OjE4MzU1ODQyNDQyMDIwNDUy?story_media_id=3785252547443355528&igsh=MW1pZ2JmYWdzNGd5dg%3D%3D"
             target="_blank"
@@ -159,15 +210,21 @@ import "../styles/pages/index.css";
     </section>
 
     <section class="missions-grid animate-on-scroll">
-      {missionCards.map((card) => <HomeMissionCard {...card} />)}
+      {missionCards.map((card) => (
+        <HomeMissionCard {...card} />
+      ))}
 
       <article class="card mission-card bg-yellow-gradient">
         <div class="join-mission">
-          <h2>Esta com<br />duvidas?</h2>
+          <h2>
+            Está com
+            <br />
+            dúvidas?
+          </h2>
           <p>Fale conosco agora mesmo.</p>
 
           <ButtonLink
-            href="contato.html"
+            href="/contato.html"
             variant="outline"
             size="md"
             class="btn-black-outline"
@@ -184,10 +241,13 @@ import "../styles/pages/index.css";
           <span class="dot"></span> EM TEMPO REAL
         </div>
 
-        <h1 class="home-title-large">
-          O continente<br />digital tem<br />
+        <h2 class="home-title-large home-card-heading">
+          O continente
+          <br />
+          digital tem
+          <br />
           <span class="text-yellow">sede de Deus.</span>
-        </h1>
+        </h2>
 
         <p class="home-description home-description--light">
           A internet não é apenas uma ferramenta, é um território de missão.
@@ -201,21 +261,31 @@ import "../styles/pages/index.css";
           size="md"
           class="btn-yellow-outline"
         >
-          <i class="fa-brands fa-youtube"></i>
+          <i class="fa-brands fa-youtube" aria-hidden="true"></i>
           Acessar Canal
         </ButtonLink>
       </article>
 
       <article class="card card-tall card-visual">
-        <img
-          src="legacy/img/live niver.jpg"
+        <Image
+          src={liveNiverImg}
           class="bg-img"
           alt="Bastidores da Live"
+          widths={[400, 720, 1080]}
+          sizes="(max-width: 900px) 95vw, 640px"
+          format="webp"
+          quality={82}
+          loading="lazy"
+          decoding="async"
         />
 
         <div class="card-content">
           <span class="tag">Bastidores</span>
-          <h2>Levando a Palavra<br />aos confins da rede.</h2>
+          <h2>
+            Levando a Palavra
+            <br />
+            aos confins da rede.
+          </h2>
           <a
             href="https://www.facebook.com/missaoservosdoespiritosanto/reels/"
             target="_blank"
@@ -231,37 +301,44 @@ import "../styles/pages/index.css";
     <HomeStatsRow />
 
     <section class="lives-grid animate-on-scroll">
-      {liveCards.map((live) => <HomeLiveCard {...live} />)}
+      {liveCards.map((live) => (
+        <HomeLiveCard {...live} />
+      ))}
     </section>
 
     <section class="grid-container grid-auto-height animate-on-scroll">
       <article class="card card-mission-dark">
         <div class="mission-text">
           <span class="highlight">A missão se faz:</span>
-          Com os pés dos que partem,<br />
-          com a oração dos que ficam<br />
-          e com as mãos dos que <span class="underline">contribuem</span>.
+          Com os pés dos que partem,
+          <br />
+          com a oração dos que ficam
+          <br />e com as mãos dos que <span class="underline">contribuem</span>.
         </div>
       </article>
 
       <article class="card card-mission-yellow bg-yellow-gradient">
         <span class="section-label-soft">Sustente a Obra</span>
 
-        <h1>Ajude a levar<br />almas para o céu.</h1>
+        <h2 class="home-card-heading">
+          Ajude a levar
+          <br />
+          almas para o céu.
+        </h2>
 
         <p>
-          Sua generosidade é o que nos permite continuar evangelizando.
-          Torne-se um benfeitor e faça parte dos frutos desta missão.
+          Sua generosidade é o que nos permite continuar evangelizando. Torne-se
+          um benfeitor e faça parte dos frutos desta missão.
         </p>
 
         <ButtonLink
-          href="socio.html"
+          href="/socio.html"
           variant="dark"
           size="md"
           class="btn-black-action"
         >
           Quero ser um Benfeitor
-          <i class="fa-solid fa-arrow-right"></i>
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
         </ButtonLink>
       </article>
     </section>
@@ -273,11 +350,15 @@ import "../styles/pages/index.css";
 
           <p class="home-quote-text">
             "É a salvação dos homens que está em causa; é a beleza da Revelação
-            que ela representa...<br />
+            que ela representa...
+            <br />
             Ela é capaz, por si mesma, de suscitar a fé, uma fé que se apoia na
             potência de Deus.
-            <strong class="home-quote-highlight">Enfim, ela é a Verdade.</strong>
-            <br /><br />
+            <strong class="home-quote-highlight">
+              Enfim, ela é a Verdade.
+            </strong>
+            <br />
+            <br />
             Por isso, bem merece que o apóstolo lhe consagre todo o seu tempo,
             todas as suas energias e lhe sacrifique, se for necessário, a sua
             própria vida."
@@ -292,4 +373,3 @@ import "../styles/pages/index.css";
   <FloatingSocialBar links={socialLinks} />
   <HomePageScripts />
 </SiteLayout>
-

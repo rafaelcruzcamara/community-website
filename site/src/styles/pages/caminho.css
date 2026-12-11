@@ -14,20 +14,6 @@ body.dark-mode {
   color: var(--white);
 }
 
-/* NAVBAR (Adaptação Dark) */
-.dark-mode .smart-nav {
-  background: rgba(10, 10, 10, 0.8);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-.dark-mode .nav-links a {
-  color: #aaaaaa;
-}
-.dark-mode .nav-links a:hover,
-.dark-mode .nav-links a.active {
-  color: var(--yellow);
-}
-
 /* --- CAPÍTULO 1: HERO EDITORIAL --- */
 .hero-editorial {
   position: relative;
@@ -481,7 +467,9 @@ body.dark-mode {
   background-size: cover;
   background-position: center 9%; /* move a imagem mais para baixo */
   filter: brightness(0.3);
-  transition: transform 0.8s ease, background-position 0.8s ease;
+  transition:
+    transform 0.8s ease,
+    background-position 0.8s ease;
 }
 .banner-wide:hover .banner-bg {
   transform: scale(1.05);
@@ -566,221 +554,216 @@ body.dark-mode {
   }
 }
 
-
 /* --- TESTEMUNHOS "PORTAL" (Design Diferenciado) --- */
 .testimonials-section {
-    margin: 150px 0;
-    position: relative;
+  margin: 150px 0;
+  position: relative;
 }
 
 .testimonials-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 60px 40px; /* Mais espaço vertical para as fotos flutuantes */
-    padding-top: 40px; /* Espaço para a cabeça da foto */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 60px 40px; /* Mais espaço vertical para as fotos flutuantes */
+  padding-top: 40px; /* Espaço para a cabeça da foto */
 }
 
 .portal-card {
-    background: #111;
-    border: 1px solid #222;
-    border-radius: 20px;
-    padding: 20px 30px 30px;
-    position: relative;
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    /* Sombra neon sutil */
-    box-shadow: 0 10px 30px -10px rgba(0,0,0,0.8);
+  background: #111;
+  border: 1px solid #222;
+  border-radius: 20px;
+  padding: 20px 30px 30px;
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  /* Sombra neon sutil */
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8);
 }
 
 /* Efeito Hover no Card */
 .portal-card:hover {
-    transform: translateY(-10px);
-    border-color: var(--yellow);
-    box-shadow: 0 20px 40px -10px rgba(255, 213, 0, 0.15); /* Brilho amarelo */
+  transform: translateY(-10px);
+  border-color: var(--yellow);
+  box-shadow: 0 20px 40px -10px rgba(255, 213, 0, 0.15); /* Brilho amarelo */
 }
 
 /* Foto Flutuante (Fora do Card) */
 .portal-img {
-    width: 80px;
-    height: 80px;
-    position: absolute;
-    top: -40px; /* Sobe para fora do card */
-    left: 30px;
-    border-radius: 50%;
-    padding: 4px;
-    background: #111; /* Mesma cor do card para "cortar" a borda */
-    border-top: 1px solid var(--yellow); /* Detalhe amarelo */
-    z-index: 2;
+  width: 80px;
+  height: 80px;
+  position: absolute;
+  top: -40px; /* Sobe para fora do card */
+  left: 30px;
+  border-radius: 50%;
+  padding: 4px;
+  background: #111; /* Mesma cor do card para "cortar" a borda */
+  border-top: 1px solid var(--yellow); /* Detalhe amarelo */
+  z-index: 2;
 }
 
 .portal-img img {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    object-fit: cover;
-    filter: grayscale(100%); /* Preto e branco chique */
-    transition: 0.4s;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  filter: grayscale(100%); /* Preto e branco chique */
+  transition: 0.4s;
 }
 
 .portal-card:hover .portal-img img {
-    filter: grayscale(0%); /* Fica colorido no hover */
+  filter: grayscale(0%); /* Fica colorido no hover */
 }
 
 /* Aspas Gigantes de Fundo */
 .quote-mark {
-    font-size: 4rem;
-    color: rgba(255, 255, 255, 0.03);
-    position: absolute;
-    top: 20px;
-    right: 20px;
+  font-size: 4rem;
+  color: rgba(255, 255, 255, 0.03);
+  position: absolute;
+  top: 20px;
+  right: 20px;
 }
 
 /* --- A MÁGICA DO TEXTO FADE --- */
 .text-scroll-area {
-    margin-top: 30px; /* Espaço para a foto */
-    height: 140px; /* Altura fixa */
-    overflow: hidden; /* Esconde o excesso */
-    position: relative;
-    
-    /* Máscara de Gradiente (Faz o texto sumir suavemente embaixo) */
-    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
-    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
-    
-    transition: height 0.5s ease; /* Animação se quisermos expandir */
+  margin-top: 30px; /* Espaço para a foto */
+  height: 140px; /* Altura fixa */
+  overflow: hidden; /* Esconde o excesso */
+  position: relative;
+
+  /* Máscara de Gradiente (Faz o texto sumir suavemente embaixo) */
+  mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+
+  transition: height 0.5s ease; /* Animação se quisermos expandir */
 }
 
 .text-scroll-area p {
-    font-family: 'Georgia', serif;
-    font-style: italic;
-    color: #ccc;
-    font-size: 1.05rem;
-    line-height: 1.6;
-    margin: 0;
+  font-family: "Georgia", serif;
+  font-style: italic;
+  color: #ccc;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin: 0;
 }
 
 /* No Hover, o texto rola levemente ou fica mais legível */
 .portal-card:hover .text-scroll-area {
-    mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
-    -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
 }
 
 /* Rodapé do Card */
 .portal-footer {
-    margin-top: 20px;
-    padding-top: 20px;
-    border-top: 1px solid rgba(255,255,255,0.05);
-    display: flex;
-    flex-direction: column;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
 }
 
 .portal-footer h4 {
-    color: var(--white);
-    font-size: 1.1rem;
-    font-weight: 800;
-    margin: 0;
+  color: var(--white);
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin: 0;
 }
 
 .portal-footer span {
-    color: var(--yellow);
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    font-weight: 700;
-    margin-top: 5px;
+  color: var(--yellow);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 700;
+  margin-top: 5px;
 }
 
-
 /* --- BANNER & BOTÃO ENCERRADO --- */
-.closed-tag { background-color: #333 !important; color: #999; }
+.closed-tag {
+  background-color: #333 !important;
+  color: #999;
+}
 
 /* Estilo do Botão Encerrado */
 .btn-cta-giant.closed {
-    background-color: #2a0a0a; /* Vermelho muito escuro/preto */
-    color: #ff4444; /* Texto vermelho */
-    border: 1px solid #ff4444;
-    cursor: not-allowed;
-    opacity: 0.8;
-    pointer-events: none; /* Bloqueia clique real */
+  background-color: #2a0a0a; /* Vermelho muito escuro/preto */
+  color: #ff4444; /* Texto vermelho */
+  border: 1px solid #ff4444;
+  cursor: not-allowed;
+  opacity: 0.8;
+  pointer-events: none; /* Bloqueia clique real */
 }
 
 .btn-cta-giant.closed:hover {
-    transform: none; /* Remove animação de hover */
-    box-shadow: none;
+  transform: none; /* Remove animação de hover */
+  box-shadow: none;
 }
-
 
 /* --- GEAR (ULTRA MINIMALISTA & MICRO) --- */
 .gear-grid {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 20px; /* Espaçamento leve */
-    margin: 40px auto 120px; /* Margem vertical */
-    max-width: 1000px;
-    border: none; /* Removemos as linhas divisórias */
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px; /* Espaçamento leve */
+  margin: 40px auto 120px; /* Margem vertical */
+  max-width: 1000px;
+  border: none; /* Removemos as linhas divisórias */
 }
 
 .gear-card {
-    background: transparent; /* Sem fundo */
-    border: none; /* Sem borda */
-    padding: 0; /* Sem enchimento */
-    text-align: center;
-    width: 140px; /* Largura bem pequena */
-    
-    /* O SEGREDO DO "QUASE IMPERCEPTÍVEL": */
-    opacity: 0.3; 
-    filter: grayscale(100%); /* Deixa preto e branco */
-    transition: all 0.5s ease;
+  background: transparent; /* Sem fundo */
+  border: none; /* Sem borda */
+  padding: 0; /* Sem enchimento */
+  text-align: center;
+  width: 140px; /* Largura bem pequena */
+
+  /* O SEGREDO DO "QUASE IMPERCEPTÍVEL": */
+  opacity: 0.3;
+  filter: grayscale(100%); /* Deixa preto e branco */
+  transition: all 0.5s ease;
 }
 
 /* Ao passar o mouse, ele "acende" e ganha cor */
 .gear-card:hover {
-    opacity: 1;
-    filter: grayscale(0%);
-    transform: translateY(-5px);
+  opacity: 1;
+  filter: grayscale(0%);
+  transform: translateY(-5px);
 }
 
 .gear-card i {
-    font-size: 1.1rem; /* Ícone pequeno e delicado */
-    color: var(--yellow);
-    margin-bottom: 10px;
-    display: block;
+  font-size: 1.1rem; /* Ícone pequeno e delicado */
+  color: var(--yellow);
+  margin-bottom: 10px;
+  display: block;
 }
 
 .gear-card h4 {
-    font-size: 0.75rem; /* Título minúsculo e elegante */
-    font-weight: 700;
-    color: var(--white);
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 4px;
+  font-size: 0.75rem; /* Título minúsculo e elegante */
+  font-weight: 700;
+  color: var(--white);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
 }
 
 .gear-card p {
-    font-size: 0.65rem; /* Texto de apoio quase invisível */
-    color: #888;
-    line-height: 1.3;
-    margin: 0;
+  font-size: 0.65rem; /* Texto de apoio quase invisível */
+  color: #888;
+  line-height: 1.3;
+  margin: 0;
 }
 
 /* Responsivo: No celular aumentamos um pouco para ser clicável */
 @media (max-width: 900px) {
-    .gear-grid { gap: 30px; }
-    .gear-card { width: 40%; opacity: 0.5; } /* Um pouco mais visível no mobile */
+  .gear-grid {
+    gap: 30px;
+  }
+  .gear-card {
+    width: 40%;
+    opacity: 0.5;
+  } /* Um pouco mais visível no mobile */
 }
 
 /* ================= CSS INTERNO DO HTML ================= */
 
-
 /* ================= CORREÇÕES PARA O LAYOUT NOVO ================= */
-
-.smart-nav,
-.site-footer {
-  display: none !important;
-}
-
-.mises-nav {
-  display: grid !important;
-}
 
 .mises-footer {
   display: block !important;
@@ -829,7 +812,11 @@ body.mises-layout--dark {
 
 body.mises-layout--dark .mises-layout__content {
   background:
-    radial-gradient(circle at top center, rgba(255, 213, 0, 0.08), transparent 35%),
+    radial-gradient(
+      circle at top center,
+      rgba(255, 213, 0, 0.08),
+      transparent 35%
+    ),
     #050505 !important;
 }
 
@@ -838,4 +825,3 @@ body.mises-layout--dark .caminho-page,
 body.mises-layout--dark main {
   background: transparent !important;
 }
-
