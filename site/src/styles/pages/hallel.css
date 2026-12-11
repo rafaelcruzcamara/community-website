@@ -426,13 +426,13 @@ body {
   }
 
   .tape-cross {
-    bottom: 10px;
-    left: 0;
-    right: 0;
+    bottom: 52px;
+    left: -5%;
+    right: auto;
 
-    width: 100%;
+    width: 110%;
 
-    transform: rotate(0deg);
+    transform: rotate(-2deg);
   }
 
   .marquee-container {
@@ -486,6 +486,25 @@ body {
     font-size: 1rem;
     padding: 18px 34px;
   }
+}
+
+.video-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 3;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(5, 5, 5, 0.72);
+  border: 1.5px solid var(--neon-yellow);
+  color: var(--neon-yellow);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 2px;
+  font-size: 0.9rem;
+  pointer-events: none;
 }
 
 /* Botão voltar - Hallel */

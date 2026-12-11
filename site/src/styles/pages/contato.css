@@ -33,9 +33,9 @@
 
   margin-bottom: 18px;
 
-  color: #999;
+  color: var(--muted);
 
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 900;
 
   text-transform: uppercase;
@@ -50,12 +50,20 @@
   font-size: clamp(3.2rem, 7vw, 6.8rem);
   font-weight: 950;
 
-  line-height: 0.86;
-  letter-spacing: -0.075em;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
 }
 
 .headline-giant span {
-  color: var(--yellow);
+  color: var(--black);
+  background: linear-gradient(
+    transparent 58%,
+    var(--yellow) 58%,
+    var(--yellow) 92%,
+    transparent 92%
+  );
+  padding-inline: 0.08em;
+  border-radius: 6px;
 }
 
 .subtitle {
@@ -194,9 +202,9 @@
 
   margin-bottom: 5px;
 
-  color: #999;
+  color: var(--muted);
 
-  font-size: 0.67rem;
+  font-size: 0.72rem;
   font-weight: 900;
 
   text-transform: uppercase;
@@ -270,23 +278,24 @@
 
 .btn-small-outline {
   width: fit-content;
+  min-height: 44px;
 
   display: inline-flex;
   align-items: center;
   justify-content: center;
 
-  gap: 7px;
+  gap: 8px;
 
-  padding: 7px 15px;
+  padding: 10px 18px;
 
-  border: 1px solid #ddd;
+  border: 1px solid #d4d4d4;
   border-radius: 999px;
 
   background: #fff;
 
-  color: #666;
+  color: #333;
 
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   font-weight: 800;
 
   text-decoration: none;

@@ -18,6 +18,21 @@ export function initializeNavigation() {
       setOpen(!nav.classList.contains("is-open"));
     });
 
+    nav.querySelectorAll<HTMLAnchorElement>("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        if (nav.classList.contains("is-open")) setOpen(false);
+      });
+    });
+
+    document.addEventListener("click", (event) => {
+      if (
+        nav.classList.contains("is-open") &&
+        !nav.contains(event.target as Node | null)
+      ) {
+        setOpen(false);
+      }
+    });
+
     document.addEventListener("keydown", (event) => {
       if (event.key !== "Escape" || !nav.classList.contains("is-open")) return;
       setOpen(false);

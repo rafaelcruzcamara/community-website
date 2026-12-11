@@ -39,6 +39,7 @@ export function initializeSocioPage() {
         }
         resetTimer = setTimeout(() => {
           if (labelSpan) labelSpan.textContent = defaultLabel;
+          if (statusElement) statusElement.textContent = "";
         }, 3000);
       } catch {
         if (statusElement) {
@@ -55,6 +56,17 @@ export function initializeSocioPage() {
   if (phoneInput) {
     phoneInput.addEventListener("input", () => {
       phoneInput.value = formatBrazilianPhone(phoneInput.value);
+    });
+  }
+
+  const form = document.querySelector<HTMLFormElement>("[data-benfeitor-form]");
+  const submitButton = form?.querySelector<HTMLButtonElement>(
+    "[data-submit-benfeitor]",
+  );
+  if (form && submitButton) {
+    form.addEventListener("submit", () => {
+      submitButton.disabled = true;
+      submitButton.textContent = "Enviando cadastro...";
     });
   }
 }

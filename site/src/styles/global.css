@@ -1,11 +1,13 @@
 ﻿:root {
   --yellow: #ffd500;
+  --accent-on-light: #8a6500;
   --black: #111111;
   --white: #ffffff;
   --gray-bg: #fafafa;
 
   --text: #111111;
-  --muted: #666666;
+  --muted: #595959;
+  --muted-dark: #a8a8a8;
 
   --radius-sm: 50px;
   --radius-md: 24px;
@@ -75,6 +77,25 @@ video {
 
 a {
   color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+::selection {
+  background: var(--yellow);
+  color: var(--black);
+}
+
+.counter,
+.count-up,
+.giant-number,
+.stat-big,
+.key-value {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Layout principal */
@@ -161,20 +182,34 @@ html body .fundacao-animate {
   white-space: nowrap;
 }
 .carousel-pause {
-  border: 1px solid #fff;
-  border-radius: 16px;
-  padding: 8px 12px;
-  background: #111;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 999px;
+  padding: 6px 14px;
+  min-height: 36px;
+  background: rgba(17, 17, 17, 0.88);
   color: #fff;
   cursor: pointer;
   font: inherit;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  backdrop-filter: blur(6px);
+  transition:
+    background-color 0.2s var(--ease),
+    color 0.2s var(--ease),
+    border-color 0.2s var(--ease);
+}
+.carousel-pause:hover {
+  background: var(--yellow);
+  color: var(--black);
+  border-color: var(--yellow);
 }
 .donation-pause {
   position: absolute;
   top: 16px;
   right: 16px;
-  z-index: 3;
+  z-index: 4;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -380,14 +380,19 @@ const galleryItems = await Promise.all(
                 decoding="async"
               />
             ) : (
-              <video
-                src={item.src}
-                muted
-                loop
-                playsinline
-                preload="none"
-                data-autoplay-when-visible
-              />
+              <>
+                <video
+                  src={`${item.src}#t=0.1`}
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  data-autoplay-when-visible
+                />
+                <span class="play-indicator" aria-hidden="true">
+                  <i class="fa-solid fa-play"></i>
+                </span>
+              </>
             )}
             <div class="overlay">{item.label}</div>
           </div>
@@ -472,15 +477,10 @@ const galleryItems = await Promise.all(
               href="https://wa.me/5565992237716"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn-highlight"
-              style="padding: 15px 35px; font-size: 1.1rem; border-radius: 50px;"
+              class="btn-cta-yellow"
             >
               Agendar Data{" "}
-              <i
-                class="fa-brands fa-whatsapp"
-                style="margin-left: 5px;"
-                aria-hidden="true"
-              ></i>
+              <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
             </a>
 
             <a

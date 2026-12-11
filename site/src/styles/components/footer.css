@@ -55,13 +55,18 @@
 }
 
 .mises-footer__col ul li {
-  margin-bottom: 15px;
+  margin-bottom: 10px;
 }
 
 .mises-footer__col ul li a {
-  color: #999;
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: #c2c2c2;
   text-decoration: none;
-  transition: 0.3s;
+  transition:
+    color 0.2s var(--ease),
+    padding-left 0.2s var(--ease);
   font-size: 0.95rem;
 }
 
@@ -74,7 +79,7 @@
   display: flex;
   gap: 10px;
   align-items: center;
-  color: #999;
+  color: #c2c2c2;
 }
 
 .mises-footer__contact i {
@@ -88,8 +93,8 @@
   display: flex;
   justify-content: space-between;
 
-  font-size: 0.8rem;
-  color: #555;
+  font-size: 0.85rem;
+  color: #a8a8a8;
 }
 
 @media screen and (max-width: 900px) {
@@ -101,6 +106,16 @@
 
     gap: 40px !important;
     padding: 30px 20px !important;
+  }
+
+  .mises-footer__col ul li {
+    margin-bottom: 4px;
+  }
+
+  .mises-footer__col ul li a {
+    min-height: 44px;
+    padding: 6px 10px;
+    justify-content: center;
   }
 
   .mises-footer__contact li {

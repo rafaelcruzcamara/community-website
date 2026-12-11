@@ -36,24 +36,36 @@
   color: var(--white);
 }
 
-.home-title-large {
+.card.home-text-card .home-title-large {
   font-size: 3rem;
   line-height: 0.95;
   font-weight: 900;
   margin: 20px 0;
   letter-spacing: -1px;
+  color: var(--black);
+  text-shadow: none;
+}
+
+.card.home-text-card--dark .home-title-large {
+  color: var(--white);
+}
+
+.card.card-mission-yellow h2,
+.card .join-mission h2 {
+  color: var(--black);
+  text-shadow: none;
 }
 
 .home-description {
   font-size: 1.1rem;
   line-height: 1.5;
-  color: #666;
+  color: var(--muted);
   margin-bottom: 30px;
 }
 
 .home-description--light {
-  color: var(--white);
-  opacity: 0.8;
+  color: rgba(255, 255, 255, 0.86);
+  opacity: 1;
 }
 
 .home-small-white {
@@ -114,17 +126,76 @@
 }
 
 .home-hidden-link {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   position: relative;
   z-index: 3;
-  margin-top: 12px;
+  margin-top: 14px;
+  padding: 9px 18px;
+  min-height: 40px;
+  border-radius: 999px;
+  background: rgba(17, 17, 17, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.32);
   color: #fff;
-  text-underline-offset: 4px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+  backdrop-filter: blur(6px);
+  transition:
+    background-color 0.2s var(--ease),
+    color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    transform 0.2s var(--ease);
 }
 
-.carousel-dot {
+.home-hidden-link:hover {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--black);
+  transform: translateY(-2px);
+}
+
+.carousel-dots {
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(17, 17, 17, 0.56);
+  backdrop-filter: blur(8px);
+  gap: 4px !important;
+  bottom: 16px !important;
+}
+
+.carousel-dots .carousel-dot {
+  position: relative;
+  width: 28px !important;
+  height: 28px !important;
+  padding: 0;
   border: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  transform: none !important;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carousel-dots .carousel-dot::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  transition:
+    background-color 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+
+.carousel-dots .carousel-dot.active::before {
+  background: var(--yellow);
+  transform: scale(1.25);
 }
 
 .carousel-slide {
@@ -140,7 +211,65 @@
   pointer-events: auto;
 }
 
+@media screen and (max-width: 1459px) {
+  .floating-social-bar {
+    position: static !important;
+    transform: none !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    flex-direction: row !important;
+    justify-content: center;
+    width: fit-content;
+    margin: 0 auto 36px;
+    padding: 10px 18px !important;
+    border-radius: 999px !important;
+    background: var(--black) !important;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
+  }
+}
+
 @media screen and (max-width: 900px) {
+  .home-page .banner-slim.carousel-container {
+    min-height: 210px !important;
+    aspect-ratio: 16 / 9 !important;
+  }
+
+  .carousel-dots {
+    bottom: 10px !important;
+    padding: 4px 10px;
+    max-width: calc(100% - 20px);
+  }
+
+  .carousel-pause {
+    font-size: 0.72rem;
+    padding: 5px 10px;
+    min-height: 30px;
+  }
+
+  .home-banner-section .banner-slim-rental {
+    height: auto !important;
+    min-height: 340px !important;
+    padding: 0 !important;
+    align-items: stretch;
+  }
+
+  .home-banner-section .banner-slim-rental .card-content {
+    position: relative !important;
+    inset: auto !important;
+    height: auto !important;
+    min-height: 340px;
+    width: 100%;
+    max-width: 100%;
+    padding: 36px 24px !important;
+    justify-content: flex-end;
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.9) 40%,
+      rgba(0, 0, 0, 0.45) 100%
+    ) !important;
+  }
+
   .home-text-card {
     padding: 35px;
   }

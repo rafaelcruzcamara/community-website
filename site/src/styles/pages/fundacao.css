@@ -15,8 +15,8 @@
 .fundacao-label {
   text-transform: uppercase;
   font-weight: 800;
-  font-size: 0.75rem;
-  color: #999;
+  font-size: 0.78rem;
+  color: var(--muted);
   letter-spacing: 2px;
 }
 
@@ -150,8 +150,8 @@
 }
 
 .fundacao-card--white .fundacao-pill {
-  background: #f0f0f0;
-  color: #888;
+  background: #efefef;
+  color: #444;
 }
 
 .fundacao-card h2 {

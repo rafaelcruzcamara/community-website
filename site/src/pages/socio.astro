@@ -15,7 +15,7 @@ import "../styles/pages/socio.css";
     <header class="socio-header">
       <span class="label-tiny">Sustente a Obra</span>
       <h1 class="headline-donation animate-on-scroll">
-        Seu <strong style="color: var(--yellow);">sim</strong> sustenta
+        Seu <strong class="donation-highlight">sim</strong> sustenta
         <br />
         nossa missão.
       </h1>
@@ -102,8 +102,22 @@ import "../styles/pages/socio.css";
           Pausar carrossel
         </button>
 
+        <div
+          class="carousel-dots donation-dots"
+          aria-label="Selecionar foto da missão"
+        >
+          {[0, 1, 2, 3, 4].map((index) => (
+            <button
+              type="button"
+              class={`carousel-dot ${index === 0 ? "active" : ""}`}
+              data-slide-index={index}
+              aria-label={`Ver foto ${index + 1} da missão`}
+            />
+          ))}
+        </div>
+
         <div class="overlay-caption">
-          <i class="fa-solid fa-heart"></i> Nossos Frutos
+          <i class="fa-solid fa-heart" aria-hidden="true"></i> Nossos Frutos
         </div>
       </div>
 
@@ -140,7 +154,7 @@ import "../styles/pages/socio.css";
               <span data-copy-label>Copiar Chave</span>
             </button>
             <p
-              class="sr-only"
+              class="pix-status"
               role="status"
               aria-live="polite"
               data-pix-status
@@ -153,10 +167,18 @@ import "../styles/pages/socio.css";
       </div>
     </div>
     <div class="donation-card-wide">
+      <div class="form-card-intro">
+        <h2>Cadastro de Benfeitor</h2>
+        <p>
+          Preencha seus dados para nossa equipe entrar em contato e caminhar com
+          você nesta missão.
+        </p>
+      </div>
       <form
         action="https://formsubmit.co/ins.servos@gmail.com"
         method="POST"
         class="smart-form"
+        data-benfeitor-form
       >
         <input
           type="hidden"
@@ -179,7 +201,6 @@ import "../styles/pages/socio.css";
         />
 
         <div class="form-group">
-          <span>Nome completo *</span>
           <div class="double-input">
             <div>
               <label for="nome">Nome *</label>
@@ -247,12 +268,12 @@ import "../styles/pages/socio.css";
           ></textarea>
         </div>
 
-        <p>
+        <p class="form-disclaimer">
           Os dados deste formulário são enviados pelo serviço FormSubmit à
           equipe da missão para contato sobre seu cadastro de benfeitor. O envio
           não realiza uma doação.
         </p>
-        <button type="submit" class="btn-submit-wide">
+        <button type="submit" class="btn-submit-wide" data-submit-benfeitor>
           Enviar cadastro
         </button>
       </form>

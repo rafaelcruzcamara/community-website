@@ -97,20 +97,20 @@ body.dark-mode {
   font-size: 8rem; /* Gigante */
   font-weight: 900;
   line-height: 1;
-  color: #1a1a1a; /* Cinza muito escuro, quase fundo */
-  -webkit-text-stroke: 1px #333; /* Contorno sutil */
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: -3px;
   display: block;
 }
 
 .stat-info h3 {
   color: var(--yellow);
   font-size: 1.5rem;
-  margin-top: -20px;
+  margin-top: 8px;
   font-weight: 800;
 }
 .stat-info p {
-  color: #888;
-  font-size: 0.9rem;
+  color: #b5b5b5;
+  font-size: 0.95rem;
 }
 
 .stat-divider {
@@ -165,11 +165,13 @@ body.dark-mode {
 }
 
 .chapter-num {
-  font-size: 4rem;
+  font-size: 3.5rem;
   font-weight: 900;
-  color: rgba(255, 213, 0, 0.1); /* Amarelo transparente */
+  color: rgba(255, 213, 0, 0.72) !important;
+  opacity: 1 !important;
+  line-height: 1;
   position: absolute;
-  top: 20px;
+  top: 24px;
   right: 30px;
 }
 
@@ -348,6 +350,7 @@ body.dark-mode {
 
 .photo-card img {
   width: 100%;
+  height: auto;
   display: block; /* Remove espaços extras */
   transition: transform 0.5s ease;
 }
