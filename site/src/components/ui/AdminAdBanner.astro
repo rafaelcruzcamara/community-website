@@ -1,0 +1,53 @@
+---
+import type { AdminAdSlotData } from "../../types/content";
+import ManagedImage from "./ManagedImage.astro";
+
+interface Props extends AdminAdSlotData {
+  class?: string;
+}
+
+const {
+  format,
+  image,
+  alt,
+  ariaLabel,
+  href,
+  external = false,
+  objectPosition = "center center",
+  class: className = "",
+} = Astro.props;
+
+const widthsByFormat = {
+  leaderboard: [640, 1080, 1440],
+  wide: [480, 840, 1080],
+  portrait: [360, 640, 840],
+  rect: [360, 640],
+  square: [360, 600],
+} as const;
+
+const sizesByFormat = {
+  leaderboard: "(max-width: 960px) 95vw, 1280px",
+  wide: "(max-width: 960px) 95vw, 620px",
+  portrait: "(max-width: 960px) 95vw, 310px",
+  rect: "(max-width: 960px) 95vw, 310px",
+  square: "(max-width: 960px) 95vw, 280px",
+} as const;
+---
+
+<a
+  href={href}
+  target={external ? "_blank" : undefined}
+  rel={external ? "noopener noreferrer" : undefined}
+  aria-label={ariaLabel}
+  class:list={["portal-ad", `portal-ad--${format}`, className]}
+>
+  <ManagedImage
+    src={image}
+    alt={alt}
+    objectPosition={objectPosition}
+    widths={[...widthsByFormat[format]]}
+    sizes={sizesByFormat[format]}
+    quality={86}
+    class="portal-ad__img"
+  />
+</a>

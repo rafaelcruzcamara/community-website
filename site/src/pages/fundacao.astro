@@ -1,24 +1,63 @@
-﻿---
+---
 import SiteLayout from "../layouts/SiteLayout.astro";
-import FoundersGrid from "../components/sections/FoundersGrid.astro";
-import SectionHeader from "../components/ui/SectionHeader.astro";
+import SocialBar from "../components/sections/SocialBar.astro";
+import ManagedImage from "../components/ui/ManagedImage.astro";
+import { siteConfig } from "../data/site";
 import { founders, fundacaoHeader, fundacaoStory } from "../data/fundacao";
 ---
 
-<SiteLayout title="Fundação | Missão Servos" active="fundacao">
-  <div class="mises-container">
-    <SectionHeader
-      kicker={fundacaoHeader.kicker}
-      title={fundacaoHeader.title}
-    />
+<SiteLayout
+  title={`${fundacaoHeader.title} | ${siteConfig.shortName}`}
+  description="A história, a origem e os fundadores da Missão Servos do Espírito Santo."
+  active="fundacao"
+>
+  <div class="mises-container foundation-page portal-stack">
+    <section class="portal-band" aria-label="História da Fundação">
+      <div class="portal-section-head portal-section-head--page">
+        <h1 class="portal-section-head__title">{fundacaoHeader.title}</h1>
+        <span class="portal-section-head__meta">{fundacaoHeader.kicker}</span>
+      </div>
 
-    <section class="story-card" aria-label="História da fundação">
-      <p>
-        <strong>{fundacaoStory.leadPrefix}</strong> {fundacaoStory.leadRest}
-      </p>
-      <p>{fundacaoStory.secondParagraph}</p>
+      <div class="foundation-story">
+        <p class="foundation-story__lead">
+          <strong>{fundacaoStory.leadPrefix}</strong> {fundacaoStory.leadRest}
+        </p>
+        <p class="foundation-story__body">{fundacaoStory.secondParagraph}</p>
+      </div>
     </section>
 
-    <FoundersGrid founders={founders} />
+    <section class="portal-band" aria-label="Fundadores da Missão Servos">
+      <div class="portal-section-head">
+        <h2 class="portal-section-head__title">Fundadores</h2>
+        <a href="/sobre.html" class="portal-section-head__link">
+          <span>Conheça nossa essência</span>
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <div class="foundation-avatars">
+        {founders.map((founder) => (
+          <article class="foundation-avatar-item">
+            <div class="foundation-avatar">
+              <ManagedImage
+                src={founder.image}
+                alt={founder.alt}
+                widths={[280, 520]}
+                sizes="(max-width: 640px) 220px, 240px"
+                class="foundation-avatar__img"
+              />
+            </div>
+
+            <div class="foundation-avatar-item__text">
+              <span class="foundation-avatar-item__role">{founder.role}</span>
+              <h3 class="foundation-avatar-item__name">{founder.name}</h3>
+              <p class="foundation-avatar-item__quote">{founder.quote}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <SocialBar links={siteConfig.socialLinks} />
   </div>
 </SiteLayout>

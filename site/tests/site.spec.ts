@@ -157,9 +157,10 @@ test("mobile menu and carousel work with keyboard and reduced motion", async ({
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await expect(
-    page.getByRole("button", { name: "Reproduzir carrossel" }),
-  ).toBeVisible();
+  await expect(page.locator('[data-slide-index="0"]')).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
   await page.getByRole("button", { name: "Ir para banner 3" }).click();
   await expect(page.locator('[data-slide-index="2"]')).toHaveAttribute(
     "aria-pressed",
@@ -254,15 +255,14 @@ test("carousel stays stopped while either pointer or keyboard focus is inside", 
   await page.clock.install();
   await page.goto("/");
   const carousel = page.locator("[data-home-carousel]");
-  const pause = carousel.locator("[data-carousel-pause]");
+  const firstDot = carousel.locator('[data-slide-index="0"]');
   const activeIndex = () =>
     carousel
       .locator('[aria-pressed="true"][data-slide-index]')
       .getAttribute("data-slide-index");
-  await expect(pause).toHaveAttribute("aria-pressed", "false");
 
   await carousel.hover();
-  await pause.focus();
+  await firstDot.focus();
   const initial = await activeIndex();
   await page.locator("[data-mises-nav] a").first().focus();
   await page.clock.fastForward(6000);
@@ -272,7 +272,7 @@ test("carousel stays stopped while either pointer or keyboard focus is inside", 
   await page.clock.fastForward(6000);
   expect(await activeIndex()).not.toBe(initial);
 
-  await pause.focus();
+  await firstDot.focus();
   await carousel.hover();
   await page.mouse.move(0, 0);
   const focused = await activeIndex();

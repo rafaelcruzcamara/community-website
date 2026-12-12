@@ -1,6 +1,6 @@
 # PLAN — Redesign Editorial da Home (Portal Institucional, Jornal/Blog e Espaços de Anúncios do Admin)
 
-- **Status:** `Rascunho — Aguardando aprovação explícita`
+- **Status:** `Aprovado — Revisado após feedback visual (carrossel no topo, sem barra ticker, slots laterais somente imagem+link, artigos planos sem AI slop)`
 - **Porte (Fase 0):** `Médio/Grande (docs/PLAN-HOME-PORTAL.md)`
 - **Data:** `2026-12-12`
 - **Autor / Agente:** Antigravity

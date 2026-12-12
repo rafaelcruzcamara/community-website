@@ -1,0 +1,48 @@
+---
+import type { JournalArticleData } from "../../types/content";
+import { getDestinationIcon } from "../../lib/link-icon";
+import ManagedImage from "../ui/ManagedImage.astro";
+
+interface Props extends JournalArticleData {}
+
+const {
+  title,
+  summary,
+  image,
+  alt,
+  objectPosition = "center 25%",
+  href,
+  external = false,
+} = Astro.props;
+
+const linkIcon = getDestinationIcon(href);
+---
+
+<article class="journal-lead">
+  <a
+    href={href}
+    target={external ? "_blank" : undefined}
+    rel={external ? "noopener noreferrer" : undefined}
+    class="journal-lead__link"
+  >
+    <div class="journal-lead__media">
+      <ManagedImage
+        src={image}
+        alt={alt}
+        objectPosition={objectPosition}
+        widths={[480, 760, 1080]}
+        sizes="(max-width: 960px) 94vw, 480px"
+        quality={82}
+        class="journal-lead__img"
+      />
+    </div>
+
+    <div class="journal-lead__body">
+      <h3 class="journal-lead__title">{title}</h3>
+      <p class="journal-lead__summary">
+        {summary}{" "}
+        <i class:list={[linkIcon, "journal-inline-icon"]} aria-hidden="true" />
+      </p>
+    </div>
+  </a>
+</article>

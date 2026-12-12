@@ -15,17 +15,52 @@ interface Props {
 
 const { active, variant = "default" } = Astro.props;
 
-const navClass =
-  variant === "glass-dark" ? "mises-nav mises-nav--glass-dark" : "mises-nav";
+const isDark = variant === "glass-dark";
+const headerClass = isDark
+  ? "mises-header mises-header--glass-dark"
+  : "mises-header";
+const navClass = isDark ? "mises-nav mises-nav--glass-dark" : "mises-nav";
+
+const allNavItems: NavItem[] = [...headerNavLeft, ...headerNavRight];
 
 const isDropdownActive = (item: Extract<NavItem, { type: "dropdown" }>) =>
   Boolean(active && item.keys.includes(active));
 ---
 
-<header>
+<header class={headerClass}>
   <nav class={navClass} aria-label="Navegação principal" data-mises-nav>
-    <div class="mises-nav__links mises-nav__links--left">
-      {headerNavLeft.map((item) =>
+    <div class="mises-nav__top">
+      <a href="/" class="mises-nav__brand" aria-label="Missão Servos — Início">
+        <Image
+          src={logoImg}
+          alt="Logo Missão Servos"
+          width={88}
+          height={88}
+          format="webp"
+          quality={90}
+          loading="eager"
+          decoding="async"
+          class="mises-nav__logo"
+        />
+        <span class="mises-nav__brand-text">
+          <strong class="mises-nav__brand-name">Missão Servos</strong>
+          <span class="mises-nav__brand-sub">do Espírito Santo</span>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="mises-nav__toggle"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+        data-mises-nav-toggle
+      >
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="mises-nav__links">
+      {allNavItems.map((item) =>
         item.type === "link" ? (
           <a
             href={item.href}
@@ -54,9 +89,11 @@ const isDropdownActive = (item: Extract<NavItem, { type: "dropdown" }>) =>
                   href={sub.href}
                   class:list={[
                     "mises-nav__menu-link",
-                    { "is-active": active === sub.key },
+                    { "is-active": Boolean(sub.key && active === sub.key) },
                   ]}
-                  aria-current={active === sub.key ? "page" : undefined}
+                  aria-current={
+                    sub.key && active === sub.key ? "page" : undefined
+                  }
                 >
                   <strong>{sub.label}</strong>
                   {sub.description && <span>{sub.description}</span>}
@@ -68,44 +105,7 @@ const isDropdownActive = (item: Extract<NavItem, { type: "dropdown" }>) =>
       )}
     </div>
 
-    <a href="/" class="mises-nav__brand" aria-label="Missão Servos — Início">
-      <Image
-        src={logoImg}
-        alt="Logo Missão Servos"
-        width={112}
-        height={112}
-        format="webp"
-        quality={90}
-        loading="eager"
-        decoding="async"
-      />
-    </a>
-
-    <button
-      type="button"
-      class="mises-nav__toggle"
-      aria-label="Abrir menu"
-      aria-expanded="false"
-      data-mises-nav-toggle
-    >
-      <i class="fa-solid fa-bars" aria-hidden="true"></i>
-    </button>
-
-    <div class="mises-nav__links mises-nav__links--right">
-      {headerNavRight.map((item) =>
-        item.type === "link" ? (
-          <a
-            href={item.href}
-            class:list={[
-              "mises-nav__link",
-              { "is-active": active === item.key },
-            ]}
-            aria-current={active === item.key ? "page" : undefined}
-          >
-            {item.label}
-          </a>
-        ) : null,
-      )}
+    <div class="mises-nav__actions">
       <a
         href={headerCta.href}
         class:list={[
@@ -114,7 +114,7 @@ const isDropdownActive = (item: Extract<NavItem, { type: "dropdown" }>) =>
         ]}
         aria-current={active === headerCta.key ? "page" : undefined}
       >
-        {headerCta.label}
+        <span>{headerCta.label}</span>
       </a>
     </div>
   </nav>

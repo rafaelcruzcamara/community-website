@@ -31,8 +31,14 @@ const {
   navVariant = "default",
 } = Astro.props;
 
-const bodyClass =
-  theme === "dark" ? "mises-layout mises-layout--dark" : "mises-layout";
+const usesMontserrat = active === "index" || active === "fundacao";
+const bodyClass = [
+  "mises-layout",
+  theme === "dark" ? "mises-layout--dark" : "",
+  usesMontserrat ? "mises-layout--home-montserrat" : "",
+]
+  .filter(Boolean)
+  .join(" ");
 const pathname =
   Astro.url.pathname === "/" || Astro.url.pathname === "/index.html"
     ? "/"
@@ -65,6 +71,7 @@ const socialImage = new URL(image, Astro.site);
         }
         .mises-nav .mises-nav__toggle,
         [data-carousel-pause],
+        .carousel-arrow,
         .carousel-dots {
           display: none !important;
         }
@@ -111,6 +118,12 @@ const socialImage = new URL(image, Astro.site);
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800;900&family=Red+Hat+Text:wght@400;500;600;700&display=swap"
     />
+    {usesMontserrat && (
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+      />
+    )}
 
     <link
       rel="stylesheet"

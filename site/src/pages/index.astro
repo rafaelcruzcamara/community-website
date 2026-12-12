@@ -1,124 +1,294 @@
 ﻿---
 import SiteLayout from "../layouts/SiteLayout.astro";
 import HeroCarousel from "../components/sections/HeroCarousel.astro";
-import EditorialCard from "../components/sections/EditorialCard.astro";
-import BannerCta from "../components/sections/BannerCta.astro";
-import StatsBand from "../components/sections/StatsBand.astro";
+import NewsSidebarFeed from "../components/sections/NewsSidebarFeed.astro";
+import JournalLeadArticle from "../components/sections/JournalLeadArticle.astro";
+import PortalScheduleCard from "../components/sections/PortalScheduleCard.astro";
 import SocialBar from "../components/sections/SocialBar.astro";
-import MediaCard from "../components/ui/MediaCard.astro";
+import ShowcaseCard from "../components/ui/ShowcaseCard.astro";
+import JournalCard from "../components/ui/JournalCard.astro";
+import LiveVideoCard from "../components/ui/LiveVideoCard.astro";
+import AdminAdBanner from "../components/ui/AdminAdBanner.astro";
+import ManagedImage from "../components/ui/ManagedImage.astro";
 import { siteConfig } from "../data/site";
+import { sobreMosaic } from "../data/sobre";
 import {
-  backstageCard,
   carouselSlides,
-  digitalIntroCard,
-  doubtsCard,
-  heroFeaturedCard,
+  charismArticles,
+  closingBannerAd,
+  digitalChannels,
+  digitalLeadArticle,
+  digitalStats,
+  frentesBannerAd,
+  heroCaminhoCard,
   heroStackedCards,
-  homeStats,
+  journalArticles,
+  journalLeadArticle,
   liveCards,
-  missionCards,
-  missionIntroCard,
+  missionBulletinItems,
   papalQuote,
-  prayerGroupCard,
-  retirosBanner,
-  sustenteCard,
+  retirosLeaderboardAd,
+  sidebarPortraitAd,
+  sustenteStrip,
+  weeklyScheduleItems,
 } from "../data/home";
 ---
 
 <SiteLayout title={siteConfig.name} active="index">
-  <div class="mises-container home-page home-stack">
+  <div class="mises-container home-page portal-stack">
     <h1 class="sr-only">{siteConfig.name}</h1>
 
+    {/* Dobra 1 — Carrossel Principal no topo */}
     <HeroCarousel slides={carouselSlides} />
 
-    <section class="home-band" aria-label="Destaques da missão">
-      <div class="home-section-head">
-        <h2 class="home-section-head__title">Viva a Missão Servos</h2>
-        <a href="/sobre.html" class="home-section-head__link">
+    {/* Dobra 2 — Viva a Missão Servos */}
+    <section class="portal-band" aria-label="Destaques da missão">
+      <div class="portal-section-head">
+        <h2 class="portal-section-head__title">Viva a Missão Servos</h2>
+        <a href="/sobre.html" class="portal-section-head__link">
           <span>Conheça nossa essência</span>
           <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
         </a>
       </div>
 
       <div class="home-featured-grid">
-        <MediaCard {...heroFeaturedCard} featured priority />
+        <ShowcaseCard {...heroCaminhoCard} featured priority />
 
         <div class="bento-right-stack">
           {heroStackedCards.map((card) => (
-            <MediaCard {...card} />
+            <ShowcaseCard {...card} />
           ))}
         </div>
       </div>
     </section>
 
-    <BannerCta {...retirosBanner} />
+    {/* Dobra 3 — Superbanner Horizontal 3:1 fixo (retiro locação.png) */}
+    <AdminAdBanner {...retirosLeaderboardAd} />
 
-    <section class="home-band" aria-label="Nossa missão e frentes">
-      <div class="home-section-head">
-        <h2 class="home-section-head__title">Nossas frentes de missão</h2>
-        <a href="/eventos.html" class="home-section-head__link">
-          <span>Ver agenda completa</span>
+    {/* Dobra 4 — Caderno Editorial + Coluna Lateral Organizada */}
+    <section
+      class="portal-journal"
+      aria-label="Caderno editorial de frentes de missão"
+    >
+      <div class="portal-journal__main">
+        <div class="portal-section-head">
+          <h2 class="portal-section-head__title">Nossas Frentes</h2>
+          <a href="/eventos.html" class="portal-section-head__link">
+            <span>Ver agenda</span>
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <JournalLeadArticle {...journalLeadArticle} />
+
+        <div class="portal-journal__grid">
+          {journalArticles.map((article) => (
+            <JournalCard {...article} />
+          ))}
+        </div>
+
+        <AdminAdBanner {...frentesBannerAd} class="portal-journal__banner" />
+      </div>
+
+      <aside
+        class="portal-journal__rail"
+        aria-label="Boletim e programação da missão"
+      >
+        <NewsSidebarFeed
+          title="Boletim da Missão"
+          items={missionBulletinItems}
+        />
+
+        <AdminAdBanner {...sidebarPortraitAd} />
+
+        <PortalScheduleCard
+          title="Programação e Casa"
+          items={weeklyScheduleItems}
+          houseLabel="Chácara São José"
+          houseCity={siteConfig.contact.addressShortCity}
+          houseHref={siteConfig.contact.mapsShortUrl}
+          whatsappLabel={siteConfig.contact.whatsappNumber}
+          whatsappHref={siteConfig.contact.whatsappUrl}
+        />
+      </aside>
+    </section>
+
+    {/* Dobra 5 — Continente Digital e Lives (lapidado no mesmo padrão editorial plano) */}
+    <section
+      class="portal-band"
+      aria-label="Evangelização no continente digital e lives"
+    >
+      <div class="portal-section-head">
+        <h2 class="portal-section-head__title">Continente Digital e Lives</h2>
+        <a
+          href={digitalChannels.youtubeHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="portal-section-head__link"
+        >
+          <span>YouTube oficial</span>
+          <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <article class="journal-lead portal-digital-lead">
+        <div class="portal-digital-lead__grid">
+          <a
+            href={digitalLeadArticle.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="journal-lead__media portal-digital-lead__media"
+            aria-label={digitalLeadArticle.title}
+          >
+            <ManagedImage
+              src={digitalLeadArticle.image}
+              alt={digitalLeadArticle.alt}
+              objectPosition={digitalLeadArticle.objectPosition}
+              widths={[480, 760, 1080]}
+              sizes="(max-width: 960px) 94vw, 620px"
+              quality={82}
+              class="journal-lead__img"
+            />
+          </a>
+
+          <div class="portal-digital-lead__body">
+            <h3 class="journal-lead__title">
+              <a
+                href={digitalLeadArticle.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="portal-digital-lead__title-link"
+              >
+                {digitalLeadArticle.title}
+              </a>
+            </h3>
+
+            <p class="journal-lead__summary">{digitalLeadArticle.summary}</p>
+
+            <dl
+              class="portal-digital-lead__metrics"
+              aria-label="Alcance no continente digital"
+            >
+              {digitalStats.map((stat) => (
+                <div class="portal-digital-lead__metric">
+                  <dd class="portal-digital-lead__val">
+                    <span
+                      class="portal-counter"
+                      data-target={stat.numericTarget}
+                    >
+                      {stat.value}
+                    </span>
+                    {stat.suffix}
+                  </dd>
+                  <dt class="portal-digital-lead__label">{stat.label}</dt>
+                </div>
+              ))}
+            </dl>
+
+            <div class="portal-digital-lead__links">
+              <a
+                href={digitalChannels.youtubeHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="portal-digital-lead__action"
+              >
+                <span>{digitalChannels.youtubeLabel}</span>
+                <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+              </a>
+              <a
+                href={digitalChannels.facebookHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="portal-digital-lead__action portal-digital-lead__action--muted"
+              >
+                <span>{digitalChannels.facebookLabel}</span>
+                <i class="fa-brands fa-facebook" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div class="portal-editorial-grid">
+        {liveCards.map((live) => (
+          <LiveVideoCard {...live} />
+        ))}
+      </div>
+    </section>
+
+    {/* Dobra 6 — Carisma e Formas de Vida (mesmo padrão rígido de cards planos) */}
+    <section
+      class="portal-band"
+      aria-label="Carisma e formas de vida na comunidade"
+    >
+      <div class="portal-section-head">
+        <h2 class="portal-section-head__title">Carisma e Formas de Vida</h2>
+        <a href="/sobre.html" class="portal-section-head__link">
+          <span>Sobre a comunidade</span>
           <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
         </a>
       </div>
 
-      <div class="bento-two-col">
-        <EditorialCard {...missionIntroCard} />
-        <MediaCard {...prayerGroupCard} stretch />
-      </div>
+      <p class="portal-section-lead">{sobreMosaic.carisma.headline}</p>
 
-      <div class="bento-three-col">
-        {missionCards.map((card) => (
-          <MediaCard {...card} />
-        ))}
-        <EditorialCard {...doubtsCard} centered />
-      </div>
-    </section>
-
-    <section class="home-band" aria-label="Evangelização no continente digital">
-      <div class="home-section-head">
-        <h2 class="home-section-head__title">Continente digital e lives</h2>
-        <a
-          href="https://www.youtube.com/c/missaoservosdoespiritosanto"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="home-section-head__link"
-        >
-          <span>YouTube oficial</span>
-          <i
-            class="fa-solid fa-arrow-up-right-from-square"
-            aria-hidden="true"
-          ></i>
-        </a>
-      </div>
-
-      <div class="bento-two-col">
-        <EditorialCard {...digitalIntroCard} />
-        <MediaCard {...backstageCard} stretch />
-      </div>
-
-      <StatsBand items={homeStats} />
-
-      <div class="bento-three-col">
-        {liveCards.map((live) => (
-          <MediaCard {...live} />
+      <div class="portal-editorial-grid">
+        {charismArticles.map((article) => (
+          <JournalCard {...article} />
         ))}
       </div>
     </section>
 
-    <section class="bento-two-col" aria-label="Sustente a obra">
-      <article class="mission-quote-card">
-        <p class="mission-quote-card__lead">
-          <span class="mission-quote-card__highlight">A missão se faz:</span>
-          Com os pés dos que partem, com a oração dos que ficam e com as mãos
-          dos que <span class="mission-quote-card__underline">contribuem</span>.
-        </p>
-      </article>
+    {/* Dobra 7 — Último Banner de Ads 3:1 fixo (mesmo tamanho do banner de retiro) */}
+    <AdminAdBanner {...closingBannerAd} />
 
-      <EditorialCard {...sustenteCard} />
+    {/* Dobra 8 — Benfeitor (acima do banner da citação, no mesmo padrão editorial) */}
+    <section class="portal-band" aria-label="Sustente a Obra e seja benfeitor">
+      <div class="portal-section-head">
+        <h2 class="portal-section-head__title">Sustente a Obra</h2>
+      </div>
+
+      <div class="portal-benefactor">
+        <div class="portal-benefactor__media">
+          <ManagedImage
+            src={sustenteStrip.image}
+            alt={sustenteStrip.imageAlt}
+            objectPosition="center 18%"
+            widths={[480, 760, 1080]}
+            sizes="(max-width: 960px) 94vw, 600px"
+            quality={82}
+            class="portal-benefactor__img"
+          />
+        </div>
+
+        <div class="portal-benefactor__body">
+          <h3 class="portal-benefactor__title">{sustenteStrip.title}</h3>
+          <p class="portal-benefactor__text">{sustenteStrip.text}</p>
+          <p class="portal-benefactor__note">{sustenteStrip.note}</p>
+
+          <div class="portal-benefactor__actions">
+            <a href={sustenteStrip.cta.href} class="portal-benefactor__cta">
+              <span>{sustenteStrip.cta.label}</span>
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+            <a
+              href={siteConfig.contact.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="portal-benefactor__secondary"
+            >
+              <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+              <span>Falar pelo WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="quote-band" aria-label="Inspiração missionária">
+    {/* Dobra 9 — Citação Papal (card original adaptado ao padrão 5px da Home) */}
+    <section
+      class="quote-band quote-band--portal"
+      aria-label="Inspiração missionária"
+    >
       <div class="quote-band__inner">
         <i
           class="fa-solid fa-quote-left quote-band__icon"
@@ -141,7 +311,11 @@ import {
   </div>
 
   <script>
+    import { initializeAmbientCardCarousels } from "../lib/card-carousel";
     import { initializeHomeCardLinks } from "../lib/card-links";
+    import { initializeCounters } from "../lib/counters";
+    initializeAmbientCardCarousels();
     initializeHomeCardLinks();
+    initializeCounters(".portal-counter");
   </script>
 </SiteLayout>

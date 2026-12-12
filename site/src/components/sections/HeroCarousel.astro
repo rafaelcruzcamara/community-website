@@ -54,10 +54,7 @@ const { slides } = Astro.props;
       )}
     </div>
 
-    <div class="carousel-dots" aria-label="Controle do carrossel">
-      <button type="button" data-carousel-pause class="carousel-pause">
-        Pausar carrossel
-      </button>
+    <div class="carousel-dots" aria-label="Navegação do carrossel">
       {slides.map((_, index) => (
         <button
           type="button"

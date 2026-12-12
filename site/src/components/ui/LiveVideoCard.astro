@@ -1,0 +1,42 @@
+---
+import type { LiveVideoCardData } from "../../types/content";
+import { getDestinationIcon } from "../../lib/link-icon";
+import ManagedImage from "./ManagedImage.astro";
+
+interface Props extends LiveVideoCardData {}
+
+const { title, meta, image, alt, href, external = true } = Astro.props;
+const linkIcon = getDestinationIcon(href);
+---
+
+<article class="live-video-card">
+  <a
+    href={href}
+    target={external ? "_blank" : undefined}
+    rel={external ? "noopener noreferrer" : undefined}
+    class="live-video-card__link"
+  >
+    <div class="live-video-card__thumb">
+      <ManagedImage
+        src={image}
+        alt={alt}
+        objectPosition="center center"
+        widths={[360, 640, 880]}
+        sizes="(max-width: 960px) 94vw, 410px"
+        quality={84}
+        class="live-video-card__img"
+      />
+      <span class="live-video-card__play" aria-hidden="true">
+        <i class="fa-solid fa-play"></i>
+      </span>
+    </div>
+
+    <div class="live-video-card__body">
+      <h3 class="live-video-card__title">{title}</h3>
+      <p class="live-video-card__meta">
+        <span>{meta}</span>
+        <i class:list={[linkIcon, "journal-inline-icon"]} aria-hidden="true" />
+      </p>
+    </div>
+  </a>
+</article>

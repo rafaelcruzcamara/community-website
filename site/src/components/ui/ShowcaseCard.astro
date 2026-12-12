@@ -1,0 +1,96 @@
+---
+import type { ShowcaseCardData } from "../../types/content";
+import ManagedImage from "./ManagedImage.astro";
+
+interface Props extends ShowcaseCardData {
+  featured?: boolean;
+  stretch?: boolean;
+  compact?: boolean;
+  priority?: boolean;
+  class?: string;
+}
+
+const {
+  title,
+  subtitle,
+  image,
+  alt,
+  objectPosition = "center 24%",
+  slides = [],
+  href,
+  external = false,
+  ariaLabel,
+  featured = false,
+  stretch = false,
+  compact = false,
+  priority = false,
+  class: className = "",
+} = Astro.props;
+
+const hasSlides = slides.length >= 2;
+---
+
+<a
+  href={href}
+  target={external ? "_blank" : undefined}
+  rel={external ? "noopener noreferrer" : undefined}
+  aria-label={ariaLabel || `${title} — ${subtitle}`}
+  data-ambient-carousel={hasSlides ? "true" : undefined}
+  class:list={[
+    "showcase-card",
+    {
+      "showcase-card--featured": featured,
+      "showcase-card--stretch": stretch,
+      "showcase-card--compact": compact,
+    },
+    className,
+  ]}
+>
+  {hasSlides ? (
+    <div class="showcase-card__slides">
+      {slides.map((slide, idx) => (
+        <div
+          class:list={["showcase-card__slide", { "is-active": idx === 0 }]}
+          data-ambient-slide
+        >
+          <ManagedImage
+            src={slide.image}
+            alt={slide.alt}
+            objectPosition={slide.objectPosition || objectPosition}
+            widths={featured || stretch ? [480, 840, 1280] : [360, 680, 1080]}
+            sizes={
+              featured || stretch
+                ? "(max-width: 960px) 94vw, 720px"
+                : "(max-width: 960px) 94vw, 560px"
+            }
+            loading={priority && idx === 0 ? "eager" : "lazy"}
+            fetchpriority={priority && idx === 0 ? "high" : undefined}
+            class="showcase-card__bg"
+          />
+        </div>
+      ))}
+    </div>
+  ) : (
+    <ManagedImage
+      src={image}
+      alt={alt}
+      objectPosition={objectPosition}
+      widths={featured || stretch ? [480, 840, 1280] : [360, 680, 1080]}
+      sizes={
+        featured || stretch
+          ? "(max-width: 960px) 94vw, 720px"
+          : "(max-width: 960px) 94vw, 560px"
+      }
+      loading={priority ? "eager" : "lazy"}
+      fetchpriority={priority ? "high" : undefined}
+      class="showcase-card__bg"
+    />
+  )}
+  <div class="showcase-card__scrim" aria-hidden="true"></div>
+
+  <div class="showcase-card__caption">
+    <h3 class="showcase-card__title">{title}</h3>
+    <span class="showcase-card__rule" aria-hidden="true"></span>
+    <span class="showcase-card__subtitle">{subtitle}</span>
+  </div>
+</a>

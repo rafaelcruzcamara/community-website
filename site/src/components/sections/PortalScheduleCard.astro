@@ -1,0 +1,76 @@
+---
+import type { ScheduleItemData } from "../../types/content";
+import { getDestinationIcon } from "../../lib/link-icon";
+
+interface Props {
+  title: string;
+  items: ScheduleItemData[];
+  houseLabel: string;
+  houseCity: string;
+  houseHref: string;
+  whatsappLabel: string;
+  whatsappHref: string;
+}
+
+const {
+  title,
+  items,
+  houseLabel,
+  houseCity,
+  houseHref,
+  whatsappLabel,
+  whatsappHref,
+} = Astro.props;
+---
+
+<div class="portal-schedule">
+  <h2 class="portal-rail-title">{title}</h2>
+
+  <ul class="portal-schedule__list">
+    {items.map((item) => {
+      const icon = getDestinationIcon(item.href);
+      return (
+        <li class="portal-schedule__item">
+          <a
+            href={item.href}
+            target={item.external ? "_blank" : undefined}
+            rel={item.external ? "noopener noreferrer" : undefined}
+            class="portal-schedule__link"
+          >
+            <div class="portal-schedule__text">
+              <span class="portal-schedule__when">{item.when}</span>
+              <span class="portal-schedule__title">{item.title}</span>
+            </div>
+            <i
+              class:list={[icon, "portal-schedule__icon"]}
+              aria-hidden="true"
+            />
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+
+  <div class="portal-schedule__footer">
+    <a
+      href={houseHref}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="portal-schedule__meta-link"
+    >
+      <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+      <span>
+        {houseLabel} · {houseCity}
+      </span>
+    </a>
+    <a
+      href={whatsappHref}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="portal-schedule__meta-link"
+    >
+      <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+      <span>{whatsappLabel}</span>
+    </a>
+  </div>
+</div>
