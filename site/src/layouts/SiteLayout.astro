@@ -1,21 +1,18 @@
 ﻿---
-import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
-import "../styles/global.css";
+import Header from "../components/layout/Header.astro";
+import Footer from "../components/layout/Footer.astro";
+import { siteConfig } from "../data/site";
+import type { NavPageKey } from "../types/content";
+import "../styles/tokens.css";
+import "../styles/base.css";
+import "../styles/components.css";
 
 interface Props {
   title: string;
   description?: string;
   image?: string;
   noindex?: boolean;
-  active?:
-    | "index"
-    | "fundacao"
-    | "caminho"
-    | "sobre"
-    | "eventos"
-    | "socio"
-    | "contato";
+  active?: NavPageKey;
   showHeader?: boolean;
   showFooter?: boolean;
   theme?: "light" | "dark";
@@ -24,8 +21,8 @@ interface Props {
 
 const {
   title,
-  description = "Conheça a Missão Servos do Espírito Santo, sua história, eventos e formas de participar da evangelização.",
-  image = "/legacy/img/og-banner.jpg",
+  description = siteConfig.defaultDescription,
+  image = siteConfig.defaultOgImage,
   noindex = false,
   active,
   showHeader = true,
@@ -74,6 +71,7 @@ const socialImage = new URL(image, Astro.site);
         [data-home-carousel] {
           height: auto !important;
           aspect-ratio: auto !important;
+          max-height: none !important;
         }
         [data-home-carousel] .carousel-slides {
           position: static !important;
@@ -90,7 +88,7 @@ const socialImage = new URL(image, Astro.site);
           pointer-events: auto !important;
           height: auto !important;
         }
-        [data-home-carousel] .carousel-slide img.video-bg {
+        [data-home-carousel] .carousel-slide img {
           position: static !important;
           height: auto !important;
         }
@@ -99,22 +97,19 @@ const socialImage = new URL(image, Astro.site);
           flex-direction: column;
           gap: 12px;
           height: auto !important;
+          aspect-ratio: auto !important;
         }
       </style>
     </noscript>
 
-    <link
-      rel="shortcut icon"
-      href="/legacy/img/download-removebg-preview.png"
-      type="image/png"
-    />
+    <link rel="shortcut icon" href={siteConfig.favicon} type="image/png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;700;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800;900&family=Red+Hat+Text:wght@400;500;600;700&display=swap"
     />
 
     <link

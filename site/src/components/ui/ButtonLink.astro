@@ -1,9 +1,14 @@
 ﻿---
-import "../../styles/components/button-link.css";
-
 interface Props {
   href: string;
-  variant?: "yellow" | "dark" | "light" | "outline" | "ghost";
+  variant?:
+    | "yellow"
+    | "dark"
+    | "light"
+    | "outline"
+    | "outline-yellow"
+    | "outline-white"
+    | "ghost";
   size?: "sm" | "md" | "lg" | "icon";
   shape?: "pill" | "rounded" | "square" | "circle" | "cut";
   external?: boolean;

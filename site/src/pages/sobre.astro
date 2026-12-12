@@ -1,98 +1,80 @@
 ---
-import { Image } from "astro:assets";
 import SiteLayout from "../layouts/SiteLayout.astro";
-import novoPosterImg from "../assets/img/novo-poster.png";
-import comunidadeVidaImg from "../assets/img/comunidade-vida.png";
-import arielEloImg from "../assets/img/ariel-terceiro-elo.png";
-import amigosImg from "../assets/img/amigos.jpg";
-import vocaImg from "../assets/img/voca.png";
-import "../styles/pages/sobre.css";
+import BannerCta from "../components/sections/BannerCta.astro";
+import ManagedImage from "../components/ui/ManagedImage.astro";
+import SectionHeader from "../components/ui/SectionHeader.astro";
+import {
+  membershipCards,
+  membershipsHeader,
+  sobreHero,
+  sobreMosaic,
+  sobreVideo,
+  vocacionalBanner,
+  vocationalHeader,
+  vocationalSteps,
+} from "../data/sobre";
 ---
 
 <SiteLayout title="Quem Somos | Missão Servos" active="sobre">
-  <div class="page-wrapper">
-    <header class="hero-3d animate-on-scroll">
-      <div class="hero-text">
-        <span class="pill-label">Nossa Essência</span>
-
-        <h1 class="headline-giant">
-          ANUNCIAR A <span class="text-yellow">PALAVRA</span> <br /> DE{" "}
-          <span class="text-yellow">DEUS</span> COM ARDOR{" "}
-          <span class="text-yellow">MISSIONÁRIO.</span>
+  <div class="mises-container">
+    <header class="sobre-hero">
+      <div>
+        <h1 class="sobre-hero__title">
+          ANUNCIAR A <mark class="brand-mark">PALAVRA</mark> DE{" "}
+          <mark class="brand-mark">DEUS</mark> COM ARDOR{" "}
+          <mark class="brand-mark">MISSIONÁRIO.</mark>
         </h1>
 
-        <p class="hero-desc">
-          Sede em Nossa Senhora do Livramento - MT.
+        <p class="sobre-hero__desc">
+          {sobreHero.descriptionLines[0]}
           <br />
-          Na oração, na vida fraterna e na missionariedade, buscamos a conversão
-          do coração.
+          {sobreHero.descriptionLines[1]}
         </p>
 
-        <div class="hero-stats">
-          <div class="stat">
-            <strong>15</strong>
-            <span>Anos</span>
-          </div>
-          <div class="stat">
-            <strong>MT</strong>
-            <span>Sede</span>
-          </div>
-          <div class="stat">
-            <strong>50+</strong>
-            <span>Missionários</span>
-          </div>
+        <div class="sobre-hero__stats">
+          {sobreHero.stats.map((stat) => (
+            <div class="sobre-hero__stat">
+              <strong>{stat.value}</strong>
+              <span>{stat.label}</span>
+            </div>
+          ))}
         </div>
       </div>
 
-      <div class="hero-visual-container">
-        <Image
-          src={novoPosterImg}
-          alt="Missionários da Missão Servos"
-          class="hero-cutout-img"
+      <div class="sobre-hero__media">
+        <ManagedImage
+          src={sobreHero.image}
+          alt={sobreHero.imageAlt}
           widths={[400, 720, 1080]}
-          sizes="(max-width: 900px) 90vw, 600px"
-          format="webp"
+          sizes="(max-width: 960px) 90vw, 560px"
           quality={85}
           loading="eager"
           fetchpriority="high"
-          decoding="async"
         />
       </div>
     </header>
 
-    <section id="carisma" class="identity-mosaic animate-on-scroll">
-      <div class="mosaic-card yellow-card">
-        <div class="mosaic-content">
-          <h3>Carisma</h3>
-          <h2>
-            Anunciar o Evangelho com Alegria para que Cristo seja tudo em todos.
-          </h2>
-        </div>
-      </div>
-      <div class="mosaic-card dark-card">
-        <div class="mosaic-content">
-          <h3>Missão</h3>
-          <p>
-            Buscar a transformação integral da pessoa humana a partir do Batismo
-            no Espírito Santo.
-          </p>
-        </div>
-      </div>
-      <div class="mosaic-card text-card">
-        <p class="quote">
-          “Preparai vossas mochilas, levantai vossos acampamentos, tomai meu
-          estandarte em vossas mãos e ide para onde Eu vos mostrar, coisas
-          impossíveis lhe serão apresentadas, não tenhais medo, Eu irei à vossa
-          frente.”
-        </p>
-      </div>
+    <section id="carisma" class="identity-mosaic" aria-label="Carisma e missão">
+      <article class="mosaic-card mosaic-card--yellow">
+        <span class="mosaic-card__label">{sobreMosaic.carisma.label}</span>
+        <h2>{sobreMosaic.carisma.headline}</h2>
+      </article>
+
+      <article class="mosaic-card mosaic-card--dark">
+        <span class="mosaic-card__label">{sobreMosaic.missao.label}</span>
+        <p>{sobreMosaic.missao.text}</p>
+      </article>
+
+      <article class="mosaic-card mosaic-card--quote">
+        <p>{sobreMosaic.profecia}</p>
+      </article>
     </section>
 
-    <section class="video-section animate-on-scroll">
-      <div class="video-container-youtube">
+    <section class="video-embed-section" aria-label={sobreVideo.title}>
+      <div class="video-embed-frame">
         <iframe
-          src="https://www.youtube-nocookie.com/embed/bIb8OMp-otQ?rel=0&modestbranding=1"
-          title="Vídeo Institucional Missão Servos"
+          src={sobreVideo.embedUrl}
+          title={sobreVideo.title}
           loading="lazy"
           referrerpolicy="strict-origin-when-cross-origin"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -102,179 +84,60 @@ import "../styles/pages/sobre.css";
       </div>
     </section>
 
-    <section class="how-it-works animate-on-scroll">
-      <div class="section-header-center">
-        <h2 class="headline-giant" style="font-size: 2.5rem;">
-          Caminho Vocacional
-        </h2>
-        <p>Como fazer parte desta obra de Deus?</p>
-      </div>
-
-      <div class="steps-grid">
-        <div class="step-card">
-          <div class="step-num">01</div>
-          <h3>O Chamado</h3>
-          <p>
-            Tudo começa com uma inquietação no coração. Participar dos grupos de
-            oração e retiros é o primeiro passo para conhecer o carisma.
-          </p>
-        </div>
-        <div class="step-arrow">
-          <i class="fa-solid fa-arrow-right"></i>
-        </div>
-        <div class="step-card">
-          <div class="step-num">02</div>
-          <h3>Vocacional</h3>
-          <p>
-            Um tempo de discernimento acompanhado. Encontros mensais para ouvir
-            a Deus e entender se este é o seu lugar.
-          </p>
-        </div>
-        <div class="step-arrow">
-          <i class="fa-solid fa-arrow-right"></i>
-        </div>
-        <div class="step-card">
-          <div class="step-num">03</div>
-          <h3>Discipulado</h3>
-          <p>
-            Aprofundamento na vida comunitária, formação humana e espiritual,
-            preparando-se para a consagração.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="members-premium animate-on-scroll">
-      <div class="section-header-center">
-        <span class="label-tiny">Nossas Formas de Vida</span>
-        <h2 class="headline-giant">Pertenças</h2>
-      </div>
-
-      <div class="life-highlight-card">
-        <div class="life-content">
-          <span class="tag-gold">Entrega Total</span>
-          <h2>Comunidade de Vida</h2>
-          <p class="big-desc">Deixam tudo para anunciar o Tudo.</p>
-          <div class="details-text">
-            <p>
-              São consagrados que, chamados por Deus, deixam suas casas,
-              trabalhos e planos pessoais para viverem exclusivamente da
-              Providência Divina na Casa de Missão.
-            </p>
-            <p>
-              Dedicam 24 horas do seu dia à evangelização, à oração comunitária
-              e ao serviço aos irmãos, sendo o rosto visível do Carisma em tempo
-              integral.
-            </p>
-          </div>
-        </div>
-        <Image
-          src={comunidadeVidaImg}
-          alt="Consagrados da Comunidade de Vida"
-          class="life-img"
-          widths={[360, 640]}
-          sizes="(max-width: 900px) 90vw, 420px"
-          format="webp"
-          quality={84}
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-
-      <div class="elo-highlight-card">
-        <div class="life-content">
-          <span class="tag-black">Espiritualidade Partilhada</span>
-          <h2 class="text-dark">3º Elo</h2>
-          <p class="big-desc-dark">No mundo, mas não do mundo.</p>
-
-          <div class="details-text-dark">
-            <p>
-              São homens e mulheres, jovens e casais que, sem deixar suas
-              famílias ou trabalhos seculares, bebem da espiritualidade da
-              Comunidade.
-            </p>
-            <p>
-              Têm o compromisso de viver o Carisma em seus lares e ambientes
-              profissionais, sendo fermento na massa e levando o anúncio a
-              lugares onde a vida consagrada não chega.
-            </p>
-          </div>
-        </div>
-
-        <Image
-          src={arielEloImg}
-          alt="Terceiro Elo"
-          class="life-img"
-          widths={[360, 640]}
-          sizes="(max-width: 900px) 90vw, 420px"
-          format="webp"
-          quality={84}
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-
-      <div class="life-highlight-card">
-        <div class="life-content">
-          <span class="tag-gold">Providência Divina</span>
-          <h2>Amigos da Comunidade</h2>
-          <p class="big-desc">Braços que sustentam a missão.</p>
-          <div class="details-text">
-            <p>
-              São amigos que caminham juntamente com a comunidade, contribuindo
-              com o tempo, financeiramente ou através do trabalho em missões
-              específicas ou no cotidiano.
-            </p>
-            <p>
-              São anjos enviados por Deus e, muitas vezes, as próprias mãos da
-              Providência que chegam para tornar a obra possível.
-            </p>
-          </div>
-        </div>
-        <Image
-          src={amigosImg}
-          alt="Amigos da Comunidade"
-          class="life-img"
-          widths={[360, 720, 1080]}
-          sizes="(max-width: 900px) 90vw, 480px"
-          format="webp"
-          quality={82}
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-    </section>
-
-    <section class="cta-visual animate-on-scroll">
-      <Image
-        src={vocaImg}
-        alt="Chamado Vocacional"
-        class="cta-bg-img"
-        widths={[480, 960, 1440]}
-        sizes="(max-width: 900px) 95vw, 1280px"
-        format="webp"
-        quality={82}
-        loading="lazy"
-        decoding="async"
+    <section class="steps-section" aria-label="Etapas do caminho vocacional">
+      <SectionHeader
+        as="h2"
+        title={vocationalHeader.title}
+        subtitle={vocationalHeader.subtitle}
       />
 
-      <div class="cta-overlay"></div>
-
-      <div class="cta-content-center">
-        <span class="pill-label-yellow">Vocacional</span>
-        <h2 class="headline-cta">
-          ONDE DEUS <br /> <span class="text-yellow">TE QUER?</span>
-        </h2>
-        <p class="desc-cta">
-          Não tenha medo de dar o seu Sim. <br />A felicidade que você procura
-          está na vontade de Deus.
-        </p>
-
-        <a href="/contato.html" class="btn-glow">
-          Quero Discernir meu Chamado{" "}
-          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-        </a>
+      <div class="steps-grid">
+        {vocationalSteps.map((step) => (
+          <article class="step-card">
+            <div class="step-card__num">{step.number}</div>
+            <h3>{step.title}</h3>
+            <p>{step.description}</p>
+          </article>
+        ))}
       </div>
     </section>
+
+    <section class="memberships-section" aria-label="Formas de pertença">
+      <SectionHeader
+        as="h2"
+        kicker={membershipsHeader.kicker}
+        title={membershipsHeader.title}
+      />
+
+      {membershipCards.map((card) => (
+        <article
+          class:list={["membership-card", `membership-card--${card.theme}`]}
+        >
+          <div class="membership-card__body">
+            <span class="membership-card__badge">{card.badge}</span>
+            <h3>{card.title}</h3>
+            <p class="membership-card__subtitle">{card.subtitle}</p>
+            <div class="membership-card__copy">
+              {card.paragraphs.map((paragraph) => (
+                <p>{paragraph}</p>
+              ))}
+            </div>
+          </div>
+
+          <div class="membership-card__media">
+            <ManagedImage
+              src={card.image}
+              alt={card.alt}
+              widths={[360, 720, 1080]}
+              sizes="(max-width: 960px) 92vw, 480px"
+              quality={84}
+              objectPosition="center 20%"
+            />
+          </div>
+        </article>
+      ))}
+    </section>
+
+    <BannerCta {...vocacionalBanner} centered />
   </div>
 </SiteLayout>

@@ -1,0 +1,49 @@
+---
+import type { PixConfigData } from "../../types/content";
+import ManagedImage from "../ui/ManagedImage.astro";
+
+interface Props {
+  pix: PixConfigData;
+}
+
+const { pix } = Astro.props;
+---
+
+<aside class="pix-card-hero" aria-label={pix.title}>
+  <div class="pix-header">
+    <i class="fa-brands fa-pix" aria-hidden="true"></i>
+    <h2>{pix.title}</h2>
+  </div>
+
+  <div class="pix-content">
+    <p class="pix-desc">{pix.description}</p>
+
+    <div class="qr-code-wrapper">
+      <ManagedImage
+        src={pix.qrImage}
+        alt={pix.qrAlt}
+        format="png"
+        class="qr-img"
+      />
+    </div>
+
+    <div class="key-wrapper">
+      <span class="key-label">{pix.keyLabel}</span>
+      <div class="key-value" id="pixKey">
+        {pix.keyValue}
+      </div>
+      <button type="button" class="btn-copy-hero" data-copy-pix>
+        <i class="fa-regular fa-copy" aria-hidden="true"></i>
+        <span data-copy-label>Copiar Chave</span>
+      </button>
+      <p
+        class="pix-status"
+        role="status"
+        aria-live="polite"
+        data-pix-status
+      ></p>
+    </div>
+  </div>
+
+  <div class="pix-footer-hero">{pix.beneficiary}</div>
+</aside>

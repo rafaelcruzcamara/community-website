@@ -1,16 +1,21 @@
 ﻿---
-import { Image } from "astro:assets";
 import SiteLayout from "../layouts/SiteLayout.astro";
-import hallelPalcoImg from "../assets/img/hallel.jpg";
-import abracoImg from "../assets/hallel/abraco.jpeg";
-import felipePosterImg from "../assets/hallel/felipe-poster.png";
-import abraco2Img from "../assets/hallel/abraco-2.jpeg";
-import cruzImg from "../assets/hallel/cruz.jpeg";
-import "../styles/pages/hallel.css";
+import ButtonLink from "../components/ui/ButtonLink.astro";
+import ManagedImage from "../components/ui/ManagedImage.astro";
+import {
+  hallelCta,
+  hallelGalleryHeader,
+  hallelHero,
+  hallelMarquee,
+  hallelTiles,
+} from "../data/hallel";
+import "../styles/themes/hallel-urban.css";
 ---
 
 <SiteLayout
   title="Hallel 2026 | Missão Servos"
+  active="hallel"
+  theme="dark"
   showHeader={false}
   showFooter={false}
 >
@@ -24,166 +29,112 @@ import "../styles/pages/hallel.css";
 
   <div class="hallel-page">
     <header class="urban-hero">
-      <div class="hero-bg"></div>
+      <ManagedImage
+        src={hallelHero.backgroundImage}
+        alt={hallelHero.backgroundAlt}
+        widths={[640, 1200, 1600]}
+        sizes="100vw"
+        quality={80}
+        loading="eager"
+        fetchpriority="high"
+        class="urban-hero__bg"
+      />
 
-      <div class="tape-strip tape-bg">
-        <span>HALLEL 2026 /// HALLEL 2026 /// HALLEL 2026 ///</span>
+      <div class="tape-strip tape-bg" aria-hidden="true">
+        <span>{hallelHero.topTape}</span>
       </div>
 
-      <div class="hero-content">
-        <h1 class="glitch-title" data-text="HALLEL">
-          HALLEL
-        </h1>
-        <h2 class="outline-subtitle">O RESGATE</h2>
+      <div class="urban-hero__content">
+        <h1 class="glitch-title">{hallelHero.title}</h1>
+        <h2 class="outline-subtitle">{hallelHero.subtitle}</h2>
+        <p class="urban-hero__desc">{hallelHero.description}</p>
 
-        <p class="hero-desc">
-          Três dias de acampamento, som no talo e <br />
-          uma experiência que vai explodir sua mente.
-        </p>
-
-        <a href="#galeria" class="btn-urban">
-          VER A VIBE <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
-        </a>
+        <ButtonLink
+          href={hallelHero.ctaHref}
+          variant="yellow"
+          shape="cut"
+          size="lg"
+        >
+          <span>{hallelHero.ctaLabel}</span>
+          <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+        </ButtonLink>
       </div>
 
-      <div class="tape-strip tape-cross">
-        <span>JUVENTUDE SENTINELA /// OUSADIA /// FOGO ///</span>
+      <div class="tape-strip tape-cross" aria-hidden="true">
+        <span>{hallelHero.bottomTape}</span>
       </div>
     </header>
 
-    <div class="marquee-container">
-      <div class="marquee-content">
-        MÚSICA • ADORAÇÃO • CAMPING • AMIZADE • FOGO DO ESPÍRITO • MÚSICA •
-        ADORAÇÃO • CAMPING • AMIZADE • FOGO DO ESPÍRITO • MÚSICA • ADORAÇÃO •
-        CAMPING • AMIZADE • FOGO DO ESPÍRITO • MÚSICA • ADORAÇÃO • CAMPING •
-        AMIZADE • FOGO DO ESPÍRITO • MÚSICA • ADORAÇÃO • CAMPING • AMIZADE •
-        FOGO DO ESPÍRITO •
-      </div>
+    <div class="marquee-container" aria-hidden="true">
+      <div class="marquee-content">{hallelMarquee}</div>
     </div>
 
-    <section class="mixed-gallery" id="galeria">
-      <div class="gallery-header animate-on-scroll">
+    <section class="mixed-gallery" id="galeria" aria-label="Galeria do Hallel">
+      <div class="gallery-header">
         <h2 class="gallery-title">
-          MOMENTOS <span>REAIS</span>
+          {hallelGalleryHeader.titlePrefix}{" "}
+          <span>{hallelGalleryHeader.titleHighlight}</span>
         </h2>
-        <p>Se liga no que rola quando a gente se encontra.</p>
+        <p>{hallelGalleryHeader.subtitle}</p>
       </div>
 
-      <div class="bento-grid animate-on-scroll">
-        <div class="media-card big">
-          <Image
-            src={hallelPalcoImg}
-            alt="Hallel Palco"
-            widths={[400, 760, 1080]}
-            sizes="(max-width: 900px) 95vw, 640px"
-            format="webp"
-            quality={82}
-            loading="lazy"
-            decoding="async"
-          />
-          <div class="card-overlay">
-            <span class="label-tape">youth 2025</span>
-          </div>
-        </div>
-
-        <div class="media-card tall video-card">
-          <video
-            src="/legacy/hallel/lual.mp4#t=0.1"
-            muted
-            loop
-            playsinline
-            preload="metadata"
-            data-autoplay-when-visible
-          ></video>
-          <span class="video-badge" aria-hidden="true">
-            <i class="fa-solid fa-play"></i>
-          </span>
-          <div class="card-overlay">
-            <span class="label-tape">Lual</span>
-          </div>
-        </div>
-
-        <div class="media-card">
-          <Image
-            src={abracoImg}
-            alt="Galera"
-            widths={[360, 640]}
-            sizes="(max-width: 900px) 95vw, 420px"
-            format="webp"
-            quality={82}
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-
-        <div class="media-card video-card">
-          <video
-            src="/legacy/hallel/WhatsApp Video 2026-01-10 at 5.36.56 PM.mp4#t=0.1"
-            muted
-            loop
-            playsinline
-            preload="metadata"
-            data-autoplay-when-visible
-          ></video>
-          <span class="video-badge" aria-hidden="true">
-            <i class="fa-solid fa-play"></i>
-          </span>
-        </div>
-
-        <div class="media-card wide">
-          <Image
-            src={felipePosterImg}
-            alt="Show Luzes"
-            widths={[480, 960, 1440]}
-            sizes="(max-width: 900px) 95vw, 900px"
-            format="webp"
-            quality={84}
-            loading="lazy"
-            decoding="async"
-          />
-          <div class="card-overlay">
-            <span class="label-tape">Adoração e alegria</span>
-          </div>
-        </div>
-
-        <div class="media-card">
-          <Image
-            src={abraco2Img}
-            alt="Oração"
-            widths={[360, 640]}
-            sizes="(max-width: 900px) 95vw, 420px"
-            format="webp"
-            quality={82}
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-
-        <div class="media-card video-card">
-          <Image
-            src={cruzImg}
-            alt="Cruz"
-            widths={[360, 640]}
-            sizes="(max-width: 900px) 95vw, 420px"
-            format="webp"
-            quality={82}
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-      </div>
-
-      <div class="cta-section animate-on-scroll">
-        <div class="tape-box">
-          <h2>VAI FICAR DE FORA?</h2>
-          <a
-            href="https://wa.me/5565992237716?text=Ol%C3%A1%2C%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20as%20inscri%C3%A7%C3%B5es%20do%20Hallel."
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-urban btn-big"
+      <div class="hallel-bento">
+        {hallelTiles.map((tile) => (
+          <div
+            class:list={[
+              "hallel-tile",
+              {
+                "hallel-tile--wide": tile.layout === "wide",
+                "hallel-tile--fill": tile.layout === "fill",
+                "hallel-tile--square": tile.layout === "square",
+              },
+            ]}
           >
-            CONSULTAR INSCRIÇÕES
-          </a>
+            {tile.type === "image" ? (
+              <ManagedImage
+                src={tile.image}
+                alt={tile.alt}
+                widths={tile.layout === "wide" ? [480, 960, 1440] : [360, 640]}
+                sizes={
+                  tile.layout === "wide"
+                    ? "(max-width: 900px) 95vw, 840px"
+                    : "(max-width: 900px) 95vw, 420px"
+                }
+                quality={82}
+              />
+            ) : (
+              <>
+                <video
+                  src={`${tile.src}#t=0.1`}
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  data-autoplay-when-visible
+                />
+                <span class="video-badge" aria-hidden="true">
+                  <i class="fa-solid fa-play"></i>
+                </span>
+              </>
+            )}
+
+            {tile.tag && <span class="hallel-tile__tag">{tile.tag}</span>}
+          </div>
+        ))}
+      </div>
+
+      <div class="hallel-cta">
+        <div class="tape-box">
+          <h2>{hallelCta.title}</h2>
+          <ButtonLink
+            href={hallelCta.href}
+            external
+            variant="yellow"
+            shape="cut"
+            size="lg"
+          >
+            {hallelCta.buttonLabel}
+          </ButtonLink>
         </div>
       </div>
     </section>

@@ -1,0 +1,32 @@
+---
+import type { StoryChapterData } from "../../types/content";
+import ManagedImage from "../ui/ManagedImage.astro";
+
+interface Props {
+  chapters: StoryChapterData[];
+}
+
+const { chapters } = Astro.props;
+---
+
+<section class="caminho-story" aria-label="Etapas da peregrinação">
+  {chapters.map((chapter) => (
+    <article class:list={["story-block", `story-block--${chapter.align}`]}>
+      <div class="story-block__media">
+        <ManagedImage
+          src={chapter.image}
+          alt={chapter.alt}
+          widths={[400, 760, 1080]}
+          sizes="(max-width: 900px) 95vw, 600px"
+          quality={82}
+        />
+      </div>
+
+      <div class="story-block__card">
+        <span class="chapter-num">{chapter.number}</span>
+        <h2>{chapter.title}</h2>
+        <p>{chapter.text}</p>
+      </div>
+    </article>
+  ))}
+</section>

@@ -1,0 +1,53 @@
+---
+import { footerColumns } from "../../data/navigation";
+import { siteConfig } from "../../data/site";
+---
+
+<footer class="mises-footer">
+  <div class="mises-footer__container">
+    <div class="mises-footer__brand">
+      <div class="mises-footer__logo">{siteConfig.brandMark}</div>
+      <p>{siteConfig.tagline}</p>
+
+      <div class="mises-footer__social">
+        {siteConfig.socialLinks.map((social) => (
+          <a
+            href={social.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={social.label}
+          >
+            <i class={social.icon} aria-hidden="true"></i>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    {footerColumns.map((column) => (
+      <div class="mises-footer__col">
+        <h4>{column.title}</h4>
+        <ul>
+          {column.links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                target={link.external ? "_blank" : undefined}
+                rel={link.external ? "noopener noreferrer" : undefined}
+              >
+                {link.icon && <i class={link.icon} aria-hidden="true"></i>}
+                <span>{link.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+
+  <div class="mises-footer__bottom">
+    <p>
+      &copy; {new Date().getFullYear()} {siteConfig.name}.
+    </p>
+    <p>{siteConfig.motto}</p>
+  </div>
+</footer>

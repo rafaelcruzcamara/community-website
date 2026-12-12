@@ -1,140 +1,86 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
-import "../styles/pages/contato.css";
+import ButtonLink from "../components/ui/ButtonLink.astro";
+import SectionHeader from "../components/ui/SectionHeader.astro";
+import {
+  contatoChannels,
+  contatoFooterCard,
+  contatoHeader,
+} from "../data/contato";
 ---
 
 <SiteLayout title="Contato | Missão Servos" active="contato">
-  <div class="contact-page">
-    <div class="page-wrapper">
-      <!-- =====================================================
-           CABEÇALHO
-           ===================================================== -->
+  <div class="mises-container">
+    <SectionHeader
+      kicker={contatoHeader.kicker}
+      title={contatoHeader.titlePrefix}
+      highlight={contatoHeader.highlight}
+      subtitle={contatoHeader.subtitle}
+    />
 
-      <header class="contact-header">
-        <span class="label-tiny animate-on-scroll">Canais de Atendimento</span>
-
-        <h1 class="headline-giant animate-on-scroll delay-1">
-          Estamos aqui
-          <br />
-          para <span>você.</span>
-        </h1>
-
-        <p class="subtitle animate-on-scroll delay-2">
-          Dúvidas, informações sobre eventos ou pedidos de oração.
-          <br />
-          Escolha a melhor forma de falar com a gente.
-        </p>
-      </header>
-
-      <!-- =====================================================
-           CONTATOS
-           ===================================================== -->
-
-      <section
-        class="contact-section animate-on-scroll delay-2"
-        aria-label="Canais de contato"
-      >
-        <div class="info-stack">
-          <!-- WhatsApp -->
-
+    <section class="contact-stack" aria-label="Canais de contato">
+      {contatoChannels.map((channel) =>
+        channel.kind === "link-card" ? (
           <a
-            href="https://wa.me/5565992237716"
-            target="_blank"
-            rel="noopener noreferrer"
+            href={channel.href}
+            target={channel.external ? "_blank" : undefined}
+            rel={channel.external ? "noopener noreferrer" : undefined}
             class="contact-card"
           >
-            <div class="icon-circle">
-              <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+            <div class="contact-card__icon">
+              <i class={channel.icon} aria-hidden="true"></i>
             </div>
 
-            <div class="card-info">
-              <span class="card-label">Atendimento</span>
-
-              <h2>WhatsApp Oficial</h2>
-
-              <p>(65) 99223-7716</p>
-
-              <span class="link-text">
-                Iniciar conversa
+            <div class="contact-card__info">
+              <h2>{channel.title}</h2>
+              <p>{channel.lines.join(" — ")}</p>
+              <span class="contact-card__link">
+                <span>{channel.actionLabel}</span>
                 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
               </span>
             </div>
           </a>
-
-          <!-- E-mail -->
-
-          <a
-            href="mailto:missaoservosdoespiritosanto@gmail.com"
-            class="contact-card"
-          >
-            <div class="icon-circle">
-              <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+        ) : (
+          <div class="contact-card">
+            <div class="contact-card__icon">
+              <i class={channel.icon} aria-hidden="true"></i>
             </div>
 
-            <div class="card-info">
-              <span class="card-label">Correspondência</span>
-
-              <h2>E-mail</h2>
-
-              <p>missaoservosdoespiritosanto@gmail.com</p>
-
-              <span class="link-text">
-                Enviar mensagem
-                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-              </span>
-            </div>
-          </a>
-
-          <!-- Localização -->
-
-          <div class="contact-card contact-card--location">
-            <div class="icon-circle">
-              <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-            </div>
-
-            <div class="card-info">
-              <span class="card-label">Onde estamos</span>
-
-              <h2>Nossa Casa</h2>
-
+            <div class="contact-card__info">
+              <h2>{channel.title}</h2>
               <p>
-                Chácara São José - Santana
-                <br />
-                N. S. do Livramento - MT
+                {channel.lines.map((line, index) => (
+                  <>
+                    {index > 0 && <br />}
+                    {line}
+                  </>
+                ))}
               </p>
-
-              <a
-                href="https://google.com/maps/place/Missão+Servos+do+Espírito+Santo/@-15.7810688,-56.3707904,28104m/data=!3m1!1e3!4m6!3m5!1s0x939c577ba26a0a8b:0xd16c11e8058ae2aa!8m2!3d-15.7848115!4d-56.3753373!16s%2Fg%2F11fxwq9ntx?entry=ttu"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-small-outline"
+              <ButtonLink
+                href={channel.href}
+                external={channel.external}
+                variant="outline"
+                size="sm"
               >
-                <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>
-                Ver localização
-              </a>
+                {channel.actionIcon && (
+                  <i class={channel.actionIcon} aria-hidden="true"></i>
+                )}
+                <span>{channel.actionLabel}</span>
+              </ButtonLink>
             </div>
           </div>
-        </div>
-      </section>
+        ),
+      )}
+    </section>
 
-      <!-- =====================================================
-           MENSAGEM FINAL
-           ===================================================== -->
-
-      <section class="contact-bottom animate-on-scroll delay-3">
-        <div class="contact-bottom-icon">
-          <i class="fa-solid fa-comments" aria-hidden="true"></i>
-        </div>
-
-        <div>
-          <h2>Será um prazer falar com você.</h2>
-
-          <p>
-            Entre em contato conosco. Estamos à disposição para ajudar, tirar
-            dúvidas e receber você.
-          </p>
-        </div>
-      </section>
-    </div>
+    <section class="contact-bottom" aria-label="Boas-vindas">
+      <div class="contact-bottom__icon">
+        <i class="fa-solid fa-comments" aria-hidden="true"></i>
+      </div>
+      <div>
+        <h2>{contatoFooterCard.title}</h2>
+        <p>{contatoFooterCard.description}</p>
+      </div>
+    </section>
   </div>
 </SiteLayout>

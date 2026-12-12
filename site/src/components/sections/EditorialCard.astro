@@ -1,0 +1,61 @@
+---
+import type { EditorialCardData } from "../../types/content";
+import ButtonLink from "../ui/ButtonLink.astro";
+
+interface Props extends EditorialCardData {
+  centered?: boolean;
+  class?: string;
+}
+
+const {
+  title,
+  highlight,
+  description,
+  theme,
+  cta,
+  centered = false,
+  class: className = "",
+} = Astro.props;
+---
+
+<article
+  class:list={[
+    "editorial-card",
+    `editorial-card--${theme}`,
+    { "editorial-card--centered": centered },
+    className,
+  ]}
+>
+  <h2 class="editorial-card__title">
+    {title}
+    {highlight && (
+      <>
+        <br />
+        <span class={theme === "dark" ? "text-yellow" : undefined}>
+          {highlight}
+        </span>
+      </>
+    )}
+  </h2>
+
+  <p class="editorial-card__desc">{description}</p>
+
+  {cta && (
+    <ButtonLink
+      href={cta.href}
+      external={cta.external}
+      variant={cta.variant || "dark"}
+      shape="rounded"
+      size="md"
+      ariaLabel={cta.ariaLabel}
+    >
+      {cta.icon && cta.iconPosition === "left" && (
+        <i class={cta.icon} aria-hidden="true" />
+      )}
+      <span>{cta.label}</span>
+      {cta.icon && cta.iconPosition !== "left" && (
+        <i class={cta.icon} aria-hidden="true" />
+      )}
+    </ButtonLink>
+  )}
+</article>

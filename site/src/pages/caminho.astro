@@ -1,17 +1,15 @@
 ﻿---
-import { Image } from "astro:assets";
 import SiteLayout from "../layouts/SiteLayout.astro";
-import cmn10Img from "../assets/imgcaminho/cmn10.webp";
-import img12 from "../assets/imgcaminho/12.webp";
-import cmn7Img from "../assets/imgcaminho/cmn7.webp";
-import cmh2Img from "../assets/imgcaminho/cmh2.jpg";
-import cmn1Img from "../assets/imgcaminho/cmn1.jpg";
-import cmnh9Img from "../assets/imgcaminho/cmnh9.jpg";
-import img16 from "../assets/imgcaminho/16.jpg";
-import cmn3Img from "../assets/imgcaminho/cmn3.jpg";
-import img14 from "../assets/imgcaminho/14.jpg";
-import cmnh5Img from "../assets/imgcaminho/cmnh5.jpg";
-import "../styles/pages/caminho.css";
+import StoryTimeline from "../components/sections/StoryTimeline.astro";
+import ManagedImage from "../components/ui/ManagedImage.astro";
+import {
+  caminhoAlbum,
+  caminhoChapters,
+  caminhoHero,
+  caminhoQuote,
+  caminhoStats,
+} from "../data/caminho";
+import "../styles/themes/caminho-dark.css";
 ---
 
 <SiteLayout
@@ -20,212 +18,70 @@ import "../styles/pages/caminho.css";
   theme="dark"
   navVariant="glass-dark"
 >
-  <div class="page-wrapper">
-    <header class="hero-editorial">
-      <div class="hero-content">
-        <span class="label-gold">Retiro Itinerante</span>
-        <h1 class="title-editorial animate-on-scroll">
-          Caminho de
-          <br />
-          <span class="text-stroke animate-on-scroll">São José</span>
+  <div class="mises-container">
+    <header class="caminho-hero">
+      <div class="caminho-hero__content">
+        <h1 class="caminho-hero__title">
+          {caminhoHero.titleLine1}
+          <span class="caminho-hero__stroke">{caminhoHero.titleStroke}</span>
         </h1>
       </div>
-      <div class="hero-image-container animate-on-scroll">
-        <Image
-          src={cmn10Img}
-          alt="Estrada Infinita"
-          class="hero-img"
+
+      <div class="caminho-hero__media">
+        <ManagedImage
+          src={caminhoHero.image}
+          alt={caminhoHero.imageAlt}
           widths={[480, 960, 1440]}
-          sizes="(max-width: 900px) 95vw, 1280px"
-          format="webp"
+          sizes="(max-width: 960px) 95vw, 1280px"
           quality={82}
           loading="eager"
           fetchpriority="high"
-          decoding="async"
         />
-        <div class="hero-gradient"></div>
+        <div class="caminho-hero__gradient" aria-hidden="true"></div>
       </div>
     </header>
 
-    <section class="stats-editorial animate-on-scroll">
-      <div class="stat-group">
-        <span class="giant-number count-up" data-target="56">
-          56
-        </span>
-        <div class="stat-info">
-          <h3>Quilômetros</h3>
-          <p>De silêncio e superação física.</p>
-        </div>
-      </div>
-      <div class="stat-divider"></div>
-      <div class="stat-group">
-        <span class="giant-number count-up" data-target="3">
-          3
-        </span>
-        <div class="stat-info">
-          <h3>Dias</h3>
-          <p>De encontro profundo com Deus.</p>
-        </div>
-      </div>
+    <section class="caminho-stats" aria-label="Números da peregrinação">
+      {caminhoStats.map((stat, index) => (
+        <>
+          {index > 0 && (
+            <div class="caminho-stats__divider" aria-hidden="true" />
+          )}
+          <div>
+            <span
+              class="caminho-stats__number count-up"
+              data-target={stat.numericTarget}
+            >
+              {stat.value}
+            </span>
+            <h2 class="caminho-stats__title">{stat.label}</h2>
+            {stat.description && (
+              <p class="caminho-stats__desc">{stat.description}</p>
+            )}
+          </div>
+        </>
+      ))}
     </section>
 
-    <section class="story-flow">
-      <div class="story-block left animate-on-scroll">
-        <div class="story-visual">
-          <Image
-            src={img12}
-            alt="Peregrino"
-            widths={[400, 760, 1080]}
-            sizes="(max-width: 900px) 95vw, 600px"
-            format="webp"
-            quality={82}
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-        <div class="story-text glass-card">
-          <span class="chapter-num">01</span>
-          <h2>A Partida</h2>
-          <p>
-            Tudo começa na Chácara São José. É o momento de deixar o conforto
-            para trás. Entregamos nossas malas e ficamos apenas com o essencial,
-            confiando que a Providência nos guiará.
-          </p>
-        </div>
-      </div>
+    <StoryTimeline chapters={caminhoChapters} />
 
-      <div class="story-block right animate-on-scroll">
-        <div class="story-text glass-card">
-          <span class="chapter-num">02</span>
-          <h2>O Trajeto</h2>
-          <p>
-            Não é apenas andar. É rezar com os pés. O silêncio é obrigatório
-            para ouvirmos a voz de Deus. A cada passo no asfalto ou na terra,
-            entregamos nossas intenções amarradas no cajado.
-          </p>
-        </div>
-        <div class="story-visual">
-          <Image
-            src={cmn7Img}
-            alt="Crucifixo na mão"
-            widths={[400, 760, 1080]}
-            sizes="(max-width: 900px) 95vw, 600px"
-            format="webp"
-            quality={82}
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-      </div>
+    <blockquote class="caminho-quote">
+      <p>{caminhoQuote.text}</p>
+      <cite>{caminhoQuote.author}</cite>
+    </blockquote>
 
-      <div class="story-block left animate-on-scroll">
-        <div class="story-visual">
-          <Image
-            src={cmh2Img}
-            alt="Chegada celebração"
-            widths={[400, 760, 1080]}
-            sizes="(max-width: 900px) 95vw, 600px"
-            format="webp"
-            quality={82}
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-        <div class="story-text glass-card">
-          <span class="chapter-num">03</span>
-          <h2>A Graça</h2>
-          <p>
-            A chegada no Vale de Nossa Senhora Mãe da Divina Providência é o
-            ápice. O cansaço físico dá lugar a uma alegria sobrenatural. É a
-            vitória do espírito sobre a carne.
-          </p>
-        </div>
-      </div>
-
-      <div class="quote-editorial animate-on-scroll">
-        <p>
-          "Vi claramente que este pai e senhor meu me tirou com maior bem do que
-          eu lhe sabia pedir."
-        </p>
-        <span class="author">— Santa Teresa D'Ávila</span>
-      </div>
-    </section>
-
-    <section class="compact-album-section animate-on-scroll">
-      <div class="masonry-gallery">
-        <div class="photo-card">
-          <Image
-            src={cmn1Img}
-            alt="Caminho"
+    <section class="caminho-album" aria-label="Álbum do Caminho de São José">
+      {caminhoAlbum.map((photo) => (
+        <div class="caminho-album__item">
+          <ManagedImage
+            src={photo.image}
+            alt={photo.alt}
             widths={[360, 640]}
-            sizes="(max-width: 900px) 90vw, 420px"
-            format="webp"
+            sizes="(max-width: 540px) 94vw, (max-width: 900px) 46vw, 400px"
             quality={80}
-            loading="lazy"
-            decoding="async"
           />
         </div>
-        <div class="photo-card">
-          <Image
-            src={cmnh9Img}
-            alt="Peregrino"
-            widths={[360, 640]}
-            sizes="(max-width: 900px) 90vw, 420px"
-            format="webp"
-            quality={80}
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-        <div class="photo-card">
-          <Image
-            src={img16}
-            alt="Grupo"
-            widths={[360, 640]}
-            sizes="(max-width: 900px) 90vw, 420px"
-            format="webp"
-            quality={80}
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-        <div class="photo-card">
-          <Image
-            src={cmn3Img}
-            alt="Cruz"
-            widths={[360, 640]}
-            sizes="(max-width: 900px) 90vw, 420px"
-            format="webp"
-            quality={80}
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-        <div class="photo-card">
-          <Image
-            src={img14}
-            alt="Fogueira"
-            widths={[360, 640]}
-            sizes="(max-width: 900px) 90vw, 420px"
-            format="webp"
-            quality={80}
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-        <div class="photo-card">
-          <Image
-            src={cmnh5Img}
-            alt="Estrada"
-            widths={[360, 640]}
-            sizes="(max-width: 900px) 90vw, 420px"
-            format="webp"
-            quality={80}
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-      </div>
+      ))}
     </section>
   </div>
 

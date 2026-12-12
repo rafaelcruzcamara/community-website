@@ -1,117 +1,24 @@
 ﻿---
-import { Image } from "astro:assets";
 import SiteLayout from "../layouts/SiteLayout.astro";
-import robsonImg from "../assets/img/robson-mialho-fund.png";
-import iranyImg from "../assets/img/irany-cruz.png";
-import donaCilaImg from "../assets/img/dona-cila.png";
-import "../styles/pages/fundacao.css";
+import FoundersGrid from "../components/sections/FoundersGrid.astro";
+import SectionHeader from "../components/ui/SectionHeader.astro";
+import { founders, fundacaoHeader, fundacaoStory } from "../data/fundacao";
 ---
 
 <SiteLayout title="Fundação | Missão Servos" active="fundacao">
-  <div class="fundacao-page">
-    <header class="fundacao-header">
-      <span class="fundacao-label">Nossa Origem</span>
-      <h1 class="fundacao-title fundacao-animate">A Fundação</h1>
-    </header>
+  <div class="mises-container">
+    <SectionHeader
+      kicker={fundacaoHeader.kicker}
+      title={fundacaoHeader.title}
+    />
 
-    <section class="fundacao-story fundacao-animate">
-      <div class="fundacao-story__content">
-        <p>
-          <strong>A Missão</strong> nasceu de um “sim” improvável. Um pequeno
-          vaso que parecia não comportar tamanha graça, mas que se deixou moldar
-          pelo Oleiro.
-        </p>
-
-        <p>
-          Tudo começou com reuniões simples, orações em casas e um ardor que não
-          cabia no peito. O Carisma foi se desenhando não em papéis, mas na vida
-          ofertada daqueles que acreditaram primeiro. Não é obra humana, mas um
-          sonho de Deus que atravessa gerações.
-        </p>
-      </div>
+    <section class="story-card" aria-label="História da fundação">
+      <p>
+        <strong>{fundacaoStory.leadPrefix}</strong> {fundacaoStory.leadRest}
+      </p>
+      <p>{fundacaoStory.secondParagraph}</p>
     </section>
 
-    <section class="fundacao-founders" aria-label="Fundadores da Missão Servos">
-      <article class="fundacao-card fundacao-card--yellow fundacao-animate fundacao-delay-1">
-        <div class="fundacao-card__info">
-          <span class="fundacao-pill">Fundador</span>
-          <h2>
-            Robson
-            <br />
-            Mialho
-          </h2>
-          <p class="fundacao-quote">
-            “Um pequeno vaso que parece não comportar tamanha graça.”
-          </p>
-        </div>
-
-        <div class="fundacao-card__image">
-          <Image
-            src={robsonImg}
-            alt="Robson Mialho"
-            widths={[360, 640, 960]}
-            sizes="(max-width: 900px) 90vw, 420px"
-            format="webp"
-            quality={84}
-            loading="eager"
-            decoding="async"
-          />
-        </div>
-      </article>
-
-      <article class="fundacao-card fundacao-card--white fundacao-animate fundacao-delay-2">
-        <div class="fundacao-card__info">
-          <span class="fundacao-pill">Cofundadora</span>
-          <h2>
-            Irany
-            <br />
-            Cruz
-          </h2>
-          <p class="fundacao-quote">
-            “Ajuda adequada nos momentos de decisão. O sim materno.”
-          </p>
-        </div>
-
-        <div class="fundacao-card__image">
-          <Image
-            src={iranyImg}
-            alt="Irany Cruz"
-            widths={[360, 640, 960]}
-            sizes="(max-width: 900px) 90vw, 420px"
-            format="webp"
-            quality={84}
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-      </article>
-
-      <article class="fundacao-card fundacao-card--black fundacao-animate fundacao-delay-3">
-        <div class="fundacao-card__info">
-          <span class="fundacao-pill">Cofundadora</span>
-          <h2>
-            Dona
-            <br />
-            Cila
-          </h2>
-          <p class="fundacao-quote">
-            “O silêncio da intercessão de uma mulher doada a Deus.”
-          </p>
-        </div>
-
-        <div class="fundacao-card__image">
-          <Image
-            src={donaCilaImg}
-            alt="Dona Cila"
-            widths={[360, 640, 960]}
-            sizes="(max-width: 900px) 90vw, 420px"
-            format="webp"
-            quality={84}
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-      </article>
-    </section>
+    <FoundersGrid founders={founders} />
   </div>
 </SiteLayout>

@@ -1,0 +1,48 @@
+:root {
+  /* Paleta oficial da Missão Servos com superfície quente e orgânica */
+  --yellow: #ffd500;
+  --accent-on-light: #8a6500;
+  --black: #111111;
+  --dark-bg: #050505;
+  --dark-surface: #141414;
+  --white: #ffffff;
+  --gray-bg: #f8f7f3;
+  --surface-subtle: #f1efe7;
+  --surface-warm: #f5f2e8;
+  --border-light: #e5e2d8;
+  --border-strong: #ccc7b8;
+  --border-dark: rgba(255, 255, 255, 0.14);
+
+  /* Texto com contraste WCAG AA */
+  --text: #141414;
+  --muted: #52504a;
+  --muted-dark: #b8b5ad;
+
+  /* Tipografia (Display para títulos + Text para leitura e legendas) */
+  --font: "Red Hat Display", Arial, sans-serif;
+  --font-text: "Red Hat Text", Arial, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+
+  /* Superfícies fotográficas */
+  --photo-bg: #141311;
+  --photo-ink: #ffffff;
+  --photo-ink-soft: rgba(250, 248, 242, 0.9);
+  --photo-label-accent: #f6dc6b;
+  --photo-stamp-bg: rgba(18, 16, 13, 0.74);
+
+  /* Geometria institucional limpa (cantos mais retos e orgânicos) */
+  --radius-pill: 999px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+
+  --container: 1280px;
+  --gutter: clamp(16px, 3vw, 24px);
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* Sombras sutis e naturais */
+  --shadow-sm: 0 4px 16px rgba(20, 18, 12, 0.04);
+  --shadow-md: 0 12px 32px rgba(20, 18, 12, 0.09);
+  --shadow-lg: 0 22px 48px rgba(20, 18, 12, 0.14);
+}

@@ -1,0 +1,145 @@
+---
+import type { ImageMetadata } from "astro";
+import { getImage } from "astro:assets";
+import type {
+  GalleryCategory,
+  GalleryMediaItem,
+  ManagedImageSource,
+} from "../../types/content";
+import ManagedImage from "../ui/ManagedImage.astro";
+
+interface FilterOption {
+  id: GalleryCategory;
+  label: string;
+}
+
+interface Props {
+  filters: FilterOption[];
+  items: GalleryMediaItem[];
+}
+
+const { filters, items } = Astro.props;
+
+const isLocalAsset = (source: ManagedImageSource): source is ImageMetadata =>
+  typeof source === "object" &&
+  "format" in source &&
+  typeof source.width === "number" &&
+  typeof source.height === "number";
+
+const resolvedItems = await Promise.all(
+  items.map(async (item) => {
+    if (item.type === "video") {
+      return { ...item, lightboxSrc: item.src };
+    }
+    if (!isLocalAsset(item.image)) {
+      return { ...item, lightboxSrc: item.image.src };
+    }
+    const full = await getImage({
+      src: item.image,
+      width: 1400,
+      format: "webp",
+      quality: 84,
+    });
+    return { ...item, lightboxSrc: full.src };
+  }),
+);
+---
+
+<div
+  class="gallery-filters"
+  role="group"
+  aria-label="Filtrar espaços da chácara"
+>
+  {filters.map((filter, index) => (
+    <button
+      type="button"
+      class:list={["filter-btn", { active: index === 0 }]}
+      data-filter={filter.id}
+    >
+      {filter.label}
+    </button>
+  ))}
+</div>
+
+<section
+  class="premium-gallery-grid"
+  id="gallery-grid"
+  aria-label="Galeria de fotos e vídeos da chácara"
+>
+  {resolvedItems.map((item) => (
+    <div
+      class:list={["gallery-item", item.category]}
+      data-src={item.lightboxSrc}
+      data-type={item.type}
+    >
+      {item.type === "image" ? (
+        <ManagedImage
+          src={item.image}
+          alt={item.alt}
+          widths={[360, 640]}
+          sizes="(max-width: 640px) 92vw, (max-width: 960px) 46vw, 400px"
+          quality={80}
+        />
+      ) : (
+        <>
+          <video
+            src={`${item.src}#t=0.1`}
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            data-autoplay-when-visible
+          />
+          <span class="play-indicator" aria-hidden="true">
+            <i class="fa-solid fa-play"></i>
+          </span>
+        </>
+      )}
+      <div class="overlay">{item.label}</div>
+    </div>
+  ))}
+</section>
+
+<dialog
+  class="lightbox-modal"
+  id="lightbox"
+  aria-label="Galeria de fotos e vídeos"
+>
+  <button
+    type="button"
+    class="lb-btn lb-close"
+    id="lb-close"
+    aria-label="Fechar galeria"
+    autofocus
+  >
+    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+  </button>
+
+  <button
+    type="button"
+    class="lb-btn lb-prev"
+    id="lb-prev"
+    aria-label="Mídia anterior"
+  >
+    <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+  </button>
+
+  <div class="lightbox-content" id="lb-content"></div>
+
+  <button
+    type="button"
+    class="lb-btn lb-next"
+    id="lb-next"
+    aria-label="Próxima mídia"
+  >
+    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+  </button>
+</dialog>
+
+<script>
+  import { initializeCessaoGallery } from "../../lib/cessao-gallery";
+  import { initializeVisibleVideos } from "../../lib/video-autoplay";
+
+  initializeVisibleVideos();
+  initializeCessaoGallery();
+</script>

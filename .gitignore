@@ -7,3 +7,4 @@ site/dist-test/
 !.env.example
 site/test-results/
 site/playwright-report/
+.playwright-mcp/

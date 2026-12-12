@@ -1,0 +1,34 @@
+---
+import type { StatItemData } from "../../types/content";
+
+interface Props {
+  items: StatItemData[];
+}
+
+const { items } = Astro.props;
+---
+
+<section class="stats-band" aria-label="Números da evangelização">
+  {items.map((item) => (
+    <div class="stats-band__item">
+      <span class="stats-band__value">
+        {item.numericTarget !== undefined ? (
+          <>
+            <span class="counter" data-target={item.numericTarget}>
+              {item.value}
+            </span>
+            {item.suffix}
+          </>
+        ) : (
+          item.value
+        )}
+      </span>
+      <span class="stats-band__label">{item.label}</span>
+    </div>
+  ))}
+</section>
+
+<script>
+  import { initializeCounters } from "../../lib/counters";
+  initializeCounters(".counter", 0.4);
+</script>

@@ -1,0 +1,126 @@
+---
+import { Image } from "astro:assets";
+import logoImg from "../../assets/images/brand/logo.png";
+import {
+  headerCta,
+  headerNavLeft,
+  headerNavRight,
+} from "../../data/navigation";
+import type { NavItem, NavPageKey } from "../../types/content";
+
+interface Props {
+  active?: NavPageKey;
+  variant?: "default" | "glass-dark";
+}
+
+const { active, variant = "default" } = Astro.props;
+
+const navClass =
+  variant === "glass-dark" ? "mises-nav mises-nav--glass-dark" : "mises-nav";
+
+const isDropdownActive = (item: Extract<NavItem, { type: "dropdown" }>) =>
+  Boolean(active && item.keys.includes(active));
+---
+
+<header>
+  <nav class={navClass} aria-label="Navegação principal" data-mises-nav>
+    <div class="mises-nav__links mises-nav__links--left">
+      {headerNavLeft.map((item) =>
+        item.type === "link" ? (
+          <a
+            href={item.href}
+            class:list={[
+              "mises-nav__link",
+              { "is-active": active === item.key },
+            ]}
+            aria-current={active === item.key ? "page" : undefined}
+          >
+            {item.label}
+          </a>
+        ) : (
+          <details class="mises-nav__dropdown" data-nav-dropdown>
+            <summary
+              class:list={[
+                "mises-nav__trigger",
+                { "is-active": isDropdownActive(item) },
+              ]}
+            >
+              <span>{item.label}</span>
+              <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </summary>
+            <div class="mises-nav__menu" role="group" aria-label={item.label}>
+              {item.items.map((sub) => (
+                <a
+                  href={sub.href}
+                  class:list={[
+                    "mises-nav__menu-link",
+                    { "is-active": active === sub.key },
+                  ]}
+                  aria-current={active === sub.key ? "page" : undefined}
+                >
+                  <strong>{sub.label}</strong>
+                  {sub.description && <span>{sub.description}</span>}
+                </a>
+              ))}
+            </div>
+          </details>
+        ),
+      )}
+    </div>
+
+    <a href="/" class="mises-nav__brand" aria-label="Missão Servos — Início">
+      <Image
+        src={logoImg}
+        alt="Logo Missão Servos"
+        width={112}
+        height={112}
+        format="webp"
+        quality={90}
+        loading="eager"
+        decoding="async"
+      />
+    </a>
+
+    <button
+      type="button"
+      class="mises-nav__toggle"
+      aria-label="Abrir menu"
+      aria-expanded="false"
+      data-mises-nav-toggle
+    >
+      <i class="fa-solid fa-bars" aria-hidden="true"></i>
+    </button>
+
+    <div class="mises-nav__links mises-nav__links--right">
+      {headerNavRight.map((item) =>
+        item.type === "link" ? (
+          <a
+            href={item.href}
+            class:list={[
+              "mises-nav__link",
+              { "is-active": active === item.key },
+            ]}
+            aria-current={active === item.key ? "page" : undefined}
+          >
+            {item.label}
+          </a>
+        ) : null,
+      )}
+      <a
+        href={headerCta.href}
+        class:list={[
+          "mises-nav__cta",
+          { "is-active": active === headerCta.key },
+        ]}
+        aria-current={active === headerCta.key ? "page" : undefined}
+      >
+        {headerCta.label}
+      </a>
+    </div>
+  </nav>
+</header>
+
+<script>
+  import { initializeNavigation } from "../../lib/nav";
+  initializeNavigation();
+</script>

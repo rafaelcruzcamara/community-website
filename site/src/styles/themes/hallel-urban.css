@@ -1,0 +1,308 @@
+/* ==========================================================================
+   TEMA URBANO — HALLEL (LANDING DEDICADA)
+   ========================================================================== */
+
+.hallel-page {
+  min-height: 100vh;
+  background: var(--dark-bg);
+  color: var(--white);
+  overflow-x: clip;
+}
+
+.hallel-back-button {
+  position: fixed;
+  top: 24px;
+  left: 24px;
+  z-index: 999;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--yellow);
+  color: var(--black);
+  border: 2px solid var(--black);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 1.15rem;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+  transition:
+    transform 0.2s var(--ease),
+    background-color 0.2s var(--ease);
+}
+
+.hallel-back-button:hover {
+  transform: scale(1.08) rotate(-6deg);
+  background: var(--white);
+}
+
+.urban-hero {
+  position: relative;
+  min-height: 92vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  padding: 96px 20px 120px;
+}
+
+.urban-hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.1) brightness(0.38);
+  z-index: 0;
+}
+
+.urban-hero__content {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 720px;
+}
+
+.glitch-title {
+  margin: 0;
+  font-size: clamp(3.8rem, 12vw, 7.8rem);
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  color: var(--white);
+  text-transform: uppercase;
+}
+
+.outline-subtitle {
+  margin: 8px 0 22px;
+  font-size: clamp(1.8rem, 5vw, 3.8rem);
+  font-weight: 900;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--yellow);
+  text-transform: uppercase;
+}
+
+.urban-hero__desc {
+  max-width: 48ch;
+  margin: 0 0 32px;
+  font-size: 1.1rem;
+  line-height: 1.55;
+  color: #e4e4e4;
+}
+
+.tape-strip {
+  position: absolute;
+  left: -5%;
+  width: 110%;
+  padding: 10px 0;
+  background: var(--yellow);
+  color: var(--black);
+  font-weight: 900;
+  font-size: 0.92rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-align: center;
+  z-index: 4;
+}
+
+.tape-bg {
+  top: 16%;
+  transform: rotate(-3deg);
+}
+
+.tape-cross {
+  bottom: 48px;
+  transform: rotate(2.5deg);
+}
+
+.marquee-container {
+  background: var(--yellow);
+  color: var(--black);
+  padding: 16px 24px;
+  border-block: 3px solid var(--black);
+  text-align: center;
+}
+
+.marquee-content {
+  margin: 0 auto;
+  max-width: var(--container);
+  font-weight: 900;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+}
+
+.mixed-gallery {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 80px var(--gutter) 96px;
+}
+
+.gallery-header {
+  text-align: center;
+  margin-bottom: 44px;
+}
+
+.gallery-title {
+  margin: 0 0 10px;
+  font-size: clamp(2.1rem, 5vw, 3.4rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+
+.gallery-title span {
+  color: var(--yellow);
+}
+
+.gallery-header p {
+  margin: 0;
+  color: var(--muted-dark);
+  font-size: 1.04rem;
+}
+
+.hallel-bento {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 72px;
+}
+
+.hallel-tile {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: #141414;
+  aspect-ratio: 4 / 3;
+}
+
+.hallel-tile--wide {
+  grid-column: span 2;
+  aspect-ratio: 16 / 9;
+}
+
+.hallel-tile--fill {
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+.hallel-tile--fill > img,
+.hallel-tile--fill > video {
+  position: absolute;
+  inset: 0;
+}
+
+.hallel-tile--square {
+  aspect-ratio: 1 / 1;
+}
+
+.hallel-tile img,
+.hallel-tile video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s var(--ease);
+}
+
+.hallel-tile:hover img,
+.hallel-tile:hover video {
+  transform: scale(1.05);
+}
+
+.hallel-tile__tag {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  z-index: 3;
+  padding: 5px 12px;
+  background: var(--yellow);
+  color: var(--black);
+  font-size: 0.78rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.video-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(5, 5, 5, 0.76);
+  border: 1.5px solid var(--yellow);
+  color: var(--yellow);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 2px;
+  font-size: 0.9rem;
+  pointer-events: none;
+}
+
+.hallel-cta {
+  display: flex;
+  justify-content: center;
+}
+
+.tape-box {
+  width: 100%;
+  max-width: 680px;
+  padding: clamp(36px, 5vw, 56px);
+  border: 3px solid var(--yellow);
+  background: #0d0d0d;
+  text-align: center;
+}
+
+.tape-box h2 {
+  margin: 0 0 24px;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 900px) {
+  .hallel-bento {
+    grid-template-columns: 1fr;
+  }
+
+  .hallel-tile--wide {
+    grid-column: span 1;
+    aspect-ratio: 16 / 9;
+  }
+
+  .hallel-tile,
+  .hallel-tile--fill,
+  .hallel-tile--square {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .hallel-tile--fill > img,
+  .hallel-tile--fill > video {
+    position: static;
+  }
+
+  .tape-cross {
+    bottom: 52px;
+    transform: rotate(-2deg);
+  }
+
+  .hallel-back-button {
+    top: 16px;
+    left: 16px;
+    width: 46px;
+    height: 46px;
+  }
+}

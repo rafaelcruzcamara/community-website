@@ -146,7 +146,7 @@ test("content, banners, FAQ and final counters work without JavaScript", async (
   await page.goto("http://127.0.0.1:4321/cessao.html", {
     waitUntil: "domcontentloaded",
   });
-  await page.locator("summary").first().click();
+  await page.locator(".faq-item summary").first().click();
   await expect(page.locator("details[open] .faq-answer")).toBeVisible();
   await context.close();
 });
@@ -167,12 +167,49 @@ test("mobile menu and carousel work with keyboard and reduced motion", async ({
   );
   await page.getByRole("button", { name: "Abrir menu" }).click();
   await expect(
-    page.getByRole("link", { name: "Agenda e Eventos", exact: true }),
+    page
+      .locator("[data-mises-nav]")
+      .getByRole("link", { name: "Eventos", exact: true }),
   ).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("button", { name: "Abrir menu" })).toBeFocused();
   await page.goto("/contato.html");
   await expect(page.locator("[data-mises-nav]")).toHaveCSS("display", "flex");
+});
+
+test("header dropdown menus open, close siblings and close on Escape", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/");
+
+  const nav = page.locator("[data-mises-nav]");
+  const missaoSummary = nav.locator("summary", { hasText: "A Missão" });
+  const frentesSummary = nav.locator("summary", {
+    hasText: "Frentes e Espaços",
+  });
+
+  await missaoSummary.click();
+  await expect(
+    nav.getByRole("link", { name: /Quem Somos e Carisma/ }),
+  ).toBeVisible();
+  await expect(
+    nav.getByRole("link", { name: /Fundação e Fundadores/ }),
+  ).toBeVisible();
+
+  await frentesSummary.click();
+  await expect(
+    nav.getByRole("link", { name: /Chácara e Retiros/ }),
+  ).toBeVisible();
+  await expect(
+    nav.getByRole("link", { name: /Quem Somos e Carisma/ }),
+  ).not.toBeVisible();
+
+  await page.keyboard.press("Escape");
+  await expect(
+    nav.getByRole("link", { name: /Chácara e Retiros/ }),
+  ).not.toBeVisible();
+  await expect(frentesSummary).toBeFocused();
 });
 
 test("donation fields have accessible labels and event dates are stable", async ({

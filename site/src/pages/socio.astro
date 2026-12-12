@@ -1,99 +1,44 @@
 ---
-import { Image } from "astro:assets";
 import SiteLayout from "../layouts/SiteLayout.astro";
-import socios7Img from "../assets/img/socios-7.jpg";
-import socioLuanaImg from "../assets/img/socio-luana.jpg";
-import socioImg from "../assets/img/socio.jpg";
-import socio3Img from "../assets/img/socio-3.jpg";
-import socio5Img from "../assets/img/socio-5.jpg";
-import qrcodeImg from "../assets/img/qrcode.jpg";
-import "../styles/pages/socio.css";
+import PixCard from "../components/sections/PixCard.astro";
+import ManagedImage from "../components/ui/ManagedImage.astro";
+import SectionHeader from "../components/ui/SectionHeader.astro";
+import { socioForm, socioHeader, socioPix, socioSlides } from "../data/socio";
 ---
 
 <SiteLayout title="Ajude a Obra | Missão Servos" active="socio">
-  <div class="page-wrapper">
-    <header class="socio-header">
-      <span class="label-tiny">Sustente a Obra</span>
-      <h1 class="headline-donation animate-on-scroll">
-        Seu <strong class="donation-highlight">sim</strong> sustenta
-        <br />
-        nossa missão.
-      </h1>
-      <p class="donation-text">
-        Ao se tornar um benfeitor, você assume um compromisso de amor. A missão
-        se faz com os pés dos que partem, com a oração dos que ficam e as mãos
-        dos que contribuem.
-      </p>
-    </header>
+  <div class="mises-container">
+    <SectionHeader
+      kicker={socioHeader.kicker}
+      title={socioHeader.titlePrefix}
+      highlight={socioHeader.highlight}
+      titleSuffix={socioHeader.titleSuffix}
+      subtitle={socioHeader.subtitle}
+    />
 
-    <div class="quick-action-grid animate-on-scroll delay-1">
+    <section class="quick-action-grid" aria-label="Frutos da missão e PIX">
       <div
-        class="impact-img-box carousel-container"
+        class="donation-carousel"
         data-donation-carousel
         aria-label="Fotos da missão"
         aria-roledescription="carrossel"
       >
-        <Image
-          src={socios7Img}
-          class="impact-img active"
-          alt="Missão 1"
-          widths={[400, 760, 1080]}
-          sizes="(max-width: 900px) 95vw, 720px"
-          format="webp"
-          quality={82}
-          loading="eager"
-          fetchpriority="high"
-          decoding="async"
-          data-slide
-        />
-        <Image
-          src={socioLuanaImg}
-          class="impact-img"
-          alt="Missão 2"
-          widths={[400, 760, 1080]}
-          sizes="(max-width: 900px) 95vw, 720px"
-          format="webp"
-          quality={82}
-          loading="lazy"
-          decoding="async"
-          data-slide
-        />
-        <Image
-          src={socioImg}
-          class="impact-img"
-          alt="Missão 3"
-          widths={[400, 760, 1080]}
-          sizes="(max-width: 900px) 95vw, 720px"
-          format="webp"
-          quality={82}
-          loading="lazy"
-          decoding="async"
-          data-slide
-        />
-        <Image
-          src={socio3Img}
-          class="impact-img"
-          alt="Missão 4"
-          widths={[400, 760, 1080]}
-          sizes="(max-width: 900px) 95vw, 720px"
-          format="webp"
-          quality={82}
-          loading="lazy"
-          decoding="async"
-          data-slide
-        />
-        <Image
-          src={socio5Img}
-          class="impact-img"
-          alt="Missão 5"
-          widths={[400, 760, 1080]}
-          sizes="(max-width: 900px) 95vw, 720px"
-          format="webp"
-          quality={82}
-          loading="lazy"
-          decoding="async"
-          data-slide
-        />
+        {socioSlides.map((slide, index) => (
+          <div class:list={["impact-img", { active: index === 0 }]} data-slide>
+            <ManagedImage
+              src={slide.image}
+              alt={slide.alt}
+              widths={[400, 760, 1080]}
+              sizes="(max-width: 960px) 95vw, 720px"
+              quality={82}
+              loading={index === 0 ? "eager" : "lazy"}
+              fetchpriority={index === 0 ? "high" : undefined}
+              objectPosition="center 20%"
+              class="media-frame__img"
+            />
+          </div>
+        ))}
+
         <button
           type="button"
           data-carousel-pause
@@ -106,10 +51,10 @@ import "../styles/pages/socio.css";
           class="carousel-dots donation-dots"
           aria-label="Selecionar foto da missão"
         >
-          {[0, 1, 2, 3, 4].map((index) => (
+          {socioSlides.map((_, index) => (
             <button
               type="button"
-              class={`carousel-dot ${index === 0 ? "active" : ""}`}
+              class:list={["carousel-dot", { active: index === 0 }]}
               data-slide-index={index}
               aria-label={`Ver foto ${index + 1} da missão`}
             />
@@ -117,79 +62,28 @@ import "../styles/pages/socio.css";
         </div>
 
         <div class="overlay-caption">
-          <i class="fa-solid fa-heart" aria-hidden="true"></i> Nossos Frutos
+          <i class="fa-solid fa-heart" aria-hidden="true"></i>
+          <span>Nossos Frutos</span>
         </div>
       </div>
 
-      <div class="pix-card-hero">
-        <div class="pix-header">
-          <i class="fa-brands fa-pix"></i>
-          <h3>Doação Rápida via PIX</h3>
-        </div>
+      <PixCard pix={socioPix} />
+    </section>
 
-        <div class="pix-content">
-          <p class="pix-desc">
-            Use o QR Code ou copie a chave abaixo para contribuir com qualquer
-            valor.
-          </p>
-
-          <div class="qr-code-wrapper">
-            <Image
-              src={qrcodeImg}
-              alt="QR Code Pix"
-              class="qr-img"
-              format="png"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-
-          <div class="key-wrapper">
-            <span class="key-label">Chave CNPJ</span>
-            <div class="key-value" id="pixKey">
-              20.763.459/0001-54
-            </div>
-            <button type="button" class="btn-copy-hero" data-copy-pix>
-              <i class="fa-regular fa-copy" aria-hidden="true"></i>{" "}
-              <span data-copy-label>Copiar Chave</span>
-            </button>
-            <p
-              class="pix-status"
-              role="status"
-              aria-live="polite"
-              data-pix-status
-            ></p>
-          </div>
-        </div>
-        <div class="pix-footer-hero">
-          Favorecido: Missão Servos do Espírito Santo
-        </div>
-      </div>
-    </div>
-    <div class="donation-card-wide">
+    <section class="donation-card-wide" aria-label={socioForm.title}>
       <div class="form-card-intro">
-        <h2>Cadastro de Benfeitor</h2>
-        <p>
-          Preencha seus dados para nossa equipe entrar em contato e caminhar com
-          você nesta missão.
-        </p>
+        <h2>{socioForm.title}</h2>
+        <p>{socioForm.description}</p>
       </div>
+
       <form
-        action="https://formsubmit.co/ins.servos@gmail.com"
+        action={socioForm.action}
         method="POST"
         class="smart-form"
         data-benfeitor-form
       >
-        <input
-          type="hidden"
-          name="_next"
-          value="https://servosdoespiritosanto.com"
-        />
-        <input
-          type="hidden"
-          name="_subject"
-          value="Novo Benfeitor Cadastrado!"
-        />
+        <input type="hidden" name="_next" value={socioForm.nextUrl} />
+        <input type="hidden" name="_subject" value={socioForm.subject} />
         <input type="hidden" name="_template" value="table" />
         <input
           type="text"
@@ -256,7 +150,7 @@ import "../styles/pages/socio.css";
           />
         </div>
 
-        <div class="form-group" style="margin-top: 20px;">
+        <div class="form-group">
           <label for="mensagem">Mensagem (opcional)</label>
           <textarea
             id="mensagem"
@@ -268,16 +162,12 @@ import "../styles/pages/socio.css";
           ></textarea>
         </div>
 
-        <p class="form-disclaimer">
-          Os dados deste formulário são enviados pelo serviço FormSubmit à
-          equipe da missão para contato sobre seu cadastro de benfeitor. O envio
-          não realiza uma doação.
-        </p>
+        <p class="form-disclaimer">{socioForm.disclaimer}</p>
         <button type="submit" class="btn-submit-wide" data-submit-benfeitor>
-          Enviar cadastro
+          {socioForm.submitLabel}
         </button>
       </form>
-    </div>
+    </section>
   </div>
 
   <script>

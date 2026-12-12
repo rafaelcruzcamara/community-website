@@ -1,0 +1,78 @@
+---
+import type { CarouselSlideData } from "../../types/content";
+import ManagedImage from "../ui/ManagedImage.astro";
+
+interface Props {
+  slides: CarouselSlideData[];
+}
+
+const { slides } = Astro.props;
+---
+
+<section
+  class="hero-carousel-section"
+  aria-label="Destaques da missão"
+  aria-roledescription="carrossel"
+>
+  <article class="carousel-container" data-home-carousel>
+    <div class="carousel-slides">
+      {slides.map((slide, index) =>
+        slide.href ? (
+          <a
+            href={slide.href}
+            target={slide.external ? "_blank" : undefined}
+            rel={slide.external ? "noopener noreferrer" : undefined}
+            class:list={["carousel-slide", { active: index === 0 }]}
+            data-slide
+          >
+            <ManagedImage
+              src={slide.image}
+              alt={slide.alt}
+              widths={[480, 960, 1440, 1920]}
+              sizes="(max-width: 960px) 95vw, 1280px"
+              quality={85}
+              loading={index === 0 ? "eager" : "lazy"}
+              fetchpriority={index === 0 ? "high" : undefined}
+            />
+          </a>
+        ) : (
+          <div
+            class:list={["carousel-slide", { active: index === 0 }]}
+            data-slide
+          >
+            <ManagedImage
+              src={slide.image}
+              alt={slide.alt}
+              widths={[480, 960, 1440, 1920]}
+              sizes="(max-width: 960px) 95vw, 1280px"
+              quality={85}
+              loading={index === 0 ? "eager" : "lazy"}
+              fetchpriority={index === 0 ? "high" : undefined}
+            />
+          </div>
+        ),
+      )}
+    </div>
+
+    <div class="carousel-dots" aria-label="Controle do carrossel">
+      <button type="button" data-carousel-pause class="carousel-pause">
+        Pausar carrossel
+      </button>
+      {slides.map((_, index) => (
+        <button
+          type="button"
+          class:list={["carousel-dot", { active: index === 0 }]}
+          data-slide-index={index}
+          aria-label={`Ir para banner ${index + 1}`}
+        />
+      ))}
+    </div>
+  </article>
+</section>
+
+<script>
+  import { initializeCarousel } from "../../lib/carousel";
+  document
+    .querySelectorAll<HTMLElement>("[data-home-carousel]")
+    .forEach(initializeCarousel);
+</script>

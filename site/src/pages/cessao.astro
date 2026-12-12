@@ -1,543 +1,110 @@
 ---
-import type { ImageMetadata } from "astro";
-import { Image, getImage } from "astro:assets";
 import SiteLayout from "../layouts/SiteLayout.astro";
-import "../styles/pages/cessao.css";
-
-import saoJose2Img from "../assets/chacara/sao-jose-2.jpg";
-import capelaImg from "../assets/img/capela.webp";
-import igrejaLado2Img from "../assets/chacara/igreja-lado-2.jpg";
-import nossaSenhoraImg from "../assets/chacara/nossa-senhora.jpg";
-import saoJoseGrandeImg from "../assets/chacara/sao-jose-grande.jpg";
-import quadroImg from "../assets/chacara/quadro.jpg";
-import estradaEntradaImg from "../assets/chacara/estrada-entrada.jpg";
-import frenteBosqueImg from "../assets/chacara/frente-bosque.jpg";
-import pracaEmPeImg from "../assets/chacara/praca-em-pe.jpg";
-import barracaoDentroImg from "../assets/chacara/barracao-dentro.jpg";
-import barracaoForaImg from "../assets/chacara/barracao-fora.jpg";
-import quarto1Img from "../assets/chacara/quarto-1.jpg";
-import banheiroImg from "../assets/chacara/banheiro.jpg";
-import piaBanheiroImg from "../assets/chacara/pia-banheiro.jpg";
-import quarto2Img from "../assets/chacara/quarto-2.jpeg";
-import quarto3Img from "../assets/chacara/quarto-3.jpeg";
-import refeitorioImg from "../assets/chacara/refeitorio.jpeg";
-import lanchoneteImg from "../assets/chacara/lanchonete.jpg";
-import auditorioImg from "../assets/chacara/auditorio.jpg";
-
-type GalleryItem =
-  | {
-      type: "image";
-      category: "capela" | "externa" | "alojamento" | "refeitorio";
-      image: ImageMetadata;
-      alt: string;
-      label: string;
-    }
-  | {
-      type: "video";
-      category: "capela" | "externa" | "alojamento" | "refeitorio";
-      src: string;
-      label: string;
-    };
-
-const rawGallery: GalleryItem[] = [
-  {
-    type: "image",
-    category: "capela",
-    image: igrejaLado2Img,
-    alt: "Igreja Lado",
-    label: "Nossa Capela",
-  },
-  {
-    type: "image",
-    category: "capela",
-    image: nossaSenhoraImg,
-    alt: "Nossa Senhora",
-    label: "Nossa Senhora",
-  },
-  {
-    type: "video",
-    category: "capela",
-    src: "/legacy/chacara/igreja.mp4",
-    label: "A Igreja",
-  },
-  {
-    type: "image",
-    category: "externa",
-    image: saoJoseGrandeImg,
-    alt: "São José",
-    label: "São José",
-  },
-  {
-    type: "image",
-    category: "capela",
-    image: quadroImg,
-    alt: "Quadro",
-    label: "Detalhes com Amor",
-  },
-  {
-    type: "image",
-    category: "externa",
-    image: estradaEntradaImg,
-    alt: "Estrada de Entrada",
-    label: "Estrada de Acesso",
-  },
-  {
-    type: "video",
-    category: "externa",
-    src: "/legacy/chacara/frentre.mp4",
-    label: "Entrada Principal",
-  },
-  {
-    type: "video",
-    category: "externa",
-    src: "/legacy/chacara/bosuqe baixo.mp4",
-    label: "Passeio pelo Bosque",
-  },
-  {
-    type: "image",
-    category: "externa",
-    image: frenteBosqueImg,
-    alt: "Frente do Bosque",
-    label: "Área para camping",
-  },
-  {
-    type: "image",
-    category: "externa",
-    image: pracaEmPeImg,
-    alt: "Praça",
-    label: "Praça da Bíblia",
-  },
-  {
-    type: "video",
-    category: "externa",
-    src: "/legacy/chacara/barracao.mp4",
-    label: "Refeitório e Quadra",
-  },
-  {
-    type: "image",
-    category: "externa",
-    image: barracaoDentroImg,
-    alt: "Interior do Barracão",
-    label: "Barracão Principal",
-  },
-  {
-    type: "image",
-    category: "externa",
-    image: barracaoForaImg,
-    alt: "Fora do Barracão",
-    label: "Área Externa do Barracão",
-  },
-  {
-    type: "image",
-    category: "alojamento",
-    image: quarto1Img,
-    alt: "Quarto",
-    label: "Alojamento Coletivo",
-  },
-  {
-    type: "image",
-    category: "alojamento",
-    image: banheiroImg,
-    alt: "Banheiros",
-    label: "Banheiros",
-  },
-  {
-    type: "image",
-    category: "alojamento",
-    image: piaBanheiroImg,
-    alt: "Pia do Banheiro",
-    label: "Pias Independentes",
-  },
-  {
-    type: "image",
-    category: "alojamento",
-    image: quarto2Img,
-    alt: "Alojamento coletivo com beliches",
-    label: "Alojamento Coletivo",
-  },
-  {
-    type: "image",
-    category: "alojamento",
-    image: quarto3Img,
-    alt: "Outro alojamento coletivo da chácara",
-    label: "Alojamento Coletivo",
-  },
-  {
-    type: "image",
-    category: "refeitorio",
-    image: refeitorioImg,
-    alt: "Refeitório",
-    label: "Nosso Refeitório",
-  },
-  {
-    type: "video",
-    category: "refeitorio",
-    src: "/legacy/chacara/cozinha.mp4",
-    label: "Nossa Cozinha",
-  },
-  {
-    type: "image",
-    category: "refeitorio",
-    image: lanchoneteImg,
-    alt: "Lanchonete",
-    label: "Área da Lanchonete",
-  },
-  {
-    type: "video",
-    category: "externa",
-    src: "/legacy/chacara/auditorio.mp4",
-    label: "Auditório",
-  },
-  {
-    type: "image",
-    category: "externa",
-    image: auditorioImg,
-    alt: "Auditório para formações",
-    label: "Auditório para Formações",
-  },
-  {
-    type: "video",
-    category: "capela",
-    src: "/legacy/chacara/capela bosque.mp4",
-    label: "Capela no Bosque",
-  },
-];
-
-const galleryItems = await Promise.all(
-  rawGallery.map(async (item) => {
-    if (item.type === "video") {
-      return { ...item, lightboxSrc: item.src };
-    }
-    const full = await getImage({
-      src: item.image,
-      width: 1400,
-      format: "webp",
-      quality: 84,
-    });
-    return { ...item, lightboxSrc: full.src };
-  }),
-);
+import BannerCta from "../components/sections/BannerCta.astro";
+import FaqAccordion from "../components/sections/FaqAccordion.astro";
+import MediaGallery from "../components/sections/MediaGallery.astro";
+import ButtonLink from "../components/ui/ButtonLink.astro";
+import ManagedImage from "../components/ui/ManagedImage.astro";
+import SectionHeader from "../components/ui/SectionHeader.astro";
+import {
+  cessaoFaq,
+  cessaoGalleryFilters,
+  cessaoGalleryHeader,
+  cessaoGalleryItems,
+  cessaoHero,
+  cessaoLocationBox,
+  cessaoLocationCta,
+  cessaoStructure,
+} from "../data/cessao";
 ---
 
-<SiteLayout title="Cessão | Missão Servos">
-  <div class="page-wrapper">
-    <header class="premium-hero animate-on-scroll">
-      <Image
-        src={saoJose2Img}
-        class="bg-video-image"
-        alt="Visão Geral da Chácara"
+<SiteLayout title="Cessão | Missão Servos" active="cessao">
+  <div class="mises-container">
+    <header class="cessao-hero">
+      <ManagedImage
+        src={cessaoHero.image}
+        alt={cessaoHero.imageAlt}
         widths={[480, 960, 1440]}
-        sizes="(max-width: 900px) 95vw, 1280px"
-        format="webp"
+        sizes="(max-width: 960px) 95vw, 1280px"
         quality={82}
         loading="eager"
         fetchpriority="high"
-        decoding="async"
+        class="cessao-hero__bg"
       />
-      <div class="hero-premium-content">
-        <span
-          class="pill-badge-black"
-          style="background: rgba(255,255,255,0.2); backdrop-filter: blur(10px); color: #fff; border: 1px solid rgba(255,255,255,0.3); padding: 5px 15px; border-radius: 20px; font-weight: bold;"
-        >
-          Locação para Retiros
-        </span>
+      <div class="cessao-hero__scrim" aria-hidden="true"></div>
+
+      <div class="cessao-hero__content">
         <h1>
-          Faça o seu retiro <br /> na missão.
+          {cessaoHero.titleLine1}
+          <br />
+          {cessaoHero.titleLine2}
         </h1>
         <blockquote>
           <p>
-            <strong>
-              "O fruto do amor é o serviço, que é a evangelização em ação."
-            </strong>
+            <strong>{cessaoHero.quote}</strong>
           </p>
-          <cite>— Santa Teresa de Calcutá</cite>
+          <cite>{cessaoHero.cite}</cite>
         </blockquote>
       </div>
     </header>
 
-    <div>
-      <section class="premium-split animate-on-scroll">
-        <div class="split-text">
-          <span
-            class="tag"
-            style="color: var(--black); background: #eee; border: none; padding: 5px 15px; border-radius: 20px; font-weight: bold;"
-          >
-            A Estrutura
-          </span>
-          <h2 style="margin-top: 15px;">
-            Tudo o que o seu <br />
-            retiro precisa.
-          </h2>
-          <p>
-            Nossa chácara em Nossa Senhora do Livramento foi pensada para
-            acolher com conforto e praticidade. Dispomos de refeitório, capela
-            com Santíssimo e auditório para pregações, além de espaços para
-            dinâmicas.
-          </p>
-
-          <div class="mini-cards-grid">
-            <div class="mini-card">
-              <i class="fa-solid fa-bed" aria-hidden="true"></i>
-              <span>Alojamentos com beliches</span>
-            </div>
-            <div class="mini-card">
-              <i class="fa-solid fa-utensils" aria-hidden="true"></i>
-              <span>Cozinha </span>
-            </div>
-            <div class="mini-card">
-              <i class="fa-solid fa-tree" aria-hidden="true"></i>
-              <span>Ampla área para dinâmicas</span>
-            </div>
-            <div class="mini-card">
-              <i class="fa-solid fa-cross" aria-hidden="true"></i>
-              <span>
-                Capela com <br />
-                Santíssimo
-              </span>
-            </div>
-          </div>
-
-          <a
-            href="https://wa.me/5565992237716"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-black-action"
-          >
-            Consultar Valores{" "}
-            <i
-              class="fa-solid fa-arrow-right"
-              style="color: var(--yellow);"
-              aria-hidden="true"
-            ></i>
-          </a>
-        </div>
-        <div class="split-image">
-          <Image
-            src={capelaImg}
-            alt="Interior da Capela"
-            widths={[400, 760, 1080]}
-            sizes="(max-width: 900px) 90vw, 600px"
-            format="webp"
-            quality={82}
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-      </section>
-
-      <div
-        style="text-align: center; margin-bottom: 20px;"
-        class="animate-on-scroll"
-      >
-        <span
-          class="tag"
-          style="color: var(--black); background: #eee; border: none; padding: 5px 15px; border-radius: 20px; font-weight: bold;"
-        >
-          Catálogo
-        </span>
-        <h2 style="font-size: 3rem; font-weight: 900; margin-top: 15px;">
-          Conheça cada detalhe.
+    <section class="cessao-split" aria-label="Estrutura da Chácara">
+      <div class="cessao-split__text">
+        <h2>
+          {cessaoStructure.titleLine1}
+          <br />
+          {cessaoStructure.titleLine2}
         </h2>
-      </div>
+        <p>{cessaoStructure.description}</p>
 
-      <div class="gallery-filters animate-on-scroll">
-        <button type="button" class="filter-btn active" data-filter="all">
-          Todas as Fotos
-        </button>
-        <button type="button" class="filter-btn" data-filter="refeitorio">
-          Cozinha e Refeitório
-        </button>
-        <button type="button" class="filter-btn" data-filter="externa">
-          Espaços
-        </button>
-        <button type="button" class="filter-btn" data-filter="capela">
-          Capela
-        </button>
-        <button type="button" class="filter-btn" data-filter="alojamento">
-          Alojamentos e Banheiros
-        </button>
-      </div>
-
-      <section
-        class="premium-gallery-grid animate-on-scroll delay-1"
-        id="gallery-grid"
-      >
-        {galleryItems.map((item) => (
-          <div
-            class={`gallery-item ${item.category}`}
-            data-src={item.lightboxSrc}
-            data-type={item.type}
-          >
-            {item.type === "image" ? (
-              <Image
-                src={item.image}
-                alt={item.alt}
-                widths={[360, 640]}
-                sizes="(max-width: 900px) 90vw, 400px"
-                format="webp"
-                quality={80}
-                loading="lazy"
-                decoding="async"
-              />
-            ) : (
-              <>
-                <video
-                  src={`${item.src}#t=0.1`}
-                  muted
-                  loop
-                  playsinline
-                  preload="metadata"
-                  data-autoplay-when-visible
-                />
-                <span class="play-indicator" aria-hidden="true">
-                  <i class="fa-solid fa-play"></i>
-                </span>
-              </>
-            )}
-            <div class="overlay">{item.label}</div>
-          </div>
-        ))}
-      </section>
-
-      <section class="premium-faq-section animate-on-scroll">
-        <h2 class="faq-title">Dúvidas Frequentes</h2>
-
-        <details class="faq-item">
-          <summary class="faq-question">
-            <span>Qual a capacidade máxima de hospedagem?</span>
-            <i class="fa-solid fa-plus" aria-hidden="true"></i>
-          </summary>
-          <div class="faq-answer">
-            A chácara possui alojamentos equipados com beliches que comportam
-            até <strong>80</strong> pessoas confortavelmente instaladas.
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary class="faq-question">
-            <span>A alimentação está inclusa no valor?</span>
-            <i class="fa-solid fa-plus" aria-hidden="true"></i>
-          </summary>
-          <div class="faq-answer">
-            Disponibilizamos toda a estrutura da cozinha (fogões, panelas
-            grandes, freezers) e o refeitório. Os insumos e a preparação das
-            refeições podem ficar por conta nossa.
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary class="faq-question">
-            <span>É possível alugar apenas para passar o dia?</span>
-            <i class="fa-solid fa-plus" aria-hidden="true"></i>
-          </summary>
-          <div class="faq-answer">
-            Sim! Nossa estrutura também atende encontros de um único dia sem
-            pernoite. <br /> Consulte nossos missionários para verificar os
-            valores diferenciados.
-          </div>
-        </details>
-      </section>
-
-      <section class="premium-cta-card animate-on-scroll">
-        <Image
-          src={estradaEntradaImg}
-          alt="Localização"
-          class="cta-bg-img"
-          widths={[480, 960, 1440]}
-          sizes="(max-width: 900px) 95vw, 1280px"
-          format="webp"
-          quality={80}
-          loading="lazy"
-          decoding="async"
-        />
-        <div class="cta-overlay"></div>
-
-        <div class="cta-content">
-          <span class="pill-badge-yellow">Localização e Reservas</span>
-          <h2>
-            Entre em contato
-            <br />
-            com a Missão.
-          </h2>
-
-          <div class="cta-info-box">
-            <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>
-            <div>
-              <strong>Chácara São José - Santana</strong>
-              <p>
-                Nossa Senhora do Livramento - MT
-                <br />
-                Estrada de fácil acesso para ônibus e vans.
-              </p>
+        <div class="mini-cards-grid">
+          {cessaoStructure.features.map((feature) => (
+            <div class="mini-card">
+              <i class={feature.icon} aria-hidden="true"></i>
+              <span>{feature.label}</span>
             </div>
-          </div>
-
-          <div class="cta-buttons">
-            <a
-              href="https://wa.me/5565992237716"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-cta-yellow"
-            >
-              Agendar Data{" "}
-              <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-            </a>
-
-            <a
-              href="https://google.com/maps/place/Missão+Servos+do+Espírito+Santo/@-15.7810688,-56.3707904,28104m/data=!3m1!1e3!4m6!3m5!1s0x939c577ba26a0a8b:0xd16c11e8058ae2aa!8m2!3d-15.7848115!4d-56.3753373!16s%2Fg%2F11fxwq9ntx?entry=ttu&g_ep=EgoyMDI2MDEwNy4wIKXMDSoKLDEwMDc5MjA3M0gBUAM%3D"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-white-outline"
-            >
-              Ver no Mapa{" "}
-              <i class="fa-solid fa-location-arrow" aria-hidden="true"></i>
-            </a>
-          </div>
+          ))}
         </div>
-      </section>
-    </div>
+
+        <ButtonLink href={cessaoStructure.ctaHref} external variant="dark">
+          <span>{cessaoStructure.ctaLabel}</span>
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </ButtonLink>
+      </div>
+
+      <div class="cessao-split__media">
+        <ManagedImage
+          src={cessaoStructure.image}
+          alt={cessaoStructure.imageAlt}
+          widths={[400, 760, 1080]}
+          sizes="(max-width: 960px) 92vw, 600px"
+          quality={82}
+        />
+      </div>
+    </section>
+
+    <SectionHeader
+      as="h2"
+      kicker={cessaoGalleryHeader.kicker}
+      title={cessaoGalleryHeader.title}
+    />
+
+    <MediaGallery filters={cessaoGalleryFilters} items={cessaoGalleryItems} />
+
+    <FaqAccordion title="Dúvidas Frequentes" items={cessaoFaq} />
+
+    <BannerCta {...cessaoLocationCta} centered>
+      <div class="cta-info-box">
+        <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>
+        <div>
+          <strong>{cessaoLocationBox.title}</strong>
+          <p>
+            {cessaoLocationBox.line1}
+            <br />
+            {cessaoLocationBox.line2}
+          </p>
+        </div>
+      </div>
+    </BannerCta>
   </div>
-
-  <dialog
-    class="lightbox-modal"
-    id="lightbox"
-    aria-label="Galeria de fotos e vídeos"
-  >
-    <button
-      type="button"
-      class="lb-btn lb-close"
-      id="lb-close"
-      aria-label="Fechar galeria"
-      autofocus
-    >
-      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-    </button>
-    <button
-      type="button"
-      class="lb-btn lb-prev"
-      id="lb-prev"
-      aria-label="Mídia anterior"
-    >
-      <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
-    </button>
-
-    <div class="lightbox-content" id="lb-content"></div>
-
-    <button
-      type="button"
-      class="lb-btn lb-next"
-      id="lb-next"
-      aria-label="Próxima mídia"
-    >
-      <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-    </button>
-  </dialog>
-
-  <script>
-    import { initializeCessaoGallery } from "../lib/cessao-gallery";
-    import { initializeVisibleVideos } from "../lib/video-autoplay";
-
-    initializeVisibleVideos();
-    initializeCessaoGallery();
-  </script>
 </SiteLayout>

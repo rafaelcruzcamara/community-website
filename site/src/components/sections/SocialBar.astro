@@ -1,0 +1,25 @@
+---
+import type { SocialLinkData } from "../../types/content";
+
+interface Props {
+  links: SocialLinkData[];
+}
+
+const { links } = Astro.props;
+---
+
+<nav class="social-dock" aria-label="Redes sociais da Missão Servos">
+  <div class="social-dock__list">
+    {links.map((link) => (
+      <a
+        href={link.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="social-dock__btn"
+        aria-label={link.label}
+      >
+        <i class={link.icon} aria-hidden="true"></i>
+      </a>
+    ))}
+  </div>
+</nav>

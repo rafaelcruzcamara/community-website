@@ -1,377 +1,147 @@
 ﻿---
-import { Image, getImage } from "astro:assets";
 import SiteLayout from "../layouts/SiteLayout.astro";
-import ButtonLink from "../components/ui/ButtonLink.astro";
-import IconButton from "../components/ui/IconButton.astro";
-
-import HomeCarousel from "../components/home/HomeCarousel.astro";
-import HomeMissionCard from "../components/home/HomeMissionCard.astro";
-import HomeLiveCard from "../components/home/HomeLiveCard.astro";
-import HomeStatsRow from "../components/home/HomeStatsRow.astro";
-import FloatingSocialBar from "../components/home/FloatingSocialBar.astro";
-import HomePageScripts from "../components/home/HomePageScripts.astro";
-
-import downloadImg from "../assets/img/download.jpg";
-import missionario3Img from "../assets/img/missionario-3.jpg";
-import missionariosVeteranosImg from "../assets/img/missionarios-veteranos.jpg";
-import retirosImg from "../assets/img/retiros.png";
-import grupoImg from "../assets/img/grupo.jpg";
-import liveNiverImg from "../assets/img/live-niver.jpg";
-
+import HeroCarousel from "../components/sections/HeroCarousel.astro";
+import EditorialCard from "../components/sections/EditorialCard.astro";
+import BannerCta from "../components/sections/BannerCta.astro";
+import StatsBand from "../components/sections/StatsBand.astro";
+import SocialBar from "../components/sections/SocialBar.astro";
+import MediaCard from "../components/ui/MediaCard.astro";
+import { siteConfig } from "../data/site";
 import {
+  backstageCard,
   carouselSlides,
-  missionCards,
+  digitalIntroCard,
+  doubtsCard,
+  heroFeaturedCard,
+  heroStackedCards,
+  homeStats,
   liveCards,
-  socialLinks,
+  missionCards,
+  missionIntroCard,
+  papalQuote,
+  prayerGroupCard,
+  retirosBanner,
+  sustenteCard,
 } from "../data/home";
-
-import "../styles/pages/index.css";
-
-const [caminhoCardBg, vidaMissaoBg, retirosBg] = await Promise.all([
-  getImage({ src: downloadImg, width: 960, format: "webp", quality: 82 }),
-  getImage({ src: missionario3Img, width: 960, format: "webp", quality: 82 }),
-  getImage({ src: retirosImg, width: 1440, format: "webp", quality: 84 }),
-]);
 ---
 
-<SiteLayout title="Missão Servos do Espírito Santo" active="index">
-  <div class="page-wrapper home-page">
-    <h1 class="sr-only">Missão Servos do Espírito Santo</h1>
-    <HomeCarousel slides={carouselSlides} />
+<SiteLayout title={siteConfig.name} active="index">
+  <div class="mises-container home-page home-stack">
+    <h1 class="sr-only">{siteConfig.name}</h1>
 
-    <div class="grid-container animate-on-scroll delay-1">
-      <article class="card card-tall">
-        <div
-          class="bg-image"
-          style={`background-image: url('${caminhoCardBg.src}')`}
-        ></div>
+    <HeroCarousel slides={carouselSlides} />
 
-        <div class="card-content">
-          <span class="tag">Passos de conversão</span>
-          <h2>
-            Caminho de
-            <br />
-            São José
-          </h2>
-
-          <IconButton
-            href="/caminho.html"
-            label="Ir para Caminho de São José"
-            class="btn-circle"
-          />
-        </div>
-      </article>
-
-      <div class="col-stack">
-        <article class="card card-wide">
-          <div
-            class="bg-image"
-            style={`background-image: url('${vidaMissaoBg.src}')`}
-          ></div>
-
-          <div class="card-content">
-            <h2>
-              Como é a vida
-              <br />
-              na missão?
-            </h2>
-
-            <ButtonLink
-              href="https://www.instagram.com/stories/highlights/17958444134217497/"
-              external={true}
-              variant="yellow"
-              size="md"
-              class="btn-pill"
-            >
-              descubra agora
-            </ButtonLink>
-          </div>
-        </article>
-
-        <article class="card card-feature card-visual">
-          <Image
-            src={missionariosVeteranosImg}
-            class="bg-img"
-            alt="Missionários"
-            widths={[400, 720, 1080]}
-            sizes="(max-width: 900px) 95vw, 640px"
-            format="webp"
-            quality={82}
-            loading="lazy"
-            decoding="async"
-          />
-
-          <div class="card-content">
-            <span class="tag">Quem Somos</span>
-            <h2>
-              Conheça os
-              <br />
-              missionários
-            </h2>
-            <p class="home-small-white">Rostos de uma entrega total.</p>
-          </div>
-
-          <a
-            href="https://www.instagram.com/p/DSNX-UqgKSB/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-circle-corner"
-            aria-label="Ver missionários no Instagram"
-          >
-            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-          </a>
-        </article>
-      </div>
-    </div>
-
-    <section class="home-banner-section animate-on-scroll">
-      <article class="card banner-slim-rental">
-        <div
-          class="bg-image"
-          style={`background-image: url('${retirosBg.src}');`}
-        ></div>
-
-        <div class="card-content">
-          <span class="tag">Espaço para Retiros</span>
-          <h2 class="home-card-heading">
-            FAÇA o seu RETIRO <br />
-            <span class="text-yellow">CONOSCO.</span>
-          </h2>
-
-          <p>
-            Ambiente de silêncio, oração e estrutura completa para sua
-            comunidade ou paróquia.
-          </p>
-
-          <ButtonLink
-            href="/cessao.html"
-            variant="dark"
-            size="md"
-            class="btn-black-action"
-          >
-            Saiba Mais
-            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-          </ButtonLink>
-        </div>
-      </article>
-    </section>
-
-    <section class="grid-container grid-auto-height animate-on-scroll delay-2 home-section--small">
-      <article class="card card-tall home-text-card">
-        <span class="pill-badge-black">Nossa Missão</span>
-
-        <h2 class="home-title-large home-card-heading">
-          Aonde
-          <br />
-          Mandar
-          <br />
-          Eu irei.
-        </h2>
-
-        <p class="home-description">
-          A ordem dada aos doze, "Ide por todo o mundo, anunciai a Boa Nova a
-          toda criatura” (Mc 16,15), nos impulsiona, a inspirados pelo Espírito
-          Santo, responder a esse mandato do Senhor através de: grupos de
-          oração, retiros, encontros, atendimento de oração, oração nas casas,
-          evangelização nas escolas, projetos com crianças e adultos etc.
-        </p>
-      </article>
-
-      <article class="card card-tall card-visual">
-        <Image
-          src={grupoImg}
-          class="bg-img"
-          alt="Grupo Missão"
-          widths={[400, 720, 1080]}
-          sizes="(max-width: 900px) 95vw, 640px"
-          format="webp"
-          quality={82}
-          loading="lazy"
-          decoding="async"
-        />
-
-        <div class="card-content">
-          <span class="tag">Grupo de Oração</span>
-          <h2>
-            Evangelizando os que mais
-            <br />
-            Necessitam.
-          </h2>
-          <a
-            href="https://www.instagram.com/s/aGlnaGxpZ2h0OjE4MzU1ODQyNDQyMDIwNDUy?story_media_id=3785252547443355528&igsh=MW1pZ2JmYWdzNGd5dg%3D%3D"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="home-hidden-link"
-          >
-            Ver mais
-            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-          </a>
-        </div>
-      </article>
-    </section>
-
-    <section class="missions-grid animate-on-scroll">
-      {missionCards.map((card) => (
-        <HomeMissionCard {...card} />
-      ))}
-
-      <article class="card mission-card bg-yellow-gradient">
-        <div class="join-mission">
-          <h2>
-            Está com
-            <br />
-            dúvidas?
-          </h2>
-          <p>Fale conosco agora mesmo.</p>
-
-          <ButtonLink
-            href="/contato.html"
-            variant="outline"
-            size="md"
-            class="btn-black-outline"
-          >
-            Contato
-          </ButtonLink>
-        </div>
-      </article>
-    </section>
-
-    <section class="grid-container grid-auto-height animate-on-scroll home-section--small">
-      <article class="card card-tall home-text-card home-text-card--dark">
-        <div class="live-badge">
-          <span class="dot"></span> EM TEMPO REAL
-        </div>
-
-        <h2 class="home-title-large home-card-heading">
-          O continente
-          <br />
-          digital tem
-          <br />
-          <span class="text-yellow">sede de Deus.</span>
-        </h2>
-
-        <p class="home-description home-description--light">
-          A internet não é apenas uma ferramenta, é um território de missão.
-          Através das telas, entramos em lares onde os pés não conseguem chegar.
-        </p>
-
-        <ButtonLink
-          href="https://www.youtube.com/c/missaoservosdoespiritosanto"
-          external={true}
-          variant="outline"
-          size="md"
-          class="btn-yellow-outline"
-        >
-          <i class="fa-brands fa-youtube" aria-hidden="true"></i>
-          Acessar Canal
-        </ButtonLink>
-      </article>
-
-      <article class="card card-tall card-visual">
-        <Image
-          src={liveNiverImg}
-          class="bg-img"
-          alt="Bastidores da Live"
-          widths={[400, 720, 1080]}
-          sizes="(max-width: 900px) 95vw, 640px"
-          format="webp"
-          quality={82}
-          loading="lazy"
-          decoding="async"
-        />
-
-        <div class="card-content">
-          <span class="tag">Bastidores</span>
-          <h2>
-            Levando a Palavra
-            <br />
-            aos confins da rede.
-          </h2>
-          <a
-            href="https://www.facebook.com/missaoservosdoespiritosanto/reels/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="home-hidden-link"
-          >
-            Ver mais
-            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-          </a>
-        </div>
-      </article>
-    </section>
-
-    <HomeStatsRow />
-
-    <section class="lives-grid animate-on-scroll">
-      {liveCards.map((live) => (
-        <HomeLiveCard {...live} />
-      ))}
-    </section>
-
-    <section class="grid-container grid-auto-height animate-on-scroll">
-      <article class="card card-mission-dark">
-        <div class="mission-text">
-          <span class="highlight">A missão se faz:</span>
-          Com os pés dos que partem,
-          <br />
-          com a oração dos que ficam
-          <br />e com as mãos dos que <span class="underline">contribuem</span>.
-        </div>
-      </article>
-
-      <article class="card card-mission-yellow bg-yellow-gradient">
-        <span class="section-label-soft">Sustente a Obra</span>
-
-        <h2 class="home-card-heading">
-          Ajude a levar
-          <br />
-          almas para o céu.
-        </h2>
-
-        <p>
-          Sua generosidade é o que nos permite continuar evangelizando. Torne-se
-          um benfeitor e faça parte dos frutos desta missão.
-        </p>
-
-        <ButtonLink
-          href="/socio.html"
-          variant="dark"
-          size="md"
-          class="btn-black-action"
-        >
-          Quero ser um Benfeitor
+    <section class="home-band" aria-label="Destaques da missão">
+      <div class="home-section-head">
+        <h2 class="home-section-head__title">Viva a Missão Servos</h2>
+        <a href="/sobre.html" class="home-section-head__link">
+          <span>Conheça nossa essência</span>
           <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-        </ButtonLink>
-      </article>
-    </section>
+        </a>
+      </div>
 
-    <section class="grid-container animate-on-scroll home-single-grid home-quote-section">
-      <article class="card home-quote-card">
-        <div class="home-quote-inner">
-          <i class="fa-solid fa-quote-left home-quote-icon"></i>
+      <div class="home-featured-grid">
+        <MediaCard {...heroFeaturedCard} featured priority />
 
-          <p class="home-quote-text">
-            "É a salvação dos homens que está em causa; é a beleza da Revelação
-            que ela representa...
-            <br />
-            Ela é capaz, por si mesma, de suscitar a fé, uma fé que se apoia na
-            potência de Deus.{" "}
-            <strong class="home-quote-highlight">
-              Enfim, ela é a Verdade.
-            </strong>
-            <br />
-            <br />
-            Por isso, bem merece que o apóstolo lhe consagre todo o seu tempo,
-            todas as suas energias e lhe sacrifique, se for necessário, a sua
-            própria vida."
-          </p>
-
-          <cite class="home-quote-cite">— Evangelii Nuntiandi, 5</cite>
+        <div class="bento-right-stack">
+          {heroStackedCards.map((card) => (
+            <MediaCard {...card} />
+          ))}
         </div>
-      </article>
+      </div>
     </section>
+
+    <BannerCta {...retirosBanner} />
+
+    <section class="home-band" aria-label="Nossa missão e frentes">
+      <div class="home-section-head">
+        <h2 class="home-section-head__title">Nossas frentes de missão</h2>
+        <a href="/eventos.html" class="home-section-head__link">
+          <span>Ver agenda completa</span>
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <div class="bento-two-col">
+        <EditorialCard {...missionIntroCard} />
+        <MediaCard {...prayerGroupCard} stretch />
+      </div>
+
+      <div class="bento-three-col">
+        {missionCards.map((card) => (
+          <MediaCard {...card} />
+        ))}
+        <EditorialCard {...doubtsCard} centered />
+      </div>
+    </section>
+
+    <section class="home-band" aria-label="Evangelização no continente digital">
+      <div class="home-section-head">
+        <h2 class="home-section-head__title">Continente digital e lives</h2>
+        <a
+          href="https://www.youtube.com/c/missaoservosdoespiritosanto"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="home-section-head__link"
+        >
+          <span>YouTube oficial</span>
+          <i
+            class="fa-solid fa-arrow-up-right-from-square"
+            aria-hidden="true"
+          ></i>
+        </a>
+      </div>
+
+      <div class="bento-two-col">
+        <EditorialCard {...digitalIntroCard} />
+        <MediaCard {...backstageCard} stretch />
+      </div>
+
+      <StatsBand items={homeStats} />
+
+      <div class="bento-three-col">
+        {liveCards.map((live) => (
+          <MediaCard {...live} />
+        ))}
+      </div>
+    </section>
+
+    <section class="bento-two-col" aria-label="Sustente a obra">
+      <article class="mission-quote-card">
+        <p class="mission-quote-card__lead">
+          <span class="mission-quote-card__highlight">A missão se faz:</span>
+          Com os pés dos que partem, com a oração dos que ficam e com as mãos
+          dos que <span class="mission-quote-card__underline">contribuem</span>.
+        </p>
+      </article>
+
+      <EditorialCard {...sustenteCard} />
+    </section>
+
+    <section class="quote-band" aria-label="Inspiração missionária">
+      <div class="quote-band__inner">
+        <i
+          class="fa-solid fa-quote-left quote-band__icon"
+          aria-hidden="true"
+        ></i>
+        <p class="quote-band__text">
+          {papalQuote.opening}
+          <br />
+          {papalQuote.middle}{" "}
+          <strong class="text-yellow">{papalQuote.highlight}</strong>
+          <br />
+          <br />
+          {papalQuote.closing}
+        </p>
+        <cite class="quote-band__cite">{papalQuote.cite}</cite>
+      </div>
+    </section>
+
+    <SocialBar links={siteConfig.socialLinks} />
   </div>
 
-  <FloatingSocialBar links={socialLinks} />
-  <HomePageScripts />
+  <script>
+    import { initializeHomeCardLinks } from "../lib/card-links";
+    initializeHomeCardLinks();
+  </script>
 </SiteLayout>

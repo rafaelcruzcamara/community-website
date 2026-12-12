@@ -1,0 +1,81 @@
+---
+import type { BannerCtaData } from "../../types/content";
+import ButtonLink from "../ui/ButtonLink.astro";
+import ManagedImage from "../ui/ManagedImage.astro";
+
+interface Props extends BannerCtaData {
+  centered?: boolean;
+  class?: string;
+}
+
+const {
+  title,
+  highlight,
+  description,
+  image,
+  alt,
+  cta,
+  secondaryCta,
+  centered = false,
+  class: className = "",
+} = Astro.props;
+---
+
+<section
+  class:list={["banner-cta", { "banner-cta--centered": centered }, className]}
+>
+  <ManagedImage
+    src={image}
+    alt={alt}
+    widths={[480, 960, 1440]}
+    sizes="(max-width: 960px) 95vw, 1280px"
+    quality={82}
+    class="banner-cta__bg"
+  />
+  <div class="banner-cta__scrim" aria-hidden="true"></div>
+
+  <div class="banner-cta__content">
+    <h2 class="banner-cta__title">
+      {title}
+      {highlight && (
+        <>
+          <br />
+          <span class="text-yellow">{highlight}</span>
+        </>
+      )}
+    </h2>
+    {description && <p class="banner-cta__desc">{description}</p>}
+
+    <slot />
+
+    <div class="banner-cta__actions">
+      <ButtonLink
+        href={cta.href}
+        external={cta.external}
+        variant={cta.variant || "yellow"}
+        shape="rounded"
+        size="md"
+        ariaLabel={cta.ariaLabel}
+      >
+        <span>{cta.label}</span>
+        {cta.icon && <i class={cta.icon} aria-hidden="true" />}
+      </ButtonLink>
+
+      {secondaryCta && (
+        <ButtonLink
+          href={secondaryCta.href}
+          external={secondaryCta.external}
+          variant={secondaryCta.variant || "outline-white"}
+          shape="rounded"
+          size="md"
+          ariaLabel={secondaryCta.ariaLabel}
+        >
+          <span>{secondaryCta.label}</span>
+          {secondaryCta.icon && (
+            <i class={secondaryCta.icon} aria-hidden="true" />
+          )}
+        </ButtonLink>
+      )}
+    </div>
+  </div>
+</section>
