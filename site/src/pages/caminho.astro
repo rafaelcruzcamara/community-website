@@ -1,24 +1,36 @@
 ﻿---
 import SiteLayout from "../layouts/SiteLayout.astro";
 import StoryTimeline from "../components/sections/StoryTimeline.astro";
+import ButtonLink from "../components/ui/ButtonLink.astro";
 import ManagedImage from "../components/ui/ManagedImage.astro";
 import {
   caminhoAlbum,
   caminhoChapters,
+  caminhoCta,
   caminhoHero,
   caminhoQuote,
   caminhoStats,
 } from "../data/caminho";
 import "../styles/themes/caminho-dark.css";
+
+const topAlbumRow = caminhoAlbum.filter((photo) => photo.row === "top");
+const bottomAlbumRow = caminhoAlbum.filter((photo) => photo.row === "bottom");
+const getTileRatio = (photo: (typeof caminhoAlbum)[number]) =>
+  "width" in photo.image &&
+  "height" in photo.image &&
+  photo.image.width &&
+  photo.image.height
+    ? `${photo.image.width} / ${photo.image.height}`
+    : "4 / 3";
 ---
 
 <SiteLayout
   title="Caminho de São José | Missão Servos"
   active="caminho"
   theme="dark"
-  navVariant="glass-dark"
+  navVariant="compact-dark"
 >
-  <div class="mises-container">
+  <div class="mises-container caminho-page">
     <header class="caminho-hero">
       <div class="caminho-hero__content">
         <h1 class="caminho-hero__title">
@@ -36,12 +48,17 @@ import "../styles/themes/caminho-dark.css";
           quality={82}
           loading="eager"
           fetchpriority="high"
+          objectPosition={caminhoHero.imageObjectPosition}
         />
         <div class="caminho-hero__gradient" aria-hidden="true"></div>
       </div>
     </header>
 
-    <section class="caminho-stats" aria-label="Números da peregrinação">
+    <section
+      class="caminho-stats"
+      aria-label="Números da peregrinação"
+      data-reveal="up"
+    >
       {caminhoStats.map((stat, index) => (
         <>
           {index > 0 && (
@@ -65,23 +82,95 @@ import "../styles/themes/caminho-dark.css";
 
     <StoryTimeline chapters={caminhoChapters} />
 
-    <blockquote class="caminho-quote">
+    <blockquote class="caminho-quote" data-reveal="fade">
       <p>{caminhoQuote.text}</p>
       <cite>{caminhoQuote.author}</cite>
     </blockquote>
 
     <section class="caminho-album" aria-label="Álbum do Caminho de São José">
-      {caminhoAlbum.map((photo) => (
-        <div class="caminho-album__item">
-          <ManagedImage
-            src={photo.image}
-            alt={photo.alt}
-            widths={[360, 640]}
-            sizes="(max-width: 540px) 94vw, (max-width: 900px) 46vw, 400px"
-            quality={80}
-          />
+      <div class="caminho-album__row caminho-album__row--top" data-reveal-group>
+        {topAlbumRow.map((photo) => (
+          <div
+            class:list={[
+              "caminho-album__item",
+              {
+                "caminho-album__item--landscape":
+                  photo.orientation === "landscape",
+              },
+            ]}
+            style={`--tile-ratio: ${getTileRatio(photo)};`}
+            data-reveal="up"
+          >
+            <ManagedImage
+              src={photo.image}
+              alt={photo.alt}
+              widths={[400, 760, 1120]}
+              sizes={
+                photo.orientation === "landscape"
+                  ? "(max-width: 640px) 95vw, (max-width: 900px) 48vw, 640px"
+                  : "(max-width: 640px) 48vw, 360px"
+              }
+              quality={80}
+            />
+          </div>
+        ))}
+      </div>
+
+      <div
+        class="caminho-album__row caminho-album__row--bottom"
+        data-reveal-group
+      >
+        {bottomAlbumRow.map((photo) => (
+          <div
+            class:list={[
+              "caminho-album__item",
+              {
+                "caminho-album__item--landscape":
+                  photo.orientation === "landscape",
+              },
+            ]}
+            style={`--tile-ratio: ${getTileRatio(photo)};`}
+            data-reveal="up"
+          >
+            <ManagedImage
+              src={photo.image}
+              alt={photo.alt}
+              widths={[400, 760, 1120]}
+              sizes={
+                photo.orientation === "landscape"
+                  ? "(max-width: 640px) 95vw, (max-width: 900px) 48vw, 640px"
+                  : "(max-width: 640px) 48vw, 360px"
+              }
+              quality={80}
+            />
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="caminho-cta" aria-labelledby="caminho-cta-title">
+      <div class="caminho-cta__card" data-reveal="fade">
+        <h2 id="caminho-cta-title" class="caminho-cta__title">
+          {caminhoCta.title}
+        </h2>
+        <span
+          class="caminho-cta__rule"
+          data-reveal="rule"
+          aria-hidden="true"
+        ></span>
+        <p class="caminho-cta__desc">{caminhoCta.description}</p>
+        <div class="caminho-cta__actions">
+          <ButtonLink
+            href={caminhoCta.href}
+            external
+            variant="yellow"
+            shape="rounded"
+            size="md"
+          >
+            {caminhoCta.buttonLabel}
+          </ButtonLink>
         </div>
-      ))}
+      </div>
     </section>
   </div>
 

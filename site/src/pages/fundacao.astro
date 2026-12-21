@@ -1,9 +1,16 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
-import SocialBar from "../components/sections/SocialBar.astro";
+import BannerCta from "../components/sections/BannerCta.astro";
 import ManagedImage from "../components/ui/ManagedImage.astro";
 import { siteConfig } from "../data/site";
-import { founders, fundacaoHeader, fundacaoStory } from "../data/fundacao";
+import {
+  founders,
+  foundersHeader,
+  fundacaoBanner,
+  fundacaoHeader,
+  fundacaoStory,
+} from "../data/fundacao";
+import "../styles/pages/fundacao.css";
 ---
 
 <SiteLayout
@@ -12,52 +19,66 @@ import { founders, fundacaoHeader, fundacaoStory } from "../data/fundacao";
   active="fundacao"
 >
   <div class="mises-container foundation-page portal-stack">
-    <section class="portal-band" aria-label="História da Fundação">
-      <div class="portal-section-head portal-section-head--page">
-        <h1 class="portal-section-head__title">{fundacaoHeader.title}</h1>
-        <span class="portal-section-head__meta">{fundacaoHeader.kicker}</span>
-      </div>
+    <section
+      class="portal-band foundation-opening"
+      aria-label="História da Fundação"
+    >
+      <header class="foundation-hero">
+        <h1 class="foundation-hero__title">{fundacaoHeader.title}</h1>
+        <p class="foundation-hero__subtitle">{fundacaoHeader.subtitle}</p>
+      </header>
 
-      <div class="foundation-story">
-        <p class="foundation-story__lead">
+      <div class="foundation-story-copy">
+        <p>
           <strong>{fundacaoStory.leadPrefix}</strong> {fundacaoStory.leadRest}
         </p>
-        <p class="foundation-story__body">{fundacaoStory.secondParagraph}</p>
+        <p>{fundacaoStory.secondParagraph}</p>
       </div>
+
+      <blockquote class="foundation-statement" data-reveal="fade">
+        <p class="foundation-statement__text">{fundacaoStory.statement}</p>
+        <span
+          class="foundation-statement__rule"
+          data-reveal="rule"
+          aria-hidden="true"
+        ></span>
+        <cite class="foundation-statement__cite">
+          {fundacaoStory.statementCite}
+        </cite>
+      </blockquote>
     </section>
 
     <section class="portal-band" aria-label="Fundadores da Missão Servos">
-      <div class="portal-section-head">
-        <h2 class="portal-section-head__title">Fundadores</h2>
-        <a href="/sobre.html" class="portal-section-head__link">
-          <span>Conheça nossa essência</span>
-          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-        </a>
+      <div class="foundation-section-intro" data-reveal="up">
+        <h2 class="foundation-section-intro__title">{foundersHeader.title}</h2>
+        <p class="foundation-section-intro__subtitle">
+          {foundersHeader.subtitle}
+        </p>
       </div>
 
-      <div class="foundation-avatars">
+      <div class="founders-grid" data-reveal-group>
         {founders.map((founder) => (
-          <article class="foundation-avatar-item">
-            <div class="foundation-avatar">
+          <article class="founder-figure" data-reveal="up">
+            <div class="founder-portrait">
               <ManagedImage
                 src={founder.image}
                 alt={founder.alt}
-                widths={[280, 520]}
-                sizes="(max-width: 640px) 220px, 240px"
-                class="foundation-avatar__img"
+                widths={[320, 560]}
+                sizes="(max-width: 860px) 78vw, 340px"
+                class="founder-portrait__img"
               />
             </div>
 
-            <div class="foundation-avatar-item__text">
-              <span class="foundation-avatar-item__role">{founder.role}</span>
-              <h3 class="foundation-avatar-item__name">{founder.name}</h3>
-              <p class="foundation-avatar-item__quote">{founder.quote}</p>
+            <div class="founder-figure__body">
+              <h3 class="founder-name">{founder.name}</h3>
+              <p class="founder-role">{founder.role}</p>
+              <p class="founder-quote">{founder.quote}</p>
             </div>
           </article>
         ))}
       </div>
     </section>
 
-    <SocialBar links={siteConfig.socialLinks} />
+    <BannerCta {...fundacaoBanner} centered />
   </div>
 </SiteLayout>

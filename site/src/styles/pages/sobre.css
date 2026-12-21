@@ -1,0 +1,397 @@
+/* ==========================================================================
+   ESTILOS DA PÁGINA QUEM SOMOS (DESIGN SYSTEM EDITORIAL)
+   ========================================================================== */
+
+.sobre-page {
+  padding-top: var(--space-2xs);
+}
+
+.sobre-section-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-xs);
+}
+
+/* Dobra 1 — Hero editorial aberto */
+.sobre-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.32fr);
+  align-items: center;
+  gap: 36px;
+  padding-top: var(--space-xs);
+}
+
+.sobre-hero__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+.sobre-hero__title {
+  margin: 0;
+  font-family: var(--font);
+  font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--black);
+  text-wrap: balance;
+}
+
+.sobre-hero__desc {
+  margin: 0;
+  width: 100%;
+  max-width: 48ch;
+  font-family: var(--font-text);
+  font-size: 1rem;
+  line-height: 1.76;
+  color: var(--text-soft);
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+.sobre-hero__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+  margin: var(--space-xs) 0 0;
+}
+
+.sobre-hero__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sobre-hero__stat dd {
+  margin: 0;
+  font-family: var(--font);
+  font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  color: var(--black);
+  font-variant-numeric: tabular-nums;
+}
+
+.sobre-hero__stat dt {
+  font-family: var(--font-text);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-on-light);
+}
+
+.sobre-hero__media {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.sobre-hero__media::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 28%;
+  z-index: 1;
+  background: linear-gradient(
+    to top,
+    var(--gray-bg) 0%,
+    rgba(248, 247, 243, 0.85) 32%,
+    rgba(248, 247, 243, 0.35) 68%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.sobre-hero__media img {
+  position: relative;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: bottom center;
+}
+
+/* Dobra 2 — Carisma e Missão abertos + Profecia em bloco escuro único */
+.sobre-identity {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.sobre-identity--single {
+  grid-template-columns: 1fr;
+}
+
+.sobre-identity__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.sobre-identity__headline {
+  margin: 0;
+  font-family: var(--font);
+  font-size: clamp(1.42rem, 2.2vw, 1.88rem);
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -0.022em;
+  color: var(--black);
+  max-width: 24ch;
+  text-wrap: balance;
+}
+
+.sobre-identity__text {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: 1rem;
+  line-height: 1.76;
+  color: var(--text-soft);
+  max-width: 44ch;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+.sobre-prophecy {
+  margin: var(--space-xs) 0 0;
+  border-radius: var(--radius-md);
+  padding: clamp(44px, 5.5vw, 72px) clamp(28px, 5vw, 64px);
+  background: var(--black);
+  color: var(--white);
+  text-align: center;
+}
+
+.sobre-prophecy__text {
+  margin: 0 auto 28px;
+  max-width: 760px;
+  font-family: var(--font-text);
+  font-size: clamp(1.06rem, 1.8vw, 1.24rem);
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+
+.sobre-prophecy__rule {
+  display: block;
+  width: min(200px, 55%);
+  height: 1px;
+  background: rgba(255, 255, 255, 0.45);
+  margin: 0 auto 16px;
+}
+
+.sobre-prophecy__cite {
+  font-style: normal;
+  font-family: var(--font-text);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--yellow);
+}
+
+/* Dobra 3 — Vídeo Institucional */
+.video-embed-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--black);
+}
+
+.video-embed-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Dobra 4 — Caminho Vocacional em 3 colunas abertas (sem cards/bolinhas) */
+.vocational-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+
+.vocational-list__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.vocational-list__title {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1.18rem;
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  color: var(--black);
+}
+
+.vocational-list__desc {
+  margin: 0 auto;
+  width: 100%;
+  font-family: var(--font-text);
+  font-size: 0.94rem;
+  line-height: 1.74;
+  color: var(--text-soft);
+  max-width: 34ch;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+/* Dobra 5 — Formas de Pertença em splits horizontais alternados */
+.memberships-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.membership-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 44px;
+  align-items: center;
+}
+
+.membership-split--reverse .membership-split__media {
+  order: 2;
+}
+
+.membership-split__media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--photo-bg);
+}
+
+.membership-split__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.membership-split__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.sobre-section-intro__title,
+.membership-split__title {
+  margin: 0;
+  font-family: var(--font);
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--black);
+}
+
+.sobre-section-intro__subtitle,
+.membership-split__subtitle {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--accent-on-light);
+}
+
+.membership-split__copy {
+  width: 100%;
+  max-width: 48ch;
+  margin-top: 4px;
+}
+
+.membership-split__copy p {
+  margin: 0 0 var(--space-sm);
+  font-family: var(--font-text);
+  font-size: 0.94rem;
+  line-height: 1.76;
+  color: var(--text-soft);
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+.membership-split__copy p:last-child {
+  margin-bottom: 0;
+}
+
+/* Responsividade */
+@media (max-width: 960px) {
+  .sobre-hero,
+  .sobre-identity,
+  .vocational-list,
+  .membership-split {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+
+  .sobre-hero {
+    text-align: center;
+  }
+
+  .sobre-hero__body {
+    align-items: center;
+  }
+
+  .sobre-hero__desc {
+    margin-inline: auto;
+  }
+
+  .sobre-hero__stats {
+    justify-content: center;
+  }
+
+  .vocational-list {
+    text-align: center;
+  }
+
+  .vocational-list__item {
+    align-items: center;
+  }
+
+  .membership-split--reverse .membership-split__media {
+    order: 0;
+  }
+
+  .membership-split__body {
+    align-items: center;
+    text-align: center;
+  }
+
+  .membership-split__copy p {
+    margin-inline: auto;
+  }
+}

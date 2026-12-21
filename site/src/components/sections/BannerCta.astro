@@ -23,6 +23,7 @@ const {
 
 <section
   class:list={["banner-cta", { "banner-cta--centered": centered }, className]}
+  data-reveal="fade"
 >
   <ManagedImage
     src={image}
@@ -37,13 +38,15 @@ const {
   <div class="banner-cta__content">
     <h2 class="banner-cta__title">
       {title}
-      {highlight && (
-        <>
-          <br />
-          <span class="text-yellow">{highlight}</span>
-        </>
-      )}
+      {highlight && <> {highlight}</>}
     </h2>
+    {centered && (
+      <span
+        class="banner-cta__rule"
+        data-reveal="rule"
+        aria-hidden="true"
+      ></span>
+    )}
     {description && <p class="banner-cta__desc">{description}</p>}
 
     <slot />

@@ -1,308 +1,555 @@
 /* ==========================================================================
-   TEMA URBANO — HALLEL (LANDING DEDICADA)
+   HALLEL V4 — PRETO ABSOLUTO, QUEBRA-CABEÇA 3 LINHAS & MORPH 3D
    ========================================================================== */
 
-.hallel-page {
+body:has(.hallel-dark),
+body.mises-layout--dark:has(.hallel-dark),
+body.mises-layout--dark:has(.hallel-dark) .mises-layout__content {
+  background: #000000;
+  color: #f5f5f2;
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+}
+
+.hallel-dark {
+  --h-bg: #000000;
+  --h-fg: #f5f5f2;
+  --h-fg-muted: #a3a39e;
+  --h-border: rgba(255, 255, 255, 0.16);
+  --h-border-strong: rgba(255, 255, 255, 0.36);
+
+  --h-font-display: "Syne", "Bricolage Grotesque", sans-serif;
+  --h-font-body: "Bricolage Grotesque", system-ui, sans-serif;
+  --h-font-mono: "Space Mono", ui-monospace, monospace;
+
+  --h-wrap: 1280px;
+  --h-gutter: clamp(20px, 4vw, 48px);
+  --h-gap: clamp(14px, 2vw, 24px);
+  --h-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
   min-height: 100vh;
-  background: var(--dark-bg);
-  color: var(--white);
+  background: transparent;
+  color: var(--h-fg);
+  font-family: var(--h-font-body);
   overflow-x: clip;
 }
 
-.hallel-back-button {
+.hallel-dark ::selection {
+  background: var(--h-fg);
+  color: var(--h-bg);
+}
+
+.hallel-dark :focus-visible {
+  outline: 2px solid var(--h-fg);
+  outline-offset: 4px;
+}
+
+.hallel-dark button,
+.hallel-dark a {
+  font-family: inherit;
+}
+
+.hallel-dark .tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.hallel-sr-title {
+  font-family: var(--h-font-display);
+}
+
+.hallel-wrap {
+  width: min(100%, var(--h-wrap));
+  margin-inline: auto;
+}
+
+/* --------------------------------------------------------------------------
+   Navegação — Seta única fixa
+   -------------------------------------------------------------------------- */
+.hallel-back-nav {
   position: fixed;
-  top: 24px;
-  left: 24px;
-  z-index: 999;
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background: var(--yellow);
-  color: var(--black);
-  border: 2px solid var(--black);
+  top: clamp(16px, 3vw, 28px);
+  left: clamp(16px, 3vw, 28px);
+  z-index: 60;
+}
+
+.hallel-back {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: rgba(0, 0, 0, 0.72);
+  color: var(--h-fg);
+  border: 1px solid var(--h-border-strong);
   text-decoration: none;
-  font-size: 1.15rem;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
   transition:
-    transform 0.2s var(--ease),
-    background-color 0.2s var(--ease);
+    background-color 160ms var(--h-ease),
+    border-color 160ms var(--h-ease);
 }
 
-.hallel-back-button:hover {
-  transform: scale(1.08) rotate(-6deg);
-  background: var(--white);
+.hallel-back:hover {
+  background: var(--h-fg);
+  color: var(--h-bg);
+  border-color: var(--h-fg);
 }
 
-.urban-hero {
+/* --------------------------------------------------------------------------
+   Dobra 1 — Tela Inicial 100% Imagem + Degradê suave na base
+   -------------------------------------------------------------------------- */
+.hallel-hero {
   position: relative;
-  min-height: 92vh;
   width: 100%;
+  height: 100svh;
+  min-height: 100svh;
+  background: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
-  text-align: center;
   overflow: hidden;
-  padding: 96px 20px 120px;
 }
 
-.urban-hero__bg {
-  position: absolute;
-  inset: 0;
+.hallel-hero__img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(100%) contrast(1.1) brightness(0.38);
-  z-index: 0;
+  object-position: center center;
 }
 
-.urban-hero__content {
-  position: relative;
-  z-index: 5;
+.hallel-hero__fade {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: clamp(72px, 12vh, 132px);
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.55) 55%,
+    #000000 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* --------------------------------------------------------------------------
+   Dobras de Respiro Editorial (Frases centralizadas)
+   -------------------------------------------------------------------------- */
+.hallel-statement {
+  background: transparent;
+  padding: clamp(120px, 18vh, 220px) var(--h-gutter);
+}
+
+.hallel-statement--center {
+  text-align: center;
+}
+
+.hallel-quote-block {
+  margin: 0;
+}
+
+.hallel-statement__quote {
+  margin: 0 auto;
+  max-width: 26ch;
+  font-family: var(--h-font-display);
+  font-size: clamp(1.7rem, 3.8vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+  color: var(--h-fg);
+  text-wrap: balance;
+}
+
+.hallel-statement__author {
+  margin: 28px 0 0;
+  font-family: var(--h-font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--h-fg-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Dobra 3 — Galeria Quebra-Cabeça (3 linhas exatas, zero cortes errados)
+   -------------------------------------------------------------------------- */
+.hallel-gallery {
+  background: transparent;
+  padding: clamp(72px, 10vh, 128px) var(--h-gutter);
+}
+
+.hallel-puzzle {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  max-width: 720px;
+  gap: var(--h-gap);
 }
 
-.glitch-title {
-  margin: 0;
-  font-size: clamp(3.8rem, 12vw, 7.8rem);
-  font-weight: 900;
-  line-height: 0.88;
-  letter-spacing: -0.04em;
-  color: var(--white);
-  text-transform: uppercase;
-}
-
-.outline-subtitle {
-  margin: 8px 0 22px;
-  font-size: clamp(1.8rem, 5vw, 3.8rem);
-  font-weight: 900;
-  line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 2px var(--yellow);
-  text-transform: uppercase;
-}
-
-.urban-hero__desc {
-  max-width: 48ch;
-  margin: 0 0 32px;
-  font-size: 1.1rem;
-  line-height: 1.55;
-  color: #e4e4e4;
-}
-
-.tape-strip {
-  position: absolute;
-  left: -5%;
-  width: 110%;
-  padding: 10px 0;
-  background: var(--yellow);
-  color: var(--black);
-  font-weight: 900;
-  font-size: 0.92rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  overflow: hidden;
-  text-align: center;
-  z-index: 4;
-}
-
-.tape-bg {
-  top: 16%;
-  transform: rotate(-3deg);
-}
-
-.tape-cross {
-  bottom: 48px;
-  transform: rotate(2.5deg);
-}
-
-.marquee-container {
-  background: var(--yellow);
-  color: var(--black);
-  padding: 16px 24px;
-  border-block: 3px solid var(--black);
-  text-align: center;
-}
-
-.marquee-content {
-  margin: 0 auto;
-  max-width: var(--container);
-  font-weight: 900;
-  font-size: 1.05rem;
-  letter-spacing: 0.04em;
-  line-height: 1.4;
-}
-
-.mixed-gallery {
-  max-width: var(--container);
-  margin: 0 auto;
-  padding: 80px var(--gutter) 96px;
-}
-
-.gallery-header {
-  text-align: center;
-  margin-bottom: 44px;
-}
-
-.gallery-title {
-  margin: 0 0 10px;
-  font-size: clamp(2.1rem, 5vw, 3.4rem);
-  font-weight: 900;
-  letter-spacing: -0.03em;
-}
-
-.gallery-title span {
-  color: var(--yellow);
-}
-
-.gallery-header p {
-  margin: 0;
-  color: var(--muted-dark);
-  font-size: 1.04rem;
-}
-
-.hallel-bento {
+.hallel-row {
   display: grid;
+  gap: var(--h-gap);
+  align-items: stretch;
+}
+
+/* Row 1: 4:3 (1.333) ao lado de 3:4 (0.75) -> mesma altura exata */
+.hallel-row--top {
+  grid-template-columns: 1.777fr 1fr;
+}
+
+/* Row 2: três retratos 3:4 -> mesma altura exata */
+.hallel-row--middle {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-  margin-bottom: 72px;
+}
+
+/* Row 3: 3:4 (0.75) ao lado de 16:9 (1.777) -> mesma altura exata */
+.hallel-row--bottom {
+  grid-template-columns: 1fr 2.37fr;
 }
 
 .hallel-tile {
-  position: relative;
+  display: block;
   width: 100%;
-  max-width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
   min-width: 0;
-  border-radius: var(--radius-sm);
+}
+
+.hallel-tile__frame {
+  display: block;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
-  background: #141414;
+  background: #0a0a0a;
+}
+
+.hallel-row--top .hallel-tile:first-child .hallel-tile__frame {
   aspect-ratio: 4 / 3;
 }
 
-.hallel-tile--wide {
-  grid-column: span 2;
+.hallel-row--top .hallel-tile:last-child .hallel-tile__frame {
+  aspect-ratio: 3 / 4;
+}
+
+.hallel-row--middle .hallel-tile__frame {
+  aspect-ratio: 3 / 4;
+}
+
+.hallel-row--bottom .hallel-tile:first-child .hallel-tile__frame {
+  aspect-ratio: 3 / 4;
+}
+
+.hallel-row--bottom .hallel-tile:last-child .hallel-tile__frame {
   aspect-ratio: 16 / 9;
 }
 
-.hallel-tile--fill {
-  height: 100%;
-  aspect-ratio: auto;
-}
-
-.hallel-tile--fill > img,
-.hallel-tile--fill > video {
-  position: absolute;
-  inset: 0;
-}
-
-.hallel-tile--square {
-  aspect-ratio: 1 / 1;
-}
-
-.hallel-tile img,
-.hallel-tile video {
+.hallel-tile__media {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.45s var(--ease);
+  transition: transform 420ms var(--h-ease);
 }
 
-.hallel-tile:hover img,
-.hallel-tile:hover video {
-  transform: scale(1.05);
+.hallel-tile:hover .hallel-tile__media {
+  transform: scale(1.03);
 }
 
-.hallel-tile__tag {
-  position: absolute;
-  bottom: 14px;
-  left: 14px;
-  z-index: 3;
-  padding: 5px 12px;
-  background: var(--yellow);
-  color: var(--black);
-  font-size: 0.78rem;
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+/* Lightbox Dark 0px */
+.hallel-lb {
+  width: min(1040px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  border: 1px solid var(--h-border-strong);
+  background: #000000;
+  color: var(--h-fg);
+  overflow: auto;
 }
 
-.video-badge {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  z-index: 3;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: rgba(5, 5, 5, 0.76);
-  border: 1.5px solid var(--yellow);
-  color: var(--yellow);
+.hallel-lb::backdrop {
+  background: rgba(0, 0, 0, 0.94);
+}
+
+.hallel-lb__inner {
+  padding: clamp(16px, 2.5vw, 28px);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.hallel-lb__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.hallel-lb__counter {
+  font-family: var(--h-font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--h-fg-muted);
+}
+
+.hallel-lb__close,
+.hallel-lb__nav {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding-left: 2px;
-  font-size: 0.9rem;
-  pointer-events: none;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: 1px solid var(--h-border);
+  background: transparent;
+  color: var(--h-fg);
+  cursor: pointer;
+  transition:
+    background-color 160ms var(--h-ease),
+    border-color 160ms var(--h-ease);
 }
 
-.hallel-cta {
+.hallel-lb__close:hover,
+.hallel-lb__nav:hover {
+  border-color: var(--h-fg);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.hallel-lb__body {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+}
+
+.hallel-lb__stage {
   display: flex;
+  align-items: center;
   justify-content: center;
+  min-height: 220px;
+  max-height: 74vh;
+  background: #000000;
+  overflow: hidden;
 }
 
-.tape-box {
-  width: 100%;
-  max-width: 680px;
-  padding: clamp(36px, 5vw, 56px);
-  border: 3px solid var(--yellow);
-  background: #0d0d0d;
+.hallel-lb__media {
+  max-width: 100%;
+  max-height: 74vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* --------------------------------------------------------------------------
+   Dobra 5 — Convite Final com Efeito Morph de Letras -> Ícones 3D
+   -------------------------------------------------------------------------- */
+.hallel-closing {
+  background: transparent;
+  padding: clamp(112px, 16vh, 200px) var(--h-gutter) clamp(72px, 10vh, 120px);
+}
+
+.hallel-closing__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  align-items: end;
+  gap: clamp(36px, 6vw, 80px);
+}
+
+.hallel-closing__title {
+  margin: 0;
+  max-width: 16ch;
+  font-family: var(--h-font-display);
+  font-size: clamp(2.4rem, 5.4vw, 4.6rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: var(--h-fg);
+}
+
+.hallel-morph-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.hallel-morph-space {
+  display: inline-block;
+  width: 0.28em;
+}
+
+.hallel-morph-char {
+  display: inline-block;
+  position: relative;
+  cursor: default;
+}
+
+.hallel-morph-char__glyph {
+  display: inline-block;
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 180ms var(--h-ease),
+    transform 220ms var(--h-ease);
+}
+
+.hallel-morph-char__icon {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1.05em;
+  height: 1.05em;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  visibility: hidden;
+  transform: translate(-50%, -50%) scale(0) rotate(-10deg);
+  pointer-events: none;
+  z-index: 2;
+  transition:
+    transform 200ms var(--h-ease),
+    visibility 0s linear 200ms;
+}
+
+.hallel-morph-char:hover .hallel-morph-char__glyph,
+.hallel-morph-char[data-active="true"] .hallel-morph-char__glyph {
+  opacity: 0;
+  transform: scale(0.55);
+}
+
+.hallel-morph-char:hover .hallel-morph-char__icon,
+.hallel-morph-char[data-active="true"] .hallel-morph-char__icon {
+  visibility: visible;
+  transform: translate(-50%, -50%) scale(1.12) rotate(0deg);
+  transition:
+    transform 200ms var(--h-ease),
+    visibility 0s linear 0s;
+}
+
+.hallel-closing__action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.hallel-closing__desc {
+  margin: 0;
+  max-width: 38ch;
+  font-size: 1.04rem;
+  line-height: 1.6;
+  color: var(--h-fg-muted);
+}
+
+.hallel-closing__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 58px;
+  padding: 0 34px;
+  background: var(--h-fg);
+  color: var(--h-bg);
+  font-family: var(--h-font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: opacity 160ms var(--h-ease);
+}
+
+.hallel-closing__btn:hover {
+  opacity: 0.84;
+}
+
+.hallel-footer {
+  background: transparent;
+  padding: 28px var(--h-gutter) 44px;
+}
+
+.hallel-footer__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
+  gap: 14px;
 }
 
-.tape-box h2 {
-  margin: 0 0 24px;
-  font-size: clamp(2rem, 5vw, 3rem);
-  font-weight: 900;
-  letter-spacing: -0.02em;
+.hallel-footer__brand {
+  font-family: var(--h-font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--h-fg-muted);
 }
 
+.hallel-footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 28px;
+}
+
+.hallel-footer__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  font-size: 0.88rem;
+  color: var(--h-fg-muted);
+  text-decoration: none;
+  transition: color 160ms var(--h-ease);
+}
+
+.hallel-footer__link:hover {
+  color: var(--h-fg);
+}
+
+/* --------------------------------------------------------------------------
+   Responsivo
+   -------------------------------------------------------------------------- */
 @media (max-width: 900px) {
-  .hallel-bento {
+  .hallel-closing__main {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+}
+
+@media (max-width: 640px) {
+  .hallel-row--top,
+  .hallel-row--middle,
+  .hallel-row--bottom {
     grid-template-columns: 1fr;
   }
 
-  .hallel-tile--wide {
-    grid-column: span 1;
-    aspect-ratio: 16 / 9;
+  .hallel-lb__body {
+    grid-template-columns: 1fr;
+    position: relative;
   }
 
-  .hallel-tile,
-  .hallel-tile--fill,
-  .hallel-tile--square {
-    height: auto;
-    aspect-ratio: 4 / 3;
+  .hallel-lb__nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    background: rgba(0, 0, 0, 0.72);
   }
 
-  .hallel-tile--fill > img,
-  .hallel-tile--fill > video {
-    position: static;
+  .hallel-lb__nav[data-hallel-lb-prev] {
+    left: 8px;
   }
 
-  .tape-cross {
-    bottom: 52px;
-    transform: rotate(-2deg);
+  .hallel-lb__nav[data-hallel-lb-next] {
+    right: 8px;
   }
 
-  .hallel-back-button {
-    top: 16px;
-    left: 16px;
-    width: 46px;
-    height: 46px;
+  .hallel-closing__btn {
+    width: 100%;
+  }
+
+  .hallel-footer__link {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hallel-dark *,
+  .hallel-dark *::before,
+  .hallel-dark *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

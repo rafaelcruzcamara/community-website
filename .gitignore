@@ -1,4 +1,5 @@
-﻿site/node_modules/
+﻿node_modules/
+site/node_modules/
 site/.astro/
 site/dist/
 site/dist-test/
@@ -8,3 +9,4 @@ site/dist-test/
 site/test-results/
 site/playwright-report/
 .playwright-mcp/
+debug.log

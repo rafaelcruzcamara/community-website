@@ -7,6 +7,7 @@ interface Props extends ShowcaseCardData {
   stretch?: boolean;
   compact?: boolean;
   priority?: boolean;
+  reveal?: "up" | "fade";
   class?: string;
 }
 
@@ -24,6 +25,7 @@ const {
   stretch = false,
   compact = false,
   priority = false,
+  reveal,
   class: className = "",
 } = Astro.props;
 
@@ -34,8 +36,9 @@ const hasSlides = slides.length >= 2;
   href={href}
   target={external ? "_blank" : undefined}
   rel={external ? "noopener noreferrer" : undefined}
-  aria-label={ariaLabel || `${title} — ${subtitle}`}
+  aria-label={ariaLabel || (subtitle ? `${title} — ${subtitle}` : title)}
   data-ambient-carousel={hasSlides ? "true" : undefined}
+  data-reveal={reveal}
   class:list={[
     "showcase-card",
     {
@@ -90,7 +93,11 @@ const hasSlides = slides.length >= 2;
 
   <div class="showcase-card__caption">
     <h3 class="showcase-card__title">{title}</h3>
-    <span class="showcase-card__rule" aria-hidden="true"></span>
-    <span class="showcase-card__subtitle">{subtitle}</span>
+    {subtitle && (
+      <>
+        <span class="showcase-card__rule" aria-hidden="true"></span>
+        <span class="showcase-card__subtitle">{subtitle}</span>
+      </>
+    )}
   </div>
 </a>

@@ -1,8 +1,9 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
 import BannerCta from "../components/sections/BannerCta.astro";
+import SocialBar from "../components/sections/SocialBar.astro";
 import ManagedImage from "../components/ui/ManagedImage.astro";
-import SectionHeader from "../components/ui/SectionHeader.astro";
+import { siteConfig } from "../data/site";
 import {
   membershipCards,
   membershipsHeader,
@@ -13,17 +14,18 @@ import {
   vocationalHeader,
   vocationalSteps,
 } from "../data/sobre";
+import "../styles/pages/sobre.css";
+
+const youtubeHref =
+  siteConfig.socialLinks.find((item) => item.className === "youtube")?.href ??
+  "https://www.youtube.com/c/missaoservosdoespiritosanto";
 ---
 
-<SiteLayout title="Quem Somos | Missão Servos" active="sobre">
-  <div class="mises-container">
+<SiteLayout title={`Quem Somos | ${siteConfig.shortName}`} active="sobre">
+  <div class="mises-container sobre-page portal-stack">
     <header class="sobre-hero">
-      <div>
-        <h1 class="sobre-hero__title">
-          ANUNCIAR A <mark class="brand-mark">PALAVRA</mark> DE{" "}
-          <mark class="brand-mark">DEUS</mark> COM ARDOR{" "}
-          <mark class="brand-mark">MISSIONÁRIO.</mark>
-        </h1>
+      <div class="sobre-hero__body">
+        <h1 class="sobre-hero__title">{sobreHero.title}</h1>
 
         <p class="sobre-hero__desc">
           {sobreHero.descriptionLines[0]}
@@ -31,22 +33,22 @@ import {
           {sobreHero.descriptionLines[1]}
         </p>
 
-        <div class="sobre-hero__stats">
+        <dl class="sobre-hero__stats" aria-label="Números da missão">
           {sobreHero.stats.map((stat) => (
             <div class="sobre-hero__stat">
-              <strong>{stat.value}</strong>
-              <span>{stat.label}</span>
+              <dd>{stat.value}</dd>
+              <dt>{stat.label}</dt>
             </div>
           ))}
-        </div>
+        </dl>
       </div>
 
       <div class="sobre-hero__media">
         <ManagedImage
           src={sobreHero.image}
           alt={sobreHero.imageAlt}
-          widths={[400, 720, 1080]}
-          sizes="(max-width: 960px) 90vw, 560px"
+          widths={[480, 840, 1280]}
+          sizes="(max-width: 960px) 95vw, 720px"
           quality={85}
           loading="eager"
           fetchpriority="high"
@@ -54,24 +56,119 @@ import {
       </div>
     </header>
 
-    <section id="carisma" class="identity-mosaic" aria-label="Carisma e missão">
-      <article class="mosaic-card mosaic-card--yellow">
-        <span class="mosaic-card__label">{sobreMosaic.carisma.label}</span>
-        <h2>{sobreMosaic.carisma.headline}</h2>
-      </article>
+    <section
+      id="carisma"
+      class="portal-band"
+      aria-label="Carisma, missão e profecia"
+    >
+      {(sobreMosaic.carisma.headline || sobreMosaic.missao.text) && (
+        <div
+          class:list={[
+            "sobre-identity",
+            {
+              "sobre-identity--single":
+                !sobreMosaic.carisma.headline || !sobreMosaic.missao.text,
+            },
+          ]}
+          data-reveal="up"
+        >
+          {sobreMosaic.carisma.headline && (
+            <div class="sobre-identity__item">
+              <h2 class="sobre-identity__headline">
+                {sobreMosaic.carisma.headline}
+              </h2>
+            </div>
+          )}
 
-      <article class="mosaic-card mosaic-card--dark">
-        <span class="mosaic-card__label">{sobreMosaic.missao.label}</span>
-        <p>{sobreMosaic.missao.text}</p>
-      </article>
+          {sobreMosaic.missao.text && (
+            <div class="sobre-identity__item">
+              <p class="sobre-identity__text">{sobreMosaic.missao.text}</p>
+            </div>
+          )}
+        </div>
+      )}
 
-      <article class="mosaic-card mosaic-card--quote">
-        <p>{sobreMosaic.profecia}</p>
-      </article>
+      <blockquote class="sobre-prophecy" data-reveal="fade">
+        <p class="sobre-prophecy__text">{sobreMosaic.profecia}</p>
+        <span
+          class="sobre-prophecy__rule"
+          data-reveal="rule"
+          aria-hidden="true"
+        ></span>
+        <cite class="sobre-prophecy__cite">{sobreMosaic.profeciaLabel}</cite>
+      </blockquote>
     </section>
 
-    <section class="video-embed-section" aria-label={sobreVideo.title}>
-      <div class="video-embed-frame">
+    <section class="portal-band" aria-label="Etapas do caminho vocacional">
+      <div class="sobre-section-intro" data-reveal="up">
+        <h2 class="sobre-section-intro__title">{vocationalHeader.title}</h2>
+        <p class="sobre-section-intro__subtitle">{vocationalHeader.subtitle}</p>
+      </div>
+
+      <ol class="vocational-list" data-reveal-group>
+        {vocationalSteps.map((step) => (
+          <li class="vocational-list__item" data-reveal="up">
+            <h3 class="vocational-list__title">{step.title}</h3>
+            <p class="vocational-list__desc">{step.description}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="portal-band" aria-label="Formas de pertença">
+      <div class="portal-section-head" data-reveal="up">
+        <h2 class="portal-section-head__title">{membershipsHeader.title}</h2>
+      </div>
+
+      <div class="memberships-list">
+        {membershipCards.map((card, index) => (
+          <article
+            class:list={[
+              "membership-split",
+              { "membership-split--reverse": index % 2 === 1 },
+            ]}
+            data-reveal="up"
+          >
+            <div class="membership-split__media">
+              <ManagedImage
+                src={card.image}
+                alt={card.alt}
+                widths={[400, 760, 1080]}
+                sizes="(max-width: 960px) 94vw, 560px"
+                quality={84}
+                objectPosition="center 22%"
+                class="membership-split__img"
+              />
+            </div>
+
+            <div class="membership-split__body">
+              <h3 class="membership-split__title">{card.title}</h3>
+              <p class="membership-split__subtitle">{card.subtitle}</p>
+              <div class="membership-split__copy">
+                {card.paragraphs.map((paragraph) => (
+                  <p>{paragraph}</p>
+                ))}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="portal-band" aria-label={sobreVideo.title}>
+      <div class="portal-section-head" data-reveal="up">
+        <h2 class="portal-section-head__title">Vídeo Institucional</h2>
+        <a
+          href={youtubeHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="portal-section-head__link"
+        >
+          YouTube oficial
+        </a>
+      </div>
+
+      <div class="video-embed-frame" data-reveal="fade">
         <iframe
           src={sobreVideo.embedUrl}
           title={sobreVideo.title}
@@ -84,60 +181,8 @@ import {
       </div>
     </section>
 
-    <section class="steps-section" aria-label="Etapas do caminho vocacional">
-      <SectionHeader
-        as="h2"
-        title={vocationalHeader.title}
-        subtitle={vocationalHeader.subtitle}
-      />
-
-      <div class="steps-grid">
-        {vocationalSteps.map((step) => (
-          <article class="step-card">
-            <div class="step-card__num">{step.number}</div>
-            <h3>{step.title}</h3>
-            <p>{step.description}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-
-    <section class="memberships-section" aria-label="Formas de pertença">
-      <SectionHeader
-        as="h2"
-        kicker={membershipsHeader.kicker}
-        title={membershipsHeader.title}
-      />
-
-      {membershipCards.map((card) => (
-        <article
-          class:list={["membership-card", `membership-card--${card.theme}`]}
-        >
-          <div class="membership-card__body">
-            <span class="membership-card__badge">{card.badge}</span>
-            <h3>{card.title}</h3>
-            <p class="membership-card__subtitle">{card.subtitle}</p>
-            <div class="membership-card__copy">
-              {card.paragraphs.map((paragraph) => (
-                <p>{paragraph}</p>
-              ))}
-            </div>
-          </div>
-
-          <div class="membership-card__media">
-            <ManagedImage
-              src={card.image}
-              alt={card.alt}
-              widths={[360, 720, 1080]}
-              sizes="(max-width: 960px) 92vw, 480px"
-              quality={84}
-              objectPosition="center 20%"
-            />
-          </div>
-        </article>
-      ))}
-    </section>
-
     <BannerCta {...vocacionalBanner} centered />
+
+    <SocialBar links={siteConfig.socialLinks} />
   </div>
 </SiteLayout>

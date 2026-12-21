@@ -1,0 +1,56 @@
+---
+import { getImage } from "astro:assets";
+import { hallelMorphIcons } from "../../data/hallel";
+import { pickMorphIconIndex } from "../../lib/hallel-gallery";
+
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+
+const iconUrls = await Promise.all(
+  hallelMorphIcons.map(async (icon) => {
+    const optimized = await getImage({
+      src: icon,
+      width: 128,
+      format: "webp",
+      quality: 90,
+    });
+    return optimized.src;
+  }),
+);
+
+let globalCharIdx = 0;
+const words = text.split(" ").map((word) => ({
+  word,
+  chars: [...word].map((char) => {
+    const iconSrc =
+      iconUrls[pickMorphIconIndex(globalCharIdx, iconUrls.length)];
+    globalCharIdx += 1;
+    return { char, iconSrc };
+  }),
+}));
+---
+
+<span class="sr-only">{text}</span>
+{words.map((entry, wordIdx) => (
+  <>
+    <span class="hallel-morph-word" aria-hidden="true">
+      {entry.chars.map((item) => (
+        <span class="hallel-morph-char" data-morph-char>
+          <span class="hallel-morph-char__glyph">{item.char}</span>
+          <span
+            class="hallel-morph-char__icon"
+            style={`background-image: url("${item.iconSrc}")`}
+          ></span>
+        </span>
+      ))}
+    </span>
+    {wordIdx < words.length - 1 && (
+      <span class="hallel-morph-space" aria-hidden="true">
+        {" "}
+      </span>
+    )}
+  </>
+))}

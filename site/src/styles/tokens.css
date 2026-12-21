@@ -15,12 +15,13 @@
 
   /* Texto com contraste WCAG AA */
   --text: #141414;
-  --muted: #52504a;
-  --muted-dark: #b8b5ad;
+  --text-soft: #484640;
+  --muted: #59564e;
+  --muted-dark: #c4c1b8;
 
-  /* Tipografia (Display para títulos + Text para leitura e legendas) */
-  --font: "Red Hat Display", Arial, sans-serif;
-  --font-text: "Red Hat Text", Arial, sans-serif;
+  /* Tipografia unificada (Montserrat em todo o site) */
+  --font: "Montserrat", Arial, sans-serif;
+  --font-text: "Montserrat", Arial, sans-serif;
   --font-serif: Georgia, "Times New Roman", serif;
 
   /* Superfícies fotográficas */
@@ -30,19 +31,41 @@
   --photo-label-accent: #f6dc6b;
   --photo-stamp-bg: rgba(18, 16, 13, 0.74);
 
-  /* Geometria institucional limpa (cantos mais retos e orgânicos) */
+  /* Geometria oficial padronizada (referência dos cards principais: 5px) */
   --radius-pill: 999px;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 14px;
-  --radius-xl: 18px;
+  --radius-sm: 5px;
+  --radius-md: 5px;
+  --radius-lg: 5px;
+  --radius-xl: 5px;
 
   --container: 1280px;
   --gutter: clamp(16px, 3vw, 24px);
-  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* Sistema de Movimento (Editorial Contido — Zero Bounce) */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-subtle: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease: var(--ease-editorial);
+  --duration-instant: 120ms;
+  --duration-fast: 160ms;
+  --duration-base: 220ms;
+  --duration-media: 520ms;
+  --duration-reveal: 560ms;
+  --duration-rule: 620ms;
+  --motion-y-sm: 10px;
+  --motion-y-md: 16px;
+  --motion-stagger: 55ms;
 
   /* Sombras sutis e naturais */
   --shadow-sm: 0 4px 16px rgba(20, 18, 12, 0.04);
   --shadow-md: 0 12px 32px rgba(20, 18, 12, 0.09);
   --shadow-lg: 0 22px 48px rgba(20, 18, 12, 0.14);
+
+  /* Escala de espaçamento editorial */
+  --space-2xs: 8px;
+  --space-xs: 12px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 36px;
+  --space-xl: 56px;
+  --space-2xl: 88px;
 }

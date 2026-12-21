@@ -4,14 +4,14 @@ import ManagedImage from "../ui/ManagedImage.astro";
 
 interface Props {
   pix: PixConfigData;
+  reveal?: "up" | "fade";
 }
 
-const { pix } = Astro.props;
+const { pix, reveal } = Astro.props;
 ---
 
-<aside class="pix-card-hero" aria-label={pix.title}>
+<aside class="pix-card-hero" aria-label={pix.title} data-reveal={reveal}>
   <div class="pix-header">
-    <i class="fa-brands fa-pix" aria-hidden="true"></i>
     <h2>{pix.title}</h2>
   </div>
 
@@ -29,11 +29,14 @@ const { pix } = Astro.props;
 
     <div class="key-wrapper">
       <span class="key-label">{pix.keyLabel}</span>
-      <div class="key-value" id="pixKey">
+      <div class="key-value tabular-nums" id="pixKey">
         {pix.keyValue}
       </div>
-      <button type="button" class="btn-copy-hero" data-copy-pix>
-        <i class="fa-regular fa-copy" aria-hidden="true"></i>
+      <button
+        type="button"
+        class="ui-button ui-button--yellow ui-button--md btn-copy-hero"
+        data-copy-pix
+      >
         <span data-copy-label>Copiar Chave</span>
       </button>
       <p

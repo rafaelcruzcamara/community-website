@@ -30,13 +30,31 @@ import ButtonLink from "../components/ui/ButtonLink.astro";
 <style>
   .registration-help {
     max-width: 760px;
-    padding: 48px 24px 80px;
+    padding: var(--space-xl) var(--gutter) var(--space-2xl);
   }
   h1 {
-    font-size: clamp(2rem, 6vw, 3.5rem);
-    line-height: 1.15;
+    font-family: var(--font);
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--black);
   }
   p {
-    margin-block: 24px;
+    margin-block: var(--space-md);
+    font-family: var(--font-text);
+    line-height: 1.76;
+    color: var(--text-soft);
+    max-width: 60ch;
+  }
+  p a {
+    color: var(--black);
+    font-weight: 600;
+    text-underline-offset: 6px;
+    text-decoration-thickness: 1.5px;
+    transition: color var(--duration-fast) var(--ease-editorial);
+  }
+  p a:hover {
+    color: var(--accent-on-light);
   }
 </style>

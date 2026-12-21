@@ -11,7 +11,10 @@ const { chapters } = Astro.props;
 
 <section class="caminho-story" aria-label="Etapas da peregrinação">
   {chapters.map((chapter) => (
-    <article class:list={["story-block", `story-block--${chapter.align}`]}>
+    <article
+      class:list={["story-block", `story-block--${chapter.align}`]}
+      data-reveal="up"
+    >
       <div class="story-block__media">
         <ManagedImage
           src={chapter.image}
@@ -19,11 +22,11 @@ const { chapters } = Astro.props;
           widths={[400, 760, 1080]}
           sizes="(max-width: 900px) 95vw, 600px"
           quality={82}
+          objectPosition={chapter.objectPosition}
         />
       </div>
 
       <div class="story-block__card">
-        <span class="chapter-num">{chapter.number}</span>
         <h2>{chapter.title}</h2>
         <p>{chapter.text}</p>
       </div>

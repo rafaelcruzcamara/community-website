@@ -33,12 +33,14 @@ export function initializeSocioPage() {
       try {
         await navigator.clipboard.writeText(pixKey);
         if (labelSpan) labelSpan.textContent = "Chave copiada!";
+        copyButton.dataset.copied = "true";
         if (statusElement) {
           statusElement.textContent =
             "Chave PIX copiada para a área de transferência.";
         }
         resetTimer = setTimeout(() => {
           if (labelSpan) labelSpan.textContent = defaultLabel;
+          delete copyButton.dataset.copied;
           if (statusElement) statusElement.textContent = "";
         }, 3000);
       } catch {

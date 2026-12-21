@@ -1,5 +1,4 @@
-import saoJose2Img from "../assets/images/chacara/sao-jose-2.jpg";
-import capelaInteriorImg from "../assets/images/chacara/capela-interior.webp";
+import saoJoseBizantinoImg from "../assets/images/chacara/Sao-Jose-Bizantino.png";
 import igrejaLado2Img from "../assets/images/chacara/igreja-lado-2.jpg";
 import nossaSenhoraImg from "../assets/images/chacara/nossa-senhora.jpg";
 import saoJoseGrandeImg from "../assets/images/chacara/sao-jose-grande.jpg";
@@ -27,36 +26,52 @@ import type {
 } from "../types/content";
 
 export const cessaoHero = {
-  badge: "Locação para Retiros",
-  titleLine1: "Faça o seu retiro",
-  titleLine2: "na missão.",
-  quote: '"O fruto do amor é o serviço, que é a evangelização em ação."',
-  cite: "— Santa Teresa de Calcutá",
-  image: saoJose2Img,
-  imageAlt: "Visão Geral da Chácara São José",
+  title: "Faça o seu retiro na Missão.",
+  description:
+    "A Chácara São José, em Nossa Senhora do Livramento - MT, acolhe retiros espirituais, formações e encontros comunitários em um ambiente de silêncio, oração e convivência fraterna.",
+  quote: "“O fruto do amor é o serviço, que é a evangelização em ação.”",
+  cite: "Santa Teresa de Calcutá",
+  image: saoJoseBizantinoImg,
+  imageAlt:
+    "Ilustração bizantina de São José com a área de retiros da Chácara São José",
+  ctaLabel: "Consultar Valores",
+  ctaHref: siteConfig.contact.whatsappUrl,
+  secondaryCtaLabel: "Ver Fotos",
+  secondaryCtaHref: "#galeria",
 };
 
 export const cessaoStructure = {
-  badge: "A Estrutura",
-  titleLine1: "Tudo o que o seu",
-  titleLine2: "retiro precisa.",
+  title: "Estrutura Completa",
+  subtitle: "Tudo o que o seu retiro precisa em um só lugar.",
   description:
-    "Nossa chácara em Nossa Senhora do Livramento foi pensada para acolher com conforto e praticidade. Dispomos de refeitório, capela com Santíssimo e auditório para pregações, além de espaços para dinâmicas.",
-  features: [
-    { icon: "fa-solid fa-bed", label: "Alojamentos com beliches" },
-    { icon: "fa-solid fa-utensils", label: "Cozinha" },
-    { icon: "fa-solid fa-tree", label: "Ampla área para dinâmicas" },
-    { icon: "fa-solid fa-cross", label: "Capela com Santíssimo" },
+    "Nossa chácara em Nossa Senhora do Livramento foi pensada para acolher com conforto e praticidade. Dispomos de refeitório, capela com Santíssimo, auditório para pregações e amplas áreas ao ar livre para convivência e dinâmicas.",
+  specs: [
+    {
+      title: "Capela com Santíssimo",
+      detail: "Espaço reservado para missas, adoração e momentos de oração.",
+    },
+    {
+      title: "Alojamentos com beliches",
+      detail: "Acomodações coletivas estruturadas para até 80 participantes.",
+    },
+    {
+      title: "Cozinha e Refeitório",
+      detail:
+        "Fogões industriais, freezers, utensílios e salão amplo para refeições.",
+    },
+    {
+      title: "Auditório e Área Externa",
+      detail: "Ambiente coberto para pregações, bosque e área para dinâmicas.",
+    },
   ],
-  ctaLabel: "Consultar Valores",
-  ctaHref: siteConfig.contact.whatsappUrl,
-  image: capelaInteriorImg,
-  imageAlt: "Interior da Capela",
+  image: igrejaLado2Img,
+  imageAlt: "Vista externa da Capela na Chácara São José",
 };
 
 export const cessaoGalleryHeader = {
-  kicker: "Catálogo",
-  title: "Conheça cada detalhe.",
+  title: "Conheça Cada Detalhe",
+  subtitle:
+    "Explore a capela, os alojamentos, o refeitório e as áreas externas da chácara.",
 };
 
 export const cessaoGalleryFilters: { id: GalleryCategory; label: string }[] = [
@@ -255,6 +270,11 @@ export const cessaoGalleryItems: GalleryMediaItem[] = [
   },
 ];
 
+export const cessaoFaqHeader = {
+  title: "Dúvidas Frequentes",
+  subtitle: "Informações práticas para planejar e reservar o seu encontro.",
+};
+
 export const cessaoFaq: FaqItemData[] = [
   {
     id: "capacidade",
@@ -278,10 +298,10 @@ export const cessaoFaq: FaqItemData[] = [
 
 export const cessaoLocationCta: BannerCtaData = {
   id: "cessao-reservas",
-  badge: "Localização e Reservas",
-  title: "Entre em contato",
-  highlight: "com a Missão.",
-  description: "",
+  badge: "",
+  title: "ENTRE EM CONTATO COM A MISSÃO",
+  description:
+    "Chácara São José · Nossa Senhora do Livramento - MT. Estrada de fácil acesso para ônibus e vans.",
   image: estradaEntradaImg,
   alt: "Estrada de acesso à Chácara São José",
   cta: {
@@ -289,19 +309,11 @@ export const cessaoLocationCta: BannerCtaData = {
     href: siteConfig.contact.whatsappUrl,
     external: true,
     variant: "yellow",
-    icon: "fa-brands fa-whatsapp",
   },
   secondaryCta: {
     label: "Ver no Mapa",
     href: siteConfig.contact.mapsUrl,
     external: true,
     variant: "outline-white",
-    icon: "fa-solid fa-location-arrow",
   },
-};
-
-export const cessaoLocationBox = {
-  title: siteConfig.contact.addressTitle,
-  line1: siteConfig.contact.addressCity,
-  line2: "Estrada de fácil acesso para ônibus e vans.",
 };

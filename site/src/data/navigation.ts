@@ -104,12 +104,10 @@ export const footerColumns: FooterColumn[] = [
         label: siteConfig.contact.whatsappNumber,
         href: siteConfig.contact.whatsappUrl,
         external: true,
-        icon: "fa-brands fa-whatsapp",
       },
       {
         label: siteConfig.contact.email,
         href: siteConfig.contact.emailUrl,
-        icon: "fa-regular fa-envelope",
       },
     ],
   },

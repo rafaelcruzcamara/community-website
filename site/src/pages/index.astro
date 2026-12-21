@@ -4,7 +4,6 @@ import HeroCarousel from "../components/sections/HeroCarousel.astro";
 import NewsSidebarFeed from "../components/sections/NewsSidebarFeed.astro";
 import JournalLeadArticle from "../components/sections/JournalLeadArticle.astro";
 import PortalScheduleCard from "../components/sections/PortalScheduleCard.astro";
-import SocialBar from "../components/sections/SocialBar.astro";
 import ShowcaseCard from "../components/ui/ShowcaseCard.astro";
 import JournalCard from "../components/ui/JournalCard.astro";
 import LiveVideoCard from "../components/ui/LiveVideoCard.astro";
@@ -14,7 +13,7 @@ import { siteConfig } from "../data/site";
 import { sobreMosaic } from "../data/sobre";
 import {
   carouselSlides,
-  charismArticles,
+  charismCards,
   closingBannerAd,
   digitalChannels,
   digitalLeadArticle,
@@ -32,6 +31,7 @@ import {
   sustenteStrip,
   weeklyScheduleItems,
 } from "../data/home";
+import "../styles/pages/home.css";
 ---
 
 <SiteLayout title={siteConfig.name} active="index">
@@ -43,27 +43,26 @@ import {
 
     {/* Dobra 2 — Viva a Missão Servos */}
     <section class="portal-band" aria-label="Destaques da missão">
-      <div class="portal-section-head">
+      <div class="portal-section-head" data-reveal="up">
         <h2 class="portal-section-head__title">Viva a Missão Servos</h2>
         <a href="/sobre.html" class="portal-section-head__link">
-          <span>Conheça nossa essência</span>
-          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          Conheça nossa essência
         </a>
       </div>
 
-      <div class="home-featured-grid">
-        <ShowcaseCard {...heroCaminhoCard} featured priority />
+      <div class="home-featured-grid" data-reveal-group>
+        <ShowcaseCard {...heroCaminhoCard} featured priority reveal="up" />
 
         <div class="bento-right-stack">
           {heroStackedCards.map((card) => (
-            <ShowcaseCard {...card} />
+            <ShowcaseCard {...card} reveal="up" />
           ))}
         </div>
       </div>
     </section>
 
     {/* Dobra 3 — Superbanner Horizontal 3:1 fixo (retiro locação.png) */}
-    <AdminAdBanner {...retirosLeaderboardAd} />
+    <AdminAdBanner {...retirosLeaderboardAd} reveal="fade" />
 
     {/* Dobra 4 — Caderno Editorial + Coluna Lateral Organizada */}
     <section
@@ -71,44 +70,47 @@ import {
       aria-label="Caderno editorial de frentes de missão"
     >
       <div class="portal-journal__main">
-        <div class="portal-section-head">
+        <div class="portal-section-head" data-reveal="up">
           <h2 class="portal-section-head__title">Nossas Frentes</h2>
-          <a href="/eventos.html" class="portal-section-head__link">
-            <span>Ver agenda</span>
-            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-          </a>
         </div>
 
-        <JournalLeadArticle {...journalLeadArticle} />
+        <JournalLeadArticle {...journalLeadArticle} reveal="up" />
 
-        <div class="portal-journal__grid">
+        <div class="portal-journal__grid" data-reveal-group>
           {journalArticles.map((article) => (
-            <JournalCard {...article} />
+            <JournalCard {...article} reveal="up" />
           ))}
         </div>
 
-        <AdminAdBanner {...frentesBannerAd} class="portal-journal__banner" />
+        <AdminAdBanner
+          {...frentesBannerAd}
+          reveal="fade"
+          class="portal-journal__banner"
+        />
       </div>
 
       <aside
         class="portal-journal__rail"
         aria-label="Boletim e programação da missão"
+        data-reveal-group
       >
         <NewsSidebarFeed
           title="Boletim da Missão"
           items={missionBulletinItems}
+          reveal="up"
         />
 
-        <AdminAdBanner {...sidebarPortraitAd} />
+        <AdminAdBanner {...sidebarPortraitAd} reveal="fade" />
 
         <PortalScheduleCard
           title="Programação e Casa"
           items={weeklyScheduleItems}
-          houseLabel="Chácara São José"
+          houseLabel=""
           houseCity={siteConfig.contact.addressShortCity}
           houseHref={siteConfig.contact.mapsShortUrl}
           whatsappLabel={siteConfig.contact.whatsappNumber}
           whatsappHref={siteConfig.contact.whatsappUrl}
+          reveal="up"
         />
       </aside>
     </section>
@@ -118,7 +120,7 @@ import {
       class="portal-band"
       aria-label="Evangelização no continente digital e lives"
     >
-      <div class="portal-section-head">
+      <div class="portal-section-head" data-reveal="up">
         <h2 class="portal-section-head__title">Continente Digital e Lives</h2>
         <a
           href={digitalChannels.youtubeHref}
@@ -131,7 +133,7 @@ import {
         </a>
       </div>
 
-      <article class="journal-lead portal-digital-lead">
+      <article class="journal-lead portal-digital-lead" data-reveal="up">
         <div class="portal-digital-lead__grid">
           <a
             href={digitalLeadArticle.href}
@@ -209,9 +211,9 @@ import {
         </div>
       </article>
 
-      <div class="portal-editorial-grid">
+      <div class="portal-editorial-grid" data-reveal-group>
         {liveCards.map((live) => (
-          <LiveVideoCard {...live} />
+          <LiveVideoCard {...live} reveal="up" />
         ))}
       </div>
     </section>
@@ -221,33 +223,34 @@ import {
       class="portal-band"
       aria-label="Carisma e formas de vida na comunidade"
     >
-      <div class="portal-section-head">
+      <div class="portal-section-head" data-reveal="up">
         <h2 class="portal-section-head__title">Carisma e Formas de Vida</h2>
         <a href="/sobre.html" class="portal-section-head__link">
-          <span>Sobre a comunidade</span>
-          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          Sobre a comunidade
         </a>
       </div>
 
-      <p class="portal-section-lead">{sobreMosaic.carisma.headline}</p>
+      <p class="portal-section-lead" data-reveal="up">
+        {sobreMosaic.carisma.headline}
+      </p>
 
-      <div class="portal-editorial-grid">
-        {charismArticles.map((article) => (
-          <JournalCard {...article} />
+      <div class="portal-editorial-grid" data-reveal-group>
+        {charismCards.map((card) => (
+          <ShowcaseCard {...card} compact reveal="up" />
         ))}
       </div>
     </section>
 
     {/* Dobra 7 — Último Banner de Ads 3:1 fixo (mesmo tamanho do banner de retiro) */}
-    <AdminAdBanner {...closingBannerAd} />
+    <AdminAdBanner {...closingBannerAd} reveal="fade" />
 
     {/* Dobra 8 — Benfeitor (acima do banner da citação, no mesmo padrão editorial) */}
     <section class="portal-band" aria-label="Sustente a Obra e seja benfeitor">
-      <div class="portal-section-head">
+      <div class="portal-section-head" data-reveal="up">
         <h2 class="portal-section-head__title">Sustente a Obra</h2>
       </div>
 
-      <div class="portal-benefactor">
+      <div class="portal-benefactor" data-reveal="up">
         <div class="portal-benefactor__media">
           <ManagedImage
             src={sustenteStrip.image}
@@ -267,8 +270,7 @@ import {
 
           <div class="portal-benefactor__actions">
             <a href={sustenteStrip.cta.href} class="portal-benefactor__cta">
-              <span>{sustenteStrip.cta.label}</span>
-              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              {sustenteStrip.cta.label}
             </a>
             <a
               href={siteConfig.contact.whatsappUrl}
@@ -276,8 +278,7 @@ import {
               rel="noopener noreferrer"
               class="portal-benefactor__secondary"
             >
-              <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-              <span>Falar pelo WhatsApp</span>
+              Falar pelo WhatsApp
             </a>
           </div>
         </div>
@@ -288,12 +289,9 @@ import {
     <section
       class="quote-band quote-band--portal"
       aria-label="Inspiração missionária"
+      data-reveal="fade"
     >
       <div class="quote-band__inner">
-        <i
-          class="fa-solid fa-quote-left quote-band__icon"
-          aria-hidden="true"
-        ></i>
         <p class="quote-band__text">
           {papalQuote.opening}
           <br />
@@ -303,19 +301,20 @@ import {
           <br />
           {papalQuote.closing}
         </p>
+        <span
+          class="quote-band__rule"
+          data-reveal="rule"
+          aria-hidden="true"
+        ></span>
         <cite class="quote-band__cite">{papalQuote.cite}</cite>
       </div>
     </section>
-
-    <SocialBar links={siteConfig.socialLinks} />
   </div>
 
   <script>
     import { initializeAmbientCardCarousels } from "../lib/card-carousel";
-    import { initializeHomeCardLinks } from "../lib/card-links";
     import { initializeCounters } from "../lib/counters";
     initializeAmbientCardCarousels();
-    initializeHomeCardLinks();
     initializeCounters(".portal-counter");
   </script>
 </SiteLayout>

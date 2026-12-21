@@ -56,11 +56,9 @@ const registrationState = getRegistrationState(
             src={event.cover || "/legacy/img/download-removebg-preview.png"}
             alt={event.title}
           />
-          <figcaption class="event-detail-media-badge"></figcaption>
         </figure>
 
         <div class="event-detail-header-card">
-          <span class="events-kicker">Evento</span>
           <h1>{event.title}</h1>
           <p>{event.summary}</p>
 
@@ -113,8 +111,11 @@ const registrationState = getRegistrationState(
         </div>
       </article>
 
-      <section class="event-detail-body">
-        <article class="event-detail-card event-detail-card--primary">
+      <section class="event-detail-body" data-reveal-group>
+        <article
+          class="event-detail-card event-detail-card--primary"
+          data-reveal="up"
+        >
           <h2>Informações do evento</h2>
           <dl class="event-detail-fields">
             <div class="event-detail-field">
@@ -142,12 +143,18 @@ const registrationState = getRegistrationState(
         </article>
 
         <aside class="event-detail-aside">
-          <div class="event-detail-card event-detail-card--secondary">
+          <div
+            class="event-detail-card event-detail-card--secondary"
+            data-reveal="up"
+          >
             <h2>Descrição</h2>
             <p>{event.description}</p>
           </div>
 
-          <div class="event-detail-card event-detail-card--secondary">
+          <div
+            class="event-detail-card event-detail-card--secondary"
+            data-reveal="up"
+          >
             <h2>Detalhes rápidos</h2>
             <p>
               {event.location.city}, {event.location.state}

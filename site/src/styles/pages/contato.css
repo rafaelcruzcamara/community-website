@@ -1,0 +1,174 @@
+/* ==========================================================================
+   ESTILOS DA PÁGINA CONTATO (DESIGN SYSTEM EDITORIAL)
+   ========================================================================== */
+
+.contato-page {
+  padding-top: var(--space-2xs);
+}
+
+/* Dobra 1 — Abertura editorial centrada */
+.contato-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-xs);
+  padding-top: var(--space-xs);
+}
+
+.contato-hero__title {
+  margin: 0;
+  font-family: var(--font);
+  font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--black);
+  text-wrap: balance;
+}
+
+.contato-hero__subtitle {
+  margin: 0;
+  font-family: var(--font);
+  font-size: clamp(0.98rem, 1.3vw, 1.08rem);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--accent-on-light);
+  max-width: 52ch;
+  text-wrap: balance;
+}
+
+/* Dobra 2 — Canais diretos em 3 colunas abertas */
+.contato-channels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-lg);
+  align-items: stretch;
+}
+
+.contato-channel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-xs);
+  border-top: 1px solid var(--border-light);
+  padding-top: var(--space-md);
+  min-width: 0;
+}
+
+.contato-channel__title {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  color: var(--black);
+}
+
+.contato-channel__value {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--accent-on-light);
+  overflow-wrap: anywhere;
+}
+
+.contato-channel__desc {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 34ch;
+  font-family: var(--font-text);
+  font-size: 0.92rem;
+  line-height: 1.72;
+  color: var(--text-soft);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.contato-channel__action {
+  margin-top: auto;
+  padding-top: var(--space-sm);
+}
+
+/* Dobra 3 — Acolhimento e redes sociais */
+.contato-welcome {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.contato-welcome__media {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+
+.contato-welcome__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.contato-welcome__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.contato-welcome__title {
+  margin: 0;
+  font-family: var(--font);
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--black);
+  text-wrap: balance;
+}
+
+.contato-welcome__subtitle {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--accent-on-light);
+}
+
+.contato-welcome__desc {
+  margin: 4px auto 0;
+  width: 100%;
+  max-width: 48ch;
+  font-family: var(--font-text);
+  font-size: 0.96rem;
+  line-height: 1.78;
+  color: var(--text-soft);
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+.contato-welcome__body .social-dock {
+  margin-top: var(--space-sm);
+}
+
+/* Responsividade */
+@media (max-width: 960px) {
+  .contato-channels,
+  .contato-welcome {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+}

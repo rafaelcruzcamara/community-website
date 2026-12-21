@@ -1,0 +1,162 @@
+/* ==========================================================================
+   SISTEMA DE MOVIMENTO EDITORIAL — MISSÃO SERVOS
+   Princípio: calma editorial, zero bounce, progressive enhancement estrito.
+   Sem JS ou com prefers-reduced-motion: tudo permanece visível (opacity: 1).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. REVELAÇÃO NA ROLAGEM (ATIVA SOMENTE COM html.motion-ready)
+   -------------------------------------------------------------------------- */
+html.motion-ready [data-reveal] {
+  transition:
+    opacity var(--duration-reveal) var(--ease-editorial),
+    transform var(--duration-reveal) var(--ease-editorial);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+html.motion-ready [data-reveal]:not([data-reveal-state="visible"]) {
+  opacity: 0;
+  transform: translate3d(0, var(--motion-y-md), 0);
+}
+
+html.motion-ready [data-reveal="fade"]:not([data-reveal-state="visible"]) {
+  transform: none;
+}
+
+html.motion-ready [data-reveal="rule"] {
+  transform-origin: center;
+  transition:
+    opacity var(--duration-rule) var(--ease-editorial),
+    transform var(--duration-rule) var(--ease-editorial);
+  transition-delay: var(--reveal-delay, 120ms);
+}
+
+html.motion-ready [data-reveal="rule"]:not([data-reveal-state="visible"]) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+html.motion-ready [data-reveal][data-reveal-state="visible"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* --------------------------------------------------------------------------
+   2. TRANSIÇÕES DE SUPERFÍCIES INTERATIVAS (120–220ms, ZERO BOUNCE)
+   -------------------------------------------------------------------------- */
+@keyframes mises-menu-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+@keyframes mises-menu-in-mobile {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mises-faq-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mises-dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.mises-nav__dropdown[open] > .mises-nav__menu {
+  animation: mises-menu-in var(--duration-fast) var(--ease-editorial);
+}
+
+@media (max-width: 860px) {
+  .mises-nav__dropdown[open] > .mises-nav__menu {
+    animation: mises-menu-in-mobile var(--duration-fast) var(--ease-editorial);
+  }
+}
+
+.faq-item[open] > .faq-answer {
+  animation: mises-faq-in var(--duration-base) var(--ease-editorial);
+}
+
+.lightbox-modal[open] .lightbox-content,
+.hallel-lb[open] .hallel-lb__inner {
+  animation: mises-dialog-in var(--duration-base) var(--ease-editorial);
+}
+
+/* --------------------------------------------------------------------------
+   3. RESPOSTA TÁTIL E ASSINATURA DA LINHA 1px
+   -------------------------------------------------------------------------- */
+.ui-button:active:not(:disabled),
+.btn-submit-wide:active:not(:disabled),
+.portal-benefactor__cta:active,
+.portal-benefactor__secondary:active,
+.filter-btn:active,
+.event-detail-back:active,
+.btn-highlight:active,
+.btn-white-outline:active {
+  transform: translateY(1px);
+  transition-duration: var(--duration-instant);
+}
+
+.showcase-card__rule,
+.banner-cta__rule {
+  transform-origin: center;
+  transition:
+    transform var(--duration-media) var(--ease-editorial),
+    opacity var(--duration-fast) var(--ease-editorial);
+}
+
+.showcase-card:hover .showcase-card__rule,
+.showcase-card:focus-visible .showcase-card__rule {
+  transform: scaleX(1.06);
+}
+
+.banner-cta:hover .banner-cta__rule,
+.banner-cta:focus-within .banner-cta__rule {
+  transform: scaleX(1.05);
+}
+
+/* --------------------------------------------------------------------------
+   4. PREFERS-REDUCED-MOTION (ACESSIBILIDADE ABSOLUTA)
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal],
+  html.motion-ready [data-reveal],
+  html.motion-ready [data-reveal]:not([data-reveal-state="visible"]) {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    transition-delay: 0ms !important;
+  }
+
+  .mises-nav__dropdown[open] > .mises-nav__menu,
+  .faq-item[open] > .faq-answer,
+  .lightbox-modal[open] .lightbox-content,
+  .hallel-lb[open] .hallel-lb__inner {
+    animation: none !important;
+  }
+}

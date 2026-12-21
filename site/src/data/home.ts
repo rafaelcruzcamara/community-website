@@ -8,7 +8,7 @@ import caminhoAlbum04Img from "../assets/images/caminho/album-04.jpg";
 import vidaMissaoImg from "../assets/images/home/vida-missao.jpg";
 import missionariosVeteranosImg from "../assets/images/home/missionarios-veteranos.jpg";
 import grupoOracaoImg from "../assets/images/home/grupo-oracao.jpg";
-import hallelPalcoImg from "../assets/images/hallel/hallel-palco.jpg";
+import fogueiraHallelImg from "../assets/images/home/fogueirahallel.png";
 import caminhoCardImg from "../assets/images/home/caminho-card.jpg";
 import liveBastidoresImg from "../assets/images/home/live-bastidores.jpg";
 import liveBomDiaImg from "../assets/images/home/live-bom-dia.jpg";
@@ -20,7 +20,9 @@ import benfeitorMissaoImg from "../assets/images/socio/missao-04.jpg";
 import adLeaderboardRetirosImg from "../assets/images/home/retiro locação.png";
 import adPortraitSemanaJovemImg from "../assets/images/ads/SaveClip.App_918687833_18102957149543330_2065615290319176579_n.jpg";
 import adFrentesHallelImg from "../assets/images/ads/duplo-hallel-900x400.jpg";
-import adClosingWwwImg from "../assets/images/ads/www-banner.jpg";
+import adClosingVidaFraternaImg from "../assets/images/home/vdafraterna.png";
+import vidaBannerImg from "../assets/images/home/vidabanner.png";
+import terceiroEloBannerImg from "../assets/images/home/3elobanner.png";
 
 import { membershipCards } from "./sobre";
 
@@ -151,11 +153,11 @@ export const frentesBannerAd: AdminAdSlotData = {
 export const closingBannerAd: AdminAdSlotData = {
   id: "ad-closing-www",
   format: "leaderboard",
-  image: adClosingWwwImg,
-  alt: "Missionários da Comunidade Missão Servos do Espírito Santo",
+  image: adClosingVidaFraternaImg,
+  alt: "Vida Fraterna — Comunidade Missão Servos do Espírito Santo",
   ariaLabel: "Conheça a Missão Servos e seja um benfeitor",
   href: "/socio.html",
-  objectPosition: "center 34%",
+  objectPosition: "center center",
 };
 
 /** Caderno Editorial — Matéria principal + 2 reportagens planas */
@@ -175,18 +177,16 @@ export const journalArticles: JournalArticleData[] = [
   {
     id: "journal-hallel",
     title: "Hallel: juventude em encontro vivo com Deus",
-    summary:
-      "Música, adoração e convivência fraterna em um acampamento pensado para despertar a fé no cotidiano dos jovens.",
-    image: hallelPalcoImg,
-    alt: "Palco e juventude no Hallel",
-    objectPosition: "center 30%",
+    meta: "Acampamento jovem",
+    image: fogueiraHallelImg,
+    alt: "Fogueira e juventude reunida no Hallel",
+    objectPosition: "center 35%",
     href: "/hallel.html",
   },
   {
     id: "journal-caminho",
     title: "Caminho de São José: três dias de peregrinação",
-    summary:
-      "Silêncio, oração comunitária e 56 km de caminhada rumo ao Vale de São José em experiência de conversão.",
+    meta: "Retiro itinerante",
     image: caminhoCardImg,
     alt: "Peregrinação do Caminho de São José",
     objectPosition: "center 30%",
@@ -226,21 +226,21 @@ export const missionBulletinItems: NewsBulletData[] = [
 export const weeklyScheduleItems: ScheduleItemData[] = [
   {
     id: "sched-bom-dia",
-    when: "Terças · 6h30",
+    when: "",
     title: "Bom dia com São José",
     href: "https://www.youtube.com/c/Miss%C3%A3oServosdoEsp%C3%ADritoSanto/streams",
     external: true,
   },
   {
     id: "sched-terco",
-    when: "Sábados · 6h",
+    when: "",
     title: "Terço das Famílias",
     href: "https://www.youtube.com/c/Miss%C3%A3oServosdoEsp%C3%ADritoSanto/streams",
     external: true,
   },
   {
     id: "sched-grupo",
-    when: "Encontros abertos",
+    when: "",
     title: "Grupo de Oração",
     href: "https://www.instagram.com/s/aGlnaGxpZ2h0OjE4MzU1ODQyNDQyMDIwNDUy?story_media_id=3785252547443355528&igsh=MW1pZ2JmYWdzNGd5dg%3D%3D",
     external: true,
@@ -288,18 +288,28 @@ export const digitalChannels = {
   facebookLabel: "Bastidores no Facebook",
 };
 
-/** Carisma e Formas de Vida — 3 pertenças no padrão exato de JournalCard */
-export const charismArticles: JournalArticleData[] = membershipCards.map(
-  (item) => ({
+/** Carisma e Formas de Vida — 3 pertenças no padrão visual dos cards de referência */
+const charismBannerOverrides: Record<
+  string,
+  { image: typeof vidaBannerImg; objectPosition: string }
+> = {
+  "comunidade-vida": { image: vidaBannerImg, objectPosition: "center 22%" },
+  "terceiro-elo": { image: terceiroEloBannerImg, objectPosition: "center 20%" },
+};
+
+export const charismCards: ShowcaseCardData[] = membershipCards.map((item) => {
+  const override = charismBannerOverrides[item.id];
+  return {
     id: `charism-${item.id}`,
-    title: item.title,
-    summary: item.paragraphs[0],
-    image: item.image,
+    title: item.title.toUpperCase(),
+    subtitle: item.badge.toUpperCase(),
+    image: override?.image ?? item.image,
     alt: item.alt,
-    objectPosition: "center 22%",
+    objectPosition: override?.objectPosition ?? "center 22%",
     href: "/sobre.html",
-  }),
-);
+    ariaLabel: `${item.title} — ${item.badge}`,
+  };
+});
 
 export const liveCards: LiveVideoCardData[] = [
   {

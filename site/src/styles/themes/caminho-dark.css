@@ -2,19 +2,25 @@
    TEMA ESCURO EDITORIAL — CAMINHO DE SÃO JOSÉ
    ========================================================================== */
 
-body.mises-layout--dark .mises-layout__content {
-  background:
-    radial-gradient(
-      circle at top center,
-      rgba(255, 213, 0, 0.08),
-      transparent 35%
-    ),
-    var(--dark-bg);
+body.mises-layout--dark:has(.caminho-page) {
+  background: var(--dark-bg);
+}
+
+body.mises-layout--dark:has(.caminho-page) .mises-layout__content {
+  background: transparent;
+}
+
+body.mises-layout--dark:has(.caminho-page) :focus-visible {
+  outline-color: var(--yellow);
+}
+
+body.mises-layout--dark:has(.caminho-page) .mises-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .caminho-hero {
   position: relative;
-  padding-top: 20px;
+  padding-top: clamp(56px, 9vh, 96px);
   margin-bottom: 84px;
   text-align: center;
 }
@@ -22,7 +28,7 @@ body.mises-layout--dark .mises-layout__content {
 .caminho-hero__content {
   position: relative;
   z-index: 2;
-  margin-bottom: -56px;
+  margin-bottom: -22px;
 }
 
 .caminho-hero__label {
@@ -39,23 +45,21 @@ body.mises-layout--dark .mises-layout__content {
   margin: 0;
   font-size: clamp(2.8rem, 8vw, 5.4rem);
   font-weight: 900;
-  line-height: 0.92;
+  line-height: 1.04;
   letter-spacing: -0.04em;
   color: var(--white);
 }
 
 .caminho-hero__stroke {
   display: block;
-  color: transparent;
-  -webkit-text-stroke: 2px var(--yellow);
+  color: var(--yellow);
 }
 
 .caminho-hero__media {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
-  max-height: 520px;
-  border-radius: var(--radius-lg);
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   overflow: hidden;
   z-index: 1;
 }
@@ -64,14 +68,27 @@ body.mises-layout--dark .mises-layout__content {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: brightness(0.62);
+  filter: brightness(0.82);
 }
 
 .caminho-hero__gradient {
   position: absolute;
-  inset: auto 0 0 0;
-  height: 50%;
-  background: linear-gradient(to top, var(--dark-bg), transparent);
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(5, 5, 5, 0.72) 0%,
+      rgba(5, 5, 5, 0.22) 10%,
+      rgba(5, 5, 5, 0) 22%
+    ),
+    linear-gradient(
+      to top,
+      #050505 0%,
+      rgba(5, 5, 5, 0.72) 5%,
+      rgba(5, 5, 5, 0.22) 12%,
+      rgba(5, 5, 5, 0) 20%
+    );
 }
 
 .caminho-stats {
@@ -137,15 +154,20 @@ body.mises-layout--dark .mises-layout__content {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform var(--duration-media) var(--ease-editorial);
+}
+
+.story-block:hover .story-block__media img {
+  transform: scale(1.025);
 }
 
 .story-block__card {
   position: relative;
   padding: clamp(28px, 4vw, 52px);
   border-radius: var(--radius-lg);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(14, 14, 13, 0.88);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(18px);
+  backdrop-filter: blur(16px);
 }
 
 .story-block--left .story-block__card {
@@ -157,16 +179,6 @@ body.mises-layout--dark .mises-layout__content {
   margin-right: -64px;
   z-index: 2;
   order: -1;
-}
-
-.chapter-num {
-  position: absolute;
-  top: 22px;
-  right: 26px;
-  font-size: 3.2rem;
-  font-weight: 900;
-  line-height: 1;
-  color: rgba(255, 213, 0, 0.78);
 }
 
 .story-block__card h2 {
@@ -208,33 +220,99 @@ body.mises-layout--dark .mises-layout__content {
 }
 
 .caminho-album {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.4vw, 16px);
   margin-bottom: 40px;
+}
+
+.caminho-album__row {
+  display: grid;
+  gap: clamp(10px, 1.4vw, 16px);
+  align-items: stretch;
+}
+
+.caminho-album__row--top {
+  grid-template-columns: 1.5fr 0.75fr 0.666fr;
+}
+
+.caminho-album__row--bottom {
+  grid-template-columns: 0.5625fr 0.754fr 1.5fr;
 }
 
 .caminho-album__item {
   border-radius: var(--radius-sm);
   overflow: hidden;
-  aspect-ratio: 4 / 3;
-  background: #141414;
+  aspect-ratio: var(--tile-ratio);
+  background: #0e0e0d;
+  min-width: 0;
 }
 
 .caminho-album__item img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.45s var(--ease);
+  transition: transform var(--duration-media) var(--ease-editorial);
 }
 
 .caminho-album__item:hover img {
-  transform: scale(1.06);
+  transform: scale(1.03);
+}
+
+.caminho-cta {
+  margin-top: var(--space-2xl);
+  margin-bottom: var(--space-sm);
+}
+
+.caminho-cta__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  padding: clamp(44px, 6vw, 68px) clamp(24px, 5vw, 56px);
+  border-radius: var(--radius-md);
+  background: var(--black);
+  border: 1px solid var(--border-dark);
+}
+
+.caminho-cta__title {
+  margin: 0;
+  font-family: var(--font);
+  font-size: clamp(1.42rem, 2.25vw, 1.98rem);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--white);
+  text-wrap: balance;
+}
+
+.caminho-cta__rule {
+  display: block;
+  width: min(220px, 60%);
+  height: 1px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.caminho-cta__desc {
+  margin: 0;
+  max-width: 50ch;
+  font-family: var(--font-text);
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--muted-dark);
+}
+
+.caminho-cta__actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 6px;
 }
 
 @media (max-width: 900px) {
   .caminho-hero__content {
-    margin-bottom: -24px;
+    margin-bottom: -12px;
   }
 
   .caminho-stats {
@@ -263,14 +341,31 @@ body.mises-layout--dark .mises-layout__content {
     margin: 0;
     order: 0;
   }
-
-  .caminho-album {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
-@media (max-width: 540px) {
-  .caminho-album {
-    grid-template-columns: 1fr;
+@media (max-width: 640px) {
+  .caminho-hero__media {
+    aspect-ratio: 3 / 4;
+  }
+
+  .caminho-album__row--top {
+    grid-template-columns: 0.75fr 0.666fr;
+  }
+
+  .caminho-album__row--bottom {
+    grid-template-columns: 0.5625fr 0.754fr;
+  }
+
+  .caminho-album__item--landscape {
+    grid-column: 1 / -1;
+  }
+
+  .caminho-cta {
+    margin-top: var(--space-xl);
+  }
+
+  .caminho-cta__actions,
+  .caminho-cta__actions .ui-button {
+    width: 100%;
   }
 }

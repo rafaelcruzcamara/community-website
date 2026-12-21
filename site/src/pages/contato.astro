@@ -1,86 +1,83 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
+import BannerCta from "../components/sections/BannerCta.astro";
+import SocialBar from "../components/sections/SocialBar.astro";
 import ButtonLink from "../components/ui/ButtonLink.astro";
-import SectionHeader from "../components/ui/SectionHeader.astro";
+import ManagedImage from "../components/ui/ManagedImage.astro";
+import { siteConfig } from "../data/site";
 import {
+  contatoBanner,
   contatoChannels,
-  contatoFooterCard,
   contatoHeader,
+  contatoWelcome,
 } from "../data/contato";
+import "../styles/pages/contato.css";
 ---
 
-<SiteLayout title="Contato | Missão Servos" active="contato">
-  <div class="mises-container">
-    <SectionHeader
-      kicker={contatoHeader.kicker}
-      title={contatoHeader.titlePrefix}
-      highlight={contatoHeader.highlight}
-      subtitle={contatoHeader.subtitle}
-    />
+<SiteLayout
+  title="Contato | Missão Servos"
+  description="Canais oficiais de contato, localização e atendimento da Missão Servos do Espírito Santo."
+  active="contato"
+>
+  <div class="mises-container contato-page portal-stack">
+    <header class="contato-hero">
+      <h1 class="contato-hero__title">{contatoHeader.title}</h1>
+      <p class="contato-hero__subtitle">{contatoHeader.subtitle}</p>
+    </header>
 
-    <section class="contact-stack" aria-label="Canais de contato">
-      {contatoChannels.map((channel) =>
-        channel.kind === "link-card" ? (
-          <a
-            href={channel.href}
-            target={channel.external ? "_blank" : undefined}
-            rel={channel.external ? "noopener noreferrer" : undefined}
-            class="contact-card"
-          >
-            <div class="contact-card__icon">
-              <i class={channel.icon} aria-hidden="true"></i>
-            </div>
-
-            <div class="contact-card__info">
-              <h2>{channel.title}</h2>
-              <p>{channel.lines.join(" — ")}</p>
-              <span class="contact-card__link">
-                <span>{channel.actionLabel}</span>
-                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-              </span>
-            </div>
-          </a>
-        ) : (
-          <div class="contact-card">
-            <div class="contact-card__icon">
-              <i class={channel.icon} aria-hidden="true"></i>
-            </div>
-
-            <div class="contact-card__info">
-              <h2>{channel.title}</h2>
-              <p>
-                {channel.lines.map((line, index) => (
-                  <>
-                    {index > 0 && <br />}
-                    {line}
-                  </>
-                ))}
-              </p>
+    <section class="portal-band" aria-label="Canais de contato">
+      <div class="contato-channels" data-reveal-group>
+        {contatoChannels.map((channel) => (
+          <article class="contato-channel" data-reveal="up">
+            <h2 class="contato-channel__title">{channel.title}</h2>
+            <p class="contato-channel__value tabular-nums">
+              {channel.lines.map((line, index) => (
+                <>
+                  {index > 0 && <br />}
+                  {line}
+                </>
+              ))}
+            </p>
+            {channel.description && (
+              <p class="contato-channel__desc">{channel.description}</p>
+            )}
+            <div class="contato-channel__action">
               <ButtonLink
                 href={channel.href}
                 external={channel.external}
-                variant="outline"
+                variant={channel.variant || "outline"}
                 size="sm"
               >
-                {channel.actionIcon && (
-                  <i class={channel.actionIcon} aria-hidden="true"></i>
-                )}
-                <span>{channel.actionLabel}</span>
+                {channel.actionLabel}
               </ButtonLink>
             </div>
-          </div>
-        ),
-      )}
+          </article>
+        ))}
+      </div>
     </section>
 
-    <section class="contact-bottom" aria-label="Boas-vindas">
-      <div class="contact-bottom__icon">
-        <i class="fa-solid fa-comments" aria-hidden="true"></i>
-      </div>
-      <div>
-        <h2>{contatoFooterCard.title}</h2>
-        <p>{contatoFooterCard.description}</p>
+    <section class="portal-band" aria-label="Boas-vindas">
+      <div class="contato-welcome" data-reveal="up">
+        <div class="contato-welcome__media">
+          <ManagedImage
+            src={contatoWelcome.image}
+            alt={contatoWelcome.imageAlt}
+            widths={[480, 840, 1080]}
+            sizes="(max-width: 960px) 94vw, 620px"
+            quality={84}
+            class="contato-welcome__img"
+          />
+        </div>
+
+        <div class="contato-welcome__body">
+          <h2 class="contato-welcome__title">{contatoWelcome.title}</h2>
+          <p class="contato-welcome__subtitle">{contatoWelcome.subtitle}</p>
+          <p class="contato-welcome__desc">{contatoWelcome.description}</p>
+          <SocialBar links={siteConfig.socialLinks} />
+        </div>
       </div>
     </section>
+
+    <BannerCta {...contatoBanner} centered />
   </div>
 </SiteLayout>

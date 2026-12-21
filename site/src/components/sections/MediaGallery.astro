@@ -81,19 +81,14 @@ const resolvedItems = await Promise.all(
           quality={80}
         />
       ) : (
-        <>
-          <video
-            src={`${item.src}#t=0.1`}
-            muted
-            loop
-            playsinline
-            preload="metadata"
-            data-autoplay-when-visible
-          />
-          <span class="play-indicator" aria-hidden="true">
-            <i class="fa-solid fa-play"></i>
-          </span>
-        </>
+        <video
+          src={`${item.src}#t=0.1`}
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          data-autoplay-when-visible
+        />
       )}
       <div class="overlay">{item.label}</div>
     </div>

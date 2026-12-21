@@ -3,6 +3,7 @@ import type { AdminAdSlotData } from "../../types/content";
 import ManagedImage from "./ManagedImage.astro";
 
 interface Props extends AdminAdSlotData {
+  reveal?: "up" | "fade";
   class?: string;
 }
 
@@ -14,6 +15,7 @@ const {
   href,
   external = false,
   objectPosition = "center center",
+  reveal,
   class: className = "",
 } = Astro.props;
 
@@ -39,6 +41,7 @@ const sizesByFormat = {
   target={external ? "_blank" : undefined}
   rel={external ? "noopener noreferrer" : undefined}
   aria-label={ariaLabel}
+  data-reveal={reveal}
   class:list={["portal-ad", `portal-ad--${format}`, className]}
 >
   <ManagedImage

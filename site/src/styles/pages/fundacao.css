@@ -1,0 +1,241 @@
+/* ==========================================================================
+   ESTILOS DA PÁGINA A FUNDAÇÃO (DESIGN SYSTEM EDITORIAL)
+   ========================================================================== */
+
+.foundation-page {
+  padding-top: var(--space-2xs);
+}
+
+/* Dobra 1 — Abertura editorial + narrativa centrada + afirmação escura */
+.foundation-opening {
+  gap: var(--space-lg);
+  padding-top: var(--space-xs);
+}
+
+.foundation-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-xs);
+}
+
+.foundation-hero__title {
+  margin: 0;
+  font-family: var(--font);
+  font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--black);
+  text-wrap: balance;
+}
+
+.foundation-hero__subtitle {
+  margin: 0;
+  font-family: var(--font);
+  font-size: clamp(0.98rem, 1.3vw, 1.08rem);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--accent-on-light);
+  max-width: 48ch;
+  text-wrap: balance;
+}
+
+.foundation-story-copy {
+  width: 100%;
+  max-width: 62ch;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.foundation-story-copy p {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: 1rem;
+  line-height: 1.82;
+  color: var(--text-soft);
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+.foundation-story-copy strong {
+  font-weight: 700;
+  color: var(--black);
+}
+
+.foundation-statement {
+  margin: var(--space-xs) 0 0;
+  border-radius: var(--radius-md);
+  padding: clamp(40px, 5vw, 64px) clamp(28px, 5vw, 64px);
+  background: var(--black);
+  color: var(--white);
+  text-align: center;
+}
+
+.foundation-statement__text {
+  margin: 0 auto 24px;
+  max-width: 34ch;
+  font-family: var(--font);
+  font-size: clamp(1.18rem, 2vw, 1.52rem);
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.foundation-statement__rule {
+  display: block;
+  width: min(200px, 55%);
+  height: 1px;
+  background: rgba(255, 255, 255, 0.45);
+  margin: 0 auto 16px;
+}
+
+.foundation-statement__cite {
+  font-style: normal;
+  font-family: var(--font-text);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--yellow);
+}
+
+/* Dobra 3 — Fundadores (cabeçalho padrão + retratos com degradê na base) */
+.foundation-section-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-xs);
+}
+
+.foundation-section-intro__title {
+  margin: 0;
+  font-family: var(--font);
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--black);
+}
+
+.foundation-section-intro__subtitle {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--accent-on-light);
+}
+
+.founders-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-lg);
+  width: 100%;
+  align-items: start;
+}
+
+.founder-figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+.founder-portrait {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+  height: 320px;
+  margin-inline: auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.founder-portrait::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 26%;
+  z-index: 1;
+  background: linear-gradient(
+    to top,
+    var(--gray-bg) 0%,
+    rgba(248, 247, 243, 0.86) 32%,
+    rgba(248, 247, 243, 0.35) 68%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.founder-portrait__img {
+  position: relative;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+}
+
+.founder-figure__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-2xs);
+  min-width: 0;
+}
+
+.founder-name {
+  margin: 0;
+  font-family: var(--font);
+  font-size: clamp(1.24rem, 1.8vw, 1.52rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--black);
+}
+
+.founder-role {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--accent-on-light);
+}
+
+.founder-quote {
+  margin: var(--space-2xs) auto 0;
+  width: 100%;
+  max-width: 30ch;
+  font-family: var(--font-text);
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--text-soft);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* Responsividade */
+@media (max-width: 860px) {
+  .founders-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+
+  .founder-portrait {
+    height: 280px;
+  }
+}

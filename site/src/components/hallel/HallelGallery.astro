@@ -1,0 +1,152 @@
+---
+import { getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import ChevronLeft from "@lucide/astro/icons/chevron-left";
+import ChevronRight from "@lucide/astro/icons/chevron-right";
+import X from "@lucide/astro/icons/x";
+import ManagedImage from "../ui/ManagedImage.astro";
+import { hallelMedia } from "../../data/hallel";
+import type { ManagedImageSource } from "../../types/content";
+
+const resolveSrc = async (
+  source: ManagedImageSource | undefined,
+  width: number,
+  quality: number,
+): Promise<string> => {
+  if (!source) return "";
+  if (typeof source === "object" && "format" in source) {
+    const optimized = await getImage({
+      src: source as ImageMetadata,
+      width,
+      format: "webp",
+      quality,
+    });
+    return optimized.src;
+  }
+  return source.src;
+};
+
+const resolvedMedia = await Promise.all(
+  hallelMedia.map(async (item) => {
+    const modalSrc =
+      item.type === "video"
+        ? item.src || ""
+        : await resolveSrc(item.image, 1440, 84);
+    const posterSrc =
+      item.type === "video" ? await resolveSrc(item.poster, 1280, 80) : "";
+    return {
+      ...item,
+      modalSrc,
+      posterSrc,
+    };
+  }),
+);
+
+const topRow = resolvedMedia.filter((item) => item.row === "top");
+const middleRow = resolvedMedia.filter((item) => item.row === "middle");
+const bottomRow = resolvedMedia.filter((item) => item.row === "bottom");
+
+const rows = [
+  { name: "top", items: topRow },
+  { name: "middle", items: middleRow },
+  { name: "bottom", items: bottomRow },
+];
+---
+
+<section class="hallel-gallery" id="galeria" aria-label="Registros do Hallel">
+  <div class="hallel-wrap hallel-puzzle">
+    {rows.map((row) => (
+      <div class={`hallel-row hallel-row--${row.name}`} data-reveal-group>
+        {row.items.map((item) => (
+          <button
+            type="button"
+            class="hallel-tile"
+            data-hallel-media-item
+            data-media-type={item.type}
+            data-media-src={item.modalSrc}
+            data-media-poster={item.posterSrc}
+            data-reveal="up"
+            aria-haspopup="dialog"
+            aria-label={item.ariaLabel}
+          >
+            <span class="hallel-tile__frame">
+              {item.type === "video" && item.src ? (
+                <video
+                  src={`${item.src}#t=0.1`}
+                  poster={item.posterSrc || undefined}
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  data-autoplay-when-visible
+                  class="hallel-tile__media"
+                />
+              ) : (
+                item.image && (
+                  <ManagedImage
+                    src={item.image}
+                    alt={item.alt || ""}
+                    widths={[480, 840, 1280]}
+                    sizes={
+                      row.name === "middle"
+                        ? "(max-width: 640px) 92vw, 31vw"
+                        : "(max-width: 640px) 92vw, 60vw"
+                    }
+                    quality={84}
+                    loading="eager"
+                    objectPosition={item.objectPosition}
+                    class="hallel-tile__media"
+                  />
+                )
+              )}
+            </span>
+          </button>
+        ))}
+      </div>
+    ))}
+  </div>
+
+  <dialog
+    id="hallel-lightbox"
+    class="hallel-lb"
+    aria-label="Visualização ampliada"
+  >
+    <div class="hallel-lb__inner">
+      <div class="hallel-lb__top">
+        <span class="hallel-lb__counter tabular-nums" data-hallel-lb-counter>
+          01 / 07
+        </span>
+        <button
+          type="button"
+          class="hallel-lb__close"
+          data-hallel-lb-close
+          aria-label="Fechar visualização"
+        >
+          <X size={20} stroke-width={1.75} aria-hidden="true" />
+        </button>
+      </div>
+
+      <div class="hallel-lb__body">
+        <button
+          type="button"
+          class="hallel-lb__nav"
+          data-hallel-lb-prev
+          aria-label="Mídia anterior"
+        >
+          <ChevronLeft size={22} stroke-width={1.75} aria-hidden="true" />
+        </button>
+
+        <div class="hallel-lb__stage" data-hallel-lb-stage></div>
+
+        <button
+          type="button"
+          class="hallel-lb__nav"
+          data-hallel-lb-next
+          aria-label="Próxima mídia"
+        >
+          <ChevronRight size={22} stroke-width={1.75} aria-hidden="true" />
+        </button>
+      </div>
+    </div>
+  </dialog>
+</section>

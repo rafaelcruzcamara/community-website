@@ -1,147 +1,45 @@
 ﻿---
+import "@fontsource/syne/700.css";
+import "@fontsource/syne/800.css";
+import "@fontsource/bricolage-grotesque/400.css";
+import "@fontsource/bricolage-grotesque/500.css";
+import "@fontsource/bricolage-grotesque/600.css";
+import "@fontsource/space-mono/400.css";
+import "@fontsource/space-mono/700.css";
+
 import SiteLayout from "../layouts/SiteLayout.astro";
-import ButtonLink from "../components/ui/ButtonLink.astro";
-import ManagedImage from "../components/ui/ManagedImage.astro";
-import {
-  hallelCta,
-  hallelGalleryHeader,
-  hallelHero,
-  hallelMarquee,
-  hallelTiles,
-} from "../data/hallel";
+import HallelTopbar from "../components/hallel/HallelTopbar.astro";
+import HallelHero from "../components/hallel/HallelHero.astro";
+import HallelStatement from "../components/hallel/HallelStatement.astro";
+import HallelGallery from "../components/hallel/HallelGallery.astro";
+import HallelCtaFooter from "../components/hallel/HallelCtaFooter.astro";
+import { hallelMeta, hallelStatements } from "../data/hallel";
 import "../styles/themes/hallel-urban.css";
 ---
 
 <SiteLayout
-  title="Hallel 2026 | Missão Servos"
+  title={hallelMeta.title}
+  description={hallelMeta.description}
   active="hallel"
   theme="dark"
   showHeader={false}
   showFooter={false}
 >
-  <a
-    href="/"
-    class="hallel-back-button"
-    aria-label="Voltar para a página inicial"
-  >
-    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
-  </a>
-
-  <div class="hallel-page">
-    <header class="urban-hero">
-      <ManagedImage
-        src={hallelHero.backgroundImage}
-        alt={hallelHero.backgroundAlt}
-        widths={[640, 1200, 1600]}
-        sizes="100vw"
-        quality={80}
-        loading="eager"
-        fetchpriority="high"
-        class="urban-hero__bg"
-      />
-
-      <div class="tape-strip tape-bg" aria-hidden="true">
-        <span>{hallelHero.topTape}</span>
-      </div>
-
-      <div class="urban-hero__content">
-        <h1 class="glitch-title">{hallelHero.title}</h1>
-        <h2 class="outline-subtitle">{hallelHero.subtitle}</h2>
-        <p class="urban-hero__desc">{hallelHero.description}</p>
-
-        <ButtonLink
-          href={hallelHero.ctaHref}
-          variant="yellow"
-          shape="cut"
-          size="lg"
-        >
-          <span>{hallelHero.ctaLabel}</span>
-          <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
-        </ButtonLink>
-      </div>
-
-      <div class="tape-strip tape-cross" aria-hidden="true">
-        <span>{hallelHero.bottomTape}</span>
-      </div>
-    </header>
-
-    <div class="marquee-container" aria-hidden="true">
-      <div class="marquee-content">{hallelMarquee}</div>
-    </div>
-
-    <section class="mixed-gallery" id="galeria" aria-label="Galeria do Hallel">
-      <div class="gallery-header">
-        <h2 class="gallery-title">
-          {hallelGalleryHeader.titlePrefix}{" "}
-          <span>{hallelGalleryHeader.titleHighlight}</span>
-        </h2>
-        <p>{hallelGalleryHeader.subtitle}</p>
-      </div>
-
-      <div class="hallel-bento">
-        {hallelTiles.map((tile) => (
-          <div
-            class:list={[
-              "hallel-tile",
-              {
-                "hallel-tile--wide": tile.layout === "wide",
-                "hallel-tile--fill": tile.layout === "fill",
-                "hallel-tile--square": tile.layout === "square",
-              },
-            ]}
-          >
-            {tile.type === "image" ? (
-              <ManagedImage
-                src={tile.image}
-                alt={tile.alt}
-                widths={tile.layout === "wide" ? [480, 960, 1440] : [360, 640]}
-                sizes={
-                  tile.layout === "wide"
-                    ? "(max-width: 900px) 95vw, 840px"
-                    : "(max-width: 900px) 95vw, 420px"
-                }
-                quality={82}
-              />
-            ) : (
-              <>
-                <video
-                  src={`${tile.src}#t=0.1`}
-                  muted
-                  loop
-                  playsinline
-                  preload="metadata"
-                  data-autoplay-when-visible
-                />
-                <span class="video-badge" aria-hidden="true">
-                  <i class="fa-solid fa-play"></i>
-                </span>
-              </>
-            )}
-
-            {tile.tag && <span class="hallel-tile__tag">{tile.tag}</span>}
-          </div>
-        ))}
-      </div>
-
-      <div class="hallel-cta">
-        <div class="tape-box">
-          <h2>{hallelCta.title}</h2>
-          <ButtonLink
-            href={hallelCta.href}
-            external
-            variant="yellow"
-            shape="cut"
-            size="lg"
-          >
-            {hallelCta.buttonLabel}
-          </ButtonLink>
-        </div>
-      </div>
-    </section>
+  <div class="hallel-dark" id="topo">
+    <HallelTopbar />
+    <HallelHero />
+    <HallelStatement
+      quote={hallelStatements.opening.quote}
+      author={hallelStatements.opening.author}
+      align="center"
+    />
+    <HallelGallery />
+    <HallelStatement quote={hallelStatements.closing.quote} align="center" />
+    <HallelCtaFooter />
   </div>
 
   <script>
-    import { initializeVisibleVideos } from "../lib/video-autoplay";
-    initializeVisibleVideos();
+    import { initializeHallelExperience } from "../lib/hallel-gallery";
+    initializeHallelExperience();
   </script>
 </SiteLayout>

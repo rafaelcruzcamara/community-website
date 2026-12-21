@@ -7,12 +7,9 @@ import pixQrCodeImg from "../assets/images/socio/pix-qrcode.jpg";
 import type { CarouselSlideData, PixConfigData } from "../types/content";
 
 export const socioHeader = {
-  kicker: "Sustente a Obra",
-  titlePrefix: "Seu",
-  highlight: "sim",
-  titleSuffix: "sustenta nossa missão.",
-  subtitle:
-    "Ao se tornar um benfeitor, você assume um compromisso de amor. A missão se faz com os pés dos que partem, com a oração dos que ficam e as mãos dos que contribuem.",
+  title: "Seu sim sustenta nossa missão.",
+  subtitle: "Torne-se um benfeitor e caminhe conosco na obra de evangelização.",
+  lead: "Ao se tornar um benfeitor, você assume um compromisso de amor. A missão se faz com os pés dos que partem, com a oração dos que ficam e as mãos dos que contribuem.",
 };
 
 export const socioSlides: CarouselSlideData[] = [
@@ -34,9 +31,32 @@ export const socioPix: PixConfigData = {
   qrAlt: "QR Code Pix da Missão Servos do Espírito Santo",
 };
 
+export const socioPillarsHeader = {
+  title: "O que o seu sim sustenta",
+  subtitle: "Cada gesto concreto alcança vidas reais.",
+};
+
+export const socioPillars = [
+  {
+    title: "Evangelização e Retiros",
+    description:
+      "Acolhida de jovens, famílias e comunidades em encontros de oração, formações e experiências profundas com Deus.",
+  },
+  {
+    title: "Casa de Missão",
+    description:
+      "Manutenção da Chácara São José, da capela e dos espaços comunitários abertos durante todo o ano.",
+  },
+  {
+    title: "Vida Missionária",
+    description:
+      "Sustento diário daqueles que doam tempo e vida em tempo integral para que o Carisma alcance cada vez mais pessoas.",
+  },
+];
+
 export const socioForm = {
   title: "Cadastro de Benfeitor",
-  description:
+  subtitle:
     "Preencha seus dados para nossa equipe entrar em contato e caminhar com você nesta missão.",
   action: "https://formsubmit.co/ins.servos@gmail.com",
   nextUrl: "https://servosdoespiritosanto.com",

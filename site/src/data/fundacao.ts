@@ -1,11 +1,12 @@
 import robsonImg from "../assets/images/fundacao/robson-mialho.png";
 import iranyImg from "../assets/images/fundacao/irany-cruz.png";
 import donaCilaImg from "../assets/images/fundacao/dona-cila.png";
-import type { FounderCardData } from "../types/content";
+import missionariosVeteranosImg from "../assets/images/home/missionarios-veteranos.jpg";
+import type { BannerCtaData, FounderCardData } from "../types/content";
 
 export const fundacaoHeader = {
-  kicker: "Nossa Origem",
   title: "A Fundação",
+  subtitle: "A história e a origem da Missão Servos do Espírito Santo.",
 };
 
 export const fundacaoStory = {
@@ -13,7 +14,15 @@ export const fundacaoStory = {
   leadRest:
     "nasceu de um “sim” improvável. Um pequeno vaso que parecia não comportar tamanha graça, mas que se deixou moldar pelo Oleiro.",
   secondParagraph:
-    "Tudo começou com reuniões simples, orações em casas e um ardor que não cabia no peito. O Carisma foi se desenhando não em papéis, mas na vida ofertada daqueles que acreditaram primeiro. Não é obra humana, mas um sonho de Deus que atravessa gerações.",
+    "Tudo começou com reuniões simples, orações em casas e um ardor que não cabia no peito. O Carisma foi se desenhando não em papéis, mas na vida ofertada daqueles que acreditaram primeiro.",
+  statement:
+    "“Não é obra humana, mas um sonho de Deus que atravessa gerações.”",
+  statementCite: "Missão Servos do Espírito Santo",
+};
+
+export const foundersHeader = {
+  title: "Fundadores",
+  subtitle: "As vidas ofertadas que deram forma ao Carisma.",
 };
 
 export const founders: FounderCardData[] = [
@@ -45,3 +54,23 @@ export const founders: FounderCardData[] = [
     alt: "Dona Cila",
   },
 ];
+
+export const fundacaoBanner: BannerCtaData = {
+  id: "fundacao-sobre-cta",
+  badge: "",
+  title: "CONHEÇA NOSSA ESSÊNCIA",
+  description:
+    "Descubra o Carisma, o Caminho Vocacional e as formas de pertença da Missão Servos.",
+  image: missionariosVeteranosImg,
+  alt: "Missionários da Missão Servos reunidos em fraternidade",
+  cta: {
+    label: "Quem Somos",
+    href: "/sobre.html",
+    variant: "yellow",
+  },
+  secondaryCta: {
+    label: "Seja um Benfeitor",
+    href: "/socio.html",
+    variant: "outline-white",
+  },
+};

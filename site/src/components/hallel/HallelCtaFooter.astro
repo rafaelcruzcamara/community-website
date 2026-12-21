@@ -1,0 +1,48 @@
+---
+import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
+import HallelMorphText from "./HallelMorphText.astro";
+import { hallelCta, hallelFooterLinks } from "../../data/hallel";
+---
+
+<section
+  class="hallel-closing"
+  id="inscricoes"
+  aria-labelledby="hallel-cta-title"
+>
+  <div class="hallel-wrap">
+    <div class="hallel-closing__main" data-reveal="up">
+      <h2
+        id="hallel-cta-title"
+        class="hallel-closing__title"
+        data-morph-heading
+      >
+        <HallelMorphText text={hallelCta.title} />
+      </h2>
+
+      <div class="hallel-closing__action">
+        <p class="hallel-closing__desc">{hallelCta.description}</p>
+        <a
+          href={hallelCta.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hallel-closing__btn"
+        >
+          <span>{hallelCta.buttonLabel}</span>
+          <ArrowUpRight size={18} stroke-width={2} aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="hallel-footer">
+  <div class="hallel-wrap hallel-footer__inner">
+    <nav class="hallel-footer__nav" aria-label="Links institucionais">
+      {hallelFooterLinks.map((link) => (
+        <a href={link.href} class="hallel-footer__link">
+          {link.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</footer>

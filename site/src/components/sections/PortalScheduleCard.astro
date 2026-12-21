@@ -1,6 +1,5 @@
 ---
 import type { ScheduleItemData } from "../../types/content";
-import { getDestinationIcon } from "../../lib/link-icon";
 
 interface Props {
   title: string;
@@ -10,6 +9,7 @@ interface Props {
   houseHref: string;
   whatsappLabel: string;
   whatsappHref: string;
+  reveal?: "up" | "fade";
 }
 
 const {
@@ -20,35 +20,31 @@ const {
   houseHref,
   whatsappLabel,
   whatsappHref,
+  reveal,
 } = Astro.props;
 ---
 
-<div class="portal-schedule">
+<div class="portal-schedule" data-reveal={reveal}>
   <h2 class="portal-rail-title">{title}</h2>
 
   <ul class="portal-schedule__list">
-    {items.map((item) => {
-      const icon = getDestinationIcon(item.href);
-      return (
-        <li class="portal-schedule__item">
-          <a
-            href={item.href}
-            target={item.external ? "_blank" : undefined}
-            rel={item.external ? "noopener noreferrer" : undefined}
-            class="portal-schedule__link"
-          >
-            <div class="portal-schedule__text">
+    {items.map((item) => (
+      <li class="portal-schedule__item">
+        <a
+          href={item.href}
+          target={item.external ? "_blank" : undefined}
+          rel={item.external ? "noopener noreferrer" : undefined}
+          class="portal-schedule__link"
+        >
+          <div class="portal-schedule__text">
+            {item.when && (
               <span class="portal-schedule__when">{item.when}</span>
-              <span class="portal-schedule__title">{item.title}</span>
-            </div>
-            <i
-              class:list={[icon, "portal-schedule__icon"]}
-              aria-hidden="true"
-            />
-          </a>
-        </li>
-      );
-    })}
+            )}
+            <span class="portal-schedule__title">{item.title}</span>
+          </div>
+        </a>
+      </li>
+    ))}
   </ul>
 
   <div class="portal-schedule__footer">
@@ -58,7 +54,6 @@ const {
       rel="noopener noreferrer"
       class="portal-schedule__meta-link"
     >
-      <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
       <span>
         {houseLabel} · {houseCity}
       </span>
@@ -69,7 +64,6 @@ const {
       rel="noopener noreferrer"
       class="portal-schedule__meta-link"
     >
-      <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
       <span>{whatsappLabel}</span>
     </a>
   </div>

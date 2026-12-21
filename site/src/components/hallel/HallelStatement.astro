@@ -1,0 +1,28 @@
+---
+import HallelMorphText from "./HallelMorphText.astro";
+
+interface Props {
+  quote: string;
+  author?: string;
+  align?: "center" | "left";
+}
+
+const { quote, author, align = "center" } = Astro.props;
+---
+
+<section class:list={["hallel-statement", `hallel-statement--${align}`]}>
+  <div class="hallel-wrap" data-reveal="up">
+    {author ? (
+      <figure class="hallel-quote-block">
+        <blockquote class="hallel-statement__quote" data-morph-heading>
+          <HallelMorphText text={quote} />
+        </blockquote>
+        <figcaption class="hallel-statement__author">{author}</figcaption>
+      </figure>
+    ) : (
+      <p class="hallel-statement__quote" data-morph-heading>
+        <HallelMorphText text={quote} />
+      </p>
+    )}
+  </div>
+</section>

@@ -4,12 +4,13 @@ import type { NewsBulletData } from "../../types/content";
 interface Props {
   title: string;
   items: NewsBulletData[];
+  reveal?: "up" | "fade";
 }
 
-const { title, items } = Astro.props;
+const { title, items, reveal } = Astro.props;
 ---
 
-<div class="portal-bulletin">
+<div class="portal-bulletin" data-reveal={reveal}>
   <h2 class="portal-rail-title">{title}</h2>
 
   <ul class="portal-bulletin__list">
@@ -22,7 +23,6 @@ const { title, items } = Astro.props;
           class="portal-bulletin__link"
         >
           <span class="portal-bulletin__headline">{item.title}</span>
-          <span class="portal-bulletin__tag">{item.tag}</span>
         </a>
       </li>
     ))}

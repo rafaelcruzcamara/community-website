@@ -1,6 +1,6 @@
 import heroMissionariosImg from "../assets/images/sobre/hero-missionarios.png";
-import comunidadeVidaImg from "../assets/images/sobre/comunidade-vida.png";
-import terceiroEloImg from "../assets/images/sobre/terceiro-elo.png";
+import vidaBannerImg from "../assets/images/home/vidabanner.png";
+import terceiroEloBannerImg from "../assets/images/home/3elobanner.png";
 import amigosComunidadeImg from "../assets/images/sobre/amigos-comunidade.jpg";
 import vocacionalBannerImg from "../assets/images/sobre/vocacional-banner.png";
 
@@ -13,6 +13,7 @@ import type {
 
 export const sobreHero = {
   kicker: "Nossa Essência",
+  title: "Anunciar a Palavra de Deus com ardor missionário.",
   descriptionLines: [
     "Sede em Nossa Senhora do Livramento - MT.",
     "Na oração, na vida fraterna e na missionariedade, buscamos a conversão do coração.",
@@ -29,13 +30,13 @@ export const sobreHero = {
 export const sobreMosaic = {
   carisma: {
     label: "Carisma",
-    headline:
-      "Anunciar o Evangelho com Alegria para que Cristo seja tudo em todos.",
+    headline: "",
   },
   missao: {
     label: "Missão",
-    text: "Buscar a transformação integral da pessoa humana a partir do Batismo no Espírito Santo.",
+    text: "",
   },
+  profeciaLabel: "Profecia da Comunidade",
   profecia:
     "“Preparai vossas mochilas, levantai vossos acampamentos, tomai meu estandarte em vossas mãos e ide para onde Eu vos mostrar, coisas impossíveis lhe serão apresentadas, não tenhais medo, Eu irei à vossa frente.”",
 };
@@ -80,7 +81,7 @@ export const membershipsHeader = {
 export const membershipCards: MembershipCardData[] = [
   {
     id: "comunidade-vida",
-    badge: "Entrega Total",
+    badge: "",
     title: "Comunidade de Vida",
     subtitle: "Deixam tudo para anunciar o Tudo.",
     paragraphs: [
@@ -88,12 +89,12 @@ export const membershipCards: MembershipCardData[] = [
       "Dedicam 24 horas do seu dia à evangelização, à oração comunitária e ao serviço aos irmãos, sendo o rosto visível do Carisma em tempo integral.",
     ],
     theme: "dark",
-    image: comunidadeVidaImg,
+    image: vidaBannerImg,
     alt: "Consagrados da Comunidade de Vida",
   },
   {
     id: "terceiro-elo",
-    badge: "Espiritualidade Partilhada",
+    badge: "",
     title: "3º Elo",
     subtitle: "No mundo, mas não do mundo.",
     paragraphs: [
@@ -101,12 +102,12 @@ export const membershipCards: MembershipCardData[] = [
       "Têm o compromisso de viver o Carisma em seus lares e ambientes profissionais, sendo fermento na massa e levando o anúncio a lugares onde a vida consagrada não chega.",
     ],
     theme: "light",
-    image: terceiroEloImg,
+    image: terceiroEloBannerImg,
     alt: "Membros do Terceiro Elo",
   },
   {
     id: "amigos-comunidade",
-    badge: "Providência Divina",
+    badge: "",
     title: "Amigos da Comunidade",
     subtitle: "Braços que sustentam a missão.",
     paragraphs: [
@@ -132,6 +133,5 @@ export const vocacionalBanner: BannerCtaData = {
     label: "Quero Discernir meu Chamado",
     href: "/contato.html",
     variant: "yellow",
-    icon: "fa-solid fa-arrow-right",
   },
 };

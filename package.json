@@ -1,0 +1,23 @@
+{
+  "name": "missao-servos-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "site",
+    "cms",
+    "packages/contracts"
+  ],
+  "engines": {
+    "node": ">=22.23.4",
+    "npm": ">=9.6.5"
+  },
+  "scripts": {
+    "dev:site": "npm --workspace=site run dev",
+    "build:site": "npm --workspace=site run build",
+    "check:site": "npm --workspace=site run check",
+    "test:site": "npm --workspace=site test",
+    "test:e2e:site": "npm --workspace=site run test:e2e",
+    "format:site": "npm --workspace=site run format",
+    "format:check:site": "npm --workspace=site run format:check"
+  }
+}

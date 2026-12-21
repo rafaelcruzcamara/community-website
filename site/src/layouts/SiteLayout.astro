@@ -5,6 +5,7 @@ import { siteConfig } from "../data/site";
 import type { NavPageKey } from "../types/content";
 import "../styles/tokens.css";
 import "../styles/base.css";
+import "../styles/motion.css";
 import "../styles/components.css";
 
 interface Props {
@@ -16,7 +17,7 @@ interface Props {
   showHeader?: boolean;
   showFooter?: boolean;
   theme?: "light" | "dark";
-  navVariant?: "default" | "glass-dark";
+  navVariant?: "default" | "glass-dark" | "compact-dark";
 }
 
 const {
@@ -31,12 +32,7 @@ const {
   navVariant = "default",
 } = Astro.props;
 
-const usesMontserrat = active === "index" || active === "fundacao";
-const bodyClass = [
-  "mises-layout",
-  theme === "dark" ? "mises-layout--dark" : "",
-  usesMontserrat ? "mises-layout--home-montserrat" : "",
-]
+const bodyClass = ["mises-layout", theme === "dark" ? "mises-layout--dark" : ""]
   .filter(Boolean)
   .join(" ");
 const pathname =
@@ -109,6 +105,15 @@ const socialImage = new URL(image, Astro.site);
       </style>
     </noscript>
 
+    <script is:inline>
+      if (
+        "IntersectionObserver" in window &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        document.documentElement.classList.add("motion-ready");
+      }
+    </script>
+
     <link rel="shortcut icon" href={siteConfig.favicon} type="image/png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -116,14 +121,8 @@ const socialImage = new URL(image, Astro.site);
 
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800;900&family=Red+Hat+Text:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"
     />
-    {usesMontserrat && (
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
-      />
-    )}
 
     <link
       rel="stylesheet"
@@ -145,5 +144,10 @@ const socialImage = new URL(image, Astro.site);
     </main>
 
     {showFooter && <Footer />}
+
+    <script>
+      import { initializeMotion } from "../lib/motion";
+      initializeMotion();
+    </script>
   </body>
 </html>

@@ -1,0 +1,1050 @@
+/* ==========================================================================
+   ESTILOS DA HOME — PORTAL EDITORIAL E SHOWCASE CARDS
+   ========================================================================== */
+
+.home-page > h1 {
+  font-size: 2.5rem;
+}
+
+.portal-section-lead {
+  margin: calc(var(--space-md) * -0.75) 0 0;
+  font-family: var(--font-text);
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: var(--text-soft);
+  max-width: 56ch;
+  text-align: left;
+}
+
+.portal-editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.portal-editorial-grid .showcase-card {
+  aspect-ratio: 16 / 10;
+}
+
+/* Título minimalista dos blocos da coluna lateral */
+.portal-rail-title {
+  margin: 0 0 var(--space-sm);
+  padding-top: 0;
+  font-family: var(--font);
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: var(--black);
+}
+
+/* Boletim da Missão — lista limpa, sem cor de fundo e sem tags na frente */
+.portal-bulletin {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+}
+
+.portal-bulletin .portal-rail-title,
+.portal-schedule .portal-rail-title {
+  margin: 0 0 var(--space-sm);
+  padding: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: var(--black);
+}
+
+.portal-bulletin__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.portal-bulletin__item {
+  border-top: 1px solid rgba(20, 18, 12, 0.08);
+}
+
+.portal-bulletin__link {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 14px 0;
+  text-decoration: none;
+  color: inherit;
+}
+
+.portal-bulletin__headline {
+  font-family: var(--font);
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--black);
+  transition: color var(--duration-fast) var(--ease-editorial);
+}
+
+.portal-bulletin__link:hover .portal-bulletin__headline,
+.portal-bulletin__link:focus-visible .portal-bulletin__headline {
+  color: var(--accent-on-light);
+}
+
+/* Caderno Editorial (Frentes de Missão + Coluna Lateral com base alinhada) */
+.portal-journal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 44px;
+  align-items: stretch;
+}
+
+.portal-journal__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  min-width: 0;
+}
+
+.portal-journal__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.portal-journal__banner {
+  margin-top: auto;
+}
+
+.portal-journal__rail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  height: 100%;
+  min-width: 0;
+}
+
+/* Matéria-chefe horizontal do caderno (plana no papel, sem divisória) */
+.journal-lead {
+  padding-bottom: 8px;
+}
+
+.journal-lead__link {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: 44px;
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+}
+
+.journal-lead__media {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--photo-bg);
+  box-shadow: inset 0 0 0 1px rgba(17, 17, 17, 0.06);
+}
+
+.journal-lead__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--duration-media) var(--ease-editorial);
+}
+
+.journal-lead:hover .journal-lead__img,
+.journal-lead__link:focus-visible .journal-lead__img {
+  transform: scale(1.028);
+}
+
+.journal-lead__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  min-width: 0;
+}
+
+.journal-lead__title {
+  margin: 0;
+  font-family: var(--font);
+  font-size: clamp(1.38rem, 2vw, 1.72rem);
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -0.024em;
+  color: var(--black);
+  text-wrap: balance;
+  transition: color var(--duration-fast) var(--ease-editorial);
+}
+
+.journal-lead:hover .journal-lead__title,
+.journal-lead__link:focus-visible .journal-lead__title {
+  color: var(--accent-on-light);
+}
+
+.journal-lead__summary {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: 0.94rem;
+  line-height: 1.76;
+  color: var(--text-soft);
+  max-width: 48ch;
+  text-wrap: pretty;
+}
+
+/* Artigo clássico de jornal/blog (foto + texto plano direto no papel) */
+.journal-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.journal-card__link {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+}
+
+.journal-card__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--photo-bg);
+  box-shadow: inset 0 0 0 1px rgba(17, 17, 17, 0.06);
+}
+
+.journal-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--duration-media) var(--ease-editorial);
+}
+
+.journal-card:hover .journal-card__img,
+.journal-card__link:focus-visible .journal-card__img {
+  transform: scale(1.028);
+}
+
+.journal-card__body {
+  padding: 18px 10px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-2xs);
+}
+
+.journal-card__title {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1.04rem;
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+  color: var(--black);
+  text-wrap: balance;
+  transition: color var(--duration-fast) var(--ease-editorial);
+}
+
+.journal-card:hover .journal-card__title,
+.journal-card__link:focus-visible .journal-card__title {
+  color: var(--accent-on-light);
+}
+
+.journal-card__meta {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-on-light);
+  line-height: 1.5;
+}
+
+.journal-card__summary {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: 0.91rem;
+  line-height: 1.74;
+  color: var(--text-soft);
+  max-width: 40ch;
+  text-wrap: pretty;
+}
+
+/* Programação e Casa — card escuro padronizado com o Boletim e alinhado à base do penúltimo ad */
+.portal-schedule {
+  flex: 1 1 auto;
+  padding: 28px 26px;
+  border-radius: var(--radius-md);
+  background: var(--black);
+  color: var(--white);
+  border: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.portal-schedule .portal-rail-title {
+  color: var(--white);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  margin-bottom: 4px;
+}
+
+.portal-schedule__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.portal-schedule__item {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.portal-schedule__item:first-child {
+  border-top: 0;
+}
+
+.portal-schedule__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  text-decoration: none;
+  color: inherit;
+}
+
+.portal-schedule__text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.portal-schedule__when {
+  font-family: var(--font-text);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--yellow);
+  font-variant-numeric: tabular-nums;
+}
+
+.portal-schedule__title {
+  font-family: var(--font);
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--white);
+  transition: color var(--duration-fast) var(--ease-editorial);
+}
+
+.portal-schedule__link:hover .portal-schedule__title,
+.portal-schedule__link:focus-visible .portal-schedule__title {
+  color: var(--yellow);
+}
+
+.portal-schedule__footer {
+  margin-top: auto;
+  padding-top: var(--space-md);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.portal-schedule__meta-link {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-text);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-editorial);
+}
+
+.portal-schedule__meta-link:hover,
+.portal-schedule__meta-link:focus-visible {
+  color: var(--yellow);
+}
+
+/* Espaços de Propaganda do Admin (pasta ads/) — 100% imagem limpa + link */
+.portal-ad {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 0;
+  background: var(--photo-bg);
+}
+
+.portal-ad--leaderboard {
+  aspect-ratio: 3 / 1;
+}
+
+.portal-ad--wide {
+  aspect-ratio: 9 / 4;
+}
+
+.portal-ad--portrait {
+  aspect-ratio: 4 / 5;
+}
+
+.portal-ad--rect {
+  aspect-ratio: 16 / 9;
+}
+
+.portal-ad--square {
+  aspect-ratio: 1 / 1;
+}
+
+.portal-ad__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--duration-media) var(--ease-editorial);
+}
+
+.portal-ad:hover .portal-ad__img,
+.portal-ad:focus-visible .portal-ad__img {
+  transform: scale(1.02);
+}
+
+.portal-ad-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* Card de vídeo/live limpo (miniatura 16:9 sem texto sobreposto + legenda abaixo) */
+.live-video-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.live-video-card__link {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+}
+
+.live-video-card__thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--photo-bg);
+  box-shadow: inset 0 0 0 1px rgba(17, 17, 17, 0.08);
+}
+
+.live-video-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--duration-media) var(--ease-editorial);
+}
+
+.live-video-card:hover .live-video-card__img,
+.live-video-card__link:focus-visible .live-video-card__img {
+  transform: scale(1.028);
+}
+
+.live-video-card__body {
+  padding: 18px 10px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-2xs);
+}
+
+.live-video-card__title {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1.04rem;
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+  color: var(--black);
+  text-wrap: balance;
+  transition: color var(--duration-fast) var(--ease-editorial);
+}
+
+.live-video-card:hover .live-video-card__title,
+.live-video-card__link:focus-visible .live-video-card__title {
+  color: var(--accent-on-light);
+}
+
+.live-video-card__meta {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-on-light);
+  line-height: 1.5;
+}
+
+/* Continente Digital — lead editorial lapidado (plano no papel, mesmo ritmo de Nossas Frentes) */
+.portal-digital-lead__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: 44px;
+  align-items: center;
+}
+
+.portal-digital-lead__media {
+  display: block;
+}
+
+.portal-digital-lead__media:hover .journal-lead__img,
+.portal-digital-lead__media:focus-visible .journal-lead__img {
+  transform: scale(1.028);
+}
+
+.portal-digital-lead__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  min-width: 0;
+}
+
+.portal-digital-lead__title-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-editorial);
+}
+
+.portal-digital-lead__title-link:hover {
+  color: var(--accent-on-light);
+}
+
+.portal-digital-lead__metrics {
+  margin: var(--space-2xs) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.portal-digital-lead__metric {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.portal-digital-lead__val {
+  margin: 0;
+  font-family: var(--font);
+  font-size: clamp(1.25rem, 1.8vw, 1.52rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--black);
+  font-variant-numeric: tabular-nums;
+}
+
+.portal-digital-lead__label {
+  font-family: var(--font-text);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-on-light);
+  line-height: 1.3;
+}
+
+.portal-digital-lead__links {
+  margin-top: 2px;
+  padding-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+}
+
+.portal-digital-lead__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  font-family: var(--font-text);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--black);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-editorial);
+}
+
+.portal-digital-lead__action--muted {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.portal-digital-lead__action i {
+  font-size: 0.92rem;
+  opacity: 0.8;
+}
+
+.portal-digital-lead__action:hover {
+  color: var(--accent-on-light);
+}
+
+/* Benfeitor — Sustente a Obra (acima do banner da citação) */
+.portal-benefactor {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: 44px;
+  align-items: center;
+}
+
+.portal-benefactor__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--photo-bg);
+  box-shadow: inset 0 0 0 1px rgba(17, 17, 17, 0.06);
+}
+
+.portal-benefactor__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.portal-benefactor__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  min-width: 0;
+}
+
+.portal-benefactor__title {
+  margin: 0;
+  font-family: var(--font);
+  font-size: clamp(1.38rem, 2.05vw, 1.76rem);
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -0.024em;
+  color: var(--black);
+  text-wrap: balance;
+}
+
+.portal-benefactor__text {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: 0.96rem;
+  line-height: 1.76;
+  color: var(--text-soft);
+  max-width: 48ch;
+  text-wrap: pretty;
+}
+
+.portal-benefactor__note {
+  margin: 0;
+  padding-top: 0;
+  font-family: var(--font-text);
+  font-size: 0.84rem;
+  line-height: 1.65;
+  color: var(--muted);
+  max-width: 48ch;
+}
+
+.portal-benefactor__actions {
+  margin-top: var(--space-2xs);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) 20px;
+}
+
+.portal-benefactor__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 12px 26px;
+  border-radius: var(--radius-md);
+  background: var(--black);
+  color: #faf9f5;
+  border: 1px solid var(--black);
+  font-family: var(--font);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.1;
+  text-decoration: none;
+  transition:
+    background-color var(--duration-fast) var(--ease-editorial),
+    border-color var(--duration-fast) var(--ease-editorial),
+    transform var(--duration-instant) var(--ease-editorial);
+}
+
+.portal-benefactor__cta:hover {
+  background: #292825;
+  border-color: #292825;
+  color: var(--white);
+}
+
+.portal-benefactor__secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 12px 26px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  font-family: var(--font);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.1;
+  color: var(--black);
+  text-decoration: none;
+  transition:
+    border-color var(--duration-fast) var(--ease-editorial),
+    background-color var(--duration-fast) var(--ease-editorial),
+    transform var(--duration-instant) var(--ease-editorial);
+}
+
+.portal-benefactor__secondary:hover {
+  border-color: var(--black);
+  background: var(--surface-subtle);
+}
+
+.quote-band--portal {
+  border-radius: var(--radius-md);
+}
+
+.quote-band__rule {
+  display: block;
+  width: min(220px, 60%);
+  height: 1px;
+  background: rgba(255, 255, 255, 0.45);
+  margin: 0 auto 18px;
+}
+
+.quote-band--portal .quote-band__cite {
+  color: var(--yellow);
+  font-weight: 500;
+  letter-spacing: 0.28em;
+}
+
+.home-featured-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: var(--space-md);
+  align-items: stretch;
+}
+
+.bento-right-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+/* --------------------------------------------------------------------------
+   7B. CARDS DE DESTAQUE DA HOME (PADRÃO REFERÊNCIA FIGMA — MONTSERRAT)
+   Foto cheia + degradê inferior + título centralizado + linha 1px + subtítulo amarelo
+   -------------------------------------------------------------------------- */
+.showcase-card {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #000000;
+  color: var(--white);
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px 26px 26px;
+  isolation: isolate;
+}
+
+.showcase-card--featured {
+  height: 100%;
+  min-height: 460px;
+  aspect-ratio: auto;
+  padding: 28px 34px 34px;
+}
+
+.showcase-card--stretch {
+  height: 100%;
+  min-height: 360px;
+  aspect-ratio: auto;
+  padding: 24px 30px 30px;
+}
+
+.showcase-card--compact {
+  padding: 16px 20px 20px;
+}
+
+.showcase-card__slides {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.showcase-card__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.65s ease-in-out;
+}
+
+.showcase-card__slide.is-active {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase-card__slide {
+    transition: none;
+  }
+}
+
+.showcase-card__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  transition: transform var(--duration-media) var(--ease-editorial);
+}
+
+.showcase-card:hover .showcase-card__bg,
+.showcase-card:focus-visible .showcase-card__bg {
+  transform: scale(1.03);
+}
+
+.showcase-card__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.08) 38%,
+    rgba(0, 0, 0, 0.68) 68%,
+    rgba(0, 0, 0, 0.92) 100%
+  );
+  z-index: 1;
+}
+
+.showcase-card__caption {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.showcase-card--featured .showcase-card__caption {
+  gap: 10px;
+}
+
+.showcase-card__title {
+  margin: 0;
+  font-family: var(--font);
+  font-size: clamp(1.06rem, 1.55vw, 1.44rem);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--white);
+  text-wrap: balance;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+
+.showcase-card--featured .showcase-card__title {
+  font-size: clamp(1.42rem, 2.25vw, 1.98rem);
+}
+
+.showcase-card--stretch .showcase-card__title {
+  font-size: clamp(1.18rem, 1.8vw, 1.62rem);
+}
+
+.showcase-card--compact .showcase-card__title {
+  font-size: clamp(0.98rem, 1.25vw, 1.18rem);
+}
+
+.showcase-card__rule {
+  display: block;
+  width: min(86%, 400px);
+  height: 1px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.showcase-card--featured .showcase-card__rule {
+  width: min(90%, 460px);
+}
+
+.showcase-card--compact .showcase-card__rule {
+  width: 82%;
+}
+
+.showcase-card__subtitle {
+  display: block;
+  font-family: var(--font-text);
+  font-size: clamp(0.72rem, 0.9vw, 0.82rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.36em;
+  padding-left: 0.36em;
+  text-transform: uppercase;
+  color: var(--yellow);
+}
+
+.showcase-card--featured .showcase-card__subtitle {
+  font-size: clamp(0.82rem, 1.05vw, 0.94rem);
+  letter-spacing: 0.42em;
+  padding-left: 0.42em;
+}
+
+.showcase-card--compact .showcase-card__subtitle {
+  font-size: 0.7rem;
+  letter-spacing: 0.28em;
+  padding-left: 0.28em;
+}
+
+/* Citação Papal / Institucional */
+.quote-band {
+  border-radius: var(--radius-md);
+  padding: clamp(52px, 6vw, 84px) clamp(28px, 5vw, 64px);
+  background: var(--black);
+  color: var(--white);
+  text-align: center;
+}
+
+.quote-band__inner {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.quote-band__text {
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
+  line-height: 1.8;
+  margin-bottom: 32px;
+}
+
+.quote-band__cite {
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-dark);
+}
+
+@media (max-width: 1120px) {
+  .portal-journal {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: var(--space-lg);
+  }
+
+  .portal-journal__rail {
+    padding-left: 0;
+    border-left: 0;
+    height: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md);
+    align-items: start;
+  }
+}
+
+@media (max-width: 960px) {
+  .portal-journal__rail,
+  .portal-journal__grid,
+  .portal-editorial-grid,
+  .portal-digital-lead__grid,
+  .portal-benefactor,
+  .portal-ad-pair,
+  .journal-lead__link,
+  .home-featured-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .journal-lead__body,
+  .portal-digital-lead__body,
+  .portal-benefactor__body {
+    align-items: center;
+    text-align: center;
+  }
+
+  .portal-digital-lead__links,
+  .portal-benefactor__actions {
+    justify-content: center;
+  }
+
+  .showcase-card--featured,
+  .showcase-card--stretch {
+    height: auto;
+    min-height: 320px;
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (max-width: 640px) {
+  .portal-digital-lead__metrics {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .portal-benefactor__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .portal-benefactor__cta,
+  .portal-benefactor__secondary {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .showcase-card,
+  .showcase-card--featured,
+  .showcase-card--stretch {
+    aspect-ratio: 4 / 3;
+    min-height: 240px;
+    padding: 18px 18px 22px;
+  }
+}

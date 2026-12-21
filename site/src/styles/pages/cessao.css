@@ -1,0 +1,523 @@
+/* ==========================================================================
+   ESTILOS DA PÁGINA CHÁCARA E RETIROS (DESIGN SYSTEM EDITORIAL)
+   ========================================================================== */
+
+.cessao-page {
+  padding-top: var(--space-2xs);
+}
+
+/* Cabeçalho padrão centralizado de seção */
+.cessao-section-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-xs);
+}
+
+.cessao-section-intro__title {
+  margin: 0;
+  font-family: var(--font);
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--black);
+}
+
+.cessao-section-intro__subtitle {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--accent-on-light);
+  max-width: 52ch;
+  text-wrap: balance;
+}
+
+/* Dobra 1 — Hero editorial aberto */
+.cessao-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
+  gap: 40px;
+  align-items: center;
+  padding-top: var(--space-xs);
+}
+
+.cessao-hero__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+.cessao-hero__title {
+  margin: 0;
+  font-family: var(--font);
+  font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--black);
+  text-wrap: balance;
+}
+
+.cessao-hero__desc {
+  margin: 0;
+  width: 100%;
+  max-width: 48ch;
+  font-family: var(--font-text);
+  font-size: 0.98rem;
+  line-height: 1.78;
+  color: var(--text-soft);
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+.cessao-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: var(--space-xs);
+}
+
+.cessao-hero__media {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+
+.cessao-hero__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+#galeria {
+  scroll-margin-top: var(--space-lg);
+}
+
+/* Dobra 2 — Citação institucional em bloco escuro */
+.cessao-quote {
+  margin: 0;
+  border-radius: var(--radius-md);
+  padding: clamp(40px, 5vw, 64px) clamp(28px, 5vw, 64px);
+  background: var(--black);
+  color: var(--white);
+  text-align: center;
+}
+
+.cessao-quote__text {
+  margin: 0 auto 24px;
+  max-width: 36ch;
+  font-family: var(--font);
+  font-size: clamp(1.18rem, 2vw, 1.52rem);
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.cessao-quote__rule {
+  display: block;
+  width: min(200px, 55%);
+  height: 1px;
+  background: rgba(255, 255, 255, 0.45);
+  margin: 0 auto 16px;
+}
+
+.cessao-quote__cite {
+  font-style: normal;
+  font-family: var(--font-text);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--yellow);
+}
+
+/* Dobra 3 — Estrutura Completa em split aberto */
+.cessao-structure {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.cessao-structure__media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--photo-bg);
+}
+
+.cessao-structure__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cessao-structure__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  min-width: 0;
+}
+
+.cessao-structure__desc {
+  margin: 0;
+  width: 100%;
+  max-width: 52ch;
+  font-family: var(--font-text);
+  font-size: 0.96rem;
+  line-height: 1.78;
+  color: var(--text-soft);
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+.cessao-specs {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md) var(--space-lg);
+}
+
+.cessao-specs__item {
+  border-top: 1px solid var(--border-light);
+  padding-top: var(--space-xs);
+}
+
+.cessao-specs__item dt {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--black);
+}
+
+.cessao-specs__item dd {
+  margin: 6px 0 0;
+  font-family: var(--font-text);
+  font-size: 0.86rem;
+  line-height: 1.62;
+  color: var(--text-soft);
+}
+
+/* Dobra 4 — Galeria de fotos e vídeos (filtros 5px, sem bounce/play badge) */
+.gallery-filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+}
+
+.filter-btn {
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--black);
+  font-family: var(--font);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.1;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-editorial),
+    color var(--duration-fast) var(--ease-editorial),
+    border-color var(--duration-fast) var(--ease-editorial),
+    transform var(--duration-instant) var(--ease-editorial);
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: var(--black);
+  color: var(--white);
+  border-color: var(--black);
+}
+
+.premium-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.gallery-item {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: var(--photo-bg);
+  cursor: pointer;
+}
+
+.gallery-item.hide {
+  display: none;
+}
+
+.gallery-item img,
+.gallery-item video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  transition: transform var(--duration-media) var(--ease-editorial);
+}
+
+.gallery-item:hover img,
+.gallery-item:hover video,
+.gallery-item:focus-visible img,
+.gallery-item:focus-visible video {
+  transform: scale(1.03);
+}
+
+.gallery-item .overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 28px 16px 14px;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.84) 0%,
+    rgba(0, 0, 0, 0.28) 55%,
+    transparent 100%
+  );
+  color: var(--white);
+  font-family: var(--font);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.25;
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-editorial);
+  z-index: 2;
+}
+
+.gallery-item:hover .overlay,
+.gallery-item:focus-visible .overlay {
+  opacity: 1;
+}
+
+/* Lightbox nativo <dialog> */
+.lightbox-modal {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(0, 0, 0, 0.94);
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-modal[open] {
+  display: flex;
+}
+
+.lightbox-modal::backdrop {
+  background: rgba(0, 0, 0, 0.9);
+}
+
+.lightbox-content {
+  width: 90%;
+  max-width: 1160px;
+  height: 82vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-content img,
+.lightbox-content video {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+}
+
+.lb-btn {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(17, 17, 17, 0.82);
+  color: var(--white);
+  font-size: 1.15rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-editorial),
+    color var(--duration-fast) var(--ease-editorial),
+    border-color var(--duration-fast) var(--ease-editorial);
+}
+
+.lb-btn:hover {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--black);
+}
+
+.lb-close {
+  top: 20px;
+  right: 20px;
+}
+
+.lb-prev {
+  left: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lb-next {
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Dobra 5 — FAQ nativo <details> em lista editorial aberta */
+.faq-section {
+  max-width: 820px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.faq-item {
+  border-top: 1px solid var(--border-light);
+  padding: 20px 0;
+}
+
+.faq-item:last-child {
+  border-bottom: 1px solid var(--border-light);
+}
+
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: 44px;
+  font-family: var(--font);
+  font-size: 1.04rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--black);
+  cursor: pointer;
+  list-style: none;
+  transition: color var(--duration-fast) var(--ease-editorial);
+}
+
+.faq-question:hover {
+  color: var(--accent-on-light);
+}
+
+.faq-question::-webkit-details-marker {
+  display: none;
+}
+
+.faq-question i {
+  color: var(--accent-on-light);
+  font-size: 0.96rem;
+  flex-shrink: 0;
+  transition:
+    transform var(--duration-base) var(--ease-editorial),
+    color var(--duration-fast) var(--ease-editorial);
+}
+
+.faq-item[open] .faq-question i {
+  transform: rotate(45deg);
+  color: var(--black);
+}
+
+.faq-answer {
+  margin-top: var(--space-xs);
+  max-width: 66ch;
+  color: var(--text-soft);
+  font-family: var(--font-text);
+  font-size: 0.95rem;
+  line-height: 1.76;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+/* Responsividade */
+@media (max-width: 960px) {
+  .cessao-hero,
+  .cessao-structure {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+
+  .cessao-hero__body {
+    align-items: center;
+    text-align: center;
+  }
+
+  .cessao-hero__actions {
+    justify-content: center;
+  }
+
+  .cessao-structure__desc {
+    max-width: none;
+  }
+
+  .premium-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .cessao-specs {
+    grid-template-columns: 1fr;
+  }
+
+  .premium-gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-item .overlay {
+    opacity: 1;
+  }
+
+  .lb-btn {
+    width: 44px;
+    height: 44px;
+    font-size: 1rem;
+  }
+
+  .lb-prev {
+    left: 10px;
+  }
+
+  .lb-next {
+    right: 10px;
+  }
+}

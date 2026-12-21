@@ -2,171 +2,182 @@
 import SiteLayout from "../layouts/SiteLayout.astro";
 import PixCard from "../components/sections/PixCard.astro";
 import ManagedImage from "../components/ui/ManagedImage.astro";
-import SectionHeader from "../components/ui/SectionHeader.astro";
-import { socioForm, socioHeader, socioPix, socioSlides } from "../data/socio";
+import {
+  socioForm,
+  socioHeader,
+  socioPillars,
+  socioPillarsHeader,
+  socioPix,
+  socioSlides,
+} from "../data/socio";
+import "../styles/pages/socio.css";
 ---
 
-<SiteLayout title="Ajude a Obra | Missão Servos" active="socio">
-  <div class="mises-container">
-    <SectionHeader
-      kicker={socioHeader.kicker}
-      title={socioHeader.titlePrefix}
-      highlight={socioHeader.highlight}
-      titleSuffix={socioHeader.titleSuffix}
-      subtitle={socioHeader.subtitle}
-    />
+<SiteLayout
+  title="Ajude a Obra | Missão Servos"
+  description="Contribua via PIX ou cadastre-se como benfeitor da Missão Servos do Espírito Santo."
+  active="socio"
+>
+  <div class="mises-container socio-page portal-stack">
+    <header class="socio-hero">
+      <h1 class="socio-hero__title">{socioHeader.title}</h1>
+      <p class="socio-hero__subtitle">{socioHeader.subtitle}</p>
+      <p class="socio-hero__lead">{socioHeader.lead}</p>
+    </header>
 
-    <section class="quick-action-grid" aria-label="Frutos da missão e PIX">
-      <div
-        class="donation-carousel"
-        data-donation-carousel
-        aria-label="Fotos da missão"
-        aria-roledescription="carrossel"
-      >
-        {socioSlides.map((slide, index) => (
-          <div class:list={["impact-img", { active: index === 0 }]} data-slide>
-            <ManagedImage
-              src={slide.image}
-              alt={slide.alt}
-              widths={[400, 760, 1080]}
-              sizes="(max-width: 960px) 95vw, 720px"
-              quality={82}
-              loading={index === 0 ? "eager" : "lazy"}
-              fetchpriority={index === 0 ? "high" : undefined}
-              objectPosition="center 20%"
-              class="media-frame__img"
-            />
-          </div>
-        ))}
-
-        <button
-          type="button"
-          data-carousel-pause
-          class="carousel-pause donation-pause"
-        >
-          Pausar carrossel
-        </button>
-
+    <section class="portal-band" aria-label="Frutos da missão e PIX">
+      <div class="quick-action-grid" data-reveal-group>
         <div
-          class="carousel-dots donation-dots"
-          aria-label="Selecionar foto da missão"
+          class="donation-carousel"
+          data-donation-carousel
+          data-reveal="up"
+          aria-label="Fotos da missão"
+          aria-roledescription="carrossel"
         >
-          {socioSlides.map((_, index) => (
-            <button
-              type="button"
-              class:list={["carousel-dot", { active: index === 0 }]}
-              data-slide-index={index}
-              aria-label={`Ver foto ${index + 1} da missão`}
-            />
+          {socioSlides.map((slide, index) => (
+            <div
+              class:list={["impact-img", { active: index === 0 }]}
+              data-slide
+            >
+              <ManagedImage
+                src={slide.image}
+                alt={slide.alt}
+                widths={[400, 760, 1080]}
+                sizes="(max-width: 960px) 95vw, 720px"
+                quality={82}
+                loading={index === 0 ? "eager" : "lazy"}
+                fetchpriority={index === 0 ? "high" : undefined}
+                objectPosition="center 20%"
+                class="media-frame__img"
+              />
+            </div>
           ))}
         </div>
 
-        <div class="overlay-caption">
-          <i class="fa-solid fa-heart" aria-hidden="true"></i>
-          <span>Nossos Frutos</span>
-        </div>
+        <PixCard pix={socioPix} reveal="up" />
       </div>
-
-      <PixCard pix={socioPix} />
     </section>
 
-    <section class="donation-card-wide" aria-label={socioForm.title}>
-      <div class="form-card-intro">
-        <h2>{socioForm.title}</h2>
-        <p>{socioForm.description}</p>
+    <section class="portal-band" aria-label="O que sua contribuição sustenta">
+      <div class="socio-section-intro" data-reveal="up">
+        <h2 class="socio-section-intro__title">{socioPillarsHeader.title}</h2>
+        <p class="socio-section-intro__subtitle">
+          {socioPillarsHeader.subtitle}
+        </p>
       </div>
 
-      <form
-        action={socioForm.action}
-        method="POST"
-        class="smart-form"
-        data-benfeitor-form
-      >
-        <input type="hidden" name="_next" value={socioForm.nextUrl} />
-        <input type="hidden" name="_subject" value={socioForm.subject} />
-        <input type="hidden" name="_template" value="table" />
-        <input
-          type="text"
-          name="_honey"
-          class="sr-only"
-          tabindex="-1"
-          autocomplete="off"
-          aria-hidden="true"
-        />
+      <div class="socio-pillars" data-reveal-group>
+        {socioPillars.map((pillar) => (
+          <article class="socio-pillar" data-reveal="up">
+            <h3>{pillar.title}</h3>
+            <p>{pillar.description}</p>
+          </article>
+        ))}
+      </div>
+    </section>
 
-        <div class="form-group">
-          <div class="double-input">
-            <div>
-              <label for="nome">Nome *</label>
-              <input
-                id="nome"
-                type="text"
-                name="nome"
-                autocomplete="given-name"
-                maxlength="100"
-                class="form-input"
-                required
-              />
-            </div>
-            <div>
-              <label for="sobrenome">Sobrenome *</label>
-              <input
-                id="sobrenome"
-                type="text"
-                name="sobrenome"
-                autocomplete="family-name"
-                maxlength="100"
-                class="form-input"
-                required
-              />
+    <section
+      class="portal-band socio-form-section"
+      aria-label={socioForm.title}
+    >
+      <div class="socio-section-intro" data-reveal="up">
+        <h2 class="socio-section-intro__title">{socioForm.title}</h2>
+        <p class="socio-section-intro__subtitle">{socioForm.subtitle}</p>
+      </div>
+
+      <div class="donation-card-wide" data-reveal="up">
+        <form
+          action={socioForm.action}
+          method="POST"
+          class="smart-form"
+          data-benfeitor-form
+        >
+          <input type="hidden" name="_next" value={socioForm.nextUrl} />
+          <input type="hidden" name="_subject" value={socioForm.subject} />
+          <input type="hidden" name="_template" value="table" />
+          <input
+            type="text"
+            name="_honey"
+            class="sr-only"
+            tabindex="-1"
+            autocomplete="off"
+            aria-hidden="true"
+          />
+
+          <div class="form-group">
+            <div class="double-input">
+              <div>
+                <label for="nome">Nome *</label>
+                <input
+                  id="nome"
+                  type="text"
+                  name="nome"
+                  autocomplete="given-name"
+                  maxlength="100"
+                  class="form-input"
+                  required
+                />
+              </div>
+              <div>
+                <label for="sobrenome">Sobrenome *</label>
+                <input
+                  id="sobrenome"
+                  type="text"
+                  name="sobrenome"
+                  autocomplete="family-name"
+                  maxlength="100"
+                  class="form-input"
+                  required
+                />
+              </div>
             </div>
           </div>
-        </div>
 
-        <div class="form-group">
-          <label for="whatsapp">WhatsApp</label>
-          <input
-            id="whatsapp"
-            type="tel"
-            name="whatsapp"
-            autocomplete="tel"
-            maxlength="20"
-            class="form-input"
-            placeholder="(00) 90000-0000"
-          />
-        </div>
+          <div class="form-group">
+            <label for="whatsapp">WhatsApp</label>
+            <input
+              id="whatsapp"
+              type="tel"
+              name="whatsapp"
+              autocomplete="tel"
+              maxlength="20"
+              class="form-input"
+              placeholder="(00) 90000-0000"
+            />
+          </div>
 
-        <div class="form-group">
-          <label for="email">E-mail *</label>
-          <input
-            id="email"
-            type="email"
-            name="email"
-            autocomplete="email"
-            maxlength="254"
-            class="form-input"
-            placeholder="seu@email.com"
-            required
-          />
-        </div>
+          <div class="form-group">
+            <label for="email">E-mail *</label>
+            <input
+              id="email"
+              type="email"
+              name="email"
+              autocomplete="email"
+              maxlength="254"
+              class="form-input"
+              placeholder="seu@email.com"
+              required
+            />
+          </div>
 
-        <div class="form-group">
-          <label for="mensagem">Mensagem (opcional)</label>
-          <textarea
-            id="mensagem"
-            name="mensagem"
-            maxlength="3000"
-            class="form-input"
-            rows="3"
-            placeholder="Gostaria de dizer algo?"
-          ></textarea>
-        </div>
+          <div class="form-group">
+            <label for="mensagem">Mensagem (opcional)</label>
+            <textarea
+              id="mensagem"
+              name="mensagem"
+              maxlength="3000"
+              class="form-input"
+              rows="3"
+              placeholder="Gostaria de dizer algo?"
+            ></textarea>
+          </div>
 
-        <p class="form-disclaimer">{socioForm.disclaimer}</p>
-        <button type="submit" class="btn-submit-wide" data-submit-benfeitor>
-          {socioForm.submitLabel}
-        </button>
-      </form>
+          <p class="form-disclaimer">{socioForm.disclaimer}</p>
+          <button type="submit" class="btn-submit-wide" data-submit-benfeitor>
+            {socioForm.submitLabel}
+          </button>
+        </form>
+      </div>
     </section>
   </div>
 

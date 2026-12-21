@@ -138,10 +138,11 @@ test("content, banners, FAQ and final counters work without JavaScript", async (
   await expect(page.locator("h1")).toHaveCSS("opacity", "1");
   await expect(page.locator('[data-target="56"]')).toHaveText("56");
   await expect(page.locator("nav")).toHaveCount(1);
-  await expect(page.locator(".story-block .chapter-num")).toHaveText([
-    "01",
-    "02",
-    "03",
+  await expect(page.locator(".story-block .chapter-num")).toHaveCount(0);
+  await expect(page.locator(".story-block h2")).toHaveText([
+    "A Partida",
+    "O Trajeto",
+    "A Graça",
   ]);
   await page.goto("http://127.0.0.1:4321/cessao.html", {
     waitUntil: "domcontentloaded",
@@ -217,6 +218,13 @@ test("donation fields have accessible labels and event dates are stable", async 
   page,
 }) => {
   await page.goto("/socio.html");
+  await expect(
+    page.locator("[data-donation-carousel] .carousel-dot"),
+  ).toHaveCount(0);
+  const donationSlides = await page
+    .locator("[data-donation-carousel] .impact-img")
+    .count();
+  expect(donationSlides).toBeGreaterThan(0);
   await expect(page.getByLabel("Nome *", { exact: true })).toBeEditable();
   await expect(page.getByLabel("Sobrenome *", { exact: true })).toBeEditable();
   await expect(page.getByLabel("E-mail *", { exact: true })).toHaveAttribute(
@@ -278,4 +286,30 @@ test("carousel stays stopped while either pointer or keyboard focus is inside", 
   const focused = await activeIndex();
   await page.clock.fastForward(6000);
   expect(await activeIndex()).toBe(focused);
+});
+
+test("footer logo is enlarged and editorial motion respects reduced motion", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+
+  await expect(page.locator("html")).toHaveClass(/motion-ready/);
+  const logoBox = await page.locator(".mises-footer__logo-img").boundingBox();
+  expect(logoBox).not.toBeNull();
+  expect(logoBox!.height).toBeGreaterThanOrEqual(75);
+
+  const quote = page.locator(".quote-band--portal");
+  await quote.scrollIntoViewIfNeeded();
+  await expect(quote).toHaveAttribute("data-reveal-state", "visible");
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.locator("html")).not.toHaveClass(/motion-ready/);
+  const revealOpacity = await page
+    .locator("[data-reveal]")
+    .first()
+    .evaluate((el) => getComputedStyle(el).opacity);
+  expect(revealOpacity).toBe("1");
 });

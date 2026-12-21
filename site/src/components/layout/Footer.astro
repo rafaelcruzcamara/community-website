@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+import logoImg from "../../assets/images/brand/logo 2.png";
 import { footerColumns } from "../../data/navigation";
 import { siteConfig } from "../../data/site";
 ---
@@ -6,7 +8,23 @@ import { siteConfig } from "../../data/site";
 <footer class="mises-footer">
   <div class="mises-footer__container">
     <div class="mises-footer__brand">
-      <div class="mises-footer__logo">{siteConfig.brandMark}</div>
+      <a
+        href="/"
+        class="mises-footer__brand-link"
+        aria-label={`${siteConfig.shortName} — Início`}
+      >
+        <Image
+          src={logoImg}
+          alt={siteConfig.name}
+          widths={[320, 560]}
+          sizes="(max-width: 640px) 260px, 380px"
+          format="webp"
+          quality={92}
+          loading="lazy"
+          decoding="async"
+          class="mises-footer__logo-img"
+        />
+      </a>
       <p>{siteConfig.tagline}</p>
 
       <div class="mises-footer__social">
@@ -34,8 +52,7 @@ import { siteConfig } from "../../data/site";
                 target={link.external ? "_blank" : undefined}
                 rel={link.external ? "noopener noreferrer" : undefined}
               >
-                {link.icon && <i class={link.icon} aria-hidden="true"></i>}
-                <span>{link.label}</span>
+                {link.label}
               </a>
             </li>
           ))}
@@ -48,6 +65,6 @@ import { siteConfig } from "../../data/site";
     <p>
       &copy; {new Date().getFullYear()} {siteConfig.name}.
     </p>
-    <p>{siteConfig.motto}</p>
+    <p class="mises-footer__motto">{siteConfig.motto}</p>
   </div>
 </footer>

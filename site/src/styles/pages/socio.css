@@ -1,0 +1,406 @@
+/* ==========================================================================
+   ESTILOS DA PÁGINA AJUDE A OBRA / BENFEITOR (DESIGN SYSTEM EDITORIAL)
+   ========================================================================== */
+
+.socio-page {
+  padding-top: var(--space-2xs);
+}
+
+/* Dobra 1 — Abertura editorial centrada */
+.socio-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-xs);
+  padding-top: var(--space-xs);
+}
+
+.socio-hero__title {
+  margin: 0;
+  font-family: var(--font);
+  font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--black);
+  text-wrap: balance;
+}
+
+.socio-hero__subtitle {
+  margin: 0;
+  font-family: var(--font);
+  font-size: clamp(0.98rem, 1.3vw, 1.08rem);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--accent-on-light);
+  max-width: 52ch;
+  text-wrap: balance;
+}
+
+.socio-hero__lead {
+  margin: var(--space-sm) auto 0;
+  width: 100%;
+  max-width: 60ch;
+  font-family: var(--font-text);
+  font-size: 0.98rem;
+  line-height: 1.8;
+  color: var(--text-soft);
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+/* Cabeçalho padrão centralizado de seção */
+.socio-section-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-xs);
+}
+
+.socio-section-intro__title {
+  margin: 0;
+  font-family: var(--font);
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--black);
+}
+
+.socio-section-intro__subtitle {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--accent-on-light);
+  max-width: 52ch;
+  text-wrap: balance;
+}
+
+/* Dobra 2 — Carrossel Frutos da Missão + Card PIX */
+.media-frame__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.quick-action-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: var(--space-lg);
+  align-items: stretch;
+}
+
+.donation-carousel {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  min-height: 460px;
+  height: 100%;
+  background: var(--photo-bg);
+}
+
+.impact-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  opacity: 0;
+  transition: opacity var(--duration-media) var(--ease-editorial);
+}
+
+.impact-img.active {
+  opacity: 1;
+}
+
+.pix-card-hero {
+  background: var(--black);
+  color: var(--white);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.pix-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border-dark);
+  text-align: center;
+}
+
+.pix-header h2 {
+  margin: 0;
+  color: var(--white);
+  font-family: var(--font);
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+.pix-content {
+  padding: var(--space-md) 28px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 20px;
+}
+
+.pix-desc {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--muted-dark);
+  max-width: 30ch;
+}
+
+.qr-code-wrapper {
+  width: 210px;
+  aspect-ratio: 1 / 1;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qr-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.key-wrapper {
+  width: 100%;
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-dark);
+}
+
+.key-label {
+  display: block;
+  font-family: var(--font-text);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--yellow);
+  margin-bottom: 6px;
+}
+
+.key-value {
+  font-family: var(--font);
+  font-size: 1.14rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: var(--space-sm);
+}
+
+.btn-copy-hero {
+  width: 100%;
+}
+
+.btn-copy-hero[data-copied="true"] {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--black);
+}
+
+.btn-copy-hero[data-copied="true"]:hover {
+  background: var(--surface-warm);
+  border-color: var(--surface-warm);
+  color: var(--black);
+}
+
+.pix-status {
+  margin: 10px 0 0;
+  font-family: var(--font-text);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--yellow);
+}
+
+.pix-status:empty {
+  margin-top: 0;
+}
+
+.pix-footer-hero {
+  padding: 14px 20px;
+  border-top: 1px solid var(--border-dark);
+  color: var(--muted-dark);
+  font-family: var(--font-text);
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+/* Dobra 3 — O que o seu sim sustenta (3 colunas abertas) */
+.socio-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+
+.socio-pillar {
+  border-top: 1px solid var(--border-light);
+  padding-top: var(--space-md);
+  text-align: center;
+}
+
+.socio-pillar h3 {
+  margin: 0 0 var(--space-xs);
+  font-family: var(--font);
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--black);
+}
+
+.socio-pillar p {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 34ch;
+  font-family: var(--font-text);
+  font-size: 0.94rem;
+  line-height: 1.74;
+  color: var(--text-soft);
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+/* Dobra 4 — Cadastro de Benfeitor */
+.donation-card-wide {
+  max-width: 780px;
+  width: 100%;
+  margin-inline: auto;
+  background: var(--white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: clamp(28px, 4.5vw, 48px);
+}
+
+.smart-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.double-input {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: var(--space-2xs);
+  font-family: var(--font);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--black);
+}
+
+.form-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--gray-bg);
+  color: var(--black);
+  font-family: var(--font-text);
+  font-size: 0.96rem;
+  transition:
+    border-color var(--duration-fast) var(--ease-editorial),
+    background-color var(--duration-fast) var(--ease-editorial),
+    box-shadow var(--duration-fast) var(--ease-editorial);
+}
+
+.form-input::placeholder {
+  color: var(--muted);
+}
+
+.form-input:focus {
+  background: var(--white);
+  border-color: var(--black);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(138, 101, 0, 0.2);
+}
+
+.form-disclaimer {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.btn-submit-wide {
+  width: 100%;
+  min-height: 48px;
+  padding: 14px 26px;
+  border: 1px solid var(--black);
+  border-radius: var(--radius-md);
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.1;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-editorial),
+    border-color var(--duration-fast) var(--ease-editorial),
+    transform var(--duration-instant) var(--ease-editorial);
+}
+
+.btn-submit-wide:hover:not(:disabled) {
+  background: #292825;
+  border-color: #292825;
+  color: var(--white);
+}
+
+.btn-submit-wide:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+/* Responsividade */
+@media (max-width: 960px) {
+  .quick-action-grid,
+  .socio-pillars {
+    grid-template-columns: 1fr;
+  }
+
+  .donation-carousel {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (max-width: 640px) {
+  .double-input {
+    grid-template-columns: 1fr;
+  }
+}

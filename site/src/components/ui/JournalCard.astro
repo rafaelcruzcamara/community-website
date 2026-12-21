@@ -1,24 +1,25 @@
 ---
 import type { JournalArticleData } from "../../types/content";
-import { getDestinationIcon } from "../../lib/link-icon";
 import ManagedImage from "./ManagedImage.astro";
 
-interface Props extends JournalArticleData {}
+interface Props extends JournalArticleData {
+  reveal?: "up" | "fade";
+}
 
 const {
   title,
+  meta,
   summary,
   image,
   alt,
   objectPosition = "center 28%",
   href,
   external = false,
+  reveal,
 } = Astro.props;
-
-const linkIcon = getDestinationIcon(href);
 ---
 
-<article class="journal-card">
+<article class="journal-card" data-reveal={reveal}>
   <a
     href={href}
     target={external ? "_blank" : undefined}
@@ -39,10 +40,8 @@ const linkIcon = getDestinationIcon(href);
 
     <div class="journal-card__body">
       <h3 class="journal-card__title">{title}</h3>
-      <p class="journal-card__summary">
-        {summary}{" "}
-        <i class:list={[linkIcon, "journal-inline-icon"]} aria-hidden="true" />
-      </p>
+      {meta && <p class="journal-card__meta">{meta}</p>}
+      {summary && <p class="journal-card__summary">{summary}</p>}
     </div>
   </a>
 </article>

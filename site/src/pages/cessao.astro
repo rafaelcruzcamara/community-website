@@ -5,106 +5,126 @@ import FaqAccordion from "../components/sections/FaqAccordion.astro";
 import MediaGallery from "../components/sections/MediaGallery.astro";
 import ButtonLink from "../components/ui/ButtonLink.astro";
 import ManagedImage from "../components/ui/ManagedImage.astro";
-import SectionHeader from "../components/ui/SectionHeader.astro";
 import {
   cessaoFaq,
+  cessaoFaqHeader,
   cessaoGalleryFilters,
   cessaoGalleryHeader,
   cessaoGalleryItems,
   cessaoHero,
-  cessaoLocationBox,
   cessaoLocationCta,
   cessaoStructure,
 } from "../data/cessao";
+import "../styles/pages/cessao.css";
 ---
 
-<SiteLayout title="Cessão | Missão Servos" active="cessao">
-  <div class="mises-container">
+<SiteLayout title="Chácara e Retiros | Missão Servos" active="cessao">
+  <div class="mises-container cessao-page portal-stack">
     <header class="cessao-hero">
-      <ManagedImage
-        src={cessaoHero.image}
-        alt={cessaoHero.imageAlt}
-        widths={[480, 960, 1440]}
-        sizes="(max-width: 960px) 95vw, 1280px"
-        quality={82}
-        loading="eager"
-        fetchpriority="high"
-        class="cessao-hero__bg"
-      />
-      <div class="cessao-hero__scrim" aria-hidden="true"></div>
+      <div class="cessao-hero__body">
+        <h1 class="cessao-hero__title">{cessaoHero.title}</h1>
+        <p class="cessao-hero__desc">{cessaoHero.description}</p>
 
-      <div class="cessao-hero__content">
-        <h1>
-          {cessaoHero.titleLine1}
-          <br />
-          {cessaoHero.titleLine2}
-        </h1>
-        <blockquote>
-          <p>
-            <strong>{cessaoHero.quote}</strong>
-          </p>
-          <cite>{cessaoHero.cite}</cite>
-        </blockquote>
+        <div class="cessao-hero__actions">
+          <ButtonLink
+            href={cessaoHero.ctaHref}
+            external
+            variant="dark"
+            size="md"
+          >
+            {cessaoHero.ctaLabel}
+          </ButtonLink>
+          <ButtonLink
+            href={cessaoHero.secondaryCtaHref}
+            variant="outline"
+            size="md"
+          >
+            {cessaoHero.secondaryCtaLabel}
+          </ButtonLink>
+        </div>
+      </div>
+
+      <div class="cessao-hero__media">
+        <ManagedImage
+          src={cessaoHero.image}
+          alt={cessaoHero.imageAlt}
+          widths={[480, 840, 1280]}
+          sizes="(max-width: 960px) 95vw, 680px"
+          quality={84}
+          loading="eager"
+          fetchpriority="high"
+          class="cessao-hero__img"
+        />
       </div>
     </header>
 
-    <section class="cessao-split" aria-label="Estrutura da Chácara">
-      <div class="cessao-split__text">
-        <h2>
-          {cessaoStructure.titleLine1}
-          <br />
-          {cessaoStructure.titleLine2}
-        </h2>
-        <p>{cessaoStructure.description}</p>
+    <section class="portal-band" aria-label="Espiritualidade do serviço">
+      <blockquote class="cessao-quote" data-reveal="fade">
+        <p class="cessao-quote__text">{cessaoHero.quote}</p>
+        <span
+          class="cessao-quote__rule"
+          data-reveal="rule"
+          aria-hidden="true"
+        ></span>
+        <cite class="cessao-quote__cite">{cessaoHero.cite}</cite>
+      </blockquote>
+    </section>
 
-        <div class="mini-cards-grid">
-          {cessaoStructure.features.map((feature) => (
-            <div class="mini-card">
-              <i class={feature.icon} aria-hidden="true"></i>
-              <span>{feature.label}</span>
-            </div>
-          ))}
-        </div>
-
-        <ButtonLink href={cessaoStructure.ctaHref} external variant="dark">
-          <span>{cessaoStructure.ctaLabel}</span>
-          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-        </ButtonLink>
+    <section class="portal-band" aria-label="Estrutura da Chácara">
+      <div class="cessao-section-intro" data-reveal="up">
+        <h2 class="cessao-section-intro__title">{cessaoStructure.title}</h2>
+        <p class="cessao-section-intro__subtitle">{cessaoStructure.subtitle}</p>
       </div>
 
-      <div class="cessao-split__media">
-        <ManagedImage
-          src={cessaoStructure.image}
-          alt={cessaoStructure.imageAlt}
-          widths={[400, 760, 1080]}
-          sizes="(max-width: 960px) 92vw, 600px"
-          quality={82}
-        />
+      <div class="cessao-structure" data-reveal="up">
+        <div class="cessao-structure__media">
+          <ManagedImage
+            src={cessaoStructure.image}
+            alt={cessaoStructure.imageAlt}
+            widths={[480, 840, 1080]}
+            sizes="(max-width: 960px) 94vw, 620px"
+            quality={82}
+            class="cessao-structure__img"
+          />
+        </div>
+
+        <div class="cessao-structure__body">
+          <p class="cessao-structure__desc">{cessaoStructure.description}</p>
+
+          <dl class="cessao-specs">
+            {cessaoStructure.specs.map((spec) => (
+              <div class="cessao-specs__item">
+                <dt>{spec.title}</dt>
+                <dd>{spec.detail}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
     </section>
 
-    <SectionHeader
-      as="h2"
-      kicker={cessaoGalleryHeader.kicker}
-      title={cessaoGalleryHeader.title}
+    <section
+      id="galeria"
+      class="portal-band"
+      aria-label="Galeria de fotos e vídeos"
+      data-reveal="fade"
+    >
+      <div class="cessao-section-intro">
+        <h2 class="cessao-section-intro__title">{cessaoGalleryHeader.title}</h2>
+        <p class="cessao-section-intro__subtitle">
+          {cessaoGalleryHeader.subtitle}
+        </p>
+      </div>
+
+      <MediaGallery filters={cessaoGalleryFilters} items={cessaoGalleryItems} />
+    </section>
+
+    <FaqAccordion
+      title={cessaoFaqHeader.title}
+      subtitle={cessaoFaqHeader.subtitle}
+      items={cessaoFaq}
     />
 
-    <MediaGallery filters={cessaoGalleryFilters} items={cessaoGalleryItems} />
-
-    <FaqAccordion title="Dúvidas Frequentes" items={cessaoFaq} />
-
-    <BannerCta {...cessaoLocationCta} centered>
-      <div class="cta-info-box">
-        <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>
-        <div>
-          <strong>{cessaoLocationBox.title}</strong>
-          <p>
-            {cessaoLocationBox.line1}
-            <br />
-            {cessaoLocationBox.line2}
-          </p>
-        </div>
-      </div>
-    </BannerCta>
+    <BannerCta {...cessaoLocationCta} centered />
   </div>
 </SiteLayout>

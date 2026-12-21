@@ -101,39 +101,6 @@ export interface CarouselSlideData {
   external?: boolean;
 }
 
-export interface CardAvatarItem {
-  image: ManagedImageSource;
-  alt: string;
-  objectPosition?: string;
-}
-
-export interface MediaCardData {
-  id: string;
-  badge?: string;
-  title: string;
-  description?: string;
-  image: ManagedImageSource;
-  alt: string;
-  ratio: AspectRatio;
-  objectPosition?: string;
-  href: string;
-  external?: boolean;
-  avatars?: CardAvatarItem[];
-  avatarCount?: string;
-  ariaLabel?: string;
-}
-
-export interface EditorialCardData {
-  id: string;
-  badge?: string;
-  badgeVariant?: "black" | "live" | "soft";
-  title: string;
-  highlight?: string;
-  description: string;
-  theme: "light" | "dark" | "yellow";
-  cta?: ActionLink;
-}
-
 export interface BannerCtaData {
   id: string;
   badge: string;
@@ -166,12 +133,13 @@ export interface FounderCardData {
 
 export interface StoryChapterData {
   id: string;
-  number: string;
+  number?: string;
   title: string;
   text: string;
   align: "left" | "right";
   image: ManagedImageSource;
   alt: string;
+  objectPosition?: string;
 }
 
 export type GalleryCategory =
@@ -222,11 +190,13 @@ export interface ContactChannelData {
   label: string;
   title: string;
   lines: string[];
+  description?: string;
   icon: string;
   actionLabel: string;
   href: string;
   external?: boolean;
   kind: "link-card" | "location-card";
+  variant?: ActionLink["variant"];
   actionIcon?: string;
 }
 
@@ -255,7 +225,8 @@ export interface NewsBulletData {
 export interface JournalArticleData {
   id: string;
   title: string;
-  summary: string;
+  meta?: string;
+  summary?: string;
   image: ManagedImageSource;
   alt: string;
   objectPosition?: string;

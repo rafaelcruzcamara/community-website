@@ -21,6 +21,7 @@ export const caminhoHero = {
   titleStroke: "São José",
   image: heroEstradaImg,
   imageAlt: "Estrada do Caminho de São José",
+  imageObjectPosition: "center 86%",
 };
 
 export const caminhoStats: StatItemData[] = [
@@ -41,30 +42,30 @@ export const caminhoStats: StatItemData[] = [
 export const caminhoChapters: StoryChapterData[] = [
   {
     id: "partida",
-    number: "01",
     title: "A Partida",
     text: "Tudo começa na Chácara São José. É o momento de deixar o conforto para trás. Entregamos nossas malas e ficamos apenas com o essencial, confiando que a Providência nos guiará.",
     align: "left",
     image: capPartidaImg,
     alt: "Peregrino iniciando o Caminho de São José",
+    objectPosition: "center 38%",
   },
   {
     id: "trajeto",
-    number: "02",
     title: "O Trajeto",
     text: "Não é apenas andar. É rezar com os pés. O silêncio é obrigatório para ouvirmos a voz de Deus. A cada passo no asfalto ou na terra, entregamos nossas intenções amarradas no cajado.",
     align: "right",
     image: capTrajetoImg,
     alt: "Crucifixo na mão durante a caminhada",
+    objectPosition: "center 35%",
   },
   {
     id: "graca",
-    number: "03",
     title: "A Graça",
     text: "A chegada no Vale de Nossa Senhora Mãe da Divina Providência é o ápice. O cansaço físico dá lugar a uma alegria sobrenatural. É a vitória do espírito sobre a carne.",
     align: "left",
     image: capGracaImg,
     alt: "Chegada e celebração no Vale",
+    objectPosition: "center 28%",
   },
 ];
 
@@ -77,17 +78,62 @@ export interface AlbumPhoto {
   id: string;
   image: ManagedImageSource;
   alt: string;
+  row: "top" | "bottom";
+  orientation: "landscape" | "portrait";
 }
 
 export const caminhoAlbum: AlbumPhoto[] = [
-  { id: "album-1", image: album01Img, alt: "Peregrinos no Caminho" },
-  { id: "album-2", image: album02Img, alt: "Peregrino em oração" },
-  { id: "album-3", image: album03Img, alt: "Grupo do Caminho de São José" },
-  { id: "album-4", image: album04Img, alt: "Cruz levada na caminhada" },
-  { id: "album-5", image: album05Img, alt: "Fogueira noturna no retiro" },
+  {
+    id: "album-3",
+    image: album03Img,
+    alt: "Abraço entre peregrinos no Caminho de São José",
+    row: "top",
+    orientation: "landscape",
+  },
+  {
+    id: "album-2",
+    image: album02Img,
+    alt: "Cajados com fitas e intenções no Caminho",
+    row: "top",
+    orientation: "portrait",
+  },
+  {
+    id: "album-4",
+    image: album04Img,
+    alt: "Peregrinos sorrindo com cajado na estrada",
+    row: "top",
+    orientation: "portrait",
+  },
+  {
+    id: "album-1",
+    image: album01Img,
+    alt: "Peregrinos reunidos durante pregação no Caminho",
+    row: "bottom",
+    orientation: "portrait",
+  },
   {
     id: "album-6",
     image: album06Img,
-    alt: "Estrada percorrida pelos peregrinos",
+    alt: "Religiosos celebrando durante o Caminho de São José",
+    row: "bottom",
+    orientation: "portrait",
+  },
+  {
+    id: "album-5",
+    image: album05Img,
+    alt: "Peregrino carregando a cruz na caminhada",
+    row: "bottom",
+    orientation: "landscape",
   },
 ];
+
+export const CAMINHO_WHATSAPP_URL =
+  "https://wa.me/5565992237716?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20o%20Caminho%20de%20S%C3%A3o%20Jos%C3%A9.";
+
+export const caminhoCta = {
+  title: "Quer viver o Caminho de São José?",
+  description:
+    "Fale com nossa equipe para saber sobre as próximas edições, datas e orientações.",
+  buttonLabel: "Saiba mais",
+  href: CAMINHO_WHATSAPP_URL,
+};
