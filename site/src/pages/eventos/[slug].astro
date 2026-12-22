@@ -88,108 +88,93 @@ const registrationState = getRegistrationState(
   description={event.summary || `Informações e inscrições para ${event.title}.`}
   image={event.cover || undefined}
   active="eventos"
+  theme="dark"
+  showHeader={false}
 >
-  <div class="mises-container event-detail-page portal-stack">
-    <header class="event-detail-top">
-      <nav class="event-detail-topbar" aria-label="Navegação do evento">
-        <a href="/eventos.html" class="event-detail-back">
-          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
-          Voltar para eventos
-        </a>
-      </nav>
+  <article class="event-detail-page">
+    <nav class="event-detail-back-nav" aria-label="Navegação do evento">
+      <a
+        href="/eventos.html"
+        class="event-detail-back"
+        aria-label="Voltar para eventos"
+      >
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        <span>Eventos</span>
+      </a>
+    </nav>
 
-      <figure class="event-detail-banner">
-        {event.cover ? (
-          <img
-            src={event.cover}
-            alt={event.title}
-            class="event-detail-banner__img"
-            style={
-              event.coverObjectPosition
-                ? `object-position: ${event.coverObjectPosition};`
-                : undefined
-            }
-            loading="eager"
-            fetchpriority="high"
-            decoding="async"
-            width="1280"
-            height="720"
-          />
-        ) : (
-          <div
-            class="event-card__fallback event-card__fallback--hero"
-            aria-hidden="true"
-          >
-            <span class="event-card__fallback-title">{event.title}</span>
-            <span class="event-card__fallback-rule"></span>
-            <span class="event-card__fallback-date tabular-nums">
-              {eventDateLabel}
-            </span>
-          </div>
-        )}
-      </figure>
+    <section class="event-detail-hero" aria-label={event.title}>
+      {event.cover ? (
+        <img
+          src={event.cover}
+          alt={event.title}
+          class="event-detail-hero__img"
+          style={
+            event.coverObjectPosition
+              ? `object-position: ${event.coverObjectPosition};`
+              : undefined
+          }
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+          width="1920"
+          height="1080"
+        />
+      ) : (
+        <div
+          class="event-card__fallback event-card__fallback--hero event-detail-hero__fallback"
+          aria-hidden="true"
+        >
+          <span class="event-card__fallback-title">{event.title}</span>
+          <span class="event-card__fallback-rule"></span>
+          <span class="event-card__fallback-date tabular-nums">
+            {eventDateLabel}
+          </span>
+        </div>
+      )}
+      <div class="event-detail-hero__fade" aria-hidden="true"></div>
+    </section>
 
-      <div class="event-detail-intro">
+    <div class="mises-container event-detail-content">
+      <header class="event-detail-head">
         <div class="event-detail-lead">
           <h1 class="event-detail-title">{event.title}</h1>
           {event.summary && <p class="event-detail-summary">{event.summary}</p>}
         </div>
 
-        <aside class="event-detail-panel" aria-label="Inscrições do evento">
-          <h2 class="event-detail-panel__title">Inscrições</h2>
-
-          <div class="event-detail-panel__meta">
-            <p class="event-detail-panel__date tabular-nums">
-              {eventDateLabel}
-            </p>
-            {(event.location.name || cityState) && (
-              <p class="event-detail-panel__place">
-                {event.location.name || cityState}
-              </p>
-            )}
-          </div>
-
-          <div
-            class="event-detail-panel__actions"
-            data-registration
-            data-starts={event.registrationStartsAt}
-            data-ends={event.registrationEndsAt}
+        <div
+          class="event-detail-cta"
+          data-registration
+          data-starts={event.registrationStartsAt}
+          data-ends={event.registrationEndsAt}
+        >
+          <a
+            data-registration-link
+            class="ui-button ui-button--yellow ui-button--md"
+            href={event.registrationUrl}
+            target={isExternalRegistration ? "_blank" : undefined}
+            rel={isExternalRegistration ? "noopener noreferrer" : undefined}
+            hidden={!registrationState.open}
           >
-            <a
-              data-registration-link
-              class="ui-button ui-button--yellow ui-button--md event-detail-panel__cta"
-              href={event.registrationUrl}
-              target={isExternalRegistration ? "_blank" : undefined}
-              rel={isExternalRegistration ? "noopener noreferrer" : undefined}
-              hidden={!registrationState.open}
-            >
-              Inscrever-se
-            </a>
-            <span
-              data-registration-status
-              class="event-detail-panel__status tabular-nums"
-              role="status"
-              hidden={registrationState.open}
-            >
-              {registrationState.label}
-            </span>
-          </div>
+            Inscrever-se
+          </a>
+          <span
+            data-registration-status
+            class="event-detail-status tabular-nums"
+            role="status"
+            hidden={registrationState.open}
+          >
+            {registrationState.label}
+          </span>
+        </div>
+      </header>
 
-          <p class="event-detail-panel__note">
-            Vagas e confirmação são informadas pelo sistema de inscrições. Em
-            caso de dúvida, <a href="/contato.html">fale com a equipe</a>.
-          </p>
-        </aside>
-      </div>
-    </header>
-
-    <section class="portal-band" aria-label="Dados principais do evento">
       <dl
         class:list={[
           "event-detail-facts",
           { "event-detail-facts--two": !hasRegistrationWindow },
         ]}
-        data-reveal="up"
+        aria-label="Dados principais do evento"
       >
         <div class="event-detail-fact">
           <dt>Data</dt>
@@ -236,48 +221,45 @@ const registrationState = getRegistrationState(
           </div>
         )}
       </dl>
-    </section>
 
-    {hasDetailSections && (
-      <section class="portal-band" aria-label="Detalhes do evento">
+      {hasDetailSections && (
         <div
           class:list={[
-            "event-detail-body",
-            { "event-detail-body--single": !hasAside },
+            "event-detail-sections",
+            { "event-detail-sections--single": !hasAside },
           ]}
-          data-reveal-group
         >
           {descriptionParagraphs.length > 0 && (
-            <article
-              class="event-detail-section event-detail-section--primary"
-              data-reveal="up"
-            >
+            <section class="event-detail-section" aria-label="Sobre o evento">
               <h2>Sobre o evento</h2>
               <div class="event-detail-prose">
                 {descriptionParagraphs.map((paragraph) => (
                   <p>{paragraph}</p>
                 ))}
               </div>
-            </article>
+            </section>
           )}
 
           {hasAside && (
-            <aside class="event-detail-aside">
+            <div class="event-detail-aside">
               {scheduleParagraphs.length > 0 && (
-                <div class="event-detail-card" data-reveal="up">
+                <section
+                  class="event-detail-section event-detail-section--schedule"
+                  aria-label="Programação"
+                >
                   <h2>Programação</h2>
-                  <div class="event-detail-prose">
+                  <div class="event-detail-prose tabular-nums">
                     {scheduleParagraphs.map((line) => (
                       <p>{line}</p>
                     ))}
                   </div>
-                </div>
+                </section>
               )}
 
               {importantInfoParagraphs.length > 0 && (
-                <div
-                  class="event-detail-card event-detail-card--important"
-                  data-reveal="up"
+                <section
+                  class="event-detail-section event-detail-section--important"
+                  aria-label="Informações importantes"
                 >
                   <h2>Informações importantes</h2>
                   <div class="event-detail-prose">
@@ -285,26 +267,29 @@ const registrationState = getRegistrationState(
                       <p>{line}</p>
                     ))}
                   </div>
-                </div>
+                </section>
               )}
-            </aside>
+            </div>
           )}
         </div>
-      </section>
-    )}
+      )}
 
-    <nav class="event-detail-footer-actions" aria-label="Outras ações">
-      <a
-        href="/eventos.html"
-        class="ui-button ui-button--outline ui-button--md"
-      >
-        Ver outros eventos
-      </a>
-      <a href="/contato.html" class="ui-button ui-button--dark ui-button--md">
-        Falar com a equipe
-      </a>
-    </nav>
-  </div>
+      <nav class="event-detail-footer-actions" aria-label="Outras ações">
+        <a
+          href="/eventos.html"
+          class="ui-button ui-button--outline-white ui-button--md"
+        >
+          Ver outros eventos
+        </a>
+        <a
+          href="/contato.html"
+          class="ui-button ui-button--ghost ui-button--md event-detail-contact-link"
+        >
+          Falar com a equipe
+        </a>
+      </nav>
+    </div>
+  </article>
 
   <script>
     import { registrationState } from "../../lib/registration";

@@ -6,7 +6,7 @@ import { requireSession } from "@/modules/identity/guards";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Início | Painel Editorial — Missão Servos",
+  title: "Início | Missão Servos · CMS",
 };
 
 export default async function AdminDashboardPage() {
@@ -17,5 +17,10 @@ export default async function AdminDashboardPage() {
     redirect("/login");
   }
 
-  return <DashboardView userRole={session.user.role} />;
+  return (
+    <DashboardView
+      userName={session.user.name}
+      userRole={session.user.role}
+    />
+  );
 }

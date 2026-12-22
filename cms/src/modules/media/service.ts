@@ -169,6 +169,7 @@ async function markFailedAndCleanup(
   actorId: string,
   requestId: string,
   reason: string,
+  formats?: { expectedKind: string; expectedMime: string; detectedKind: string; detectedMime: string },
 ): Promise<void> {
   await db.transaction(async (tx) => {
     await tx
@@ -182,7 +183,7 @@ async function markFailedAndCleanup(
       entityType: "media",
       entityId: mediaId,
       requestId,
-      metadata: { reason },
+      metadata: { reason, ...formats },
     });
   });
 
@@ -226,6 +227,7 @@ export async function confirmMediaUpload(
   const kind = record.kind as MediaKind;
   const maxBytes = maxBytesForKind(kind);
   let authoritativeSizeBytes = 0;
+  let dimensions: { width: number | null; height: number | null };
 
   if (storage.inspectStoredObject) {
     const stored = await storage.inspectStoredObject(record.storageKey, kind);
@@ -277,6 +279,8 @@ export async function confirmMediaUpload(
     }
 
     authoritativeSizeBytes = stored.contentLength;
+    // The Admin API describes the original. CDN delivery can transcode images.
+    dimensions = stored;
   } else {
     const head = await storage.headObject(record.storageKey, kind);
     if (!head) {
@@ -306,34 +310,42 @@ export async function confirmMediaUpload(
     }
 
     authoritativeSizeBytes = head.contentLength;
-  }
-
-  const headBytes = await storage.readHeadBytes(
-    record.storageKey,
-    MAGIC_BYTES_READ_LIMIT,
-    kind,
-  );
-  const inspected = inspectMediaBuffer(headBytes);
-
-  if (
-    !inspected ||
-    inspected.kind !== record.kind ||
-    inspected.mimeType !== record.mimeType
-  ) {
-    await markFailedAndCleanup(
-      db,
-      storage,
-      record.id,
+    const headBytes = await storage.readHeadBytes(
       record.storageKey,
+      MAGIC_BYTES_READ_LIMIT,
       kind,
-      input.actorId,
-      input.requestId,
-      inspected ? "mime_mismatch" : "invalid_magic_bytes",
     );
-    throw new AppApiError(
-      "VALIDATION_ERROR",
-      "O conteúdo real do arquivo não corresponde a uma imagem ou vídeo MP4 válido.",
-    );
+    const inspected = inspectMediaBuffer(headBytes);
+
+    if (
+      !inspected ||
+      inspected.kind !== record.kind ||
+      inspected.mimeType !== record.mimeType
+    ) {
+      await markFailedAndCleanup(
+        db,
+        storage,
+        record.id,
+        record.storageKey,
+        kind,
+        input.actorId,
+        input.requestId,
+        inspected ? "mime_mismatch" : "invalid_magic_bytes",
+        inspected ? {
+          expectedKind: record.kind,
+          expectedMime: record.mimeType,
+          detectedKind: inspected.kind,
+          detectedMime: inspected.mimeType,
+        } : undefined,
+      );
+      throw new AppApiError(
+        "VALIDATION_ERROR",
+        inspected
+          ? `O arquivo foi cadastrado como ${record.kind} (${record.mimeType}), mas o armazenamento retornou ${inspected.kind} (${inspected.mimeType}).`
+          : "O conteúdo real do arquivo não corresponde a uma imagem ou vídeo MP4 válido.",
+      );
+    }
+    dimensions = inspected;
   }
 
   const updated = await db.transaction(async (tx) => {
@@ -342,8 +354,8 @@ export async function confirmMediaUpload(
       .set({
         status: "ready",
         sizeBytes: authoritativeSizeBytes,
-        width: inspected.width,
-        height: inspected.height,
+        width: dimensions.width,
+        height: dimensions.height,
       })
       .where(eq(mediaAssets.id, record.id))
       .returning();
@@ -355,10 +367,10 @@ export async function confirmMediaUpload(
       entityId: record.id,
       requestId: input.requestId,
       metadata: {
-        mimeType: inspected.mimeType,
+        mimeType: record.mimeType,
         sizeBytes: authoritativeSizeBytes,
-        width: inspected.width,
-        height: inspected.height,
+        width: dimensions.width,
+        height: dimensions.height,
       },
     });
 

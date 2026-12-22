@@ -2,15 +2,13 @@
 
 import {
   AlertCircle,
-  ArrowLeft,
   CheckCircle2,
   Loader2,
-  LogOut,
   MailPlus,
   RefreshCw,
+  Users,
 } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -18,7 +16,6 @@ import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -31,6 +28,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { GlassIcon } from "@/components/ui/glass-icon";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -42,7 +40,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { authClient } from "@/lib/auth-client";
 
 interface TeamMember {
   id: string;
@@ -87,7 +84,6 @@ function formatDate(iso: string): string {
 }
 
 export function TeamManager() {
-  const router = useRouter();
   const [state, setState] = useState<LoadState>({ status: "loading" });
   const [feedback, setFeedback] = useState<{
     type: "success" | "error";
@@ -133,7 +129,7 @@ export function TeamManager() {
           status: "error",
           message:
             payload.error?.message ??
-            "Não foi possível carregar os dados da equipe agora.",
+            "Não foi possível carregar os dados da equipe.",
         });
         return;
       }
@@ -149,8 +145,7 @@ export function TeamManager() {
       }
       setState({
         status: "error",
-        message:
-          "Erro de conexão ao consultar a equipe. Verifique sua internet e tente novamente.",
+        message: "Erro de conexão ao consultar a equipe.",
       });
     }
   }, []);
@@ -160,12 +155,6 @@ export function TeamManager() {
     void loadTeam(controller.signal);
     return () => controller.abort();
   }, [loadTeam]);
-
-  async function handleSignOut() {
-    await authClient.signOut();
-    router.push("/login");
-    router.refresh();
-  }
 
   async function handleSendInvite(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -206,7 +195,7 @@ export function TeamManager() {
       });
       await loadTeam();
     } catch {
-      setInviteError("Erro de conexão ao enviar convite. Tente novamente.");
+      setInviteError("Erro de conexão ao enviar convite.");
     } finally {
       setSendingInvite(false);
     }
@@ -273,7 +262,7 @@ export function TeamManager() {
     } catch {
       setFeedback({
         type: "error",
-        message: "Erro de conexão ao salvar alteração. Tente novamente.",
+        message: "Erro de conexão ao salvar alteração.",
       });
     } finally {
       setProcessingAction(false);
@@ -281,380 +270,299 @@ export function TeamManager() {
   }
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-5xl flex-col gap-8 px-6 py-10">
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <Link
-            href="/"
-            className="inline-flex min-h-[36px] items-center gap-1.5 text-sm font-medium text-[var(--accent-on-light)] hover:underline"
-          >
-            <ArrowLeft className="size-4" />
-            Voltar ao início
-          </Link>
-          <h1 className="mt-2 text-3xl font-extrabold tracking-[-0.025em] text-[var(--black)]">
-            Equipe e convites
+    <main className="mx-auto flex w-full max-w-[1320px] flex-col gap-6 px-4 py-7 sm:px-6 lg:px-8">
+      <header className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-center gap-3.5">
+          <GlassIcon icon={Users} tone="emerald" size="md" />
+          <h1 className="text-[1.85rem] font-bold tracking-[-0.03em] text-[#f5f6fa]">
+            Equipe
           </h1>
-          <p className="mt-1.5 max-w-[60ch] text-[0.94rem] leading-[1.6] text-[var(--text-soft)]">
-            Gerencie quem pode editar rascunhos, publicar alterações e
-            administrar o painel.
-          </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          {state.status === "ready" && (
-            <Dialog open={inviteOpen} onOpenChange={setInviteOpen}>
-              <DialogTrigger asChild>
-                <Button className="min-h-[44px] font-semibold">
-                  <MailPlus className="size-4" />
-                  Convidar membro
-                </Button>
-              </DialogTrigger>
-              <DialogContent>
-                <DialogHeader>
-                  <DialogTitle>Enviar convite de acesso</DialogTitle>
-                  <DialogDescription>
-                    A pessoa receberá um link de uso único válido por 72 horas
-                    para criar a própria senha.
-                  </DialogDescription>
-                </DialogHeader>
+        {state.status === "ready" && (
+          <Dialog open={inviteOpen} onOpenChange={setInviteOpen}>
+            <DialogTrigger asChild>
+              <Button>
+                <MailPlus className="size-4" aria-hidden="true" />
+                Convidar membro
+              </Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Enviar convite</DialogTitle>
+                <DialogDescription>
+                  Link de uso único válido por 72 horas.
+                </DialogDescription>
+              </DialogHeader>
 
-                <form
-                  onSubmit={handleSendInvite}
-                  noValidate
-                  className="flex flex-col gap-4"
-                >
-                  {inviteError && (
-                    <Alert variant="destructive">
-                      <AlertCircle />
-                      <AlertTitle>Erro ao enviar</AlertTitle>
-                      <AlertDescription>{inviteError}</AlertDescription>
-                    </Alert>
-                  )}
+              <form
+                onSubmit={handleSendInvite}
+                noValidate
+                className="flex flex-col gap-4"
+              >
+                {inviteError && (
+                  <Alert variant="destructive">
+                    <AlertCircle aria-hidden="true" />
+                    <AlertTitle>Erro ao enviar</AlertTitle>
+                    <AlertDescription>{inviteError}</AlertDescription>
+                  </Alert>
+                )}
 
-                  <div className="flex flex-col gap-2">
-                    <Label htmlFor="new-invite-email">E-mail</Label>
-                    <Input
-                      id="new-invite-email"
-                      type="email"
-                      placeholder="colaborador@servosdoespiritosanto.com"
-                      value={inviteEmail}
-                      onChange={(event) => {
-                        setInviteEmail(event.target.value);
-                        if (inviteError) setInviteError(null);
-                      }}
-                      className="min-h-[44px] bg-[var(--white)]"
-                      required
-                      disabled={sendingInvite}
-                    />
-                  </div>
+                <div className="flex flex-col gap-2">
+                  <Label htmlFor="new-invite-email">E-mail</Label>
+                  <Input
+                    id="new-invite-email"
+                    type="email"
+                    placeholder="colaborador@servosdoespiritosanto.com"
+                    value={inviteEmail}
+                    onChange={(event) => {
+                      setInviteEmail(event.target.value);
+                      if (inviteError) setInviteError(null);
+                    }}
+                    required
+                    disabled={sendingInvite}
+                  />
+                </div>
 
-                  <div className="flex flex-col gap-2">
-                    <Label htmlFor="new-invite-role">Perfil de acesso</Label>
-                    <select
-                      id="new-invite-role"
-                      value={inviteRole}
-                      onChange={(event) =>
-                        setInviteRole(
-                          event.target.value === "owner" ? "owner" : "editor",
-                        )
-                      }
-                      disabled={sendingInvite}
-                      className="min-h-[44px] w-full rounded-[5px] border border-input bg-[var(--white)] px-3 py-2 text-sm text-[var(--text)] focus-visible:outline-2 focus-visible:outline-[var(--accent-on-light)]"
-                    >
-                      <option value="editor">
-                        Editor (edita conteúdos, mídia, anúncios e eventos)
-                      </option>
-                      <option value="owner">
-                        Responsável (acesso completo, equipe e publicações)
-                      </option>
-                    </select>
-                  </div>
+                <div className="flex flex-col gap-2">
+                  <Label htmlFor="new-invite-role">Perfil</Label>
+                  <select
+                    id="new-invite-role"
+                    value={inviteRole}
+                    onChange={(event) =>
+                      setInviteRole(
+                        event.target.value === "owner" ? "owner" : "editor",
+                      )
+                    }
+                    disabled={sendingInvite}
+                    className="h-10 w-full rounded-[10px] border border-white/10 bg-[#101014] px-3 text-sm text-foreground outline-none focus-visible:border-[#ffd500] focus-visible:ring-2 focus-visible:ring-[#ffd500]/25"
+                  >
+                    <option value="editor">Editor</option>
+                    <option value="owner">Responsável</option>
+                  </select>
+                </div>
 
-                  <DialogFooter className="mt-2">
-                    <Button
-                      type="button"
-                      variant="outline"
-                      onClick={() => setInviteOpen(false)}
-                      disabled={sendingInvite}
-                      className="min-h-[44px]"
-                    >
-                      Cancelar
-                    </Button>
-                    <Button
-                      type="submit"
-                      disabled={sendingInvite}
-                      className="min-h-[44px] font-semibold"
-                    >
-                      {sendingInvite && <Loader2 className="animate-spin" />}
-                      {sendingInvite ? "Enviando..." : "Enviar convite"}
-                    </Button>
-                  </DialogFooter>
-                </form>
-              </DialogContent>
-            </Dialog>
-          )}
-
-          <Button
-            type="button"
-            variant="outline"
-            onClick={handleSignOut}
-            className="min-h-[44px]"
-          >
-            <LogOut className="size-4" />
-            Sair
-          </Button>
-        </div>
+                <DialogFooter className="mt-1">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => setInviteOpen(false)}
+                    disabled={sendingInvite}
+                  >
+                    Cancelar
+                  </Button>
+                  <Button type="submit" disabled={sendingInvite}>
+                    {sendingInvite && (
+                      <Loader2 className="animate-spin" aria-hidden="true" />
+                    )}
+                    {sendingInvite ? "Enviando..." : "Enviar convite"}
+                  </Button>
+                </DialogFooter>
+              </form>
+            </DialogContent>
+          </Dialog>
+        )}
       </header>
 
       {feedback && (
-        <Alert
-          variant={feedback.type === "error" ? "destructive" : "default"}
-          className={
-            feedback.type === "success"
-              ? "border-[var(--border-light)] bg-[var(--success-bg)] text-[var(--success)]"
-              : undefined
-          }
-        >
-          {feedback.type === "success" ? <CheckCircle2 /> : <AlertCircle />}
+        <Alert variant={feedback.type === "error" ? "destructive" : "success"}>
+          {feedback.type === "success" ? (
+            <CheckCircle2 aria-hidden="true" />
+          ) : (
+            <AlertCircle aria-hidden="true" />
+          )}
           <AlertTitle>
-            {feedback.type === "success" ? "Atualização concluída" : "Atenção"}
+            {feedback.type === "success" ? "Concluído" : "Atenção"}
           </AlertTitle>
-          <AlertDescription className="text-[var(--text-soft)]">
-            {feedback.message}
-          </AlertDescription>
+          <AlertDescription>{feedback.message}</AlertDescription>
         </Alert>
       )}
 
       {state.status === "loading" && (
-        <Card>
-          <CardHeader>
-            <Skeleton className="h-6 w-48" />
-            <Skeleton className="h-4 w-72" />
-          </CardHeader>
-          <CardContent className="flex flex-col gap-3">
+        <Card className="p-6">
+          <div className="flex flex-col gap-3">
+            <Skeleton className="h-10 w-full" />
             <Skeleton className="h-12 w-full" />
             <Skeleton className="h-12 w-full" />
-            <Skeleton className="h-12 w-full" />
-          </CardContent>
+          </div>
         </Card>
       )}
 
       {state.status === "unauthenticated" && (
-        <Card>
-          <CardContent className="flex flex-col items-start gap-4">
-            <Alert>
-              <AlertCircle />
-              <AlertTitle>Sessão necessária</AlertTitle>
-              <AlertDescription>
-                Faça login com uma conta de responsável para gerenciar a equipe.
-              </AlertDescription>
-            </Alert>
-            <Button asChild className="min-h-[44px] font-semibold">
-              <Link href="/login">Ir para o login</Link>
-            </Button>
-          </CardContent>
+        <Card className="items-start p-6">
+          <p className="text-sm text-[#9e9ea9]">Faça login para continuar.</p>
+          <Button asChild>
+            <Link href="/login">Ir para o login</Link>
+          </Button>
         </Card>
       )}
 
       {state.status === "forbidden" && (
-        <Card>
-          <CardContent className="flex flex-col items-start gap-4">
-            <Alert variant="destructive">
-              <AlertCircle />
-              <AlertTitle>Acesso restrito</AlertTitle>
-              <AlertDescription>
-                Somente o responsável pela Missão pode visualizar membros e
-                enviar convites.
-              </AlertDescription>
-            </Alert>
-            <Button asChild variant="outline" className="min-h-[44px]">
-              <Link href="/">Voltar ao painel</Link>
+        <Alert variant="destructive">
+          <AlertCircle aria-hidden="true" />
+          <AlertTitle>Acesso restrito</AlertTitle>
+          <AlertDescription className="flex flex-wrap items-center justify-between gap-3">
+            <span>Somente responsáveis gerenciam a equipe.</span>
+            <Button asChild variant="outline" size="sm">
+              <Link href="/">Voltar</Link>
             </Button>
-          </CardContent>
-        </Card>
+          </AlertDescription>
+        </Alert>
       )}
 
       {state.status === "error" && (
-        <Card>
-          <CardContent className="flex flex-col items-start gap-4">
-            <Alert variant="destructive">
-              <AlertCircle />
-              <AlertTitle>Falha ao carregar equipe</AlertTitle>
-              <AlertDescription>{state.message}</AlertDescription>
-            </Alert>
+        <Alert variant="destructive">
+          <AlertCircle aria-hidden="true" />
+          <AlertTitle>Falha ao carregar equipe</AlertTitle>
+          <AlertDescription className="flex flex-wrap items-center justify-between gap-3">
+            <span>{state.message}</span>
             <Button
               type="button"
               variant="outline"
+              size="sm"
               onClick={() => void loadTeam()}
-              className="min-h-[44px]"
             >
-              <RefreshCw className="size-4" />
+              <RefreshCw className="size-3.5" aria-hidden="true" />
               Tentar novamente
             </Button>
-          </CardContent>
-        </Card>
+          </AlertDescription>
+        </Alert>
       )}
 
       {state.status === "ready" && (
-        <div className="flex flex-col gap-6">
-          <Card>
-            <CardHeader>
-              <CardTitle>
-                Membros cadastrados{" "}
-                <span className="tabular-nums text-[var(--muted)]">
+        <div className="flex flex-col gap-5">
+          <Card className="overflow-hidden py-0">
+            <CardHeader className="border-b border-white/[0.06] py-4">
+              <CardTitle className="text-base">
+                Membros{" "}
+                <span className="font-normal text-[#8d8d98] tabular-nums">
                   ({state.members.length})
                 </span>
               </CardTitle>
-              <CardDescription>
-                Contas registradas com acesso ao Painel Editorial.
-              </CardDescription>
             </CardHeader>
-            <CardContent>
-              {state.members.length === 0 ? (
-                <div className="flex flex-col items-start gap-3 py-4">
-                  <p className="text-sm text-[var(--text-soft)]">
-                    Nenhum membro cadastrado ainda.
-                  </p>
-                  <Button
-                    type="button"
-                    onClick={() => setInviteOpen(true)}
-                    className="min-h-[44px]"
-                  >
-                    Convidar primeiro membro
-                  </Button>
-                </div>
-              ) : (
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead>Nome</TableHead>
-                      <TableHead>E-mail</TableHead>
-                      <TableHead>Perfil</TableHead>
-                      <TableHead>Status</TableHead>
-                      <TableHead>Desde</TableHead>
-                      <TableHead className="text-right">Ações</TableHead>
+            {state.members.length === 0 ? (
+              <CardContent className="py-10 text-sm text-[#9e9ea9]">
+                Nenhum membro cadastrado.
+              </CardContent>
+            ) : (
+              <Table>
+                <TableHeader>
+                  <TableRow className="hover:bg-transparent">
+                    <TableHead>Nome</TableHead>
+                    <TableHead>E-mail</TableHead>
+                    <TableHead>Perfil</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead>Desde</TableHead>
+                    <TableHead className="text-right">Ações</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {state.members.map((member) => (
+                    <TableRow key={member.id}>
+                      <TableCell className="font-medium text-[#f4f4f6]">
+                        {member.name}
+                      </TableCell>
+                      <TableCell className="text-[#9e9ea9]">
+                        {member.email}
+                      </TableCell>
+                      <TableCell>
+                        <Badge
+                          variant={
+                            member.role === "owner" ? "default" : "secondary"
+                          }
+                        >
+                          {formatRole(member.role)}
+                        </Badge>
+                      </TableCell>
+                      <TableCell>
+                        <Badge
+                          variant={member.isActive ? "success" : "destructive"}
+                        >
+                          {member.isActive ? "Ativo" : "Desativado"}
+                        </Badge>
+                      </TableCell>
+                      <TableCell className="text-xs text-[#8d8d98] tabular-nums">
+                        {formatDate(member.createdAt)}
+                      </TableCell>
+                      <TableCell className="text-right">
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          onClick={() =>
+                            setConfirmAction({
+                              kind: "toggle-active",
+                              member,
+                            })
+                          }
+                        >
+                          {member.isActive ? "Desativar" : "Reativar"}
+                        </Button>
+                      </TableCell>
                     </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {state.members.map((member) => (
-                      <TableRow key={member.id}>
-                        <TableCell className="font-medium text-[var(--black)]">
-                          {member.name}
-                        </TableCell>
-                        <TableCell className="text-[var(--text-soft)]">
-                          {member.email}
-                        </TableCell>
-                        <TableCell>
-                          <Badge
-                            variant={
-                              member.role === "owner" ? "default" : "secondary"
-                            }
-                          >
-                            {formatRole(member.role)}
-                          </Badge>
-                        </TableCell>
-                        <TableCell>
-                          <Badge
-                            variant="outline"
-                            className={
-                              member.isActive
-                                ? "border-[var(--border-strong)] text-[var(--success)]"
-                                : "border-[var(--border-strong)] text-[var(--danger)]"
-                            }
-                          >
-                            {member.isActive ? "Ativo" : "Desativado"}
-                          </Badge>
-                        </TableCell>
-                        <TableCell className="tabular-nums text-[var(--muted)]">
-                          {formatDate(member.createdAt)}
-                        </TableCell>
-                        <TableCell className="text-right">
-                          <Button
-                            type="button"
-                            variant="outline"
-                            size="sm"
-                            onClick={() =>
-                              setConfirmAction({
-                                kind: "toggle-active",
-                                member,
-                              })
-                            }
-                            className="min-h-[36px]"
-                          >
-                            {member.isActive ? "Desativar" : "Reativar"}
-                          </Button>
-                        </TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              )}
-            </CardContent>
+                  ))}
+                </TableBody>
+              </Table>
+            )}
           </Card>
 
-          <Card>
-            <CardHeader>
-              <CardTitle>
+          <Card className="overflow-hidden py-0">
+            <CardHeader className="border-b border-white/[0.06] py-4">
+              <CardTitle className="text-base">
                 Convites pendentes{" "}
-                <span className="tabular-nums text-[var(--muted)]">
+                <span className="font-normal text-[#8d8d98] tabular-nums">
                   ({state.invitations.length})
                 </span>
               </CardTitle>
-              <CardDescription>
-                Links enviados que ainda não foram aceitos nem expiraram.
-              </CardDescription>
             </CardHeader>
-            <CardContent>
-              {state.invitations.length === 0 ? (
-                <p className="py-2 text-sm text-[var(--text-soft)]">
-                  Nenhum convite pendente no momento.
-                </p>
-              ) : (
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead>E-mail</TableHead>
-                      <TableHead>Perfil</TableHead>
-                      <TableHead>Expira em</TableHead>
-                      <TableHead className="text-right">Ações</TableHead>
+            {state.invitations.length === 0 ? (
+              <CardContent className="py-8 text-sm text-[#9e9ea9]">
+                Nenhum convite pendente.
+              </CardContent>
+            ) : (
+              <Table>
+                <TableHeader>
+                  <TableRow className="hover:bg-transparent">
+                    <TableHead>E-mail</TableHead>
+                    <TableHead>Perfil</TableHead>
+                    <TableHead>Expira em</TableHead>
+                    <TableHead className="text-right">Ações</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {state.invitations.map((invite) => (
+                    <TableRow key={invite.id}>
+                      <TableCell className="font-medium text-[#f4f4f6]">
+                        {invite.email}
+                      </TableCell>
+                      <TableCell>
+                        <Badge variant="outline">
+                          {formatRole(invite.role)}
+                        </Badge>
+                      </TableCell>
+                      <TableCell className="text-xs text-[#8d8d98] tabular-nums">
+                        {formatDate(invite.expiresAt)}
+                      </TableCell>
+                      <TableCell className="text-right">
+                        <Button
+                          type="button"
+                          variant="destructive"
+                          size="sm"
+                          onClick={() =>
+                            setConfirmAction({
+                              kind: "revoke",
+                              invitation: invite,
+                            })
+                          }
+                        >
+                          Revogar
+                        </Button>
+                      </TableCell>
                     </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {state.invitations.map((invite) => (
-                      <TableRow key={invite.id}>
-                        <TableCell className="font-medium text-[var(--black)]">
-                          {invite.email}
-                        </TableCell>
-                        <TableCell>
-                          <Badge variant="outline">
-                            {formatRole(invite.role)}
-                          </Badge>
-                        </TableCell>
-                        <TableCell className="tabular-nums text-[var(--muted)]">
-                          {formatDate(invite.expiresAt)}
-                        </TableCell>
-                        <TableCell className="text-right">
-                          <Button
-                            type="button"
-                            variant="outline"
-                            size="sm"
-                            onClick={() =>
-                              setConfirmAction({
-                                kind: "revoke",
-                                invitation: invite,
-                              })
-                            }
-                            className="min-h-[36px] text-[var(--danger)]"
-                          >
-                            Revogar
-                          </Button>
-                        </TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              )}
-            </CardContent>
+                  ))}
+                </TableBody>
+              </Table>
+            )}
           </Card>
         </div>
       )}
@@ -669,17 +577,17 @@ export function TeamManager() {
           <DialogHeader>
             <DialogTitle>
               {confirmAction?.kind === "revoke"
-                ? `Revogar convite de ${confirmAction.invitation.email}`
+                ? `Revogar ${confirmAction.invitation.email}`
                 : confirmAction?.member.isActive
-                  ? `Desativar acesso de ${confirmAction.member.name}`
-                  : `Reativar acesso de ${confirmAction?.member.name ?? ""}`}
+                  ? `Desativar ${confirmAction.member.name}`
+                  : `Reativar ${confirmAction?.member.name ?? ""}`}
             </DialogTitle>
             <DialogDescription>
               {confirmAction?.kind === "revoke"
-                ? "O link enviado deixará de funcionar imediatamente e não poderá ser usado para criar conta."
+                ? "O link deixará de funcionar imediatamente."
                 : confirmAction?.member.isActive
-                  ? "As sessões abertas desta pessoa serão encerradas imediatamente e ela não poderá entrar até ser reativada."
-                  : "A pessoa voltará a conseguir entrar no painel com sua senha atual."}
+                  ? "As sessões abertas serão encerradas imediatamente."
+                  : "O acesso será restaurado com a senha atual."}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
@@ -688,7 +596,6 @@ export function TeamManager() {
               variant="outline"
               onClick={() => setConfirmAction(null)}
               disabled={processingAction}
-              className="min-h-[44px]"
             >
               Cancelar
             </Button>
@@ -702,9 +609,10 @@ export function TeamManager() {
               }
               onClick={() => void handleConfirmAction()}
               disabled={processingAction}
-              className="min-h-[44px]"
             >
-              {processingAction && <Loader2 className="animate-spin" />}
+              {processingAction && (
+                <Loader2 className="animate-spin" aria-hidden="true" />
+              )}
               Confirmar
             </Button>
           </DialogFooter>

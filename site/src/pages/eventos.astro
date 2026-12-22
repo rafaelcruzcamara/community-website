@@ -17,44 +17,23 @@ const regularEvents = featuredEvent
   : events;
 ---
 
-<SiteLayout title={header.metaTitle} active="eventos">
-  <div class="mises-container events-page portal-stack">
-    <header class="events-hero">
-      <h1 class="events-hero__title">{header.title}</h1>
-      {header.subtitle && (
-        <p class="events-hero__subtitle">{header.subtitle}</p>
-      )}
-    </header>
+<SiteLayout
+  title={header.metaTitle}
+  active="eventos"
+  theme="dark"
+  navVariant="compact-dark"
+>
+  <div class="mises-container events-page">
+    <h1 class="sr-only events-sr-title">{header.title}</h1>
 
     {featuredEvent && (
-      <section class="events-featured" aria-labelledby="featured-event-heading">
-        <div class="events-featured__head">
-          <h2 id="featured-event-heading" class="events-featured__title">
-            Evento em Destaque
-          </h2>
-          <a
-            href={`/eventos/${featuredEvent.slug}.html`}
-            class="events-featured__link"
-          >
-            Mais informações
-          </a>
-        </div>
-
+      <section class="events-featured" aria-label="Evento em destaque">
         <EventCard event={featuredEvent} featured priority />
       </section>
     )}
 
     {regularEvents.length > 0 && (
-      <section
-        class="portal-band events-list-section"
-        aria-label="Agenda de eventos"
-      >
-        {featuredEvent && (
-          <div class="portal-section-head">
-            <h2 class="portal-section-head__title">Próximos Eventos</h2>
-          </div>
-        )}
-
+      <section class="events-list-section" aria-label="Agenda de eventos">
         <div class="events-grid" data-reveal-group>
           {regularEvents.map((event) => (
             <EventCard event={event} reveal="up" />
@@ -68,7 +47,7 @@ const regularEvents = featuredEvent
         <p class="events-empty__text">{header.emptyMessage}</p>
         <a
           href={header.emptyCtaHref}
-          class="ui-button ui-button--dark ui-button--md"
+          class="ui-button ui-button--yellow ui-button--md"
         >
           {header.emptyCtaLabel}
         </a>

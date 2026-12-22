@@ -2,6 +2,7 @@
 
 import type { EventStatus } from "@missao-servos/contracts";
 import {
+  AlertCircle,
   Archive,
   ArrowLeft,
   CheckCircle2,
@@ -29,7 +30,6 @@ import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -45,11 +45,11 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Switch } from "@/components/ui/switch";
+import { useUnsavedChangesGuard } from "@/lib/use-unsaved-changes";
 import type {
   AdminEventMediaSummary,
   AdminEventView,
 } from "@/modules/events/service";
-import { useUnsavedChangesGuard } from "@/lib/use-unsaved-changes";
 import {
   EVENT_STATUS_LABELS,
   extractApiErrorMessage,
@@ -145,6 +145,9 @@ function eventToFormValues(event: AdminEventView): FormValues {
   };
 }
 
+const SELECT_CLASSES =
+  "h-10 w-full rounded-[11px] border border-white/[0.13] bg-white/[0.045] px-3 text-sm text-foreground backdrop-blur-md outline-none transition-colors focus-visible:border-[#ffd500] focus-visible:ring-2 focus-visible:ring-[#ffd500]/25";
+
 function TextareaField({
   id,
   value,
@@ -168,7 +171,7 @@ function TextareaField({
       maxLength={maxLength}
       rows={rows}
       placeholder={placeholder}
-      className="w-full rounded-[5px] border border-[var(--border-light)] bg-[var(--white)] px-3 py-2.5 text-sm leading-relaxed text-[var(--black)] placeholder:text-[var(--text-soft)] focus-visible:border-[var(--accent-on-light)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-on-light)]/25"
+      className="w-full rounded-[11px] border border-white/[0.13] bg-white/[0.045] px-3.5 py-2.5 text-sm leading-relaxed text-foreground placeholder:text-[#9da3b4] backdrop-blur-md outline-none transition-colors focus-visible:border-[#ffd500] focus-visible:bg-white/[0.07] focus-visible:ring-2 focus-visible:ring-[#ffd500]/25"
     />
   );
 }
@@ -194,9 +197,7 @@ export function EventForm({ mode, eventId }: EventFormProps) {
     if (mode !== "edit" || !eventId) return;
     const params = new URLSearchParams(window.location.search);
     if (params.get("criado") === "1") {
-      setSuccessMessage(
-        "Evento criado com sucesso. Você pode continuar editando os detalhes abaixo.",
-      );
+      setSuccessMessage("Evento criado.");
       router.replace(`/eventos/${eventId}`);
     }
   }, [eventId, mode, router]);
@@ -280,17 +281,17 @@ export function EventForm({ mode, eventId }: EventFormProps) {
     }
     const cleanSlug = values.slug.trim();
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(cleanSlug)) {
-      return "Use apenas letras minúsculas, números e hífens no endereço (slug).";
+      return "Use apenas letras minúsculas, números e hífens no slug.";
     }
     if (values.startsAt && values.endsAt && values.endsAt < values.startsAt) {
-      return "A data de término do evento não pode ser anterior ao início.";
+      return "A data de término não pode ser anterior ao início.";
     }
     if (
       values.displayStartsAt &&
       values.displayEndsAt &&
       values.displayEndsAt < values.displayStartsAt
     ) {
-      return "O fim da exibição no site não pode ser anterior ao início.";
+      return "O fim da exibição não pode ser anterior ao início.";
     }
     if (
       values.registrationStartsAt &&
@@ -365,10 +366,7 @@ export function EventForm({ mode, eventId }: EventFormProps) {
       const data: unknown = await response.json().catch(() => null);
       if (!response.ok) {
         throw new Error(
-          extractApiErrorMessage(
-            data,
-            "Não foi possível salvar o evento. Revise os campos e tente novamente.",
-          ),
+          extractApiErrorMessage(data, "Não foi possível salvar o evento."),
         );
       }
 
@@ -430,21 +428,12 @@ export function EventForm({ mode, eventId }: EventFormProps) {
 
   if (loading) {
     return (
-      <main className="mx-auto w-full max-w-4xl px-4 py-8 sm:px-6 lg:py-12">
-        <Skeleton className="mb-4 h-6 w-40" />
-        <Skeleton className="mb-8 h-10 w-72" />
-        <div className="space-y-6">
-          {[1, 2, 3, 4].map((index) => (
-            <Card key={index}>
-              <CardHeader>
-                <Skeleton className="h-6 w-48" />
-                <Skeleton className="h-4 w-72" />
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <Skeleton className="h-11 w-full" />
-                <Skeleton className="h-24 w-full" />
-              </CardContent>
-            </Card>
+      <main className="mx-auto w-full max-w-4xl px-4 py-7 sm:px-6 lg:px-8">
+        <Skeleton className="mb-3 h-5 w-24" />
+        <Skeleton className="mb-6 h-9 w-56" />
+        <div className="space-y-5">
+          {[1, 2, 3].map((index) => (
+            <Skeleton key={index} className="h-52 w-full rounded-[18px]" />
           ))}
         </div>
       </main>
@@ -453,23 +442,24 @@ export function EventForm({ mode, eventId }: EventFormProps) {
 
   if (loadError) {
     return (
-      <main className="mx-auto w-full max-w-4xl px-4 py-8 sm:px-6 lg:py-12">
+      <main className="mx-auto w-full max-w-4xl px-4 py-7 sm:px-6 lg:px-8">
         <Link
           href="/eventos"
-          className="mb-6 inline-flex min-h-[44px] items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent-on-light)] hover:text-[var(--black)]"
+          className="mb-5 inline-flex items-center gap-1.5 text-xs font-medium text-[#9e9ea9] hover:text-foreground"
         >
-          <ArrowLeft className="size-4" aria-hidden="true" />
-          Voltar para eventos
+          <ArrowLeft className="size-3.5" aria-hidden="true" />
+          Eventos
         </Link>
         <Alert variant="destructive">
-          <AlertTitle>Não foi possível abrir o evento</AlertTitle>
-          <AlertDescription className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <AlertCircle aria-hidden="true" />
+          <AlertTitle>Erro ao abrir evento</AlertTitle>
+          <AlertDescription className="flex flex-wrap items-center justify-between gap-3">
             <span>{loadError}</span>
             <Button
               type="button"
               variant="outline"
+              size="sm"
               onClick={() => void loadEvent()}
-              className="min-h-[44px]"
             >
               Tentar novamente
             </Button>
@@ -480,59 +470,48 @@ export function EventForm({ mode, eventId }: EventFormProps) {
   }
 
   return (
-    <main className="mx-auto w-full max-w-4xl px-4 py-8 sm:px-6 lg:py-12">
-      <div className="mb-8">
+    <main className="mx-auto w-full max-w-4xl px-4 py-7 sm:px-6 lg:px-8">
+      <header className="mb-6">
         <Link
           href="/eventos"
-          className="mb-3 inline-flex min-h-[44px] items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent-on-light)] hover:text-[var(--black)]"
+          className="mb-2 inline-flex items-center gap-1.5 text-xs font-medium text-[#9e9ea9] hover:text-foreground"
         >
-          <ArrowLeft className="size-4" aria-hidden="true" />
-          Voltar para eventos
+          <ArrowLeft className="size-3.5" aria-hidden="true" />
+          Eventos
         </Link>
-        <h1 className="text-3xl font-extrabold tracking-[-0.025em] text-[var(--black)]">
+        <h1 className="text-[1.85rem] font-bold tracking-[-0.03em] text-[#f4f4f6]">
           {mode === "create" ? "Novo evento" : "Editar evento"}
         </h1>
-        <p className="mt-2 max-w-[62ch] text-sm leading-relaxed text-[var(--text-soft)]">
-          Organize os dados em 4 etapas simples. Você pode salvar como rascunho
-          e publicar quando tudo estiver revisado.
-        </p>
-      </div>
+      </header>
 
       {successMessage && (
-        <Alert className="mb-6 border-[var(--border-light)] bg-[var(--white)]">
-          <CheckCircle2
-            className="size-4 text-[var(--accent-on-light)]"
-            aria-hidden="true"
-          />
-          <AlertTitle>Tudo certo</AlertTitle>
+        <Alert variant="success" className="mb-5">
+          <CheckCircle2 aria-hidden="true" />
+          <AlertTitle>Salvo</AlertTitle>
           <AlertDescription>{successMessage}</AlertDescription>
         </Alert>
       )}
 
       {errorMessage && (
-        <Alert variant="destructive" className="mb-6">
-          <AlertTitle>Verifique os campos do evento</AlertTitle>
+        <Alert variant="destructive" className="mb-5">
+          <AlertCircle aria-hidden="true" />
+          <AlertTitle>Verifique os campos</AlertTitle>
           <AlertDescription>{errorMessage}</AlertDescription>
         </Alert>
       )}
 
-      <form onSubmit={(event) => void handleSubmit(event)} className="space-y-6">
-        {/* Bloco 1 — Identidade */}
+      <form onSubmit={(event) => void handleSubmit(event)} className="space-y-5">
         <Card>
           <CardHeader>
-            <CardTitle>1. Identidade</CardTitle>
-            <CardDescription>
-              Título, endereço no site, imagem de capa (16:9) e textos
-              principais.
-            </CardDescription>
+            <CardTitle className="text-base">Identidade</CardTitle>
           </CardHeader>
-          <CardContent className="space-y-5">
+          <CardContent className="space-y-4">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-2 sm:col-span-2">
                 <div className="flex items-center justify-between gap-2">
                   <Label htmlFor="event-title">Título do evento *</Label>
-                  <span className="text-xs text-[var(--text-soft)] tabular-nums">
-                    {values.title.length} / 160
+                  <span className="text-xs text-[#8d8d98] tabular-nums">
+                    {values.title.length}/160
                   </span>
                 </div>
                 <Input
@@ -542,12 +521,11 @@ export function EventForm({ mode, eventId }: EventFormProps) {
                   maxLength={160}
                   required
                   placeholder="Ex.: Retiro Jovem 2027"
-                  className="min-h-[44px]"
                 />
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="event-slug">Endereço (slug) *</Label>
+                <Label htmlFor="event-slug">Slug *</Label>
                 <Input
                   id="event-slug"
                   value={values.slug}
@@ -558,15 +536,15 @@ export function EventForm({ mode, eventId }: EventFormProps) {
                   maxLength={80}
                   required
                   placeholder="retiro-jovem-2027"
-                  className="min-h-[44px] font-mono text-sm"
+                  className="font-mono text-xs"
                 />
-                <p className="text-xs text-[var(--text-soft)]">
-                  Prévia: /eventos/{values.slug || "seu-evento"}.html
+                <p className="font-mono text-[0.7rem] text-[#8d8d98]">
+                  /eventos/{values.slug || "slug"}.html
                 </p>
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="event-category">Categoria (opcional)</Label>
+                <Label htmlFor="event-category">Categoria</Label>
                 <Input
                   id="event-category"
                   value={values.categoryLabel}
@@ -574,33 +552,32 @@ export function EventForm({ mode, eventId }: EventFormProps) {
                     updateField("categoryLabel", event.target.value)
                   }
                   maxLength={60}
-                  placeholder="Ex.: Acampamento, Retiro, Formação"
-                  className="min-h-[44px]"
+                  placeholder="Retiro, Acampamento..."
                 />
               </div>
             </div>
 
-            <div className="space-y-3">
+            <div className="space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <Label>Imagem de capa (proporção 16:9)</Label>
+                <Label>Capa (16:9)</Label>
                 <div className="flex flex-wrap gap-2">
                   <Button
                     type="button"
                     variant="outline"
+                    size="sm"
                     onClick={() => setPickerOpen(true)}
-                    className="min-h-[44px]"
                   >
-                    <ImagePlus className="size-4" aria-hidden="true" />
+                    <ImagePlus className="size-3.5" aria-hidden="true" />
                     {values.coverMedia ? "Trocar capa" : "Escolher capa"}
                   </Button>
                   {values.coverMedia && (
                     <Button
                       type="button"
-                      variant="outline"
+                      variant="ghost"
+                      size="sm"
                       onClick={() => updateField("coverMedia", null)}
-                      className="min-h-[44px]"
                     >
-                      Remover capa
+                      Remover
                     </Button>
                   )}
                 </div>
@@ -615,22 +592,17 @@ export function EventForm({ mode, eventId }: EventFormProps) {
                   aspect="16:9"
                 />
               ) : (
-                <div className="flex aspect-video w-full flex-col items-center justify-center rounded-[5px] border border-dashed border-[var(--border-light)] bg-[#f4f2ec] p-6 text-center">
-                  <p className="text-sm font-medium text-[var(--black)]">
-                    Nenhuma capa selecionada
-                  </p>
-                  <p className="mt-1 text-xs text-[var(--text-soft)]">
-                    Recomendado: imagem horizontal 16:9 (ex.: 1280×720 px).
-                  </p>
+                <div className="flex aspect-video w-full flex-col items-center justify-center rounded-[12px] border border-dashed border-white/15 bg-[#101014] p-6 text-center">
+                  <p className="text-sm text-[#9e9ea9]">Sem imagem de capa</p>
                 </div>
               )}
             </div>
 
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <Label htmlFor="event-summary">Resumo curto</Label>
-                <span className="text-xs text-[var(--text-soft)] tabular-nums">
-                  {values.summary.length} / 400
+                <Label htmlFor="event-summary">Resumo</Label>
+                <span className="text-xs text-[#8d8d98] tabular-nums">
+                  {values.summary.length}/400
                 </span>
               </div>
               <TextareaField
@@ -639,15 +611,14 @@ export function EventForm({ mode, eventId }: EventFormProps) {
                 onChange={(next) => updateField("summary", next)}
                 maxLength={400}
                 rows={2}
-                placeholder="Aparece no card da agenda e no topo da página do evento."
               />
             </div>
 
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <Label htmlFor="event-description">Descrição completa</Label>
-                <span className="text-xs text-[var(--text-soft)] tabular-nums">
-                  {values.description.length} / 5000
+                <Label htmlFor="event-description">Descrição</Label>
+                <span className="text-xs text-[#8d8d98] tabular-nums">
+                  {values.description.length}/5000
                 </span>
               </div>
               <TextareaField
@@ -656,7 +627,6 @@ export function EventForm({ mode, eventId }: EventFormProps) {
                 onChange={(next) => updateField("description", next)}
                 maxLength={5000}
                 rows={4}
-                placeholder="Conte o objetivo do encontro e para quem ele é destinado."
               />
             </div>
 
@@ -664,8 +634,8 @@ export function EventForm({ mode, eventId }: EventFormProps) {
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <Label htmlFor="event-schedule">Programação</Label>
-                  <span className="text-xs text-[var(--text-soft)] tabular-nums">
-                    {values.schedule.length} / 4000
+                  <span className="text-xs text-[#8d8d98] tabular-nums">
+                    {values.schedule.length}/4000
                   </span>
                 </div>
                 <TextareaField
@@ -674,15 +644,14 @@ export function EventForm({ mode, eventId }: EventFormProps) {
                   onChange={(next) => updateField("schedule", next)}
                   maxLength={4000}
                   rows={3}
-                  placeholder="Horários, missas, pregações ou momentos principais."
                 />
               </div>
 
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <Label htmlFor="event-important">Avisos importantes</Label>
-                  <span className="text-xs text-[var(--text-soft)] tabular-nums">
-                    {values.importantInfo.length} / 2000
+                  <Label htmlFor="event-important">Avisos</Label>
+                  <span className="text-xs text-[#8d8d98] tabular-nums">
+                    {values.importantInfo.length}/2000
                   </span>
                 </div>
                 <TextareaField
@@ -691,57 +660,49 @@ export function EventForm({ mode, eventId }: EventFormProps) {
                   onChange={(next) => updateField("importantInfo", next)}
                   maxLength={2000}
                   rows={3}
-                  placeholder="O que levar, orientações de transporte ou alimentação."
                 />
               </div>
             </div>
           </CardContent>
         </Card>
 
-        {/* Bloco 2 — Data e Local */}
         <Card>
           <CardHeader>
-            <CardTitle>2. Data e Local</CardTitle>
-            <CardDescription>
-              Datas reais do encontro e informações de localização (fuso de
-              Cuiabá).
-            </CardDescription>
+            <CardTitle className="text-base">Data e local</CardTitle>
           </CardHeader>
           <CardContent className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="space-y-2">
-              <Label htmlFor="event-starts-at">Início do evento</Label>
+              <Label htmlFor="event-starts-at">Início</Label>
               <Input
                 id="event-starts-at"
                 type="date"
                 value={values.startsAt}
                 onChange={(event) => updateField("startsAt", event.target.value)}
-                className="min-h-[44px] tabular-nums"
+                className="tabular-nums"
               />
             </div>
-
             <div className="space-y-2">
-              <Label htmlFor="event-ends-at">Término do evento</Label>
+              <Label htmlFor="event-ends-at">Término</Label>
               <Input
                 id="event-ends-at"
                 type="date"
                 value={values.endsAt}
                 onChange={(event) => updateField("endsAt", event.target.value)}
-                className="min-h-[44px] tabular-nums"
+                className="tabular-nums"
               />
             </div>
-
             <div className="space-y-2 sm:col-span-2">
-              <Label htmlFor="event-venue">Nome do local</Label>
+              <Label htmlFor="event-venue">Local</Label>
               <Input
                 id="event-venue"
                 value={values.venueName}
-                onChange={(event) => updateField("venueName", event.target.value)}
+                onChange={(event) =>
+                  updateField("venueName", event.target.value)
+                }
                 maxLength={160}
-                placeholder="Ex.: Chácara São José"
-                className="min-h-[44px]"
+                placeholder="Chácara São José"
               />
             </div>
-
             <div className="space-y-2 sm:col-span-2">
               <Label htmlFor="event-address">Endereço</Label>
               <Input
@@ -749,11 +710,8 @@ export function EventForm({ mode, eventId }: EventFormProps) {
                 value={values.address}
                 onChange={(event) => updateField("address", event.target.value)}
                 maxLength={300}
-                placeholder="Estrada, bairro ou referência"
-                className="min-h-[44px]"
               />
             </div>
-
             <div className="space-y-2">
               <Label htmlFor="event-city">Cidade</Label>
               <Input
@@ -761,11 +719,8 @@ export function EventForm({ mode, eventId }: EventFormProps) {
                 value={values.city}
                 onChange={(event) => updateField("city", event.target.value)}
                 maxLength={100}
-                placeholder="Nossa Senhora do Livramento"
-                className="min-h-[44px]"
               />
             </div>
-
             <div className="space-y-2">
               <Label htmlFor="event-state">UF</Label>
               <Input
@@ -775,33 +730,24 @@ export function EventForm({ mode, eventId }: EventFormProps) {
                   updateField("state", event.target.value.toUpperCase())
                 }
                 maxLength={10}
-                placeholder="MT"
-                className="min-h-[44px]"
               />
             </div>
-
             <div className="space-y-2 sm:col-span-2">
-              <Label htmlFor="event-maps">Link do Google Maps (https://)</Label>
+              <Label htmlFor="event-maps">Google Maps</Label>
               <Input
                 id="event-maps"
                 type="url"
                 value={values.mapsUrl}
                 onChange={(event) => updateField("mapsUrl", event.target.value)}
                 placeholder="https://maps.app.goo.gl/..."
-                className="min-h-[44px]"
               />
             </div>
           </CardContent>
         </Card>
 
-        {/* Bloco 3 — Inscrições e Exibição */}
         <Card>
           <CardHeader>
-            <CardTitle>3. Inscrições e Exibição</CardTitle>
-            <CardDescription>
-              Configure o link externo de inscrição e o período em que o evento
-              fica visível na agenda pública.
-            </CardDescription>
+            <CardTitle className="text-base">Inscrições e exibição</CardTitle>
           </CardHeader>
           <CardContent className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="space-y-2 sm:col-span-2">
@@ -814,10 +760,8 @@ export function EventForm({ mode, eventId }: EventFormProps) {
                   updateField("registrationUrl", event.target.value)
                 }
                 placeholder="https://... ou /inscricao.html"
-                className="min-h-[44px]"
               />
             </div>
-
             <div className="space-y-2">
               <Label htmlFor="event-reg-start">Abertura das inscrições</Label>
               <Input
@@ -827,10 +771,9 @@ export function EventForm({ mode, eventId }: EventFormProps) {
                 onChange={(event) =>
                   updateField("registrationStartsAt", event.target.value)
                 }
-                className="min-h-[44px] tabular-nums"
+                className="tabular-nums"
               />
             </div>
-
             <div className="space-y-2">
               <Label htmlFor="event-reg-end">
                 Encerramento das inscrições
@@ -842,13 +785,12 @@ export function EventForm({ mode, eventId }: EventFormProps) {
                 onChange={(event) =>
                   updateField("registrationEndsAt", event.target.value)
                 }
-                className="min-h-[44px] tabular-nums"
+                className="tabular-nums"
               />
             </div>
-
             <div className="space-y-2">
               <Label htmlFor="event-display-start">
-                Mostrar no site a partir de
+                Mostrar a partir de
               </Label>
               <Input
                 id="event-display-start"
@@ -857,12 +799,11 @@ export function EventForm({ mode, eventId }: EventFormProps) {
                 onChange={(event) =>
                   updateField("displayStartsAt", event.target.value)
                 }
-                className="min-h-[44px] tabular-nums"
+                className="tabular-nums"
               />
             </div>
-
             <div className="space-y-2">
-              <Label htmlFor="event-display-end">Ocultar no site após</Label>
+              <Label htmlFor="event-display-end">Ocultar após</Label>
               <Input
                 id="event-display-end"
                 type="date"
@@ -870,21 +811,17 @@ export function EventForm({ mode, eventId }: EventFormProps) {
                 onChange={(event) =>
                   updateField("displayEndsAt", event.target.value)
                 }
-                className="min-h-[44px] tabular-nums"
+                className="tabular-nums"
               />
             </div>
           </CardContent>
         </Card>
 
-        {/* Bloco 4 — Publicação */}
         <Card>
           <CardHeader>
-            <CardTitle>4. Publicação</CardTitle>
-            <CardDescription>
-              Defina o status do evento na agenda e se ele recebe destaque.
-            </CardDescription>
+            <CardTitle className="text-base">Publicação</CardTitle>
           </CardHeader>
-          <CardContent className="space-y-5">
+          <CardContent className="space-y-4">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-2">
                 <Label htmlFor="event-status">Status</Label>
@@ -894,7 +831,7 @@ export function EventForm({ mode, eventId }: EventFormProps) {
                   onChange={(event) =>
                     updateField("status", event.target.value as EventStatus)
                   }
-                  className="min-h-[44px] w-full rounded-[5px] border border-[var(--border-light)] bg-[var(--white)] px-3 text-sm text-[var(--black)] focus-visible:border-[var(--accent-on-light)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-on-light)]/25"
+                  className={SELECT_CLASSES}
                 >
                   {(["draft", "published", "archived"] as EventStatus[]).map(
                     (status) => (
@@ -905,9 +842,8 @@ export function EventForm({ mode, eventId }: EventFormProps) {
                   )}
                 </select>
               </div>
-
               <div className="space-y-2">
-                <Label htmlFor="event-sort-order">Ordem de exibição</Label>
+                <Label htmlFor="event-sort-order">Ordem</Label>
                 <Input
                   id="event-sort-order"
                   type="number"
@@ -917,20 +853,15 @@ export function EventForm({ mode, eventId }: EventFormProps) {
                   onChange={(event) =>
                     updateField("sortOrder", event.target.value)
                   }
-                  className="min-h-[44px] tabular-nums"
+                  className="tabular-nums"
                 />
               </div>
             </div>
 
-            <div className="flex items-center justify-between gap-4 rounded-[5px] border border-[var(--border-light)] bg-[#fbfaf7] p-4">
-              <div>
-                <Label htmlFor="event-featured" className="text-sm font-semibold">
-                  Evento em destaque
-                </Label>
-                <p className="text-xs text-[var(--text-soft)]">
-                  Sinaliza este evento como prioridade na agenda pública.
-                </p>
-              </div>
+            <div className="flex items-center justify-between gap-4 rounded-[12px] border border-white/[0.07] bg-[#101014] px-4 py-3.5">
+              <Label htmlFor="event-featured" className="text-sm font-medium">
+                Destaque na agenda
+              </Label>
               <Switch
                 id="event-featured"
                 checked={values.isFeatured}
@@ -940,11 +871,7 @@ export function EventForm({ mode, eventId }: EventFormProps) {
 
             <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex flex-wrap gap-2">
-                <Button
-                  type="submit"
-                  disabled={saving}
-                  className="min-h-[44px] bg-[var(--black)] text-[var(--white)] hover:bg-[#2a2a2a]"
-                >
+                <Button type="submit" disabled={saving}>
                   {saving ? (
                     <Loader2 className="size-4 animate-spin" aria-hidden="true" />
                   ) : (
@@ -959,7 +886,6 @@ export function EventForm({ mode, eventId }: EventFormProps) {
                     variant="outline"
                     disabled={saving}
                     onClick={() => void submitEvent("archived")}
-                    className="min-h-[44px]"
                   >
                     <Archive className="size-4" aria-hidden="true" />
                     Arquivar
@@ -970,10 +896,9 @@ export function EventForm({ mode, eventId }: EventFormProps) {
               {mode === "edit" && (
                 <Button
                   type="button"
-                  variant="outline"
+                  variant="destructive"
                   disabled={saving || deleting}
                   onClick={() => setDeleteDialogOpen(true)}
-                  className="min-h-[44px] text-red-700 hover:border-red-300 hover:bg-red-50 hover:text-red-800"
                 >
                   <Trash2 className="size-4" aria-hidden="true" />
                   Excluir evento
@@ -998,19 +923,17 @@ export function EventForm({ mode, eventId }: EventFormProps) {
       <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Excluir evento</DialogTitle>
+            <DialogTitle>Excluir {values.title}</DialogTitle>
             <DialogDescription>
-              Tem certeza de que deseja remover <strong>{values.title}</strong>?
-              Ele deixará de aparecer na agenda do site.
+              O evento deixará de aparecer na agenda do site.
             </DialogDescription>
           </DialogHeader>
-          <DialogFooter className="gap-2">
+          <DialogFooter>
             <Button
               type="button"
               variant="outline"
               onClick={() => setDeleteDialogOpen(false)}
               disabled={deleting}
-              className="min-h-[44px]"
             >
               Cancelar
             </Button>
@@ -1019,7 +942,6 @@ export function EventForm({ mode, eventId }: EventFormProps) {
               variant="destructive"
               onClick={() => void handleDelete()}
               disabled={deleting}
-              className="min-h-[44px]"
             >
               Confirmar exclusão
             </Button>

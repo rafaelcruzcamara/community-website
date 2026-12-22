@@ -1,19 +1,26 @@
 import type { Metadata } from "next";
-import { Montserrat } from "next/font/google";
+import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
 
-const montserrat = Montserrat({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-montserrat",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-jetbrains-mono",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Painel Editorial | Missão Servos do Espírito Santo",
+  title: "Missão Servos · CMS",
   description:
-    "Plataforma de gestão de conteúdo, anúncios, mídia e eventos da Missão Servos do Espírito Santo.",
+    "Painel de gestão de conteúdo, anúncios, mídia e eventos da Missão Servos do Espírito Santo.",
   robots: {
     index: false,
     follow: false,
@@ -26,8 +33,11 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" className={montserrat.variable}>
-      <body className="min-h-screen bg-[var(--gray-bg)] font-sans text-[var(--text)] antialiased">
+    <html
+      lang="pt-BR"
+      className={`dark ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="min-h-screen bg-background font-sans text-foreground antialiased">
         {children}
       </body>
     </html>

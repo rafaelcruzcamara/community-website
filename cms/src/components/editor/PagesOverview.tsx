@@ -1,19 +1,13 @@
 "use client";
 
 import type { PageKey } from "@missao-servos/contracts";
-import { AlertCircle, ArrowLeft, RefreshCw } from "lucide-react";
+import { AlertCircle, ArrowUpRight, FileText, RefreshCw } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
+import { GlassIcon } from "@/components/ui/glass-icon";
 import { Skeleton } from "@/components/ui/skeleton";
 import { safeJson } from "@/lib/formatters";
 import { PAGE_CATALOG } from "./block-catalog";
@@ -54,7 +48,7 @@ export function PagesOverview() {
           status: "error",
           message:
             payload?.error?.message ??
-            "Não foi possível carregar a lista de páginas.",
+            "Não foi possível carregar as páginas.",
         });
         return;
       }
@@ -77,87 +71,66 @@ export function PagesOverview() {
   }, [loadPages]);
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-8 px-6 py-10">
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <Link
-            href="/"
-            className="inline-flex min-h-[36px] items-center gap-1.5 text-sm font-medium text-[var(--accent-on-light)] hover:underline"
-          >
-            <ArrowLeft className="size-4" />
-            Voltar ao início
-          </Link>
-          <h1 className="mt-2 text-3xl font-extrabold tracking-[-0.025em] text-[var(--black)]">
-            Páginas do site
+    <main className="mx-auto flex w-full max-w-[1320px] flex-col gap-6 px-4 py-7 sm:px-6 lg:px-8">
+      <header className="flex items-center justify-between gap-4">
+        <div className="flex items-center gap-3.5">
+          <GlassIcon icon={FileText} tone="blue" size="md" />
+          <h1 className="text-[1.85rem] font-bold tracking-[-0.03em] text-[#f5f6fa]">
+            Páginas
           </h1>
-          <p className="mt-1.5 max-w-[62ch] text-[0.94rem] leading-[1.6] text-[var(--text-soft)]">
-            Escolha uma página para editar textos, fotos e listas dentro das
-            seções fixas, sem alterar o layout.
-          </p>
         </div>
+        {state.status !== "unauthenticated" && (
+          <Button
+            type="button"
+            variant="outline"
+            size="icon-sm"
+            aria-label="Atualizar páginas"
+            onClick={() => void loadPages()}
+          >
+            <RefreshCw className="size-4" aria-hidden="true" />
+          </Button>
+        )}
       </header>
 
       {state.status === "loading" && (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {Array.from({ length: 6 }).map((_, idx) => (
-            <Skeleton key={idx} className="h-36 w-full" />
+            <Skeleton key={idx} className="h-[140px] w-full rounded-[18px]" />
           ))}
         </div>
       )}
 
       {state.status === "unauthenticated" && (
-        <Card>
-          <CardContent className="flex flex-col items-start gap-4">
-            <Alert>
-              <AlertCircle />
-              <AlertTitle>Sessão necessária</AlertTitle>
-              <AlertDescription>
-                Faça login para editar o conteúdo das páginas.
-              </AlertDescription>
-            </Alert>
-            <Button asChild className="min-h-[44px] font-semibold">
-              <Link href="/login">Ir para o login</Link>
-            </Button>
-          </CardContent>
+        <Card className="items-start p-6">
+          <p className="text-sm text-[#9e9ea9]">Faça login para continuar.</p>
+          <Button asChild>
+            <Link href="/login">Ir para o login</Link>
+          </Button>
         </Card>
       )}
 
       {state.status === "error" && (
-        <Card>
-          <CardContent className="flex flex-col items-start gap-4">
-            <Alert variant="destructive">
-              <AlertCircle />
-              <AlertTitle>Erro ao listar páginas</AlertTitle>
-              <AlertDescription>{state.message}</AlertDescription>
-            </Alert>
+        <Alert variant="destructive">
+          <AlertCircle aria-hidden="true" />
+          <AlertTitle>Erro ao listar páginas</AlertTitle>
+          <AlertDescription className="flex flex-wrap items-center justify-between gap-3">
+            <span>{state.message}</span>
             <Button
               type="button"
               variant="outline"
+              size="sm"
               onClick={() => void loadPages()}
-              className="min-h-[44px]"
             >
-              <RefreshCw className="size-4" />
               Tentar novamente
             </Button>
-          </CardContent>
-        </Card>
+          </AlertDescription>
+        </Alert>
       )}
 
       {state.status === "ready" && state.pages.length === 0 && (
         <Card>
-          <CardContent className="flex flex-col items-start gap-3 py-10">
-            <p className="text-sm text-[var(--text-soft)]">
-              Nenhuma página cadastrada ainda.
-            </p>
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => void loadPages()}
-              className="min-h-[44px]"
-            >
-              <RefreshCw className="size-4" aria-hidden="true" />
-              Atualizar
-            </Button>
+          <CardContent className="py-10 text-sm text-[#9e9ea9]">
+            Nenhuma página cadastrada.
           </CardContent>
         </Card>
       )}
@@ -171,32 +144,37 @@ export function PagesOverview() {
                 key={page.pageKey}
                 href={`/paginas/${page.pageKey}`}
                 data-testid={`page-card-${page.pageKey}`}
-                className="group focus-visible:outline-2 focus-visible:outline-[var(--accent-on-light)] rounded-[5px]"
+                className="glass-frosted group flex min-h-[144px] flex-col justify-between rounded-[20px] p-5 transition-all hover:border-white/25 focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <Card className="h-full transition-colors group-hover:border-[var(--accent-on-light)]">
-                  <CardHeader>
-                    <div className="flex flex-wrap items-start justify-between gap-2">
-                      <CardTitle className="text-lg">{meta.label}</CardTitle>
-                      {page.pendingBlocks > 0 && (
-                        <Badge
-                          variant="outline"
-                          className="border-[var(--accent-on-light)] text-[var(--accent-on-light)] tabular-nums"
-                        >
-                          {page.pendingBlocks} em rascunho
-                        </Badge>
-                      )}
-                    </div>
-                    <CardDescription className="leading-[1.55]">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <h2 className="truncate text-base font-semibold text-[#f5f6fa]">
+                      {meta.label}
+                    </h2>
+                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#9da3b4]">
                       {meta.description}
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent className="mt-auto pt-0">
-                    <p className="text-xs font-medium tabular-nums text-[var(--muted)]">
-                      {page.totalBlocks}{" "}
-                      {page.totalBlocks === 1 ? "seção editável" : "seções editáveis"}
                     </p>
-                  </CardContent>
-                </Card>
+                  </div>
+                  <span className="glass-clear inline-flex size-8 shrink-0 items-center justify-center rounded-full text-[#eef0f6] transition-colors group-hover:bg-[#ffd500] group-hover:text-[#090a0f]">
+                    <ArrowUpRight className="size-4" aria-hidden="true" />
+                  </span>
+                </div>
+
+                <div className="mt-4 flex items-center justify-between gap-2 text-xs tabular-nums">
+                  <span className="text-[#8d8d98]">
+                    {page.totalBlocks}{" "}
+                    {page.totalBlocks === 1 ? "seção" : "seções"}
+                  </span>
+                  {page.pendingBlocks > 0 && (
+                    <span className="inline-flex items-center gap-1.5 font-medium text-[#ffd500]">
+                      <span
+                        className="size-1.5 rounded-full bg-[#ffd500]"
+                        aria-hidden="true"
+                      />
+                      {page.pendingBlocks} em rascunho
+                    </span>
+                  )}
+                </div>
               </Link>
             );
           })}

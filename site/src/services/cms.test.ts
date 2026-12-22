@@ -191,4 +191,20 @@ describe("site cms bootstrap service", () => {
       "https://admin.servosdoespiritosanto.com/api/v1/public/bootstrap",
     );
   });
+
+  it("emits valid cms-build.json payload in local mode", async () => {
+    vi.stubEnv("PUBLIC_CMS_MODE", "local");
+    const { GET } = await import("../pages/cms-build.json");
+    const response = await GET({} as Parameters<typeof GET>[0]);
+    expect(response.status).toBe(200);
+    expect(response.headers.get("Content-Type")).toContain("application/json");
+    const body = (await response.json()) as {
+      mode: string;
+      generatedAt: string | null;
+      builtAt: string;
+    };
+    expect(body.mode).toBe("local");
+    expect(body.generatedAt).toBeNull();
+    expect(Number.isNaN(Date.parse(body.builtAt))).toBe(false);
+  });
 });

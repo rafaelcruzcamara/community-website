@@ -14,8 +14,8 @@ import {
   Trash2,
 } from "lucide-react";
 import { useState } from "react";
-import { MediaPicker } from "@/components/media/MediaPicker";
 import { MEDIA_ASPECT_CLASSES } from "@/components/media/focal-point";
+import { MediaPicker } from "@/components/media/MediaPicker";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -91,6 +91,12 @@ function moveArrayItem<T>(items: T[], from: number, to: number): T[] {
   return copy;
 }
 
+const TEXTAREA_CLASSES =
+  "w-full rounded-[11px] border border-white/[0.13] bg-white/[0.045] px-3.5 py-2.5 text-sm leading-relaxed text-foreground placeholder:text-[#9da3b4] backdrop-blur-md outline-none transition-colors focus-visible:border-[#ffd500] focus-visible:bg-white/[0.07] focus-visible:ring-2 focus-visible:ring-[#ffd500]/25";
+
+const SELECT_CLASSES =
+  "h-10 rounded-[11px] border border-white/[0.13] bg-white/[0.045] px-3 text-sm text-foreground backdrop-blur-md outline-none transition-colors focus-visible:border-[#ffd500] focus-visible:ring-2 focus-visible:ring-[#ffd500]/25";
+
 export function BlockFormFields({
   pageKey,
   blockKey,
@@ -141,7 +147,6 @@ export function BlockFormFields({
     const inputId = `field-${path.join("-")}`;
     const label = getFieldLabel(fieldKey);
 
-    // 1a. Video URL inside { type: "video", src: "..." }
     if (
       typeof node === "string" &&
       fieldKey === "src" &&
@@ -150,10 +155,10 @@ export function BlockFormFields({
       return (
         <div
           key={inputId}
-          className="flex flex-col gap-3 rounded-[5px] border border-[var(--border-light)] bg-[var(--surface-warm)] p-3.5"
+          className="flex flex-col gap-3 rounded-[12px] border border-white/[0.07] bg-[#101014] p-4"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-sm font-semibold text-[var(--black)]">
+            <span className="text-sm font-medium text-[#f4f4f6]">
               Vídeo MP4
             </span>
             <Button
@@ -170,14 +175,13 @@ export function BlockFormFields({
                   currentObjectPosition: "50% 50%",
                 })
               }
-              className="min-h-[44px] bg-[var(--white)]"
             >
-              <Film className="size-4" aria-hidden="true" />
+              <Film className="size-3.5" aria-hidden="true" />
               Trocar vídeo
             </Button>
           </div>
           {node && (
-            <div className="max-w-sm overflow-hidden rounded-[5px] border border-[var(--border-light)] bg-[var(--black)]">
+            <div className="max-w-sm overflow-hidden rounded-[10px] border border-white/[0.06] bg-[#0a0a0c]">
               <video
                 src={node}
                 controls
@@ -190,7 +194,6 @@ export function BlockFormFields({
       );
     }
 
-    // 1b. Media reference ({ src, width?, height? })
     if (isPublicMediaRef(node)) {
       const aspect = getMediaAspectForField(pageKey, blockKey, fieldKey);
       const siblingObjectPosKey = getObjectPositionFieldForImage(
@@ -207,12 +210,10 @@ export function BlockFormFields({
       return (
         <div
           key={inputId}
-          className="flex flex-col gap-3 rounded-[5px] border border-[var(--border-light)] bg-[var(--surface-warm)] p-3.5"
+          className="flex flex-col gap-3 rounded-[12px] border border-white/[0.07] bg-[#101014] p-4"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-sm font-semibold text-[var(--black)]">
-              {label}
-            </span>
+            <span className="text-sm font-medium text-[#f4f4f6]">{label}</span>
             <Button
               type="button"
               variant="outline"
@@ -227,15 +228,14 @@ export function BlockFormFields({
                   currentObjectPosition: currentPos,
                 })
               }
-              className="min-h-[44px] bg-[var(--white)]"
             >
-              <ImagePlus className="size-4" aria-hidden="true" />
+              <ImagePlus className="size-3.5" aria-hidden="true" />
               Trocar foto
             </Button>
           </div>
           <div
             className={cn(
-              "max-w-sm overflow-hidden rounded-[5px] border border-[var(--border-light)] bg-[var(--black)]",
+              "max-w-sm overflow-hidden rounded-[10px] border border-white/[0.06] bg-[#0a0a0c]",
               MEDIA_ASPECT_CLASSES[aspect],
             )}
           >
@@ -252,22 +252,19 @@ export function BlockFormFields({
               className="h-full w-full object-cover"
             />
           </div>
-          <p className="truncate text-xs tabular-nums text-[var(--muted)]">
-            {node.width && node.height
-              ? `${node.width}×${node.height} px`
-              : "Imagem selecionada"}
-            {siblingObjectPosKey ? ` · Ponto focal: ${currentPos}` : ""}
+          <p className="truncate font-mono text-[0.7rem] text-[#8d8d98] tabular-nums">
+            {node.width && node.height ? `${node.width}×${node.height} px` : "Imagem"}
+            {siblingObjectPosKey ? ` · ${currentPos}` : ""}
           </p>
         </div>
       );
     }
 
-    // 2. Boolean
     if (typeof node === "boolean") {
       return (
         <div
           key={inputId}
-          className="flex items-center justify-between gap-3 rounded-[5px] border border-[var(--border-light)] bg-[var(--white)] px-3.5 py-2.5"
+          className="flex items-center justify-between gap-3 rounded-[12px] border border-white/[0.07] bg-[#101014] px-4 py-3"
         >
           <Label htmlFor={inputId} className="text-sm">
             {label}
@@ -281,7 +278,6 @@ export function BlockFormFields({
       );
     }
 
-    // 3. Number
     if (typeof node === "number") {
       return (
         <div key={inputId} className="flex flex-col gap-1.5">
@@ -294,13 +290,12 @@ export function BlockFormFields({
               const parsed = Number(event.target.value);
               updateField(path, Number.isFinite(parsed) ? parsed : 0);
             }}
-            className="min-h-[44px] bg-[var(--white)] tabular-nums"
+            className="tabular-nums"
           />
         </div>
       );
     }
 
-    // 4. String (scoped enum select | textarea | input)
     if (typeof node === "string") {
       const enumOptions = getScopedEnumOptions(pageKey, blockKey, fieldKey);
       if (enumOptions) {
@@ -311,7 +306,7 @@ export function BlockFormFields({
               id={inputId}
               value={node}
               onChange={(event) => updateField(path, event.target.value)}
-              className="min-h-[44px] rounded-[5px] border border-input bg-[var(--white)] px-3 py-2 text-sm text-[var(--text)]"
+              className={SELECT_CLASSES}
             >
               {enumOptions.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -335,11 +330,11 @@ export function BlockFormFields({
                 className={cn(
                   "text-xs tabular-nums",
                   node.length > maxLen
-                    ? "font-semibold text-[var(--danger)]"
-                    : "text-[var(--muted)]",
+                    ? "font-medium text-red-400"
+                    : "text-[#8d8d98]",
                 )}
               >
-                {node.length} / {maxLen}
+                {node.length}/{maxLen}
               </span>
             )}
           </div>
@@ -350,7 +345,7 @@ export function BlockFormFields({
               value={node}
               rows={3}
               onChange={(event) => updateField(path, event.target.value)}
-              className="w-full rounded-[5px] border border-input bg-[var(--white)] px-3 py-2 text-sm leading-[1.6] text-[var(--text)] focus-visible:outline-2 focus-visible:outline-[var(--accent-on-light)]"
+              className={TEXTAREA_CLASSES}
             />
           ) : (
             <Input
@@ -358,23 +353,21 @@ export function BlockFormFields({
               data-testid={`field-${path.join(".")}`}
               value={node}
               onChange={(event) => updateField(path, event.target.value)}
-              className="min-h-[44px] bg-[var(--white)]"
             />
           )}
         </div>
       );
     }
 
-    // 5. Array (repeatable vs fixed tuple)
     if (Array.isArray(node)) {
       const fixed = isFixedListField(pageKey, blockKey, fieldKey);
 
       return (
         <div key={inputId} className="flex flex-col gap-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-sm font-bold text-[var(--black)]">
+            <h3 className="text-sm font-semibold text-[#f4f4f6]">
               {label}{" "}
-              <span className="font-normal tabular-nums text-[var(--muted)]">
+              <span className="font-normal text-[#8d8d98] tabular-nums">
                 ({node.length})
               </span>
             </h3>
@@ -391,10 +384,9 @@ export function BlockFormFields({
                     createDefaultListItem(sample, node.length),
                   ]);
                 }}
-                className="min-h-[44px]"
               >
                 <Plus className="size-3.5" aria-hidden="true" />
-                Adicionar item
+                Adicionar
               </Button>
             )}
           </div>
@@ -410,49 +402,44 @@ export function BlockFormFields({
               return (
                 <div
                   key={stableKey}
-                  className="flex flex-col gap-3 rounded-[5px] border border-[var(--border-light)] bg-[var(--white)] p-4"
+                  className="flex flex-col gap-3 rounded-[14px] border border-white/[0.07] bg-[#121217] p-4"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent-on-light)] tabular-nums">
+                    <span className="text-[0.7rem] font-semibold uppercase tracking-[0.08em] text-[#ffd500] tabular-nums">
                       Item {idx + 1}
-                      {fixed ? " (posição fixa)" : ""}
                     </span>
                     {!fixed && (
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex items-center gap-1">
                         <Button
                           type="button"
-                          variant="outline"
-                          size="sm"
+                          variant="ghost"
+                          size="icon-sm"
                           aria-label={`Subir item ${idx + 1}`}
                           data-testid={`move-up-${path.join(".")}-${idx}`}
                           disabled={idx === 0}
                           onClick={() =>
                             updateField(path, moveArrayItem(node, idx, idx - 1))
                           }
-                          className="min-h-[44px]"
                         >
                           <ArrowUp className="size-3.5" aria-hidden="true" />
-                          Subir
                         </Button>
                         <Button
                           type="button"
-                          variant="outline"
-                          size="sm"
+                          variant="ghost"
+                          size="icon-sm"
                           aria-label={`Descer item ${idx + 1}`}
                           data-testid={`move-down-${path.join(".")}-${idx}`}
                           disabled={idx === node.length - 1}
                           onClick={() =>
                             updateField(path, moveArrayItem(node, idx, idx + 1))
                           }
-                          className="min-h-[44px]"
                         >
                           <ArrowDown className="size-3.5" aria-hidden="true" />
-                          Descer
                         </Button>
                         <Button
                           type="button"
-                          variant="outline"
-                          size="sm"
+                          variant="ghost"
+                          size="icon-sm"
                           aria-label={`Remover item ${idx + 1}`}
                           disabled={node.length <= 1}
                           onClick={() =>
@@ -461,7 +448,7 @@ export function BlockFormFields({
                               node.filter((_, i) => i !== idx),
                             )
                           }
-                          className="min-h-[44px] min-w-[44px] text-[var(--danger)]"
+                          className="text-red-400 hover:bg-red-500/15 hover:text-red-300"
                         >
                           <Trash2 className="size-3.5" aria-hidden="true" />
                         </Button>
@@ -481,16 +468,15 @@ export function BlockFormFields({
       );
     }
 
-    // 6. Nested plain object
     if (node && typeof node === "object") {
       const obj = node as Record<string, unknown>;
       return (
         <div
           key={inputId}
-          className="flex flex-col gap-4 rounded-[5px] border border-[var(--border-light)] bg-[var(--gray-bg)] p-4"
+          className="flex flex-col gap-4 border-l border-white/[0.08] pl-4"
         >
           {path.length > 0 && !Number.isInteger(path[path.length - 1]) && (
-            <h3 className="text-sm font-bold text-[var(--black)]">{label}</h3>
+            <h3 className="text-sm font-semibold text-[#f4f4f6]">{label}</h3>
           )}
           {Object.entries(obj).map(([childKey, childValue]) =>
             renderNode(childValue, childKey, [...path, childKey], obj),
@@ -529,7 +515,7 @@ export function BlockFormFields({
         title={
           picker?.allowedKind === "video"
             ? "Selecionar vídeo MP4"
-            : "Selecionar imagem e ponto focal"
+            : "Selecionar imagem"
         }
       />
     </div>

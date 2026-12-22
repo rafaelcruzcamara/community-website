@@ -29,8 +29,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { cn } from "@/lib/utils";
 import { safeJson } from "@/lib/formatters";
+import { cn } from "@/lib/utils";
 import {
   MEDIA_FOLDER_LABELS,
   formatFileSize,
@@ -59,6 +59,9 @@ type ListState =
   | { status: "loading" }
   | { status: "error"; message: string }
   | { status: "ready"; items: MediaAsset[]; nextCursor: string | null };
+
+const SELECT_CLASSES =
+  "h-10 rounded-[11px] border border-white/[0.13] bg-white/[0.045] px-3 text-sm text-foreground backdrop-blur-md outline-none transition-colors focus-visible:border-[#ffd500] focus-visible:ring-2 focus-visible:ring-[#ffd500]/25";
 
 export function MediaPicker({
   open,
@@ -108,7 +111,7 @@ export function MediaPicker({
             status: "error",
             message:
               payload?.error?.message ??
-              "Não foi possível carregar a biblioteca de mídia.",
+              "Não foi possível carregar a biblioteca.",
           });
           return;
         }
@@ -192,7 +195,6 @@ export function MediaPicker({
       const payload = await safeJson<{
         items?: MediaAsset[];
         nextCursor?: string | null;
-        error?: { message?: string };
       }>(res);
       if (res.ok && payload?.items) {
         setListState((prev) =>
@@ -223,8 +225,8 @@ export function MediaPicker({
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>
             {selected
-              ? "Ajuste o ponto focal na proporção do espaço e confirme a seleção."
-              : "Escolha um arquivo da biblioteca ou envie uma nova foto/vídeo."}
+              ? "Ajuste o ponto focal e confirme."
+              : "Escolha da biblioteca ou envie um arquivo."}
           </DialogDescription>
         </DialogHeader>
 
@@ -233,13 +235,13 @@ export function MediaPicker({
             {selected.kind === "image" ? (
               <FocalPointPicker
                 src={selected.publicUrl}
-                alt={selected.altDefault || "Prévia da imagem selecionada"}
+                alt={selected.altDefault || "Prévia da imagem"}
                 value={objectPosition}
                 onChange={setObjectPosition}
                 aspect={aspect}
               />
             ) : (
-              <div className="overflow-hidden rounded-[5px] border border-[var(--border-light)] bg-[#141311]">
+              <div className="overflow-hidden rounded-[12px] border border-white/[0.06] bg-[#0a0a0c]">
                 <video
                   src={selected.publicUrl}
                   controls
@@ -248,8 +250,8 @@ export function MediaPicker({
               </div>
             )}
 
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted)]">
-              <span className="truncate font-medium text-[var(--black)]">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#8d8d98]">
+              <span className="truncate font-medium text-[#f4f4f6]">
                 {selected.altDefault || selected.storageKey}
               </span>
               <span className="tabular-nums">
@@ -265,15 +267,10 @@ export function MediaPicker({
                 type="button"
                 variant="outline"
                 onClick={() => setSelected(null)}
-                className="min-h-[44px]"
               >
                 Trocar arquivo
               </Button>
-              <Button
-                type="button"
-                onClick={handleConfirm}
-                className="min-h-[44px] font-semibold"
-              >
+              <Button type="button" onClick={handleConfirm}>
                 Usar esta mídia
               </Button>
             </DialogFooter>
@@ -286,48 +283,39 @@ export function MediaPicker({
             }
             className="gap-4"
           >
-            <TabsList className="flex h-auto w-full flex-col sm:inline-flex sm:w-fit sm:flex-row">
-              <TabsTrigger value="library" className="min-h-[40px] w-full px-4 sm:w-auto">
-                Escolher da biblioteca
-              </TabsTrigger>
-              <TabsTrigger value="upload" className="min-h-[40px] w-full px-4 sm:w-auto">
-                Enviar nova foto/vídeo
-              </TabsTrigger>
+            <TabsList className="w-full sm:w-fit">
+              <TabsTrigger value="library">Biblioteca</TabsTrigger>
+              <TabsTrigger value="upload">Enviar arquivo</TabsTrigger>
             </TabsList>
 
             <TabsContent value="library" className="flex flex-col gap-4">
-              <div className="flex flex-wrap items-center gap-3">
-                <Label htmlFor="picker-folder-filter" className="text-xs">
-                  Pasta
-                </Label>
-                <select
-                  id="picker-folder-filter"
-                  value={folderFilter}
-                  onChange={(event) =>
-                    setFolderFilter(event.target.value as MediaFolder | "all")
-                  }
-                  className="min-h-[40px] rounded-[5px] border border-input bg-[var(--white)] px-3 py-1.5 text-sm text-[var(--text)]"
-                >
-                  <option value="all">Todas as pastas</option>
-                  {MEDIA_FOLDERS.map((folder) => (
-                    <option key={folder} value={folder}>
-                      {MEDIA_FOLDER_LABELS[folder]}
-                    </option>
-                  ))}
-                </select>
-              </div>
+              <select
+                aria-label="Filtrar por pasta"
+                value={folderFilter}
+                onChange={(event) =>
+                  setFolderFilter(event.target.value as MediaFolder | "all")
+                }
+                className={cn(SELECT_CLASSES, "w-fit")}
+              >
+                <option value="all">Todas as pastas</option>
+                {MEDIA_FOLDERS.map((folder) => (
+                  <option key={folder} value={folder}>
+                    {MEDIA_FOLDER_LABELS[folder]}
+                  </option>
+                ))}
+              </select>
 
               {listState.status === "loading" && (
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                  <Skeleton className="aspect-[4/3] w-full" />
-                  <Skeleton className="aspect-[4/3] w-full" />
-                  <Skeleton className="aspect-[4/3] w-full" />
+                  <Skeleton className="aspect-[4/3] w-full rounded-[12px]" />
+                  <Skeleton className="aspect-[4/3] w-full rounded-[12px]" />
+                  <Skeleton className="aspect-[4/3] w-full rounded-[12px]" />
                 </div>
               )}
 
               {listState.status === "error" && (
                 <Alert variant="destructive">
-                  <AlertCircle />
+                  <AlertCircle aria-hidden="true" />
                   <AlertTitle>Erro ao listar arquivos</AlertTitle>
                   <AlertDescription className="gap-3">
                     <span>{listState.message}</span>
@@ -337,7 +325,7 @@ export function MediaPicker({
                       size="sm"
                       onClick={() => void fetchLibrary()}
                     >
-                      <RefreshCw className="size-3.5" />
+                      <RefreshCw className="size-3.5" aria-hidden="true" />
                       Tentar novamente
                     </Button>
                   </AlertDescription>
@@ -345,17 +333,16 @@ export function MediaPicker({
               )}
 
               {listState.status === "ready" && listState.items.length === 0 && (
-                <div className="flex flex-col items-start gap-3 rounded-[5px] border border-[var(--border-light)] bg-[var(--surface-warm)] p-6">
-                  <p className="text-sm text-[var(--text-soft)]">
-                    Nenhuma mídia encontrada neste filtro.
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-[12px] border border-white/[0.07] bg-[#101014] p-5">
+                  <p className="text-sm text-[#9e9ea9]">
+                    Nenhuma mídia encontrada.
                   </p>
                   <Button
                     type="button"
                     size="sm"
                     onClick={() => setTab("upload")}
-                    className="min-h-[40px]"
                   >
-                    Enviar primeiro arquivo
+                    Enviar arquivo
                   </Button>
                 </div>
               )}
@@ -371,9 +358,9 @@ export function MediaPicker({
                           setSelected(asset);
                           setObjectPosition("50% 50%");
                         }}
-                        className="group flex flex-col overflow-hidden rounded-[5px] border border-[var(--border-light)] bg-[var(--white)] text-left transition-colors hover:border-[var(--accent-on-light)] focus-visible:outline-2 focus-visible:outline-[var(--accent-on-light)]"
+                        className="group flex flex-col overflow-hidden rounded-[12px] border border-white/[0.07] bg-[#101014] text-left transition-colors hover:border-[#ffd500] focus-visible:ring-2 focus-visible:ring-ring"
                       >
-                        <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#141311]">
+                        <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#0a0a0c]">
                           {asset.kind === "image" ? (
                             <img
                               src={asset.publicUrl}
@@ -381,18 +368,18 @@ export function MediaPicker({
                               className="h-full w-full object-cover"
                             />
                           ) : (
-                            <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 text-[var(--white)]">
-                              <Film className="size-6" />
+                            <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 text-[#c9c9d2]">
+                              <Film className="size-6" aria-hidden="true" />
                               <span className="text-xs font-medium">MP4</span>
                             </div>
                           )}
                         </div>
                         <div className="flex flex-col gap-1 p-2.5">
-                          <span className="truncate text-xs font-semibold text-[var(--black)]">
+                          <span className="truncate text-xs font-medium text-[#f4f4f6]">
                             {asset.altDefault || asset.storageKey}
                           </span>
-                          <div className="flex items-center justify-between gap-2 text-[0.7rem] text-[var(--muted)]">
-                            <Badge variant="outline" className="px-1.5 py-0 text-[0.65rem]">
+                          <div className="flex items-center justify-between gap-2 text-[0.68rem] text-[#8d8d98]">
+                            <Badge variant="secondary" className="px-1.5 py-0">
                               {MEDIA_FOLDER_LABELS[asset.folder]}
                             </Badge>
                             <span className="tabular-nums">
@@ -410,9 +397,9 @@ export function MediaPicker({
                       <Button
                         type="button"
                         variant="outline"
+                        size="sm"
                         disabled={loadingMore}
                         onClick={() => void handleLoadMore()}
-                        className="min-h-[44px]"
                       >
                         {loadingMore ? "Carregando..." : "Carregar mais"}
                       </Button>
@@ -425,7 +412,7 @@ export function MediaPicker({
             <TabsContent value="upload" className="flex flex-col gap-4">
               {uploadError && (
                 <Alert variant="destructive">
-                  <AlertCircle />
+                  <AlertCircle aria-hidden="true" />
                   <AlertTitle>Falha no envio</AlertTitle>
                   <AlertDescription>{uploadError}</AlertDescription>
                 </Alert>
@@ -433,7 +420,7 @@ export function MediaPicker({
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="flex flex-col gap-2">
-                  <Label htmlFor="picker-upload-folder">Pasta de destino</Label>
+                  <Label htmlFor="picker-upload-folder">Pasta</Label>
                   <select
                     id="picker-upload-folder"
                     value={uploadFolder}
@@ -441,7 +428,7 @@ export function MediaPicker({
                       setUploadFolder(event.target.value as MediaFolder)
                     }
                     disabled={uploading}
-                    className="min-h-[44px] rounded-[5px] border border-input bg-[var(--white)] px-3 py-2 text-sm"
+                    className={SELECT_CLASSES}
                   >
                     {MEDIA_FOLDERS.map((folder) => (
                       <option key={folder} value={folder}>
@@ -452,17 +439,14 @@ export function MediaPicker({
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <Label htmlFor="picker-upload-alt">
-                    Descrição da imagem (alt)
-                  </Label>
+                  <Label htmlFor="picker-upload-alt">Descrição (alt)</Label>
                   <Input
                     id="picker-upload-alt"
-                    placeholder="Ex.: Peregrinos no Caminho de São José"
+                    placeholder="Opcional"
                     value={uploadAlt}
                     maxLength={220}
                     onChange={(event) => setUploadAlt(event.target.value)}
                     disabled={uploading}
-                    className="min-h-[44px] bg-[var(--white)]"
                   />
                 </div>
               </div>
@@ -475,10 +459,10 @@ export function MediaPicker({
                 onDragLeave={() => setDragActive(false)}
                 onDrop={handleDrop}
                 className={cn(
-                  "flex min-h-[168px] cursor-pointer flex-col items-center justify-center gap-2 rounded-[5px] border-2 border-dashed p-6 text-center transition-colors",
+                  "flex min-h-[160px] cursor-pointer flex-col items-center justify-center gap-2 rounded-[12px] border border-dashed p-6 text-center transition-colors",
                   dragActive
-                    ? "border-[var(--accent-on-light)] bg-[var(--surface-warm)]"
-                    : "border-[var(--border-strong)] bg-[var(--white)] hover:bg-[var(--surface-subtle)]",
+                    ? "border-[#ffd500] bg-[#ffd500]/[0.06]"
+                    : "border-white/15 bg-[#101014] hover:border-white/25",
                   uploading && "pointer-events-none opacity-75",
                 )}
               >
@@ -495,25 +479,31 @@ export function MediaPicker({
                 />
                 {uploading ? (
                   <>
-                    <Loader2 className="size-6 animate-spin text-[var(--accent-on-light)]" />
-                    <span className="text-sm font-semibold tabular-nums text-[var(--black)]">
-                      Enviando arquivo... {progress}%
+                    <Loader2
+                      className="size-6 animate-spin text-[#ffd500]"
+                      aria-hidden="true"
+                    />
+                    <span className="text-sm font-medium tabular-nums">
+                      Enviando... {progress}%
                     </span>
-                    <div className="mt-1 h-2 w-full max-w-xs overflow-hidden rounded-[5px] bg-[var(--surface-subtle)]">
+                    <div className="mt-1 h-1.5 w-full max-w-xs overflow-hidden rounded-full bg-white/10">
                       <div
-                        className="h-full bg-[var(--yellow)] transition-all duration-150"
+                        className="h-full bg-[#ffd500] transition-all duration-150"
                         style={{ width: `${progress}%` }}
                       />
                     </div>
                   </>
                 ) : (
                   <>
-                    <Upload className="size-6 text-[var(--accent-on-light)]" />
-                    <span className="text-sm font-semibold text-[var(--black)]">
-                      Arraste o arquivo aqui ou clique para escolher
+                    <Upload
+                      className="size-5 text-[#ffd500]"
+                      aria-hidden="true"
+                    />
+                    <span className="text-sm font-medium text-[#f4f4f6]">
+                      Arraste ou clique para escolher
                     </span>
-                    <span className="text-xs text-[var(--muted)]">
-                      JPEG, PNG, WebP ou AVIF (até 10 MB) · Vídeo MP4 (até 25 MB)
+                    <span className="text-xs text-[#8d8d98]">
+                      JPG, PNG, WebP, AVIF (10 MB) · MP4 (25 MB)
                     </span>
                   </>
                 )}

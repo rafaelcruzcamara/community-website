@@ -1,7 +1,13 @@
 "use client";
 
 import type { PageKey } from "@missao-servos/contracts";
-import { AlertCircle, History, Loader2, RefreshCw, RotateCcw } from "lucide-react";
+import {
+  AlertCircle,
+  History,
+  Loader2,
+  RefreshCw,
+  RotateCcw,
+} from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -85,7 +91,7 @@ export function RevisionsDialog({
         }
         setState({
           status: "error",
-          message: "Erro de conexão ao buscar versões anteriores.",
+          message: "Erro de conexão ao buscar versões.",
         });
       }
     },
@@ -117,8 +123,7 @@ export function RevisionsDialog({
       };
       if (!res.ok || !payload.block) {
         setActionError(
-          payload.error?.message ??
-            "Não foi possível restaurar esta versão. Apenas o responsável pode reverter blocos.",
+          payload.error?.message ?? "Não foi possível restaurar esta versão.",
         );
         return;
       }
@@ -136,25 +141,24 @@ export function RevisionsDialog({
       <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-lg">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <History className="size-4 text-[var(--accent-on-light)]" />
-            Histórico — {blockLabel}
+            <History className="size-4 text-[#ffd500]" aria-hidden="true" />
+            {blockLabel}
           </DialogTitle>
           <DialogDescription>
-            Restaurar uma versão coloca o conteúdo antigo no rascunho para você
-            revisar antes de publicar novamente.
+            Restaurar coloca a versão no rascunho.
           </DialogDescription>
         </DialogHeader>
 
         {actionError && (
           <Alert variant="destructive">
-            <AlertCircle />
-            <AlertTitle>Não foi possível restaurar</AlertTitle>
+            <AlertCircle aria-hidden="true" />
+            <AlertTitle>Erro</AlertTitle>
             <AlertDescription>{actionError}</AlertDescription>
           </Alert>
         )}
 
         {state.status === "loading" && (
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-2.5">
             <Skeleton className="h-14 w-full" />
             <Skeleton className="h-14 w-full" />
           </div>
@@ -163,8 +167,8 @@ export function RevisionsDialog({
         {state.status === "error" && (
           <div className="flex flex-col items-start gap-3">
             <Alert variant="destructive">
-              <AlertCircle />
-              <AlertTitle>Erro ao carregar histórico</AlertTitle>
+              <AlertCircle aria-hidden="true" />
+              <AlertTitle>Erro ao carregar</AlertTitle>
               <AlertDescription>{state.message}</AlertDescription>
             </Alert>
             <Button
@@ -173,31 +177,31 @@ export function RevisionsDialog({
               size="sm"
               onClick={() => void loadRevisions()}
             >
-              <RefreshCw className="size-3.5" />
+              <RefreshCw className="size-3.5" aria-hidden="true" />
               Tentar novamente
             </Button>
           </div>
         )}
 
         {state.status === "ready" && state.revisions.length === 0 && (
-          <p className="py-4 text-sm text-[var(--text-soft)]">
-            Ainda não há versões publicadas registradas para este bloco.
+          <p className="py-4 text-sm text-[#9e9ea9]">
+            Nenhuma versão publicada ainda.
           </p>
         )}
 
         {state.status === "ready" && state.revisions.length > 0 && (
-          <div className="flex flex-col gap-2.5">
+          <ul className="divide-y divide-white/[0.06] rounded-[12px] border border-white/[0.07] bg-[#101014]">
             {state.revisions.map((rev, idx) => (
-              <div
+              <li
                 key={rev.id}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-[5px] border border-[var(--border-light)] bg-[var(--white)] p-3.5"
+                className="flex flex-wrap items-center justify-between gap-3 px-4 py-3"
               >
                 <div>
-                  <p className="text-sm font-semibold tabular-nums text-[var(--black)]">
-                    {formatDateTime(rev.createdAt)} (MT)
+                  <p className="text-sm font-medium text-[#f4f4f6] tabular-nums">
+                    {formatDateTime(rev.createdAt)}
                   </p>
-                  <p className="text-xs text-[var(--muted)]">
-                    {idx === 0 ? "Versão publicada mais recente" : `Versão v${rev.schemaVersion}`}
+                  <p className="text-xs text-[#8d8d98]">
+                    {idx === 0 ? "Mais recente" : `v${rev.schemaVersion}`}
                   </p>
                 </div>
                 <Button
@@ -206,18 +210,17 @@ export function RevisionsDialog({
                   size="sm"
                   disabled={restoringId !== null}
                   onClick={() => void handleRestore(rev.id)}
-                  className="min-h-[38px]"
                 >
                   {restoringId === rev.id ? (
-                    <Loader2 className="size-3.5 animate-spin" />
+                    <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
                   ) : (
-                    <RotateCcw className="size-3.5" />
+                    <RotateCcw className="size-3.5" aria-hidden="true" />
                   )}
-                  Restaurar no rascunho
+                  Restaurar
                 </Button>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         )}
       </DialogContent>
     </Dialog>

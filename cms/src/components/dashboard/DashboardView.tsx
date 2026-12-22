@@ -1,29 +1,35 @@
 "use client";
 
 import {
+  AlertCircle,
+  ArrowUpRight,
   Calendar,
+  CheckCircle2,
   FileText,
   History,
   Images,
+  Loader2,
   Megaphone,
   Plus,
   RefreshCw,
-  Send,
+  Sparkles,
   Users,
+  type LucideIcon,
 } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
+import { formatShortEventDate } from "@/components/events/slug";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
+import { GlassIcon } from "@/components/ui/glass-icon";
 import { Skeleton } from "@/components/ui/skeleton";
+import {
+  formatAuditActivity,
+  type ActivityKind,
+} from "@/lib/activity-format";
+import { formatCuiabaDateTime, formatCuiabaTime } from "@/lib/formatters";
+import { cn } from "@/lib/utils";
 import type { AdminOverviewView } from "@/modules/publishing/service";
 
 type LoadState =
@@ -32,83 +38,55 @@ type LoadState =
   | { status: "error"; message: string }
   | { status: "ready"; overview: AdminOverviewView };
 
-interface ShortcutItem {
+const ACTIVITY_ICONS: Record<ActivityKind, LucideIcon> = {
+  page: FileText,
+  event: Calendar,
+  ad: Megaphone,
+  media: Images,
+  publish: History,
+  team: Users,
+};
+
+function getFirstName(fullName?: string): string {
+  const first = fullName?.trim().split(/\s+/)[0];
+  return first || "Equipe";
+}
+
+function GlassArrowLink({
+  href,
+  label,
+  accent = false,
+}: {
   href: string;
-  title: string;
-  description: string;
-  icon: typeof Plus;
-  ownerOnly?: boolean;
+  label: string;
+  accent?: boolean;
+}) {
+  return (
+    <Link
+      href={href}
+      aria-label={label}
+      className={cn(
+        "inline-flex size-9 shrink-0 items-center justify-center rounded-full transition-transform duration-150 hover:scale-105 focus-visible:ring-2 focus-visible:ring-ring",
+        accent
+          ? "bg-[#ffd500] text-[#090a0f] shadow-[inset_0_1px_0_rgba(255,255,255,0.45)]"
+          : "glass-clear text-[#eef0f6] hover:bg-white/[0.14]",
+      )}
+    >
+      <ArrowUpRight className="size-4" aria-hidden="true" />
+    </Link>
+  );
 }
-
-const SHORTCUTS: readonly ShortcutItem[] = [
-  {
-    href: "/eventos/novo",
-    title: "Criar novo evento",
-    description: "Cadastre retiros, datas, local e inscrições.",
-    icon: Plus,
-  },
-  {
-    href: "/anuncios",
-    title: "Gerenciar anúncios",
-    description: "Ligue ou oculte banners e ajuste a arte.",
-    icon: Megaphone,
-  },
-  {
-    href: "/paginas/home",
-    title: "Editar Página Inicial",
-    description: "Atualize carrossel, frentes, boletim e citação.",
-    icon: FileText,
-  },
-  {
-    href: "/historico",
-    title: "Ver histórico",
-    description: "Acompanhe publicações e registro de atividades.",
-    icon: History,
-  },
-  {
-    href: "/midia",
-    title: "Biblioteca de mídia",
-    description: "Envie fotos e vídeos MP4 verificados.",
-    icon: Images,
-  },
-  {
-    href: "/equipe",
-    title: "Equipe e convites",
-    description: "Gerencie responsáveis e editores do painel.",
-    icon: Users,
-    ownerOnly: true,
-  },
-];
-
-function formatDateTimeCuiaba(iso: string | null): string {
-  if (!iso) return "Nenhuma publicação registrada ainda";
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return "Data indisponível";
-  return new Intl.DateTimeFormat("pt-BR", {
-    timeZone: "America/Cuiaba",
-    dateStyle: "short",
-    timeStyle: "short",
-  }).format(date);
-}
-
-const JOB_STATUS_LABEL = {
-  triggered: "Publicação iniciada",
-  queued: "Na fila",
-  failed: "Falhou",
-} as const;
 
 export function DashboardView({
-  userRole,
+  userName,
 }: {
+  userName?: string;
   userRole?: "owner" | "editor";
 }) {
   const [state, setState] = useState<LoadState>({ status: "loading" });
-  const visibleShortcuts = SHORTCUTS.filter(
-    (item) => !item.ownerOnly || userRole === "owner",
-  );
 
   const loadOverview = useCallback(async () => {
-    setState({ status: "loading" });
+    setState((prev) => (prev.status === "ready" ? prev : { status: "loading" }));
     try {
       const response = await fetch("/api/v1/admin/overview", {
         cache: "no-store",
@@ -156,57 +134,58 @@ export function DashboardView({
     };
   }, [loadOverview]);
 
+  const firstName = getFirstName(userName);
+
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-8 sm:px-6 lg:py-12">
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-[var(--accent-on-light)]">
-            Missão Servos do Espírito Santo
-          </p>
-          <h1 className="mt-2 text-3xl font-extrabold tracking-[-0.025em] text-[var(--black)]">
-            Início do Painel
-          </h1>
-          <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-[var(--text-soft)]">
-            Todas as alterações são salvas como rascunho. Quando terminar,
-            clique em <strong>Publicar no Site</strong> para atualizar o portal
-            público.
-          </p>
-        </div>
+    <main className="mx-auto flex w-full max-w-[1320px] flex-col gap-5 px-4 py-7 sm:px-6 lg:px-8">
+      <header className="flex items-center justify-between gap-4">
+        <h1 className="text-[1.9rem] font-bold tracking-[-0.03em] text-[#f5f6fa] sm:text-[2.2rem]">
+          Olá, {firstName}
+        </h1>
         {state.status !== "unauthenticated" && (
           <Button
             type="button"
             variant="outline"
+            size="icon-sm"
+            aria-label="Atualizar resumo"
             onClick={() => void loadOverview()}
-            disabled={state.status === "loading"}
-            className="min-h-[44px]"
           >
-            <RefreshCw className="size-4" aria-hidden="true" />
-            Atualizar
+            <RefreshCw
+              className={cn(
+                "size-4",
+                state.status === "loading" && "animate-spin",
+              )}
+              aria-hidden="true"
+            />
           </Button>
         )}
       </header>
 
       {state.status === "loading" && (
-        <div className="space-y-6" aria-label="Carregando painel">
-          <Skeleton className="h-44 w-full rounded-[5px]" />
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <Skeleton className="h-28 w-full rounded-[5px]" />
-            <Skeleton className="h-28 w-full rounded-[5px]" />
-            <Skeleton className="h-28 w-full rounded-[5px]" />
-          </div>
+        <div
+          className="grid grid-cols-1 gap-4 lg:grid-cols-12"
+          aria-label="Carregando painel"
+        >
+          <Skeleton className="h-[144px] rounded-[22px] lg:col-span-12" />
+          <Skeleton className="h-[144px] rounded-[20px] lg:col-span-4" />
+          <Skeleton className="h-[144px] rounded-[20px] lg:col-span-4" />
+          <Skeleton className="h-[144px] rounded-[20px] lg:col-span-4" />
+          <Skeleton className="h-[280px] rounded-[20px] lg:col-span-7" />
+          <Skeleton className="h-[280px] rounded-[20px] lg:col-span-5" />
         </div>
       )}
 
       {state.status === "error" && (
         <Alert variant="destructive">
-          <AlertTitle>Erro ao carregar o resumo</AlertTitle>
-          <AlertDescription className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <AlertCircle />
+          <AlertTitle>Erro ao carregar resumo</AlertTitle>
+          <AlertDescription className="flex flex-wrap items-center justify-between gap-3">
             <span>{state.message}</span>
             <Button
               type="button"
               variant="outline"
+              size="sm"
               onClick={() => void loadOverview()}
-              className="min-h-[44px]"
             >
               Tentar novamente
             </Button>
@@ -215,157 +194,319 @@ export function DashboardView({
       )}
 
       {state.status === "unauthenticated" && (
-        <Card>
-          <CardHeader>
-            <CardTitle>Acesso protegido</CardTitle>
-            <CardDescription>
-              Faça login com sua conta de responsável ou editor para visualizar
-              as pendências e publicar alterações no site.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Link
-              href="/login"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-[5px] bg-[var(--black)] px-5 py-2.5 text-sm font-semibold text-[var(--white)] hover:bg-[#2a2a2a]"
-            >
-              Entrar no painel
-            </Link>
-          </CardContent>
+        <Card className="items-start p-6">
+          <h2 className="text-lg font-semibold">Sessão expirada</h2>
+          <Button asChild>
+            <Link href="/login">Entrar no painel</Link>
+          </Button>
         </Card>
       )}
 
-      {state.status === "ready" && (
-        <>
-          <Card>
-            <CardContent className="flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between">
-              <div className="space-y-2">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-xl font-bold tracking-[-0.015em] text-[var(--black)]">
-                    Status de publicação
-                  </h2>
-                  {state.overview.lastPublishJob && (
-                    <Badge
-                      variant={
-                        state.overview.lastPublishJob.status === "failed"
-                          ? "destructive"
-                          : "secondary"
-                      }
-                    >
-                      {JOB_STATUS_LABEL[state.overview.lastPublishJob.status]}
-                    </Badge>
-                  )}
+      {state.status === "ready" && (() => {
+        const { overview } = state;
+        const totalPending =
+          overview.pendingCount + overview.eventsPendingRebuild;
+        const upcomingEvents = overview.upcomingEvents ?? [];
+        const recentActivity = overview.recentActivity ?? [];
+        const deployState = overview.deployStatus?.state ?? "idle";
+        const isPublishingNow = deployState === "publishing";
+        const isFailed =
+          deployState === "failed" || overview.lastDeployFailed === true;
+        const lastPublishTime = overview.lastPublishJob
+          ? formatCuiabaTime(
+              overview.deployStatus?.liveBuiltAt ??
+                overview.lastPublishJob.createdAt,
+            )
+          : null;
+        const mediaCount = overview.mediaCount ?? 0;
+
+        return (
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+            {/* Hero Highlight — Última publicação (One UI Blur Glass) */}
+            <Card
+              surface="blur"
+              className="flex-col justify-between gap-5 rounded-[22px] p-6 sm:flex-row sm:items-center sm:p-7 lg:col-span-12"
+            >
+              <div className="flex items-start gap-4 sm:items-center sm:gap-5">
+                <GlassIcon
+                  icon={
+                    isPublishingNow
+                      ? Loader2
+                      : isFailed
+                        ? AlertCircle
+                        : CheckCircle2
+                  }
+                  tone={
+                    isFailed ? "coral" : isPublishingNow ? "gold" : "emerald"
+                  }
+                  size="lg"
+                  iconClassName={isPublishingNow ? "animate-spin" : undefined}
+                />
+                <div className="min-w-0">
+                  <p className="text-xs font-medium tracking-[0.06em] text-[#cfd4e2] uppercase">
+                    Última publicação
+                  </p>
+                  <p className="mt-1 text-[1.75rem] leading-tight font-bold tracking-[-0.03em] text-[#f5f6fa] tabular-nums sm:text-[2.15rem]">
+                    {isPublishingNow
+                      ? "Atualizando site..."
+                      : isFailed
+                        ? "Falha na publicação"
+                        : lastPublishTime
+                          ? `Publicado às ${lastPublishTime}`
+                          : "Sem publicações ainda"}
+                  </p>
+                  <p className="mt-1.5 text-sm text-[#b9c0d2] tabular-nums">
+                    {isPublishingNow
+                      ? "Aguardando o novo build ficar no ar."
+                      : overview.lastPublishJob
+                        ? `${formatCuiabaDateTime(overview.lastPublishJob.createdAt)} · ${overview.lastPublishJob.changesCount} ${overview.lastPublishJob.changesCount === 1 ? "alteração" : "alterações"}${overview.lastPublishJob.triggeredByName ? ` · ${overview.lastPublishJob.triggeredByName}` : ""}`
+                        : "Quando você publicar alterações, o status aparecerá aqui."}
+                  </p>
                 </div>
-                <p className="text-sm text-[var(--text-soft)] tabular-nums">
-                  Última publicação:{" "}
-                  <strong className="text-[var(--black)]">
-                    {formatDateTimeCuiaba(
-                      state.overview.lastPublishJob?.createdAt ?? null,
-                    )}
-                  </strong>
-                </p>
-                {state.overview.lastPublishJob?.status === "failed" &&
-                  state.overview.lastPublishJob.errorSummary && (
-                    <p className="text-xs text-red-700">
-                      {state.overview.lastPublishJob.errorSummary}
-                    </p>
-                  )}
               </div>
 
-              <Button
-                type="button"
-                onClick={() =>
-                  window.dispatchEvent(
-                    new CustomEvent("cms:open-publish-dialog"),
-                  )
-                }
-                className="min-h-[44px] shrink-0 bg-[var(--yellow)] px-5 font-bold text-[var(--black)] hover:bg-[#e8c200]"
-              >
-                <Send className="size-4" aria-hidden="true" />
-                Publicar no Site
-              </Button>
-            </CardContent>
-          </Card>
-
-          <section
-            aria-label="Indicadores rápidos"
-            className="grid grid-cols-1 gap-4 sm:grid-cols-3"
-          >
-            <Card>
-              <CardHeader className="pb-2">
-                <CardDescription>Alterações em rascunho</CardDescription>
-                <CardTitle className="text-3xl font-extrabold tabular-nums">
-                  {state.overview.pendingCount}
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="text-xs text-[var(--text-soft)]">
-                {state.overview.pendingCount === 0
-                  ? "Tudo sincronizado com o site público."
-                  : "Aguardando clique em Publicar no Site."}
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader className="pb-2">
-                <CardDescription>Anúncios ativos</CardDescription>
-                <CardTitle className="text-3xl font-extrabold tabular-nums">
-                  {state.overview.activeAdsCount} /{" "}
-                  {state.overview.totalAdsCount}
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="text-xs text-[var(--text-soft)]">
-                Espaços configurados na Página Inicial.
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader className="pb-2">
-                <CardDescription>Eventos publicados</CardDescription>
-                <CardTitle className="text-3xl font-extrabold tabular-nums">
-                  {state.overview.publishedEventsCount}
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="text-xs text-[var(--text-soft)]">
-                <Link
-                  href="/eventos"
-                  className="inline-flex items-center gap-1 font-semibold text-[var(--accent-on-light)] hover:underline"
+              <div className="flex shrink-0 items-center gap-3">
+                <span
+                  className={cn(
+                    "glass-clear inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-medium tabular-nums",
+                    totalPending > 0 ? "text-[#ffd500]" : "text-emerald-200",
+                  )}
                 >
-                  <Calendar className="size-3.5" aria-hidden="true" />
-                  Abrir agenda
-                </Link>
-              </CardContent>
-            </Card>
-          </section>
-        </>
-      )}
-
-      <section aria-label="Atalhos rápidos">
-        <h2 className="mb-4 text-lg font-bold tracking-[-0.015em] text-[var(--black)]">
-          Atalhos rápidos
-        </h2>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {visibleShortcuts.map((item) => {
-            const Icon = item.icon;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="flex flex-col gap-2 rounded-[5px] border border-[var(--border-light)] bg-[var(--white)] p-5 transition-colors hover:border-[var(--accent-on-light)] focus-visible:outline-2 focus-visible:outline-[var(--accent-on-light)]"
-              >
-                <Icon
-                  className="size-5 text-[var(--accent-on-light)]"
-                  aria-hidden="true"
+                  <span
+                    className={cn(
+                      "size-2 rounded-full",
+                      totalPending > 0 ? "bg-[#ffd500]" : "bg-emerald-400",
+                    )}
+                    aria-hidden="true"
+                  />
+                  {totalPending === 0
+                    ? "Tudo sincronizado"
+                    : `${totalPending} ${totalPending === 1 ? "alteração pendente" : "alterações pendentes"}`}
+                </span>
+                <GlassArrowLink
+                  href="/historico"
+                  label="Ver histórico de publicações"
                 />
-                <h3 className="mt-1 text-base font-bold text-[var(--black)]">
-                  {item.title}
-                </h3>
-                <p className="text-sm leading-relaxed text-[var(--text-soft)]">
-                  {item.description}
+              </div>
+            </Card>
+
+            {/* Row 2 — 3 Compact Frosted KPI Cards */}
+            <Card
+              surface="frosted"
+              className="min-h-[144px] justify-between gap-4 p-5 lg:col-span-4"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <GlassIcon icon={Sparkles} tone="gold" size="sm" />
+                  <span className="text-sm font-medium text-[#cfd4e2]">
+                    Pendências
+                  </span>
+                </div>
+                <GlassArrowLink
+                  href="/paginas"
+                  label="Ver páginas com pendências"
+                  accent={totalPending > 0}
+                />
+              </div>
+              <div>
+                <p className="text-[2rem] leading-none font-bold tracking-[-0.03em] text-[#f5f6fa] tabular-nums">
+                  {totalPending}
                 </p>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
+                <p className="mt-2 text-xs text-[#9da3b4]">
+                  {totalPending === 0
+                    ? "Nada pendente"
+                    : "Aguardando publicação"}
+                </p>
+              </div>
+            </Card>
+
+            <Card
+              surface="frosted"
+              className="min-h-[144px] justify-between gap-4 p-5 lg:col-span-4"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <GlassIcon icon={Megaphone} tone="coral" size="sm" />
+                  <span className="text-sm font-medium text-[#cfd4e2]">
+                    Anúncios
+                  </span>
+                </div>
+                <GlassArrowLink href="/anuncios" label="Abrir anúncios" />
+              </div>
+              <div>
+                <p className="text-[2rem] leading-none font-bold tracking-[-0.03em] text-[#f5f6fa] tabular-nums">
+                  {overview.activeAdsCount}/{overview.totalAdsCount}
+                </p>
+                <p className="mt-2 text-xs text-[#9da3b4]">Banners ativos</p>
+              </div>
+            </Card>
+
+            <Card
+              surface="frosted"
+              className="min-h-[144px] justify-between gap-4 p-5 lg:col-span-4"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <GlassIcon icon={Images} tone="blue" size="sm" />
+                  <span className="text-sm font-medium text-[#cfd4e2]">
+                    Mídias
+                  </span>
+                </div>
+                <GlassArrowLink href="/midia" label="Abrir biblioteca de mídia" />
+              </div>
+              <div>
+                <p className="text-[2rem] leading-none font-bold tracking-[-0.03em] text-[#f5f6fa] tabular-nums">
+                  {mediaCount}
+                </p>
+                <p className="mt-2 text-xs text-[#9da3b4]">Fotos e vídeos</p>
+              </div>
+            </Card>
+
+            {/* Row 3 Left — Atividade recente (exact edited targets) */}
+            <Card surface="frosted" className="gap-4 p-6 lg:col-span-7">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="text-base font-semibold text-[#f5f6fa]">
+                  Atividade recente
+                </h2>
+                <GlassArrowLink
+                  href="/historico"
+                  label="Ver histórico completo"
+                />
+              </div>
+
+              {recentActivity.length === 0 ? (
+                <p className="py-8 text-sm text-[#9da3b4]">
+                  Nenhuma atividade registrada.
+                </p>
+              ) : (
+                <ul className="divide-y divide-white/[0.07]">
+                  {recentActivity.slice(0, 6).map((log) => {
+                    const item = formatAuditActivity(log);
+                    const ItemIcon = ACTIVITY_ICONS[item.kind];
+                    const rowContent = (
+                      <>
+                        <div className="flex min-w-0 items-center gap-3.5">
+                          <GlassIcon
+                            icon={ItemIcon}
+                            tone={item.tone}
+                            size="sm"
+                          />
+                          <div className="min-w-0">
+                            <p className="truncate text-sm font-medium text-[#f5f6fa]">
+                              {item.title}
+                            </p>
+                            <p className="mt-0.5 truncate text-xs text-[#9da3b4]">
+                              {item.subtitle}
+                            </p>
+                          </div>
+                        </div>
+                        <span className="shrink-0 text-xs text-[#9da3b4] tabular-nums">
+                          {formatCuiabaTime(log.createdAt) ?? ""}
+                        </span>
+                      </>
+                    );
+
+                    return (
+                      <li key={log.id}>
+                        {item.href ? (
+                          <Link
+                            href={item.href}
+                            className="-mx-2 flex items-center justify-between gap-3 rounded-[12px] px-2 py-3 transition-colors hover:bg-white/[0.045]"
+                          >
+                            {rowContent}
+                          </Link>
+                        ) : (
+                          <div className="flex items-center justify-between gap-3 py-3">
+                            {rowContent}
+                          </div>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+            </Card>
+
+            {/* Row 3 Right — Próximos eventos */}
+            <Card surface="frosted" className="gap-4 p-6 lg:col-span-5">
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="text-base font-semibold text-[#f5f6fa]">
+                  Próximos eventos
+                </h2>
+                <div className="flex items-center gap-2">
+                  <Button asChild size="sm" variant="secondary">
+                    <Link href="/eventos/novo">
+                      <Plus className="size-3.5" aria-hidden="true" />
+                      Novo
+                    </Link>
+                  </Button>
+                  <GlassArrowLink
+                    href="/eventos"
+                    label="Ver todos os eventos"
+                  />
+                </div>
+              </div>
+
+              {upcomingEvents.length === 0 ? (
+                <div className="flex flex-1 flex-col items-center justify-center gap-3 py-10 text-center">
+                  <GlassIcon icon={Calendar} tone="gold" size="md" />
+                  <p className="text-sm text-[#9da3b4]">
+                    Nenhum evento cadastrado.
+                  </p>
+                  <Button asChild size="sm">
+                    <Link href="/eventos/novo">Criar evento</Link>
+                  </Button>
+                </div>
+              ) : (
+                <ul className="divide-y divide-white/[0.07]">
+                  {upcomingEvents.slice(0, 5).map((evt) => (
+                    <li key={evt.id}>
+                      <Link
+                        href={`/eventos/${evt.id}`}
+                        className="-mx-2 flex items-center gap-3.5 rounded-[12px] px-2 py-3 transition-colors hover:bg-white/[0.045]"
+                      >
+                        <div className="h-10 w-16 shrink-0 overflow-hidden rounded-[9px] border border-white/[0.1] bg-white/[0.04]">
+                          {evt.coverUrl ? (
+                            <img
+                              src={evt.coverUrl}
+                              alt={evt.title}
+                              className="size-full object-cover"
+                            />
+                          ) : (
+                            <div className="flex size-full items-center justify-center text-[#9da3b4]">
+                              <Calendar className="size-4" aria-hidden="true" />
+                            </div>
+                          )}
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate text-sm font-medium text-[#f5f6fa]">
+                            {evt.title}
+                          </p>
+                          <p className="mt-0.5 text-xs text-[#9da3b4] tabular-nums">
+                            {formatShortEventDate(evt.startsAt)}
+                            {evt.categoryLabel ? ` · ${evt.categoryLabel}` : ""}
+                          </p>
+                        </div>
+                        <span
+                          className={cn(
+                            "size-2 shrink-0 rounded-full",
+                            evt.status === "published"
+                              ? "bg-emerald-400"
+                              : "bg-[#ffd500]",
+                          )}
+                          title={
+                            evt.status === "published" ? "Publicado" : "Rascunho"
+                          }
+                        />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </Card>
+          </div>
+        );
+      })()}
     </main>
   );
 }

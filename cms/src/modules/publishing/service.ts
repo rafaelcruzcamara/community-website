@@ -6,11 +6,16 @@ import {
   contentBlocks,
   contentRevisions,
   events,
+  mediaAssets,
   publishJobs,
   users,
 } from "@/db/schema";
 import { AppApiError } from "@/lib/api-error";
-import { getPublishEnv } from "@/lib/env";
+import { getOptionalSitePublicUrl, getPublishEnv } from "@/lib/env";
+import {
+  resolveDeployStatus,
+  type DeployStatusView,
+} from "./deploy-status";
 
 export const PUBLISH_DEBOUNCE_MS = 45_000;
 const DEPLOY_HOOK_TIMEOUT_MS = 15_000;
@@ -42,6 +47,115 @@ export interface AuditLogView {
   requestId: string;
   metadata: Record<string, unknown>;
   createdAt: string;
+  targetLabel?: string | null;
+  targetHref?: string | null;
+}
+
+function mediaBasename(storageKey: string | null | undefined): string | null {
+  if (!storageKey) return null;
+  const parts = storageKey.split("/").filter(Boolean);
+  return parts.length > 0 ? parts[parts.length - 1]! : null;
+}
+
+function enrichAuditLogTarget(
+  row: typeof auditLogs.$inferSelect,
+  maps: {
+    eventTitles: Map<string, string>;
+    adLabels: Map<string, string>;
+    mediaLabels: Map<string, string>;
+  },
+): { targetLabel: string | null; targetHref: string | null } {
+  if (row.entityType === "event") {
+    const title = maps.eventTitles.get(row.entityId) ?? null;
+    const isDeleted = row.action === "event.delete";
+    return {
+      targetLabel: title,
+      targetHref: isDeleted ? "/eventos" : `/eventos/${row.entityId}`,
+    };
+  }
+  if (row.entityType === "ad_slot") {
+    return {
+      targetLabel:
+        row.entityId === "all"
+          ? "Anúncios do site"
+          : (maps.adLabels.get(row.entityId) ?? null),
+      targetHref: "/anuncios",
+    };
+  }
+  if (row.entityType === "media") {
+    return {
+      targetLabel: maps.mediaLabels.get(row.entityId) ?? null,
+      targetHref: "/midia",
+    };
+  }
+  return { targetLabel: null, targetHref: null };
+}
+
+async function resolveAuditTargets(
+  db: Pick<CmsDatabase, "select">,
+  rows: (typeof auditLogs.$inferSelect)[],
+): Promise<{
+  eventTitles: Map<string, string>;
+  adLabels: Map<string, string>;
+  mediaLabels: Map<string, string>;
+}> {
+  const eventIds = Array.from(
+    new Set(
+      rows
+        .filter((r) => r.entityType === "event" && r.entityId && r.entityId !== "all")
+        .map((r) => r.entityId),
+    ),
+  );
+  const adIds = Array.from(
+    new Set(
+      rows
+        .filter((r) => r.entityType === "ad_slot" && r.entityId && r.entityId !== "all")
+        .map((r) => r.entityId),
+    ),
+  );
+  const mediaIds = Array.from(
+    new Set(
+      rows
+        .filter((r) => r.entityType === "media" && r.entityId && r.entityId !== "all")
+        .map((r) => r.entityId),
+    ),
+  );
+
+  const [eventRows, adRows, mediaRows] = await Promise.all([
+    eventIds.length > 0
+      ? db
+          .select({ id: events.id, title: events.title })
+          .from(events)
+          .where(inArray(events.id, eventIds))
+      : Promise.resolve([]),
+    adIds.length > 0
+      ? db
+          .select({ id: adSlots.id, label: adSlots.label })
+          .from(adSlots)
+          .where(inArray(adSlots.id, adIds))
+      : Promise.resolve([]),
+    mediaIds.length > 0
+      ? db
+          .select({
+            id: mediaAssets.id,
+            altDefault: mediaAssets.altDefault,
+            storageKey: mediaAssets.storageKey,
+          })
+          .from(mediaAssets)
+          .where(inArray(mediaAssets.id, mediaIds))
+      : Promise.resolve([]),
+  ]);
+
+  return {
+    eventTitles: new Map(eventRows.map((r) => [r.id, r.title])),
+    adLabels: new Map(adRows.map((r) => [r.id, r.label])),
+    mediaLabels: new Map(
+      mediaRows.map((r) => [
+        r.id,
+        r.altDefault?.trim() || mediaBasename(r.storageKey) || r.id,
+      ]),
+    ),
+  };
 }
 
 export interface PendingBlockSummary {
@@ -57,6 +171,17 @@ export interface PendingAdSummary {
   updatedAt: string;
 }
 
+export interface DashboardEventSummary {
+  id: string;
+  title: string;
+  slug: string;
+  status: "draft" | "published" | "archived";
+  startsAt: string | null;
+  isFeatured: boolean;
+  categoryLabel: string | null;
+  coverUrl: string | null;
+}
+
 export interface AdminOverviewView {
   pendingCount: number;
   pendingBlocks: PendingBlockSummary[];
@@ -67,6 +192,17 @@ export interface AdminOverviewView {
   eventsPendingRebuild: number;
   lastDeployFailed: boolean;
   lastPublishJob: PublishJobView | null;
+  mediaCount: number;
+  pagesCount: number;
+  totalBlocksCount: number;
+  eventsByStatus: {
+    published: number;
+    draft: number;
+    archived: number;
+  };
+  upcomingEvents: DashboardEventSummary[];
+  recentActivity: AuditLogView[];
+  deployStatus: DeployStatusView;
 }
 
 export interface PublishSiteResult {
@@ -498,56 +634,135 @@ export async function publishSite(
   }
 }
 
+export async function getLatestPublishJob(
+  db: CmsDatabase,
+): Promise<PublishJobView | null> {
+  const [lastJobRow] = await db
+    .select()
+    .from(publishJobs)
+    .orderBy(desc(publishJobs.createdAt))
+    .limit(1);
+
+  if (!lastJobRow) return null;
+  const names = await resolveActorNames(db, [lastJobRow.triggeredBy]);
+  return toJobView(
+    lastJobRow,
+    lastJobRow.triggeredBy
+      ? (names.get(lastJobRow.triggeredBy) ?? null)
+      : null,
+  );
+}
+
 export async function getAdminOverview(
   db: CmsDatabase,
+  options?: {
+    includeIdentityLogs?: boolean;
+    sitePublicUrl?: string | null;
+    fetchImpl?: typeof fetch;
+    now?: Date;
+  },
 ): Promise<AdminOverviewView> {
-  const [blockRows, adRows, eventRows, lastJobRows, lastTriggeredRows] =
-    await Promise.all([
-      db
-        .select({
-          pageKey: contentBlocks.pageKey,
-          blockKey: contentBlocks.blockKey,
-          updatedAt: contentBlocks.updatedAt,
-        })
-        .from(contentBlocks)
-        .where(eq(contentBlocks.hasUnpublishedChanges, true)),
-      db
-        .select({
-          id: adSlots.id,
-          label: adSlots.label,
-          draftIsVisible: adSlots.draftIsVisible,
-          hasUnpublishedChanges: adSlots.hasUnpublishedChanges,
-          updatedAt: adSlots.updatedAt,
-        })
-        .from(adSlots),
-      db
-        .select({
-          id: events.id,
-          status: events.status,
-          updatedAt: events.updatedAt,
-          deletedAt: events.deletedAt,
-        })
-        .from(events),
-      db
-        .select()
-        .from(publishJobs)
-        .orderBy(desc(publishJobs.createdAt))
-        .limit(1),
-      db
-        .select({
-          createdAt: publishJobs.createdAt,
-        })
-        .from(publishJobs)
-        .where(eq(publishJobs.status, "triggered"))
-        .orderBy(desc(publishJobs.createdAt))
-        .limit(1),
-    ]);
+  const includeIdentityLogs = options?.includeIdentityLogs ?? false;
+  const sitePublicUrl =
+    options && "sitePublicUrl" in options
+      ? (options.sitePublicUrl ?? null)
+      : getOptionalSitePublicUrl();
 
-  const pendingBlocks: PendingBlockSummary[] = blockRows.map((row) => ({
-    pageKey: row.pageKey,
-    blockKey: row.blockKey,
-    updatedAt: row.updatedAt.toISOString(),
-  }));
+  const auditQuery = includeIdentityLogs
+    ? db
+        .select()
+        .from(auditLogs)
+        .orderBy(desc(auditLogs.createdAt))
+        .limit(12)
+    : db
+        .select()
+        .from(auditLogs)
+        .where(
+          and(
+            ne(auditLogs.entityType, "user"),
+            ne(auditLogs.entityType, "invitation"),
+          ),
+        )
+        .orderBy(desc(auditLogs.createdAt))
+        .limit(12);
+
+  const [
+    allBlockRows,
+    adRows,
+    eventRows,
+    lastJobRows,
+    lastTriggeredRows,
+    mediaRows,
+    rawAuditRows,
+  ] = await Promise.all([
+    db
+      .select({
+        pageKey: contentBlocks.pageKey,
+        blockKey: contentBlocks.blockKey,
+        hasUnpublishedChanges: contentBlocks.hasUnpublishedChanges,
+        updatedAt: contentBlocks.updatedAt,
+      })
+      .from(contentBlocks),
+    db
+      .select({
+        id: adSlots.id,
+        label: adSlots.label,
+        draftIsVisible: adSlots.draftIsVisible,
+        hasUnpublishedChanges: adSlots.hasUnpublishedChanges,
+        updatedAt: adSlots.updatedAt,
+      })
+      .from(adSlots),
+    db
+      .select({
+        id: events.id,
+        title: events.title,
+        slug: events.slug,
+        status: events.status,
+        startsAt: events.startsAt,
+        isFeatured: events.isFeatured,
+        categoryLabel: events.categoryLabel,
+        coverMediaId: events.coverMediaId,
+        updatedAt: events.updatedAt,
+        deletedAt: events.deletedAt,
+      })
+      .from(events),
+    db
+      .select()
+      .from(publishJobs)
+      .orderBy(desc(publishJobs.createdAt))
+      .limit(1),
+    db
+      .select({
+        createdAt: publishJobs.createdAt,
+      })
+      .from(publishJobs)
+      .where(eq(publishJobs.status, "triggered"))
+      .orderBy(desc(publishJobs.createdAt))
+      .limit(1),
+    db
+      .select({
+        id: mediaAssets.id,
+        publicUrl: mediaAssets.publicUrl,
+        altDefault: mediaAssets.altDefault,
+        storageKey: mediaAssets.storageKey,
+      })
+      .from(mediaAssets)
+      .where(
+        and(eq(mediaAssets.status, "ready"), isNull(mediaAssets.deletedAt)),
+      ),
+    auditQuery,
+  ]);
+
+  const pendingBlocks: PendingBlockSummary[] = allBlockRows
+    .filter((row) => row.hasUnpublishedChanges)
+    .map((row) => ({
+      pageKey: row.pageKey,
+      blockKey: row.blockKey,
+      updatedAt: row.updatedAt.toISOString(),
+    }));
+
+  const pagesCount = new Set(allBlockRows.map((row) => row.pageKey)).size;
+  const totalBlocksCount = allBlockRows.length;
 
   const pendingAds: PendingAdSummary[] = adRows
     .filter((row) => row.hasUnpublishedChanges)
@@ -558,22 +773,82 @@ export async function getAdminOverview(
       updatedAt: row.updatedAt.toISOString(),
     }));
 
+  const filteredAuditRows = includeIdentityLogs
+    ? rawAuditRows
+    : rawAuditRows.filter(
+        (row) =>
+          row.entityType !== "user" &&
+          row.entityType !== "invitation" &&
+          !row.action.startsWith("user.") &&
+          !row.action.startsWith("invitation."),
+      );
+  const meaningfulAuditRows = filteredAuditRows.filter(
+    (row) => row.action !== "site.publish.started",
+  );
+  const auditRows = (
+    meaningfulAuditRows.length > 0 ? meaningfulAuditRows : filteredAuditRows
+  ).slice(0, 8);
+
   const lastJobRow = lastJobRows[0] ?? null;
   const lastTriggeredAt = lastTriggeredRows[0]?.createdAt ?? null;
-  let lastPublishJob: PublishJobView | null = null;
-  if (lastJobRow) {
-    const names = await resolveActorNames(db, [lastJobRow.triggeredBy]);
-    lastPublishJob = toJobView(
-      lastJobRow,
-      lastJobRow.triggeredBy
-        ? (names.get(lastJobRow.triggeredBy) ?? null)
-        : null,
-    );
-  }
+  const names = await resolveActorNames(db, [
+    ...(lastJobRow ? [lastJobRow.triggeredBy] : []),
+    ...auditRows.map((row) => row.actorId),
+  ]);
 
-  const publishedEventsCount = eventRows.filter(
-    (row) => row.status === "published" && row.deletedAt === null,
-  ).length;
+  const lastPublishJob = lastJobRow
+    ? toJobView(
+        lastJobRow,
+        lastJobRow.triggeredBy
+          ? (names.get(lastJobRow.triggeredBy) ?? null)
+          : null,
+      )
+    : null;
+
+  const deployStatus = await resolveDeployStatus({
+    lastJob: lastPublishJob
+      ? {
+          id: lastPublishJob.id,
+          status: lastPublishJob.status,
+          createdAt: lastPublishJob.createdAt,
+          completedAt: lastPublishJob.completedAt,
+        }
+      : null,
+    sitePublicUrl,
+    fetchImpl: options?.fetchImpl,
+    now: options?.now,
+  });
+
+  const activeEvents = eventRows.filter((row) => row.deletedAt === null);
+  const eventsByStatus = {
+    published: activeEvents.filter((row) => row.status === "published").length,
+    draft: activeEvents.filter((row) => row.status === "draft").length,
+    archived: activeEvents.filter((row) => row.status === "archived").length,
+  };
+
+  const mediaUrlById = new Map(mediaRows.map((m) => [m.id, m.publicUrl]));
+  const upcomingEvents: DashboardEventSummary[] = [...activeEvents]
+    .filter((row) => row.status !== "archived")
+    .sort((a, b) => {
+      if (a.isFeatured !== b.isFeatured) return a.isFeatured ? -1 : 1;
+      const aTime = a.startsAt ? a.startsAt.getTime() : Number.MAX_SAFE_INTEGER;
+      const bTime = b.startsAt ? b.startsAt.getTime() : Number.MAX_SAFE_INTEGER;
+      if (aTime !== bTime) return aTime - bTime;
+      return b.updatedAt.getTime() - a.updatedAt.getTime();
+    })
+    .slice(0, 5)
+    .map((row) => ({
+      id: row.id,
+      title: row.title,
+      slug: row.slug,
+      status: row.status as "draft" | "published" | "archived",
+      startsAt: row.startsAt ? row.startsAt.toISOString() : null,
+      isFeatured: row.isFeatured,
+      categoryLabel: row.categoryLabel,
+      coverUrl: row.coverMediaId
+        ? (mediaUrlById.get(row.coverMediaId) ?? null)
+        : null,
+    }));
 
   const eventsPendingRebuild = eventRows.filter((row) => {
     const affectsPublicSite =
@@ -582,16 +857,56 @@ export async function getAdminOverview(
     return !lastTriggeredAt || row.updatedAt.getTime() > lastTriggeredAt.getTime();
   }).length;
 
+  const overviewTargetMaps = {
+    eventTitles: new Map(eventRows.map((row) => [row.id, row.title])),
+    adLabels: new Map(adRows.map((row) => [row.id, row.label])),
+    mediaLabels: new Map(
+      mediaRows.map((row) => {
+        const alt =
+          typeof row.altDefault === "string" ? row.altDefault.trim() : "";
+        const base = mediaBasename(row.storageKey);
+        return [row.id, alt || base || row.id];
+      }),
+    ),
+  };
+
+  const recentActivity: AuditLogView[] = auditRows.map((row) => {
+    const { targetLabel, targetHref } = enrichAuditLogTarget(
+      row,
+      overviewTargetMaps,
+    );
+    return {
+      id: row.id,
+      actorId: row.actorId,
+      actorName: row.actorId ? (names.get(row.actorId) ?? null) : null,
+      action: row.action,
+      entityType: row.entityType,
+      entityId: row.entityId,
+      requestId: row.requestId,
+      metadata: row.metadata,
+      createdAt: row.createdAt.toISOString(),
+      targetLabel,
+      targetHref,
+    };
+  });
+
   return {
     pendingCount: pendingBlocks.length + pendingAds.length,
     pendingBlocks,
     pendingAds,
     activeAdsCount: adRows.filter((row) => row.draftIsVisible).length,
     totalAdsCount: adRows.length,
-    publishedEventsCount,
+    publishedEventsCount: eventsByStatus.published,
     eventsPendingRebuild,
     lastDeployFailed: lastPublishJob?.status === "failed",
     lastPublishJob,
+    mediaCount: mediaRows.length,
+    pagesCount,
+    totalBlocksCount,
+    eventsByStatus,
+    upcomingEvents,
+    recentActivity,
+    deployStatus,
   };
 }
 
@@ -640,9 +955,12 @@ export async function listPublishHistory(
           !row.action.startsWith("invitation."),
       );
 
-  const names = await resolveActorNames(db, [
-    ...jobRows.map((row) => row.triggeredBy),
-    ...auditRows.map((row) => row.actorId),
+  const [names, targetMaps] = await Promise.all([
+    resolveActorNames(db, [
+      ...jobRows.map((row) => row.triggeredBy),
+      ...auditRows.map((row) => row.actorId),
+    ]),
+    resolveAuditTargets(db, auditRows),
   ]);
 
   return {
@@ -652,16 +970,21 @@ export async function listPublishHistory(
         row.triggeredBy ? (names.get(row.triggeredBy) ?? null) : null,
       ),
     ),
-    auditLogs: auditRows.map((row) => ({
-      id: row.id,
-      actorId: row.actorId,
-      actorName: row.actorId ? (names.get(row.actorId) ?? null) : null,
-      action: row.action,
-      entityType: row.entityType,
-      entityId: row.entityId,
-      requestId: row.requestId,
-      metadata: row.metadata,
-      createdAt: row.createdAt.toISOString(),
-    })),
+    auditLogs: auditRows.map((row) => {
+      const { targetLabel, targetHref } = enrichAuditLogTarget(row, targetMaps);
+      return {
+        id: row.id,
+        actorId: row.actorId,
+        actorName: row.actorId ? (names.get(row.actorId) ?? null) : null,
+        action: row.action,
+        entityType: row.entityType,
+        entityId: row.entityId,
+        requestId: row.requestId,
+        metadata: row.metadata,
+        createdAt: row.createdAt.toISOString(),
+        targetLabel,
+        targetHref,
+      };
+    }),
   };
 }

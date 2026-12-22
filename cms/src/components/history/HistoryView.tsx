@@ -1,14 +1,31 @@
 "use client";
 
-import { History, RefreshCw } from "lucide-react";
+import {
+  AlertCircle,
+  Calendar,
+  FileText,
+  History,
+  Images,
+  Megaphone,
+  RefreshCw,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { GlassIcon } from "@/components/ui/glass-icon";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  formatAuditActivity,
+  type ActivityKind,
+} from "@/lib/activity-format";
 import { formatCuiabaDateTime } from "@/lib/formatters";
+import { cn } from "@/lib/utils";
 import type {
   AuditLogView,
   PublishJobView,
@@ -21,7 +38,7 @@ type LoadState =
 
 const TRIGGER_LABELS = {
   manual: "Manual",
-  cron: "Agendamento diário",
+  cron: "Agendada",
   rollback: "Reversão",
 } as const;
 
@@ -31,39 +48,13 @@ const STATUS_LABELS = {
   failed: "Falhou",
 } as const;
 
-const ACTION_LABELS: Record<string, string> = {
-  "site.publish.started": "Publicação iniciada",
-  "site.publish.triggered": "Atualização do site acionada",
-  "site.publish.failed": "Falha ao atualizar o site",
-  "ad.toggle_visibility": "Visibilidade de anúncio alterada",
-  "ad.update": "Anúncio atualizado",
-  "ad.publish": "Anúncios publicados",
-  "content_block.update": "Bloco de página salvo em rascunho",
-  "content_block.rollback": "Versão anterior restaurada",
-  "content_block.publish": "Blocos publicados",
-  "event.create": "Evento criado",
-  "event.update": "Evento atualizado",
-  "event.publish": "Evento publicado",
-  "event.archive": "Evento arquivado",
-  "event.delete": "Evento removido",
-  "media.confirm": "Mídia enviada para a biblioteca",
-  "media.delete": "Mídia removida",
-  "media.migration.sync": "Mídias sincronizadas",
-  "invitation.create": "Convite de equipe criado",
-  "invitation.revoke": "Convite revogado",
-  "invitation.accept": "Convite aceito",
-  "invitation.bootstrap_owner": "Convite do responsável gerado",
-  "user.update": "Membro da equipe atualizado",
-};
-
-const ENTITY_LABELS: Record<string, string> = {
-  publish: "Publicação",
-  content_block: "Seção de página",
-  ad_slot: "Anúncio",
-  event: "Evento",
-  media: "Mídia",
-  user: "Equipe",
-  invitation: "Convite",
+const ACTIVITY_ICONS: Record<ActivityKind, LucideIcon> = {
+  page: FileText,
+  event: Calendar,
+  ad: Megaphone,
+  media: Images,
+  publish: History,
+  team: Users,
 };
 
 export function HistoryView() {
@@ -116,51 +107,50 @@ export function HistoryView() {
   }, [loadHistory]);
 
   return (
-    <main className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 lg:py-12">
-      <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-[var(--accent-on-light)]">
-            Transparência editorial
-          </p>
-          <h1 className="mt-2 text-3xl font-extrabold tracking-[-0.025em] text-[var(--black)]">
-            Histórico e Auditoria
+    <main className="mx-auto flex w-full max-w-[1320px] flex-col gap-6 px-4 py-7 sm:px-6 lg:px-8">
+      <header className="flex items-center justify-between gap-4">
+        <div className="flex items-center gap-3.5">
+          <GlassIcon icon={History} tone="violet" size="md" />
+          <h1 className="text-[1.85rem] font-bold tracking-[-0.03em] text-[#f5f6fa]">
+            Histórico
           </h1>
-          <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-[var(--text-soft)]">
-            Consulte as publicações enviadas ao site e as últimas alterações
-            realizadas pela equipe (horários de Cuiabá).
-          </p>
         </div>
-
         <Button
           type="button"
           variant="outline"
+          size="icon-sm"
+          aria-label="Atualizar histórico"
           onClick={() => void loadHistory()}
           disabled={state.status === "loading"}
-          className="min-h-[44px]"
         >
-          <RefreshCw className="size-4" aria-hidden="true" />
-          Atualizar
+          <RefreshCw
+            className={cn(
+              "size-4",
+              state.status === "loading" && "animate-spin",
+            )}
+            aria-hidden="true"
+          />
         </Button>
       </header>
 
       {state.status === "loading" && (
         <div className="space-y-4" aria-label="Carregando histórico">
-          <Skeleton className="h-10 w-72" />
-          <Skeleton className="h-24 w-full" />
-          <Skeleton className="h-24 w-full" />
+          <Skeleton className="h-11 w-72 rounded-[12px]" />
+          <Skeleton className="h-64 w-full rounded-[20px]" />
         </div>
       )}
 
       {state.status === "error" && (
         <Alert variant="destructive">
-          <AlertTitle>Falha ao carregar o histórico</AlertTitle>
-          <AlertDescription className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <AlertCircle aria-hidden="true" />
+          <AlertTitle>Erro ao carregar histórico</AlertTitle>
+          <AlertDescription className="flex flex-wrap items-center justify-between gap-3">
             <span>{state.message}</span>
             <Button
               type="button"
               variant="outline"
+              size="sm"
               onClick={() => void loadHistory()}
-              className="min-h-[44px]"
             >
               Tentar novamente
             </Button>
@@ -169,108 +159,132 @@ export function HistoryView() {
       )}
 
       {state.status === "ready" && (
-        <Tabs defaultValue="jobs" className="space-y-6">
-          <TabsList className="flex h-auto w-full flex-col sm:inline-flex sm:w-fit sm:flex-row">
-            <TabsTrigger value="jobs" className="min-h-[40px] w-full px-4 sm:w-auto">
-              Publicações do Site ({state.jobs.length})
+        <Tabs defaultValue="jobs" className="gap-5">
+          <TabsList className="w-full sm:w-fit">
+            <TabsTrigger value="jobs">
+              Publicações ({state.jobs.length})
             </TabsTrigger>
-            <TabsTrigger value="audit" className="min-h-[40px] w-full px-4 sm:w-auto">
-              Registro de Atividades ({state.auditLogs.length})
+            <TabsTrigger value="audit">
+              Atividades ({state.auditLogs.length})
             </TabsTrigger>
           </TabsList>
 
-          <TabsContent value="jobs" className="space-y-3">
-            {state.jobs.length === 0 ? (
-              <Card>
+          <TabsContent value="jobs">
+            <Card className="py-0">
+              {state.jobs.length === 0 ? (
                 <CardContent className="flex flex-col items-center gap-3 py-14 text-center">
-                  <History
-                    className="size-7 text-[var(--accent-on-light)]"
-                    aria-hidden="true"
-                  />
-                  <p className="text-sm font-medium text-[var(--black)]">
-                    Nenhuma publicação registrada ainda.
+                  <GlassIcon icon={History} tone="violet" size="md" />
+                  <p className="text-sm text-[#9da3b4]">
+                    Nenhuma publicação registrada.
                   </p>
                 </CardContent>
-              </Card>
-            ) : (
-              state.jobs.map((job) => (
-                <Card key={job.id}>
-                  <CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="space-y-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <Badge
-                          variant={
-                            job.status === "failed"
-                              ? "destructive"
-                              : job.status === "triggered"
-                                ? "default"
-                                : "secondary"
-                          }
-                        >
-                          {STATUS_LABELS[job.status]}
-                        </Badge>
-                        <span className="text-sm font-semibold text-[var(--black)]">
-                          {TRIGGER_LABELS[job.triggerSource]}
-                        </span>
-                        <span className="text-xs text-[var(--text-soft)] tabular-nums">
-                          {job.changesCount}{" "}
-                          {job.changesCount === 1
-                            ? "alteração"
-                            : "alterações"}
-                        </span>
+              ) : (
+                <ul className="divide-y divide-white/[0.07]">
+                  {state.jobs.map((job) => (
+                    <li
+                      key={job.id}
+                      className="flex flex-col gap-2 px-6 py-4 sm:flex-row sm:items-center sm:justify-between"
+                    >
+                      <div className="space-y-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <Badge
+                            variant={
+                              job.status === "failed"
+                                ? "destructive"
+                                : job.status === "triggered"
+                                  ? "success"
+                                  : "secondary"
+                            }
+                          >
+                            {STATUS_LABELS[job.status]}
+                          </Badge>
+                          <span className="text-sm font-medium text-[#f5f6fa]">
+                            {TRIGGER_LABELS[job.triggerSource]}
+                          </span>
+                          <span className="text-xs text-[#9da3b4] tabular-nums">
+                            {job.changesCount}{" "}
+                            {job.changesCount === 1
+                              ? "alteração"
+                              : "alterações"}
+                          </span>
+                        </div>
+                        {job.errorSummary && (
+                          <p className="text-xs text-red-200">
+                            {job.errorSummary}
+                          </p>
+                        )}
                       </div>
-                      <p className="text-xs text-[var(--text-soft)] tabular-nums">
+                      <p className="text-xs text-[#9da3b4] tabular-nums">
                         {formatCuiabaDateTime(job.createdAt)} ·{" "}
                         {job.triggeredByName ??
                           (job.triggerSource === "cron"
-                            ? "Rotina automática"
+                            ? "Automático"
                             : "Equipe")}
                       </p>
-                      {job.errorSummary && (
-                        <p className="text-xs text-red-700">
-                          {job.errorSummary}
-                        </p>
-                      )}
-                    </div>
-                  </CardContent>
-                </Card>
-              ))
-            )}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </Card>
           </TabsContent>
 
-          <TabsContent value="audit" className="space-y-3">
-            {state.auditLogs.length === 0 ? (
-              <Card>
+          <TabsContent value="audit">
+            <Card className="py-0">
+              {state.auditLogs.length === 0 ? (
                 <CardContent className="flex flex-col items-center gap-3 py-14 text-center">
-                  <History
-                    className="size-7 text-[var(--accent-on-light)]"
-                    aria-hidden="true"
-                  />
-                  <p className="text-sm font-medium text-[var(--black)]">
-                    Nenhuma atividade registrada ainda.
+                  <GlassIcon icon={History} tone="violet" size="md" />
+                  <p className="text-sm text-[#9da3b4]">
+                    Nenhuma atividade registrada.
                   </p>
                 </CardContent>
-              </Card>
-            ) : (
-              state.auditLogs.map((log) => (
-                <Card key={log.id}>
-                  <CardContent className="flex flex-col gap-1 p-4 sm:flex-row sm:items-center sm:justify-between">
-                    <div>
-                      <p className="text-sm font-semibold text-[var(--black)]">
-                        {ACTION_LABELS[log.action] ?? log.action}
-                      </p>
-                      <p className="text-xs text-[var(--text-soft)]">
-                        {ENTITY_LABELS[log.entityType] ?? log.entityType} ·{" "}
-                        {log.actorName ?? "Sistema"}
-                      </p>
-                    </div>
-                    <span className="text-xs text-[var(--text-soft)] tabular-nums">
-                      {formatCuiabaDateTime(log.createdAt)}
-                    </span>
-                  </CardContent>
-                </Card>
-              ))
-            )}
+              ) : (
+                <ul className="divide-y divide-white/[0.07]">
+                  {state.auditLogs.map((log) => {
+                    const item = formatAuditActivity(log);
+                    const ItemIcon = ACTIVITY_ICONS[item.kind];
+                    const rowInner = (
+                      <>
+                        <div className="flex min-w-0 items-center gap-3.5">
+                          <GlassIcon
+                            icon={ItemIcon}
+                            tone={item.tone}
+                            size="sm"
+                          />
+                          <div className="min-w-0">
+                            <p className="truncate text-sm font-medium text-[#f5f6fa]">
+                              {item.title}
+                            </p>
+                            <p className="mt-0.5 truncate text-xs text-[#9da3b4]">
+                              {item.subtitle}
+                            </p>
+                          </div>
+                        </div>
+                        <span className="shrink-0 text-xs text-[#9da3b4] tabular-nums">
+                          {formatCuiabaDateTime(log.createdAt)}
+                        </span>
+                      </>
+                    );
+
+                    return (
+                      <li key={log.id}>
+                        {item.href ? (
+                          <Link
+                            href={item.href}
+                            className="flex flex-col gap-2 px-6 py-3.5 transition-colors hover:bg-white/[0.045] sm:flex-row sm:items-center sm:justify-between"
+                          >
+                            {rowInner}
+                          </Link>
+                        ) : (
+                          <div className="flex flex-col gap-2 px-6 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+                            {rowInner}
+                          </div>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+            </Card>
           </TabsContent>
         </Tabs>
       )}

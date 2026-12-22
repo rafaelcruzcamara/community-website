@@ -105,6 +105,7 @@ export const ServerEnvSchema = z.object({
   R2_BUCKET_NAME: z.string().trim().min(1).optional(),
   R2_PUBLIC_BASE_URL: HttpsUrlSchema.optional(),
   SITE_DEPLOY_HOOK_URL: HttpsUrlSchema,
+  SITE_PUBLIC_URL: HttpOrHttpsUrlSchema.optional(),
   CRON_SECRET: z.string().min(32),
   UPSTASH_REDIS_REST_URL: HttpsUrlSchema,
   UPSTASH_REDIS_REST_TOKEN: z.string().trim().min(1),
@@ -263,6 +264,24 @@ export function getOptionalCloudinaryEnv(): CloudinaryEnv | null {
 export function getPublishEnv(): PublishEnv {
   cachedPublishEnv ??= parsePublishEnv(process.env);
   return cachedPublishEnv;
+}
+
+export function getOptionalSitePublicUrl(
+  rawEnv: Record<string, string | undefined> = process.env,
+): string | null {
+  const raw = rawEnv.SITE_PUBLIC_URL?.trim() ?? "";
+  if (!raw) return null;
+  const parsed = HttpOrHttpsUrlSchema.safeParse(raw);
+  if (!parsed.success) {
+    console.warn(
+      JSON.stringify({
+        event: "env.optional_invalid",
+        key: "SITE_PUBLIC_URL",
+      }),
+    );
+    return null;
+  }
+  return new URL(parsed.data).origin;
 }
 
 export function getCronEnv(): CronEnv {

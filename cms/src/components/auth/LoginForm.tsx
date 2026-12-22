@@ -23,11 +23,11 @@ export function LoginForm() {
 
     const trimmedEmail = email.trim().toLowerCase();
     if (!trimmedEmail || !trimmedEmail.includes("@")) {
-      setErrorMessage("Informe um endereço de e-mail válido.");
+      setErrorMessage("Informe um e-mail válido.");
       return;
     }
     if (!password) {
-      setErrorMessage("Informe sua senha para continuar.");
+      setErrorMessage("Informe sua senha.");
       return;
     }
 
@@ -39,18 +39,14 @@ export function LoginForm() {
       });
 
       if (result.error) {
-        setErrorMessage(
-          "E-mail ou senha incorretos. Confira seus dados e tente novamente.",
-        );
+        setErrorMessage("E-mail ou senha incorretos.");
         return;
       }
 
       router.push("/");
       router.refresh();
     } catch {
-      setErrorMessage(
-        "Não foi possível conectar ao servidor agora. Tente novamente em instantes.",
-      );
+      setErrorMessage("Não foi possível conectar ao servidor.");
     } finally {
       setSubmitting(false);
     }
@@ -59,11 +55,11 @@ export function LoginForm() {
   return (
     <Card>
       <CardContent>
-        <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
+        <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
           {errorMessage && (
             <Alert variant="destructive">
-              <AlertCircle />
-              <AlertTitle>Não foi possível entrar</AlertTitle>
+              <AlertCircle aria-hidden="true" />
+              <AlertTitle>Erro ao entrar</AlertTitle>
               <AlertDescription>{errorMessage}</AlertDescription>
             </Alert>
           )}
@@ -81,7 +77,6 @@ export function LoginForm() {
                 setEmail(event.target.value);
                 if (errorMessage) setErrorMessage(null);
               }}
-              className="min-h-[44px] bg-[var(--white)]"
               required
               disabled={submitting}
             />
@@ -99,7 +94,6 @@ export function LoginForm() {
                 setPassword(event.target.value);
                 if (errorMessage) setErrorMessage(null);
               }}
-              className="min-h-[44px] bg-[var(--white)]"
               required
               disabled={submitting}
             />
@@ -108,16 +102,11 @@ export function LoginForm() {
           <Button
             type="submit"
             disabled={submitting}
-            className="mt-1 min-h-[44px] w-full font-semibold"
+            className="mt-2 h-11 w-full"
           >
-            {submitting && <Loader2 className="animate-spin" />}
+            {submitting && <Loader2 className="animate-spin" aria-hidden="true" />}
             {submitting ? "Entrando..." : "Entrar"}
           </Button>
-
-          <p className="text-center text-xs leading-[1.6] text-[var(--muted)]">
-            Novos membros entram exclusivamente por convite enviado pelo
-            responsável da Missão.
-          </p>
         </form>
       </CardContent>
     </Card>

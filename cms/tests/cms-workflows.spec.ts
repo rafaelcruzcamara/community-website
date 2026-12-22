@@ -167,7 +167,7 @@ test("toggles ad visibility, updates pending count, and persists across reload",
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-checked", "false");
   await expect(
-    page.getByText("1 alteração aguardando publicação"),
+    page.getByText("1 alteração pendente"),
   ).toBeVisible();
 
   await page.reload({ waitUntil: "networkidle" });
@@ -312,14 +312,14 @@ test("edits page block, publishes via global dialog, and records history", async
 
   await page.goto("/paginas/home", { waitUntil: "networkidle" });
   await page.getByLabel(/Autoria/i).fill("— Evangelii Nuntiandi");
-  await page.getByRole("button", { name: "Salvar Rascunho" }).click();
+  await page.getByRole("button", { name: "Salvar rascunho" }).click();
   await expect(
-    page.getByText("1 alteração aguardando publicação"),
+    page.getByText("1 alteração pendente"),
   ).toBeVisible();
 
   await page.getByRole("button", { name: "Publicar no Site" }).first().click();
   await expect(
-    page.getByRole("dialog").getByText("Página home · citacao"),
+    page.getByRole("dialog").getByText("Página Inicial · Citação Papal"),
   ).toBeVisible();
   await page
     .getByRole("dialog")

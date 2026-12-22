@@ -3,10 +3,10 @@
 import type { AdFormat, MediaAsset } from "@missao-servos/contracts";
 import {
   AlertCircle,
-  ArrowLeft,
   CheckCircle2,
   ImagePlus,
   Loader2,
+  Megaphone,
   Pencil,
   RefreshCw,
 } from "lucide-react";
@@ -35,13 +35,14 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { GlassIcon } from "@/components/ui/glass-icon";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Switch } from "@/components/ui/switch";
-import { cn } from "@/lib/utils";
 import { safeJson } from "@/lib/formatters";
 import { useUnsavedChangesGuard } from "@/lib/use-unsaved-changes";
+import { cn } from "@/lib/utils";
 
 interface AdminAdSlot {
   id: string;
@@ -90,7 +91,7 @@ const FORMAT_META: Record<
     dimensions: "1080×1350 px",
     aspect: "4:5",
   },
-  rect: { label: "Lateral retangular", dimensions: "640×360 px", aspect: "16:9" },
+  rect: { label: "Retangular", dimensions: "640×360 px", aspect: "16:9" },
   square: { label: "Quadrado", dimensions: "600×600 px", aspect: "1:1" },
 };
 
@@ -159,7 +160,7 @@ export function AdsManager() {
           status: "error",
           message:
             payload?.error?.message ??
-            "Não foi possível carregar os anúncios agora.",
+            "Não foi possível carregar os anúncios.",
         });
         return;
       }
@@ -231,7 +232,7 @@ export function AdsManager() {
           type: "error",
           message:
             payload?.error?.message ??
-            "Não foi possível alterar a visibilidade do anúncio.",
+            "Não foi possível alterar a visibilidade.",
         });
         return;
       }
@@ -249,8 +250,8 @@ export function AdsManager() {
       setFeedback({
         type: "success",
         message: nextVisible
-          ? `"${ad.label}" marcado como visível no rascunho.`
-          : `"${ad.label}" ocultado no rascunho. Ao publicar, o espaço será recolhido sem deixar buraco.`,
+          ? `"${ad.label}" ativado no rascunho.`
+          : `"${ad.label}" ocultado no rascunho.`,
       });
       window.dispatchEvent(new CustomEvent("cms:pending-changed"));
     } catch {
@@ -270,12 +271,8 @@ export function AdsManager() {
 
     const startsIso = fromCuiabaDateInput(editStartsAt);
     const endsIso = fromCuiabaDateInput(editEndsAt);
-    if (
-      startsIso &&
-      endsIso &&
-      Date.parse(endsIso) < Date.parse(startsIso)
-    ) {
-      setEditError("A data final não pode ser anterior à data inicial.");
+    if (startsIso && endsIso && Date.parse(endsIso) < Date.parse(startsIso)) {
+      setEditError("A data final não pode ser anterior à inicial.");
       return;
     }
 
@@ -354,107 +351,78 @@ export function AdsManager() {
   }
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-8 px-6 py-10">
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <Link
-            href="/"
-            className="inline-flex min-h-[36px] items-center gap-1.5 text-sm font-medium text-[var(--accent-on-light)] hover:underline"
-          >
-            <ArrowLeft className="size-4" />
-            Voltar ao início
-          </Link>
-          <h1 className="mt-2 text-3xl font-extrabold tracking-[-0.025em] text-[var(--black)]">
-            Anúncios e banners
+    <main className="mx-auto flex w-full max-w-[1320px] flex-col gap-6 px-4 py-7 sm:px-6 lg:px-8">
+      <header className="flex items-center justify-between gap-4">
+        <div className="flex items-center gap-3.5">
+          <GlassIcon icon={Megaphone} tone="coral" size="md" />
+          <h1 className="text-[1.85rem] font-bold tracking-[-0.03em] text-[#f5f6fa]">
+            Anúncios
           </h1>
-          <p className="mt-1.5 max-w-[62ch] text-[0.94rem] leading-[1.6] text-[var(--text-soft)]">
-            Ligue ou oculte cada espaço de campanha, troque a arte e defina
-            períodos opcionais de exibição.
-          </p>
         </div>
-        <Button asChild variant="outline" className="min-h-[44px]">
-          <Link href="/midia">Biblioteca de mídia</Link>
+        <Button asChild variant="outline" size="sm">
+          <Link href="/midia">Mídia</Link>
         </Button>
       </header>
 
       {feedback && (
-        <Alert
-          variant={feedback.type === "error" ? "destructive" : "default"}
-          className={
-            feedback.type === "success"
-              ? "border-[var(--border-light)] bg-[var(--success-bg)] text-[var(--success)]"
-              : undefined
-          }
-        >
-          {feedback.type === "success" ? <CheckCircle2 /> : <AlertCircle />}
+        <Alert variant={feedback.type === "error" ? "destructive" : "success"}>
+          {feedback.type === "success" ? (
+            <CheckCircle2 aria-hidden="true" />
+          ) : (
+            <AlertCircle aria-hidden="true" />
+          )}
           <AlertTitle>
-            {feedback.type === "success" ? "Rascunho atualizado" : "Atenção"}
+            {feedback.type === "success" ? "Atualizado" : "Atenção"}
           </AlertTitle>
-          <AlertDescription className="text-[var(--text-soft)]">
-            {feedback.message}
-          </AlertDescription>
+          <AlertDescription>{feedback.message}</AlertDescription>
         </Alert>
       )}
 
       {state.status === "loading" && (
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-          <Skeleton className="h-64 w-full" />
-          <Skeleton className="h-64 w-full" />
-          <Skeleton className="h-64 w-full" />
-          <Skeleton className="h-64 w-full" />
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <Skeleton className="h-64 w-full rounded-[18px]" />
+          <Skeleton className="h-64 w-full rounded-[18px]" />
         </div>
       )}
 
       {state.status === "unauthenticated" && (
-        <Card>
-          <CardContent className="flex flex-col items-start gap-4">
-            <Alert>
-              <AlertCircle />
-              <AlertTitle>Sessão necessária</AlertTitle>
-              <AlertDescription>
-                Faça login para editar a visibilidade e as artes dos anúncios.
-              </AlertDescription>
-            </Alert>
-            <Button asChild className="min-h-[44px] font-semibold">
-              <Link href="/login">Ir para o login</Link>
-            </Button>
-          </CardContent>
+        <Card className="items-start p-6">
+          <p className="text-sm text-[#9e9ea9]">Faça login para continuar.</p>
+          <Button asChild>
+            <Link href="/login">Ir para o login</Link>
+          </Button>
         </Card>
       )}
 
       {state.status === "error" && (
-        <Card>
-          <CardContent className="flex flex-col items-start gap-4">
-            <Alert variant="destructive">
-              <AlertCircle />
-              <AlertTitle>Erro ao carregar anúncios</AlertTitle>
-              <AlertDescription>{state.message}</AlertDescription>
-            </Alert>
+        <Alert variant="destructive">
+          <AlertCircle aria-hidden="true" />
+          <AlertTitle>Erro ao carregar anúncios</AlertTitle>
+          <AlertDescription className="flex flex-wrap items-center justify-between gap-3">
+            <span>{state.message}</span>
             <Button
               type="button"
               variant="outline"
+              size="sm"
               onClick={() => void loadAds()}
-              className="min-h-[44px]"
             >
-              <RefreshCw className="size-4" />
+              <RefreshCw className="size-3.5" aria-hidden="true" />
               Tentar novamente
             </Button>
-          </CardContent>
-        </Card>
+          </AlertDescription>
+        </Alert>
       )}
 
       {state.status === "ready" && state.ads.length === 0 && (
         <Card>
-          <CardContent>
-            <p className="text-sm text-[var(--text-soft)]">
-              Nenhum espaço de anúncio configurado no banco de dados ainda.
-            </p>
+          <CardContent className="py-10 text-sm text-[#9e9ea9]">
+            Nenhum espaço de anúncio configurado.
           </CardContent>
         </Card>
       )}
 
       {state.status === "ready" && state.ads.length > 0 && (
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {state.ads.map((ad) => {
             const meta = FORMAT_META[ad.format];
             const isToggling = togglingId === ad.id;
@@ -463,18 +431,13 @@ export function AdsManager() {
                 <CardHeader>
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
-                      <CardTitle>{ad.label}</CardTitle>
-                      <CardDescription className="mt-1 tabular-nums">
+                      <CardTitle className="text-base">{ad.label}</CardTitle>
+                      <CardDescription className="mt-0.5 text-xs tabular-nums">
                         {meta.label} · {meta.dimensions}
                       </CardDescription>
                     </div>
                     {ad.hasUnpublishedChanges && (
-                      <Badge
-                        variant="outline"
-                        className="border-[var(--accent-on-light)] text-[var(--accent-on-light)]"
-                      >
-                        Alteração em rascunho
-                      </Badge>
+                      <Badge variant="default">Rascunho</Badge>
                     )}
                   </div>
                 </CardHeader>
@@ -482,9 +445,9 @@ export function AdsManager() {
                 <CardContent className="flex flex-col gap-4">
                   <div
                     className={cn(
-                      "w-full overflow-hidden rounded-[5px] border border-[var(--border-light)] bg-[#141311]",
+                      "w-full overflow-hidden rounded-[12px] border border-white/[0.06] bg-[#101014]",
                       MEDIA_ASPECT_CLASSES[meta.aspect],
-                      ad.format === "portrait" && "mx-auto max-w-[220px]",
+                      ad.format === "portrait" && "mx-auto max-w-[200px]",
                     )}
                   >
                     <img
@@ -493,24 +456,18 @@ export function AdsManager() {
                       style={{ objectPosition: ad.objectPosition }}
                       className={cn(
                         "h-full w-full object-cover transition-opacity",
-                        !ad.isVisible && "opacity-45 grayscale",
+                        !ad.isVisible && "opacity-35 grayscale",
                       )}
                     />
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-[5px] border border-[var(--border-light)] bg-[var(--surface-warm)] p-3.5">
-                    <div className="flex flex-col gap-0.5">
-                      <Label
-                        htmlFor={`toggle-${ad.id}`}
-                        className="text-sm font-semibold text-[var(--black)]"
-                      >
-                        {ad.isVisible ? "Visível no site" : "Oculto no site"}
-                      </Label>
-                      <span className="text-xs text-[var(--muted)]">
-                        Ao ocultar, o espaço é recolhido automaticamente sem
-                        deixar buraco.
-                      </span>
-                    </div>
+                  <div className="flex items-center justify-between gap-3 rounded-[12px] border border-white/[0.06] bg-[#101014] px-4 py-3">
+                    <Label
+                      htmlFor={`toggle-${ad.id}`}
+                      className="text-sm font-medium text-[#f4f4f6]"
+                    >
+                      {ad.isVisible ? "Visível" : "Oculto"}
+                    </Label>
                     <Switch
                       id={`toggle-${ad.id}`}
                       data-testid={`ad-toggle-${ad.id}`}
@@ -522,18 +479,16 @@ export function AdsManager() {
                     />
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--muted)]">
-                    <span className="truncate max-w-[240px]">
-                      Destino: {ad.href}
-                    </span>
+                  <div className="flex items-center justify-between gap-3 text-xs text-[#8d8d98]">
+                    <span className="truncate font-mono">{ad.href}</span>
                     <Button
                       type="button"
                       variant="outline"
+                      size="sm"
                       onClick={() => openEditor(ad)}
-                      className="min-h-[40px]"
                     >
-                      <Pencil className="size-3.5" />
-                      Editar anúncio
+                      <Pencil className="size-3.5" aria-hidden="true" />
+                      Editar
                     </Button>
                   </div>
                 </CardContent>
@@ -553,7 +508,7 @@ export function AdsManager() {
           {editingAd && (
             <>
               <DialogHeader>
-                <DialogTitle>Editar {editingAd.label}</DialogTitle>
+                <DialogTitle>{editingAd.label}</DialogTitle>
                 <DialogDescription className="tabular-nums">
                   {FORMAT_META[editingAd.format].label} ·{" "}
                   {FORMAT_META[editingAd.format].dimensions}
@@ -567,35 +522,34 @@ export function AdsManager() {
               >
                 {editError && (
                   <Alert variant="destructive">
-                    <AlertCircle />
+                    <AlertCircle aria-hidden="true" />
                     <AlertTitle>Verifique os campos</AlertTitle>
                     <AlertDescription>{editError}</AlertDescription>
                   </Alert>
                 )}
 
-                <div className="flex flex-col gap-3 rounded-[5px] border border-[var(--border-light)] bg-[var(--surface-warm)] p-4">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <span className="text-sm font-semibold text-[var(--black)]">
-                      Arte atual
-                    </span>
+                <div className="flex flex-col gap-3 rounded-[12px] border border-white/[0.07] bg-[#101014] p-4">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-sm font-medium">Arte</span>
                     <Button
                       type="button"
                       variant="outline"
+                      size="sm"
                       onClick={() => setPickerOpen(true)}
-                      className="min-h-[40px] bg-[var(--white)]"
                     >
-                      <ImagePlus className="size-4" />
+                      <ImagePlus className="size-3.5" aria-hidden="true" />
                       Trocar arte
                     </Button>
                   </div>
                   {editMedia && (
                     <div
                       className={cn(
-                        "w-full overflow-hidden rounded-[5px] border border-[var(--border-light)] bg-[#141311]",
+                        "w-full overflow-hidden rounded-[10px] border border-white/[0.06] bg-[#0a0a0c]",
                         MEDIA_ASPECT_CLASSES[
                           FORMAT_META[editingAd.format].aspect
                         ],
-                        editingAd.format === "portrait" && "mx-auto max-w-[180px]",
+                        editingAd.format === "portrait" &&
+                          "mx-auto max-w-[160px]",
                       )}
                     >
                       <img
@@ -608,9 +562,9 @@ export function AdsManager() {
                   )}
                 </div>
 
-                <div className="flex items-center justify-between gap-3 rounded-[5px] border border-[var(--border-light)] p-3">
-                  <Label htmlFor="edit-ad-visible" className="font-semibold">
-                    {editIsVisible ? "Visível no site" : "Oculto no site"}
+                <div className="flex items-center justify-between gap-3 rounded-[12px] border border-white/[0.07] bg-[#101014] px-4 py-3">
+                  <Label htmlFor="edit-ad-visible" className="font-medium">
+                    {editIsVisible ? "Visível" : "Oculto"}
                   </Label>
                   <Switch
                     id="edit-ad-visible"
@@ -627,44 +581,39 @@ export function AdsManager() {
                       value={editAlt}
                       maxLength={220}
                       onChange={(event) => setEditAlt(event.target.value)}
-                      className="min-h-[44px] bg-[var(--white)]"
                       required
                     />
                   </div>
                   <div className="flex flex-col gap-2">
-                    <Label htmlFor="edit-ad-aria">
-                      Descrição do link (acessibilidade)
-                    </Label>
+                    <Label htmlFor="edit-ad-aria">Descrição do link</Label>
                     <Input
                       id="edit-ad-aria"
                       value={editAriaLabel}
                       maxLength={220}
                       onChange={(event) => setEditAriaLabel(event.target.value)}
-                      className="min-h-[44px] bg-[var(--white)]"
                       required
                     />
                   </div>
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <Label htmlFor="edit-ad-href">Link de destino</Label>
+                  <Label htmlFor="edit-ad-href">Destino</Label>
                   <Input
                     id="edit-ad-href"
                     value={editHref}
                     maxLength={500}
                     placeholder="/cessao.html ou https://..."
                     onChange={(event) => setEditHref(event.target.value)}
-                    className="min-h-[44px] bg-[var(--white)]"
                     required
                   />
-                  <label className="flex items-center gap-2 text-xs text-[var(--text-soft)]">
+                  <label className="flex items-center gap-2 text-xs text-[#9e9ea9]">
                     <input
                       type="checkbox"
                       checked={editExternal}
                       onChange={(event) =>
                         setEditExternal(event.target.checked)
                       }
-                      className="size-4 rounded-[5px] accent-[var(--black)]"
+                      className="size-4 rounded accent-[#ffd500]"
                     />
                     Abrir em nova aba
                   </label>
@@ -672,47 +621,40 @@ export function AdsManager() {
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="flex flex-col gap-2">
-                    <Label htmlFor="edit-ad-starts">
-                      Mostrar a partir de (opcional, MT)
-                    </Label>
+                    <Label htmlFor="edit-ad-starts">Mostrar a partir de</Label>
                     <Input
                       id="edit-ad-starts"
                       type="date"
                       value={editStartsAt}
                       onChange={(event) => setEditStartsAt(event.target.value)}
-                      className="min-h-[44px] bg-[var(--white)] tabular-nums"
+                      className="tabular-nums"
                     />
                   </div>
                   <div className="flex flex-col gap-2">
-                    <Label htmlFor="edit-ad-ends">
-                      Ocultar após (opcional, MT)
-                    </Label>
+                    <Label htmlFor="edit-ad-ends">Ocultar após</Label>
                     <Input
                       id="edit-ad-ends"
                       type="date"
                       value={editEndsAt}
                       onChange={(event) => setEditEndsAt(event.target.value)}
-                      className="min-h-[44px] bg-[var(--white)] tabular-nums"
+                      className="tabular-nums"
                     />
                   </div>
                 </div>
 
-                <DialogFooter className="mt-2">
+                <DialogFooter className="mt-1">
                   <Button
                     type="button"
                     variant="outline"
                     onClick={() => setEditingAd(null)}
                     disabled={saving}
-                    className="min-h-[44px]"
                   >
                     Cancelar
                   </Button>
-                  <Button
-                    type="submit"
-                    disabled={saving}
-                    className="min-h-[44px] font-semibold"
-                  >
-                    {saving && <Loader2 className="animate-spin" />}
+                  <Button type="submit" disabled={saving}>
+                    {saving && (
+                      <Loader2 className="animate-spin" aria-hidden="true" />
+                    )}
                     Salvar rascunho
                   </Button>
                 </DialogFooter>

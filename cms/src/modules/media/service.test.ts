@@ -277,6 +277,22 @@ describe("confirmMediaUpload", () => {
     expect(r2.deleteObject).toHaveBeenCalledTimes(1);
   });
 
+  it("confirms the original PNG when CDN delivery uses JPEG", async () => {
+    const { db } = makeDbForConfirm(makePendingRow());
+    const cloudinary = makeFakeR2({
+      inspectStoredObject: vi.fn(async () => ({
+        format: "png", resourceType: "image", contentLength: 729204,
+        width: 1672, height: 941,
+      })),
+      readHeadBytes: vi.fn(async () => new Uint8Array([0xff, 0xd8, 0xff, 0xd9])),
+    });
+    const asset = await confirmMediaUpload(db, cloudinary, {
+      mediaId: UUID_MEDIA, actorId: UUID_ACTOR, requestId: "req_png",
+    });
+    expect(asset).toMatchObject({ status: "ready", mimeType: "image/png", width: 1672, height: 941 });
+    expect(cloudinary.readHeadBytes).not.toHaveBeenCalled();
+  });
+
   it("rejects SVG stored format returned by inspectStoredObject even if delivery URL transcodes to PNG", async () => {
     const { db, updatedRows } = makeDbForConfirm(makePendingRow());
     const cloudinary = makeFakeR2({

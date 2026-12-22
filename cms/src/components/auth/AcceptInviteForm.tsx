@@ -68,8 +68,7 @@ export function AcceptInviteForm({ token }: AcceptInviteFormProps) {
           setState({
             status: "error",
             message:
-              payload.error?.message ??
-              "Este link de convite é inválido ou já expirou. Solicite um novo convite ao responsável.",
+              payload.error?.message ?? "Link de convite inválido ou expirado.",
           });
           return;
         }
@@ -81,8 +80,7 @@ export function AcceptInviteForm({ token }: AcceptInviteFormProps) {
         }
         setState({
           status: "error",
-          message:
-            "Não foi possível verificar o convite agora. Tente recarregar a página.",
+          message: "Não foi possível verificar o convite.",
         });
       }
     }
@@ -96,7 +94,7 @@ export function AcceptInviteForm({ token }: AcceptInviteFormProps) {
     setFormError(null);
 
     if (name.trim().length < 2) {
-      setFormError("Informe seu nome completo (mínimo 2 caracteres).");
+      setFormError("Informe seu nome (mínimo 2 caracteres).");
       return;
     }
     if (password.length < 10) {
@@ -104,7 +102,7 @@ export function AcceptInviteForm({ token }: AcceptInviteFormProps) {
       return;
     }
     if (password !== confirmPassword) {
-      setFormError("As senhas digitadas não coincidem.");
+      setFormError("As senhas não coincidem.");
       return;
     }
 
@@ -125,17 +123,14 @@ export function AcceptInviteForm({ token }: AcceptInviteFormProps) {
 
       if (!response.ok || !payload.member) {
         setFormError(
-          payload.error?.message ??
-            "Não foi possível concluir seu acesso. Verifique os dados ou peça um novo convite.",
+          payload.error?.message ?? "Não foi possível concluir o acesso.",
         );
         return;
       }
 
       setState({ status: "success", email: payload.member.email });
     } catch {
-      setFormError(
-        "Erro de conexão ao salvar seu cadastro. Tente novamente em instantes.",
-      );
+      setFormError("Erro de conexão ao salvar seu cadastro.");
     } finally {
       setSubmitting(false);
     }
@@ -144,11 +139,11 @@ export function AcceptInviteForm({ token }: AcceptInviteFormProps) {
   if (state.status === "loading") {
     return (
       <Card>
-        <CardContent className="flex flex-col gap-5">
+        <CardContent className="flex flex-col gap-4">
           <Skeleton className="h-14 w-full" />
-          <Skeleton className="h-11 w-full" />
-          <Skeleton className="h-11 w-full" />
-          <Skeleton className="h-11 w-full" />
+          <Skeleton className="h-10 w-full" />
+          <Skeleton className="h-10 w-full" />
+          <Skeleton className="h-10 w-full" />
         </CardContent>
       </Card>
     );
@@ -157,14 +152,14 @@ export function AcceptInviteForm({ token }: AcceptInviteFormProps) {
   if (state.status === "error") {
     return (
       <Card>
-        <CardContent className="flex flex-col gap-5">
+        <CardContent className="flex flex-col gap-4">
           <Alert variant="destructive">
-            <AlertCircle />
+            <AlertCircle aria-hidden="true" />
             <AlertTitle>Convite indisponível</AlertTitle>
             <AlertDescription>{state.message}</AlertDescription>
           </Alert>
-          <Button asChild variant="outline" className="min-h-[44px] w-full">
-            <Link href="/login">Ir para a tela de entrada</Link>
+          <Button asChild variant="outline" className="w-full">
+            <Link href="/login">Ir para o login</Link>
           </Button>
         </CardContent>
       </Card>
@@ -174,17 +169,14 @@ export function AcceptInviteForm({ token }: AcceptInviteFormProps) {
   if (state.status === "success") {
     return (
       <Card>
-        <CardContent className="flex flex-col gap-5">
-          <Alert className="border-[var(--border-light)] bg-[var(--success-bg)] text-[var(--success)]">
-            <CheckCircle2 />
+        <CardContent className="flex flex-col gap-4">
+          <Alert variant="success">
+            <CheckCircle2 aria-hidden="true" />
             <AlertTitle>Acesso ativado</AlertTitle>
-            <AlertDescription className="text-[var(--text-soft)]">
-              Sua conta ({state.email}) está pronta. Entre agora com seu e-mail
-              e a senha que você acabou de criar.
-            </AlertDescription>
+            <AlertDescription>Conta {state.email} pronta.</AlertDescription>
           </Alert>
-          <Button asChild className="min-h-[44px] w-full font-semibold">
-            <Link href="/login">Entrar no painel</Link>
+          <Button asChild className="w-full">
+            <Link href="/login">Entrar</Link>
           </Button>
         </CardContent>
       </Card>
@@ -194,24 +186,24 @@ export function AcceptInviteForm({ token }: AcceptInviteFormProps) {
   return (
     <Card>
       <CardContent>
-        <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
-          <div className="rounded-[5px] border border-[var(--border-light)] bg-[var(--surface-warm)] p-4">
+        <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
+          <div className="rounded-[12px] border border-white/[0.07] bg-[#101014] p-3.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-sm font-semibold text-[var(--black)]">
+              <p className="truncate text-sm font-medium text-[#f4f4f6]">
                 {state.invitation.email}
               </p>
-              <Badge variant="outline" className="border-[var(--border-strong)]">
+              <Badge variant="secondary">
                 {formatRole(state.invitation.role)}
               </Badge>
             </div>
-            <p className="mt-1.5 text-xs tabular-nums text-[var(--muted)]">
-              Válido até {formatExpiration(state.invitation.expiresAt)} (MT)
+            <p className="mt-1 text-xs text-[#8d8d98] tabular-nums">
+              Expira em {formatExpiration(state.invitation.expiresAt)}
             </p>
           </div>
 
           {formError && (
             <Alert variant="destructive">
-              <AlertCircle />
+              <AlertCircle aria-hidden="true" />
               <AlertTitle>Confira os dados</AlertTitle>
               <AlertDescription>{formError}</AlertDescription>
             </Alert>
@@ -229,7 +221,6 @@ export function AcceptInviteForm({ token }: AcceptInviteFormProps) {
                 setName(event.target.value);
                 if (formError) setFormError(null);
               }}
-              className="min-h-[44px] bg-[var(--white)]"
               required
               disabled={submitting}
             />
@@ -242,13 +233,12 @@ export function AcceptInviteForm({ token }: AcceptInviteFormProps) {
               name="password"
               type="password"
               autoComplete="new-password"
-              placeholder="Mínimo de 10 caracteres"
+              placeholder="Mínimo 10 caracteres"
               value={password}
               onChange={(event) => {
                 setPassword(event.target.value);
                 if (formError) setFormError(null);
               }}
-              className="min-h-[44px] bg-[var(--white)]"
               required
               disabled={submitting}
             />
@@ -266,19 +256,14 @@ export function AcceptInviteForm({ token }: AcceptInviteFormProps) {
                 setConfirmPassword(event.target.value);
                 if (formError) setFormError(null);
               }}
-              className="min-h-[44px] bg-[var(--white)]"
               required
               disabled={submitting}
             />
           </div>
 
-          <Button
-            type="submit"
-            disabled={submitting}
-            className="min-h-[44px] w-full font-semibold"
-          >
-            {submitting && <Loader2 className="animate-spin" />}
-            {submitting ? "Ativando acesso..." : "Criar senha e ativar acesso"}
+          <Button type="submit" disabled={submitting} className="mt-1 h-11 w-full">
+            {submitting && <Loader2 className="animate-spin" aria-hidden="true" />}
+            {submitting ? "Ativando..." : "Ativar acesso"}
           </Button>
         </form>
       </CardContent>

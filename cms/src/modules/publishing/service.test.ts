@@ -6,6 +6,7 @@ import {
   contentBlocks,
   contentRevisions,
   events,
+  mediaAssets,
   publishJobs,
 } from "@/db/schema";
 import { AppApiError } from "@/lib/api-error";
@@ -443,16 +444,40 @@ describe("publishing engine service", () => {
       select: () => ({
         from: (table: unknown) => {
           if (table === contentBlocks) {
-            return { where: () => Promise.resolve([]) };
+            return Promise.resolve([
+              {
+                pageKey: "home",
+                blockKey: "hero_showcase",
+                hasUnpublishedChanges: false,
+                updatedAt: new Date("2026-12-21T16:00:00.000Z"),
+              },
+            ]);
           }
           if (table === adSlots) {
             return Promise.resolve([]);
+          }
+          if (table === mediaAssets) {
+            return { where: () => Promise.resolve([]) };
+          }
+          if (table === auditLogs) {
+            return {
+              where: () => ({
+                orderBy: () => ({ limit: () => Promise.resolve([]) }),
+              }),
+              orderBy: () => ({ limit: () => Promise.resolve([]) }),
+            };
           }
           if (table === events) {
             return Promise.resolve([
               {
                 id: "evt-1",
+                title: "Retiro Jovem",
+                slug: "retiro-jovem",
                 status: "published",
+                startsAt: new Date("2026-12-28T12:00:00.000Z"),
+                isFeatured: true,
+                categoryLabel: "Retiro",
+                coverMediaId: null,
                 updatedAt: new Date("2026-12-21T18:00:00.000Z"),
                 deletedAt: null,
               },
@@ -489,8 +514,19 @@ describe("publishing engine service", () => {
       }),
     } as unknown as CmsDatabase;
 
-    const overview = await getAdminOverview(overviewDb);
+    const overview = await getAdminOverview(overviewDb, {
+      sitePublicUrl: null,
+    });
     expect(overview.lastDeployFailed).toBe(true);
     expect(overview.eventsPendingRebuild).toBe(1);
+    expect(overview.pagesCount).toBe(1);
+    expect(overview.totalBlocksCount).toBe(1);
+    expect(overview.eventsByStatus).toEqual({
+      published: 1,
+      draft: 0,
+      archived: 0,
+    });
+    expect(overview.upcomingEvents).toHaveLength(1);
+    expect(overview.deployStatus.state).toBe("failed");
   });
 });

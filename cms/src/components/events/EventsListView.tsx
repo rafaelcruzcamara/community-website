@@ -2,8 +2,8 @@
 
 import type { EventStatus } from "@missao-servos/contracts";
 import {
+  AlertCircle,
   Archive,
-  ArrowLeft,
   Calendar,
   CheckCircle2,
   MapPin,
@@ -20,6 +20,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { GlassIcon } from "@/components/ui/glass-icon";
 import {
   Dialog,
   DialogContent,
@@ -30,7 +31,17 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { cn } from "@/lib/utils";
 import type { AdminEventView } from "@/modules/events/service";
+import type { AdminOverviewView } from "@/modules/publishing/service";
 import {
   EVENT_STATUS_LABELS,
   extractApiErrorMessage,
@@ -44,11 +55,17 @@ type ListState =
   | { status: "error"; message: string }
   | { status: "ready"; items: AdminEventView[]; nextCursor: string | null };
 
-const STATUS_TABS: { value: StatusFilter; label: string }[] = [
-  { value: "all", label: "Todos" },
-  { value: "published", label: "Publicados" },
-  { value: "draft", label: "Rascunhos" },
-  { value: "archived", label: "Arquivados" },
+interface StatusCardMeta {
+  value: StatusFilter;
+  label: string;
+  barColor: string;
+}
+
+const STATUS_CARDS: StatusCardMeta[] = [
+  { value: "all", label: "Todos", barColor: "bg-[#ffd500]" },
+  { value: "published", label: "Publicados", barColor: "bg-emerald-400" },
+  { value: "draft", label: "Rascunhos", barColor: "bg-[#9e9ea9]" },
+  { value: "archived", label: "Arquivados", barColor: "bg-amber-500" },
 ];
 
 export function EventsListView() {
@@ -56,6 +73,11 @@ export function EventsListView() {
   const [searchInput, setSearchInput] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
   const [state, setState] = useState<ListState>({ status: "loading" });
+  const [counts, setCounts] = useState<{
+    published: number;
+    draft: number;
+    archived: number;
+  } | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [loadingMore, setLoadingMore] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
@@ -68,6 +90,23 @@ export function EventsListView() {
     }, 250);
     return () => window.clearTimeout(timer);
   }, [searchInput]);
+
+  const loadCounts = useCallback(async () => {
+    try {
+      const response = await fetch("/api/v1/admin/overview", {
+        cache: "no-store",
+      });
+      if (!response.ok) return;
+      const payload = (await response.json().catch(() => null)) as {
+        overview?: AdminOverviewView;
+      } | null;
+      if (payload?.overview?.eventsByStatus) {
+        setCounts(payload.overview.eventsByStatus);
+      }
+    } catch {
+      // ignore non-critical count fetch error
+    }
+  }, []);
 
   const loadEvents = useCallback(async () => {
     setState({ status: "loading" });
@@ -114,7 +153,14 @@ export function EventsListView() {
     void loadEvents();
   }, [loadEvents]);
 
-  async function handleQuickStatus(eventItem: AdminEventView, nextStatus: EventStatus) {
+  useEffect(() => {
+    void loadCounts();
+  }, [loadCounts]);
+
+  async function handleQuickStatus(
+    eventItem: AdminEventView,
+    nextStatus: EventStatus,
+  ) {
     setBusyId(eventItem.id);
     setActionError(null);
     setFeedback(null);
@@ -132,11 +178,11 @@ export function EventsListView() {
       }
       setFeedback(
         nextStatus === "published"
-          ? `Evento "${eventItem.title}" marcado como publicado.`
-          : `Evento "${eventItem.title}" arquivado com segurança.`,
+          ? `"${eventItem.title}" publicado.`
+          : `"${eventItem.title}" arquivado.`,
       );
       window.dispatchEvent(new CustomEvent("cms:pending-changed"));
-      await loadEvents();
+      await Promise.all([loadEvents(), loadCounts()]);
     } catch (error) {
       setActionError(
         error instanceof Error
@@ -163,10 +209,10 @@ export function EventsListView() {
           extractApiErrorMessage(data, "Não foi possível excluir o evento."),
         );
       }
-      setFeedback(`Evento "${deleteTarget.title}" removido da agenda.`);
+      setFeedback(`"${deleteTarget.title}" removido.`);
       setDeleteTarget(null);
       window.dispatchEvent(new CustomEvent("cms:pending-changed"));
-      await loadEvents();
+      await Promise.all([loadEvents(), loadCounts()]);
     } catch (error) {
       setActionError(
         error instanceof Error
@@ -195,7 +241,10 @@ export function EventsListView() {
       const data: unknown = await response.json().catch(() => null);
       if (!response.ok) {
         throw new Error(
-          extractApiErrorMessage(data, "Não foi possível carregar mais eventos."),
+          extractApiErrorMessage(
+            data,
+            "Não foi possível carregar mais eventos.",
+          ),
         );
       }
       const payload = data as {
@@ -223,139 +272,154 @@ export function EventsListView() {
     }
   }
 
+  function getCardCount(value: StatusFilter): string {
+    if (counts) {
+      if (value === "all") {
+        return String(counts.published + counts.draft + counts.archived);
+      }
+      return String(counts[value]);
+    }
+    if (state.status === "ready" && value === statusFilter) {
+      return String(state.items.length);
+    }
+    return "—";
+  }
+
   const hasFilters = statusFilter !== "all" || searchQuery.length > 0;
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:py-12">
-      <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div className="min-w-0">
-          <Link
-            href="/"
-            className="mb-3 inline-flex min-h-[44px] items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent-on-light)] hover:text-[var(--black)] focus-visible:outline-2 focus-visible:outline-[var(--accent-on-light)]"
-          >
-            <ArrowLeft className="size-4" aria-hidden="true" />
-            Voltar ao início
-          </Link>
-          <h1 className="text-3xl font-extrabold tracking-[-0.025em] text-[var(--black)]">
+    <main className="mx-auto flex w-full max-w-[1320px] flex-col gap-6 px-4 py-7 sm:px-6 lg:px-8">
+      <header className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-center gap-3.5">
+          <GlassIcon icon={Calendar} tone="gold" size="md" />
+          <h1 className="text-[1.85rem] font-bold tracking-[-0.03em] text-[#f5f6fa]">
             Eventos
           </h1>
-          <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-[var(--text-soft)]">
-            Cadastre retiros, acampamentos e encontros. Apenas eventos
-            publicados dentro da janela de exibição aparecem no site.
-          </p>
         </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            onClick={() => void loadEvents()}
-            disabled={state.status === "loading"}
-            className="min-h-[44px]"
-          >
-            <RefreshCw className="size-4" aria-hidden="true" />
-            Atualizar
-          </Button>
-          <Link
-            href="/eventos/novo"
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[5px] bg-[var(--black)] px-4 py-2 text-sm font-semibold text-[var(--white)] transition-colors hover:bg-[#2a2a2a] focus-visible:outline-2 focus-visible:outline-[var(--accent-on-light)]"
-          >
+        <Button asChild>
+          <Link href="/eventos/novo">
             <Plus className="size-4" aria-hidden="true" />
             Novo evento
           </Link>
-        </div>
+        </Button>
+      </header>
+
+      {/* 4 compact status KPI strip matching reference bottom screen */}
+      <div
+        role="tablist"
+        aria-label="Filtrar eventos por status"
+        className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4"
+      >
+        {STATUS_CARDS.map((card) => {
+          const active = statusFilter === card.value;
+          return (
+            <button
+              key={card.value}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => setStatusFilter(card.value)}
+              className={cn(
+                "overflow-hidden rounded-[18px] text-left transition-all focus-visible:ring-2 focus-visible:ring-ring",
+                active
+                  ? "glass-clear"
+                  : "glass-frosted hover:border-white/25",
+              )}
+            >
+              <div className={cn("h-1 w-full", card.barColor)} />
+              <div className="p-4">
+                <p className="text-xs font-medium text-[#cfd4e2]">
+                  {card.label}
+                </p>
+                <p className="mt-2 text-2xl font-bold tracking-[-0.02em] text-[#f5f6fa] tabular-nums">
+                  {getCardCount(card.value)}
+                </p>
+              </div>
+            </button>
+          );
+        })}
       </div>
 
-      <Card className="mb-6">
-        <CardContent className="flex flex-col gap-4 p-4 lg:flex-row lg:items-center lg:justify-between">
-          <div
-            role="tablist"
-            aria-label="Filtrar eventos por status"
-            className="flex flex-wrap gap-2"
-          >
-            {STATUS_TABS.map((tab) => {
-              const active = statusFilter === tab.value;
-              return (
-                <button
-                  key={tab.value}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setStatusFilter(tab.value)}
-                  className={
-                    active
-                      ? "min-h-[44px] rounded-[5px] bg-[var(--black)] px-4 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--white)]"
-                      : "min-h-[44px] rounded-[5px] border border-[var(--border-light)] bg-[var(--white)] px-4 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--text-soft)] transition-colors hover:border-[var(--accent-on-light)] hover:text-[var(--black)]"
-                  }
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="relative w-full lg:max-w-xs">
+      {/* Unified toolbar */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-1 items-center gap-3">
+          <div className="relative w-full max-w-sm">
             <Search
-              className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[var(--text-soft)]"
+              className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#8d8d98]"
               aria-hidden="true"
             />
             <Input
               type="search"
               value={searchInput}
               onChange={(event) => setSearchInput(event.target.value)}
-              placeholder="Buscar por título ou endereço..."
+              placeholder="Buscar eventos..."
               aria-label="Buscar eventos"
-              className="min-h-[44px] pl-9"
+              className="pl-9"
             />
           </div>
-        </CardContent>
-      </Card>
+          {state.status === "ready" && (
+            <span className="hidden text-xs font-medium text-[#8d8d98] tabular-nums sm:inline">
+              {state.items.length}{" "}
+              {state.items.length === 1 ? "item" : "itens"}
+            </span>
+          )}
+        </div>
 
-      {feedback && (
-        <Alert className="mb-5 border-[var(--border-light)] bg-[var(--white)]">
-          <CheckCircle2
-            className="size-4 text-[var(--accent-on-light)]"
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={() => void Promise.all([loadEvents(), loadCounts()])}
+          disabled={state.status === "loading"}
+        >
+          <RefreshCw
+            className={cn(
+              "size-3.5",
+              state.status === "loading" && "animate-spin",
+            )}
             aria-hidden="true"
           />
-          <AlertTitle>Alteração concluída</AlertTitle>
+          Atualizar
+        </Button>
+      </div>
+
+      {feedback && (
+        <Alert variant="success">
+          <CheckCircle2 aria-hidden="true" />
+          <AlertTitle>Concluído</AlertTitle>
           <AlertDescription>{feedback}</AlertDescription>
         </Alert>
       )}
 
       {actionError && (
-        <Alert variant="destructive" className="mb-5">
-          <AlertTitle>Não foi possível concluir a ação</AlertTitle>
+        <Alert variant="destructive">
+          <AlertCircle aria-hidden="true" />
+          <AlertTitle>Erro na ação</AlertTitle>
           <AlertDescription>{actionError}</AlertDescription>
         </Alert>
       )}
 
       {state.status === "loading" && (
-        <div className="space-y-4" aria-label="Carregando eventos">
-          {[1, 2, 3].map((row) => (
-            <Card key={row}>
-              <CardContent className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center">
-                <Skeleton className="aspect-video w-full rounded-[5px] sm:w-44 sm:shrink-0" />
-                <div className="flex-1 space-y-2">
-                  <Skeleton className="h-5 w-2/3" />
-                  <Skeleton className="h-4 w-1/2" />
-                  <Skeleton className="h-4 w-1/3" />
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+        <Card className="p-4" aria-label="Carregando eventos">
+          <div className="space-y-3">
+            {[1, 2, 3, 4].map((row) => (
+              <Skeleton key={row} className="h-14 w-full" />
+            ))}
+          </div>
+        </Card>
       )}
 
       {state.status === "error" && (
         <Alert variant="destructive">
+          <AlertCircle aria-hidden="true" />
           <AlertTitle>Falha ao carregar eventos</AlertTitle>
-          <AlertDescription className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <AlertDescription className="flex flex-wrap items-center justify-between gap-3">
             <span>{state.message}</span>
             <Button
               type="button"
               variant="outline"
+              size="sm"
               onClick={() => void loadEvents()}
-              className="min-h-[44px] shrink-0"
             >
               Tentar novamente
             </Button>
@@ -365,28 +429,18 @@ export function EventsListView() {
 
       {state.status === "ready" && state.items.length === 0 && (
         <Card>
-          <CardContent className="flex flex-col items-center justify-center gap-4 px-6 py-16 text-center">
-            <Calendar
-              className="size-8 text-[var(--accent-on-light)]"
-              aria-hidden="true"
-            />
-            <div>
-              <h2 className="text-lg font-bold text-[var(--black)]">
-                {hasFilters
-                  ? "Nenhum evento encontrado para este filtro"
-                  : "Nenhum evento cadastrado ainda"}
-              </h2>
-              <p className="mt-1 max-w-[48ch] text-sm text-[var(--text-soft)]">
-                {hasFilters
-                  ? "Ajuste o status selecionado ou limpe a busca para visualizar outros eventos."
-                  : "Crie o primeiro evento da agenda para exibir datas, local e link de inscrição no site."}
-              </p>
-            </div>
+          <CardContent className="flex flex-col items-center justify-center gap-3 py-14 text-center">
+            <Calendar className="size-8 text-[#6e6e7a]" aria-hidden="true" />
+            <p className="text-sm font-medium text-[#e4e4e7]">
+              {hasFilters
+                ? "Nenhum evento encontrado para este filtro."
+                : "Nenhum evento cadastrado."}
+            </p>
             {hasFilters ? (
               <Button
                 type="button"
                 variant="outline"
-                className="min-h-[44px]"
+                size="sm"
                 onClick={() => {
                   setStatusFilter("all");
                   setSearchInput("");
@@ -396,161 +450,281 @@ export function EventsListView() {
                 Limpar filtros
               </Button>
             ) : (
-              <Link
-                href="/eventos/novo"
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[5px] bg-[var(--black)] px-5 py-2.5 text-sm font-semibold text-[var(--white)] hover:bg-[#2a2a2a]"
-              >
-                <Plus className="size-4" aria-hidden="true" />
-                Criar primeiro evento
-              </Link>
+              <Button asChild size="sm">
+                <Link href="/eventos/novo">
+                  <Plus className="size-4" aria-hidden="true" />
+                  Criar evento
+                </Link>
+              </Button>
             )}
           </CardContent>
         </Card>
       )}
 
       {state.status === "ready" && state.items.length > 0 && (
-        <div className="space-y-4">
-          {state.items.map((item) => {
-            const isBusy = busyId === item.id;
-            const dateLabel = item.endsAt
-              ? `${formatShortEventDate(item.startsAt)} — ${formatShortEventDate(item.endsAt)}`
-              : formatShortEventDate(item.startsAt);
-            const locationLabel = [item.venueName, item.city]
-              .filter(Boolean)
-              .join(" · ");
+        <>
+          {/* Desktop crisp dark table */}
+          <Card className="hidden overflow-hidden py-0 md:block">
+            <Table>
+              <TableHeader>
+                <TableRow className="hover:bg-transparent">
+                  <TableHead>Evento</TableHead>
+                  <TableHead>Data</TableHead>
+                  <TableHead>Local</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead className="text-right">Ações</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {state.items.map((item) => {
+                  const isBusy = busyId === item.id;
+                  const dateLabel = item.endsAt
+                    ? `${formatShortEventDate(item.startsAt)} — ${formatShortEventDate(item.endsAt)}`
+                    : formatShortEventDate(item.startsAt);
+                  const locationLabel = [item.venueName, item.city]
+                    .filter(Boolean)
+                    .join(" · ");
 
-            return (
-              <Card
-                key={item.id}
-                className="transition-colors hover:border-[var(--accent-on-light)]"
-              >
-                <CardContent className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center">
-                  <div className="aspect-video w-full shrink-0 overflow-hidden rounded-[5px] border border-[var(--border-light)] bg-[#efede6] sm:w-44">
-                    {item.coverMedia ? (
-                      <img
-                        src={item.coverMedia.publicUrl}
-                        alt={item.title}
-                        className="size-full object-cover"
-                        style={{ objectPosition: item.coverObjectPosition }}
-                      />
-                    ) : (
-                      <div className="flex size-full items-center justify-center text-xs font-medium text-[var(--text-soft)]">
-                        Sem capa
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="min-w-0 flex-1 space-y-2">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <Badge
-                        variant={
-                          item.status === "published"
-                            ? "default"
-                            : item.status === "archived"
-                              ? "outline"
-                              : "secondary"
-                        }
-                      >
-                        {EVENT_STATUS_LABELS[item.status]}
-                      </Badge>
-                      {item.isFeatured && (
-                        <Badge
-                          variant="outline"
-                          className="border-[var(--accent-on-light)] text-[var(--accent-on-light)]"
-                        >
-                          <Star className="mr-1 size-3" aria-hidden="true" />
-                          Destaque
-                        </Badge>
-                      )}
-                      {item.categoryLabel && (
-                        <span className="text-xs font-medium text-[var(--text-soft)]">
-                          {item.categoryLabel}
-                        </span>
-                      )}
-                    </div>
-
-                    <h2 className="truncate text-lg font-bold tracking-[-0.01em] text-[var(--black)]">
-                      {item.title}
-                    </h2>
-
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--text-soft)] tabular-nums">
-                      <span className="inline-flex items-center gap-1.5">
-                        <Calendar className="size-3.5" aria-hidden="true" />
+                  return (
+                    <TableRow key={item.id}>
+                      <TableCell>
+                        <div className="flex items-center gap-3">
+                          <div className="h-10 w-16 shrink-0 overflow-hidden rounded-[8px] bg-[#1e1e24]">
+                            {item.coverMedia ? (
+                              <img
+                                src={item.coverMedia.publicUrl}
+                                alt={item.title}
+                                className="size-full object-cover"
+                                style={{
+                                  objectPosition: item.coverObjectPosition,
+                                }}
+                              />
+                            ) : (
+                              <div className="flex size-full items-center justify-center text-[#6e6e7a]">
+                                <Calendar
+                                  className="size-4"
+                                  aria-hidden="true"
+                                />
+                              </div>
+                            )}
+                          </div>
+                          <div className="min-w-0">
+                            <div className="flex items-center gap-1.5">
+                              <Link
+                                href={`/eventos/${item.id}`}
+                                className="max-w-[260px] truncate font-medium text-[#f4f4f6] hover:text-[#ffd500]"
+                              >
+                                {item.title}
+                              </Link>
+                              {item.isFeatured && (
+                                <Star
+                                  className="size-3.5 shrink-0 fill-[#ffd500] text-[#ffd500]"
+                                  aria-label="Destaque"
+                                />
+                              )}
+                            </div>
+                            <p className="max-w-[260px] truncate font-mono text-[0.7rem] text-[#8d8d98]">
+                              /eventos/{item.slug}.html
+                            </p>
+                          </div>
+                        </div>
+                      </TableCell>
+                      <TableCell className="text-xs text-[#c9c9d2] tabular-nums">
                         {dateLabel}
-                      </span>
-                      {locationLabel && (
-                        <span className="inline-flex items-center gap-1.5">
-                          <MapPin className="size-3.5" aria-hidden="true" />
-                          {locationLabel}
-                        </span>
+                      </TableCell>
+                      <TableCell className="max-w-[200px] truncate text-xs text-[#9e9ea9]">
+                        {locationLabel || "—"}
+                      </TableCell>
+                      <TableCell>
+                        <Badge
+                          variant={
+                            item.status === "published"
+                              ? "success"
+                              : item.status === "archived"
+                                ? "outline"
+                                : "secondary"
+                          }
+                        >
+                          {EVENT_STATUS_LABELS[item.status]}
+                        </Badge>
+                      </TableCell>
+                      <TableCell className="text-right">
+                        <div className="inline-flex items-center gap-1.5">
+                          <Button asChild variant="outline" size="sm">
+                            <Link href={`/eventos/${item.id}`}>
+                              <Pencil className="size-3.5" aria-hidden="true" />
+                              Editar
+                            </Link>
+                          </Button>
+                          {item.status !== "published" ? (
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="sm"
+                              disabled={isBusy}
+                              onClick={() =>
+                                void handleQuickStatus(item, "published")
+                              }
+                            >
+                              Publicar
+                            </Button>
+                          ) : (
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="icon-sm"
+                              disabled={isBusy}
+                              aria-label={`Arquivar ${item.title}`}
+                              onClick={() =>
+                                void handleQuickStatus(item, "archived")
+                              }
+                            >
+                              <Archive
+                                className="size-3.5"
+                                aria-hidden="true"
+                              />
+                            </Button>
+                          )}
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="icon-sm"
+                            disabled={isBusy}
+                            aria-label={`Excluir evento ${item.title}`}
+                            onClick={() => setDeleteTarget(item)}
+                            className="text-red-400 hover:bg-red-500/15 hover:text-red-300"
+                          >
+                            <Trash2 className="size-3.5" aria-hidden="true" />
+                          </Button>
+                        </div>
+                      </TableCell>
+                    </TableRow>
+                  );
+                })}
+              </TableBody>
+            </Table>
+          </Card>
+
+          {/* Mobile stacked cards */}
+          <div className="flex flex-col gap-3 md:hidden">
+            {state.items.map((item) => {
+              const isBusy = busyId === item.id;
+              const dateLabel = item.endsAt
+                ? `${formatShortEventDate(item.startsAt)} — ${formatShortEventDate(item.endsAt)}`
+                : formatShortEventDate(item.startsAt);
+              const locationLabel = [item.venueName, item.city]
+                .filter(Boolean)
+                .join(" · ");
+
+              return (
+                <Card key={item.id} className="gap-3 p-4">
+                  <div className="flex items-start gap-3">
+                    <div className="h-14 w-20 shrink-0 overflow-hidden rounded-[10px] bg-[#1e1e24]">
+                      {item.coverMedia ? (
+                        <img
+                          src={item.coverMedia.publicUrl}
+                          alt={item.title}
+                          className="size-full object-cover"
+                          style={{ objectPosition: item.coverObjectPosition }}
+                        />
+                      ) : (
+                        <div className="flex size-full items-center justify-center text-[#6e6e7a]">
+                          <Calendar className="size-4" aria-hidden="true" />
+                        </div>
                       )}
-                      <span className="truncate font-mono text-[0.72rem]">
-                        /eventos/{item.slug}.html
-                      </span>
+                    </div>
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <Badge
+                          variant={
+                            item.status === "published"
+                              ? "success"
+                              : item.status === "archived"
+                                ? "outline"
+                                : "secondary"
+                          }
+                        >
+                          {EVENT_STATUS_LABELS[item.status]}
+                        </Badge>
+                        {item.isFeatured && (
+                          <Star
+                            className="size-3.5 fill-[#ffd500] text-[#ffd500]"
+                            aria-label="Destaque"
+                          />
+                        )}
+                      </div>
+                      <h2 className="truncate text-sm font-semibold text-[#f4f4f6]">
+                        {item.title}
+                      </h2>
+                      <p className="text-xs text-[#9e9ea9] tabular-nums">
+                        {dateLabel}
+                      </p>
+                      {locationLabel && (
+                        <p className="flex items-center gap-1 truncate text-xs text-[#8d8d98]">
+                          <MapPin className="size-3 shrink-0" aria-hidden="true" />
+                          {locationLabel}
+                        </p>
+                      )}
                     </div>
                   </div>
-
-                  <div className="flex flex-wrap items-center gap-2 sm:justify-end">
-                    <Link
-                      href={`/eventos/${item.id}`}
-                      className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[5px] border border-[var(--border-light)] bg-[var(--white)] px-3.5 text-sm font-medium text-[var(--black)] transition-colors hover:border-[var(--black)]"
-                    >
-                      <Pencil className="size-4" aria-hidden="true" />
-                      Editar
-                    </Link>
-
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    <Button asChild variant="outline" size="sm" className="flex-1">
+                      <Link href={`/eventos/${item.id}`}>
+                        <Pencil className="size-3.5" aria-hidden="true" />
+                        Editar
+                      </Link>
+                    </Button>
                     {item.status !== "published" ? (
                       <Button
                         type="button"
-                        variant="outline"
+                        variant="secondary"
+                        size="sm"
                         disabled={isBusy}
                         onClick={() => void handleQuickStatus(item, "published")}
-                        className="min-h-[44px]"
                       >
                         Publicar
                       </Button>
                     ) : (
                       <Button
                         type="button"
-                        variant="outline"
+                        variant="secondary"
+                        size="sm"
                         disabled={isBusy}
                         onClick={() => void handleQuickStatus(item, "archived")}
-                        className="min-h-[44px]"
                       >
-                        <Archive className="size-4" aria-hidden="true" />
                         Arquivar
                       </Button>
                     )}
-
                     <Button
                       type="button"
-                      variant="outline"
+                      variant="ghost"
+                      size="icon-sm"
                       disabled={isBusy}
                       aria-label={`Excluir evento ${item.title}`}
                       onClick={() => setDeleteTarget(item)}
-                      className="min-h-[44px] text-red-700 hover:border-red-300 hover:bg-red-50 hover:text-red-800"
+                      className="text-red-400 hover:bg-red-500/15 hover:text-red-300"
                     >
                       <Trash2 className="size-4" aria-hidden="true" />
                     </Button>
                   </div>
-                </CardContent>
-              </Card>
-            );
-          })}
+                </Card>
+              );
+            })}
+          </div>
+
           {state.nextCursor && (
-            <div className="flex justify-center pt-2">
+            <div className="flex justify-center pt-1">
               <Button
                 type="button"
                 variant="outline"
                 disabled={loadingMore}
                 onClick={() => void handleLoadMore()}
-                className="min-h-[44px]"
               >
-                {loadingMore ? "Carregando..." : "Carregar mais eventos"}
+                {loadingMore ? "Carregando..." : "Carregar mais"}
               </Button>
             </div>
           )}
-        </div>
+        </>
       )}
 
       <Dialog
@@ -561,20 +735,17 @@ export function EventsListView() {
       >
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Excluir evento</DialogTitle>
+            <DialogTitle>Excluir {deleteTarget?.title}</DialogTitle>
             <DialogDescription>
-              Tem certeza de que deseja remover{" "}
-              <strong>{deleteTarget?.title}</strong> da agenda? O registro será
-              retirado do site com segurança.
+              O evento será removido da agenda e deixará de aparecer no site.
             </DialogDescription>
           </DialogHeader>
-          <DialogFooter className="gap-2">
+          <DialogFooter>
             <Button
               type="button"
               variant="outline"
               onClick={() => setDeleteTarget(null)}
               disabled={Boolean(busyId)}
-              className="min-h-[44px]"
             >
               Cancelar
             </Button>
@@ -583,7 +754,6 @@ export function EventsListView() {
               variant="destructive"
               onClick={() => void handleConfirmDelete()}
               disabled={Boolean(busyId)}
-              className="min-h-[44px]"
             >
               Confirmar exclusão
             </Button>

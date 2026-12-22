@@ -21,14 +21,13 @@ import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { cn } from "@/lib/utils";
 import { safeJson } from "@/lib/formatters";
 import { useUnsavedChangesGuard } from "@/lib/use-unsaved-changes";
+import { cn } from "@/lib/utils";
 import { PAGE_CATALOG } from "./block-catalog";
 import { BlockFormFields } from "./BlockFormFields";
 import { FaqStructuredEditor } from "./FaqStructuredEditor";
@@ -126,7 +125,7 @@ export function PageBlocksEditor({ pageKey }: PageBlocksEditorProps) {
 
   const activeBlock =
     state.status === "ready"
-      ? state.blocks.find((b) => b.blockKey === activeBlockKey) ?? null
+      ? (state.blocks.find((b) => b.blockKey === activeBlockKey) ?? null)
       : null;
 
   useEffect(() => {
@@ -141,7 +140,7 @@ export function PageBlocksEditor({ pageKey }: PageBlocksEditorProps) {
     if (
       dirty &&
       !window.confirm(
-        "Há alterações não salvas nesta seção. Deseja descartá-las e trocar de seção?",
+        "Há alterações não salvas nesta seção. Deseja descartá-las?",
       )
     ) {
       return;
@@ -213,7 +212,7 @@ export function PageBlocksEditor({ pageKey }: PageBlocksEditorProps) {
       setDirty(false);
       setFeedback({
         type: "success",
-        message: "Rascunho salvo com segurança.",
+        message: "Rascunho salvo.",
       });
       window.dispatchEvent(new CustomEvent("cms:pending-changed"));
     } catch {
@@ -227,85 +226,68 @@ export function PageBlocksEditor({ pageKey }: PageBlocksEditorProps) {
   }
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-8 px-6 py-10">
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <Link
-            href="/paginas"
-            className="inline-flex min-h-[36px] items-center gap-1.5 text-sm font-medium text-[var(--accent-on-light)] hover:underline"
-          >
-            <ArrowLeft className="size-4" />
-            Voltar para páginas
-          </Link>
-          <h1 className="mt-2 text-3xl font-extrabold tracking-[-0.025em] text-[var(--black)]">
-            {pageMeta.label}
-          </h1>
-          <p className="mt-1.5 max-w-[62ch] text-[0.94rem] leading-[1.6] text-[var(--text-soft)]">
-            {pageMeta.description}
-          </p>
-        </div>
+    <main className="mx-auto flex w-full max-w-[1320px] flex-col gap-6 px-4 py-7 sm:px-6 lg:px-8">
+      <header>
+        <Link
+          href="/paginas"
+          className="mb-2 inline-flex items-center gap-1.5 text-xs font-medium text-[#9e9ea9] hover:text-foreground"
+        >
+          <ArrowLeft className="size-3.5" aria-hidden="true" />
+          Páginas
+        </Link>
+        <h1 className="text-[1.85rem] font-bold tracking-[-0.03em] text-[#f4f4f6]">
+          {pageMeta.label}
+        </h1>
       </header>
 
       {state.status === "loading" && (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[260px_minmax(0,1fr)]">
-          <Skeleton className="h-72 w-full" />
-          <Skeleton className="h-96 w-full" />
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[240px_minmax(0,1fr)]">
+          <Skeleton className="h-72 w-full rounded-[18px]" />
+          <Skeleton className="h-96 w-full rounded-[18px]" />
         </div>
       )}
 
       {state.status === "unauthenticated" && (
-        <Card>
-          <CardContent className="flex flex-col items-start gap-4">
-            <Alert>
-              <AlertCircle />
-              <AlertTitle>Sessão necessária</AlertTitle>
-              <AlertDescription>
-                Faça login para editar esta página.
-              </AlertDescription>
-            </Alert>
-            <Button asChild className="min-h-[44px] font-semibold">
-              <Link href="/login">Ir para o login</Link>
-            </Button>
-          </CardContent>
+        <Card className="items-start p-6">
+          <p className="text-sm text-[#9e9ea9]">Faça login para editar.</p>
+          <Button asChild>
+            <Link href="/login">Ir para o login</Link>
+          </Button>
         </Card>
       )}
 
       {state.status === "error" && (
-        <Card>
-          <CardContent className="flex flex-col items-start gap-4">
-            <Alert variant="destructive">
-              <AlertCircle />
-              <AlertTitle>Erro ao carregar página</AlertTitle>
-              <AlertDescription>{state.message}</AlertDescription>
-            </Alert>
+        <Alert variant="destructive">
+          <AlertCircle aria-hidden="true" />
+          <AlertTitle>Erro ao carregar página</AlertTitle>
+          <AlertDescription className="flex flex-wrap items-center justify-between gap-3">
+            <span>{state.message}</span>
             <Button
               type="button"
               variant="outline"
+              size="sm"
               onClick={() => void loadBlocks()}
-              className="min-h-[44px]"
             >
-              <RefreshCw className="size-4" />
+              <RefreshCw className="size-3.5" aria-hidden="true" />
               Tentar novamente
             </Button>
-          </CardContent>
-        </Card>
+          </AlertDescription>
+        </Alert>
       )}
 
       {state.status === "ready" && state.blocks.length === 0 && (
         <Card>
-          <CardContent>
-            <p className="text-sm text-[var(--text-soft)]">
-              Nenhuma seção foi inicializada para esta página no banco de dados.
-            </p>
+          <CardContent className="py-10 text-sm text-[#9e9ea9]">
+            Nenhuma seção configurada para esta página.
           </CardContent>
         </Card>
       )}
 
       {state.status === "ready" && state.blocks.length > 0 && (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[260px_minmax(0,1fr)]">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[240px_minmax(0,1fr)]">
           <nav
             aria-label="Seções editáveis da página"
-            className="flex flex-col gap-2"
+            className="flex flex-row gap-1.5 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible lg:pb-0"
           >
             {state.blocks.map((block) => {
               const blockLabel =
@@ -318,21 +300,19 @@ export function PageBlocksEditor({ pageKey }: PageBlocksEditorProps) {
                   data-testid={`block-tab-${block.blockKey}`}
                   onClick={() => handleSelectBlock(block.blockKey)}
                   className={cn(
-                    "flex min-h-[44px] items-center justify-between gap-2 rounded-[5px] border px-3.5 py-2.5 text-left text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-[var(--accent-on-light)]",
+                    "flex h-10 shrink-0 items-center justify-between gap-2 rounded-[10px] px-3.5 text-left text-sm font-medium whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-ring lg:w-full",
                     isActive
-                      ? "border-[var(--black)] bg-[var(--black)] text-[var(--white)]"
-                      : "border-[var(--border-light)] bg-[var(--white)] text-[var(--text)] hover:bg-[var(--surface-warm)]",
+                      ? "bg-[#ffd500] font-semibold text-[#0a0a0c]"
+                      : "text-[#9e9ea9] hover:bg-white/[0.06] hover:text-foreground",
                   )}
                 >
                   <span className="truncate">{blockLabel}</span>
                   {block.hasUnpublishedChanges && (
                     <span
-                      aria-label="Possui alteração em rascunho"
+                      aria-label="Alteração em rascunho"
                       className={cn(
                         "size-2 shrink-0 rounded-full",
-                        isActive
-                          ? "bg-[var(--yellow)]"
-                          : "bg-[var(--accent-on-light)]",
+                        isActive ? "bg-[#0a0a0c]" : "bg-[#ffd500]",
                       )}
                     />
                   )}
@@ -344,44 +324,32 @@ export function PageBlocksEditor({ pageKey }: PageBlocksEditorProps) {
           {activeBlock && (
             <Card>
               <CardHeader>
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div>
-                    <CardTitle className="text-xl">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <CardTitle className="text-lg">
                       {pageMeta.blockLabels[activeBlock.blockKey] ??
                         activeBlock.blockKey}
                     </CardTitle>
-                    <CardDescription className="mt-1">
-                      Salve suas alterações em rascunho. O site só muda após
-                      publicar.
-                    </CardDescription>
-                  </div>
-                  <div className="flex flex-wrap items-center gap-2">
                     {activeBlock.hasUnpublishedChanges && (
-                      <Badge
-                        variant="outline"
-                        className="border-[var(--accent-on-light)] text-[var(--accent-on-light)]"
-                      >
-                        Alteração em rascunho
-                      </Badge>
+                      <Badge variant="default">Rascunho</Badge>
                     )}
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      onClick={() => setRevisionsOpen(true)}
-                      className="min-h-[38px]"
-                    >
-                      <History className="size-3.5" />
-                      Ver histórico
-                    </Button>
                   </div>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setRevisionsOpen(true)}
+                  >
+                    <History className="size-3.5" aria-hidden="true" />
+                    Histórico
+                  </Button>
                 </div>
               </CardHeader>
 
-              <CardContent className="flex flex-col gap-6">
+              <CardContent className="flex flex-col gap-5">
                 {validationError && (
                   <Alert variant="destructive">
-                    <AlertCircle />
+                    <AlertCircle aria-hidden="true" />
                     <AlertTitle>Revise os dados</AlertTitle>
                     <AlertDescription>{validationError}</AlertDescription>
                   </Alert>
@@ -390,25 +358,18 @@ export function PageBlocksEditor({ pageKey }: PageBlocksEditorProps) {
                 {feedback && (
                   <Alert
                     variant={
-                      feedback.type === "error" ? "destructive" : "default"
-                    }
-                    className={
-                      feedback.type === "success"
-                        ? "border-[var(--border-light)] bg-[var(--success-bg)] text-[var(--success)]"
-                        : undefined
+                      feedback.type === "error" ? "destructive" : "success"
                     }
                   >
                     {feedback.type === "success" ? (
-                      <CheckCircle2 />
+                      <CheckCircle2 aria-hidden="true" />
                     ) : (
-                      <AlertCircle />
+                      <AlertCircle aria-hidden="true" />
                     )}
                     <AlertTitle>
-                      {feedback.type === "success" ? "Salvo" : "Atenção"}
+                      {feedback.type === "success" ? "Salvo" : "Erro"}
                     </AlertTitle>
-                    <AlertDescription className="text-[var(--text-soft)]">
-                      {feedback.message}
-                    </AlertDescription>
+                    <AlertDescription>{feedback.message}</AlertDescription>
                   </Alert>
                 )}
 
@@ -426,7 +387,7 @@ export function PageBlocksEditor({ pageKey }: PageBlocksEditorProps) {
                   />
                 )}
 
-                <div className="flex flex-wrap items-center justify-end gap-3 border-t border-[var(--border-light)] pt-5">
+                <div className="flex flex-wrap items-center justify-end gap-2.5 border-t border-white/[0.07] pt-5">
                   <Button
                     type="button"
                     variant="outline"
@@ -436,7 +397,6 @@ export function PageBlocksEditor({ pageKey }: PageBlocksEditorProps) {
                       setDirty(false);
                       setValidationError(null);
                     }}
-                    className="min-h-[44px]"
                   >
                     Descartar
                   </Button>
@@ -445,12 +405,11 @@ export function PageBlocksEditor({ pageKey }: PageBlocksEditorProps) {
                     data-testid="save-block-btn"
                     disabled={saving}
                     onClick={() => void handleSave()}
-                    className="min-h-[44px] font-semibold"
                   >
                     {saving ? (
-                      <Loader2 className="animate-spin" />
+                      <Loader2 className="animate-spin" aria-hidden="true" />
                     ) : (
-                      <Save className="size-4" />
+                      <Save className="size-4" aria-hidden="true" />
                     )}
                     {saving ? "Salvando..." : "Salvar rascunho"}
                   </Button>
@@ -491,8 +450,7 @@ export function PageBlocksEditor({ pageKey }: PageBlocksEditorProps) {
             );
             setFeedback({
               type: "success",
-              message:
-                "Versão anterior restaurada no rascunho. Revise e publique quando estiver pronto.",
+              message: "Versão restaurada no rascunho.",
             });
             window.dispatchEvent(new CustomEvent("cms:pending-changed"));
           }}

@@ -73,13 +73,13 @@ export function FaqStructuredEditor({
   }
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-5">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-1.5">
           <div className="flex items-center justify-between">
             <Label htmlFor="faq-title">Título da seção</Label>
-            <span className="text-xs tabular-nums text-[var(--muted)]">
-              {(data.title ?? "").length} / 80
+            <span className="text-xs text-[#8d8d98] tabular-nums">
+              {(data.title ?? "").length}/80
             </span>
           </div>
           <Input
@@ -87,15 +87,14 @@ export function FaqStructuredEditor({
             value={data.title ?? ""}
             maxLength={80}
             onChange={(event) => patchRoot({ title: event.target.value })}
-            className="min-h-[44px] bg-[var(--white)]"
           />
         </div>
 
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-1.5">
           <div className="flex items-center justify-between">
             <Label htmlFor="faq-subtitle">Subtítulo</Label>
-            <span className="text-xs tabular-nums text-[var(--muted)]">
-              {(data.subtitle ?? "").length} / 220
+            <span className="text-xs text-[#8d8d98] tabular-nums">
+              {(data.subtitle ?? "").length}/220
             </span>
           </div>
           <Input
@@ -103,59 +102,49 @@ export function FaqStructuredEditor({
             value={data.subtitle ?? ""}
             maxLength={220}
             onChange={(event) => patchRoot({ subtitle: event.target.value })}
-            className="min-h-[44px] bg-[var(--white)]"
           />
         </div>
       </div>
 
-      <p className="rounded-[5px] border border-[var(--border-light)] bg-[var(--surface-warm)] px-4 py-3 text-xs leading-[1.6] text-[var(--text-soft)]">
-        As respostas são estruturadas em parágrafos seguros (sem tags HTML).
-        Para destacar uma palavra ou inserir um link, adicione um trecho abaixo.
-      </p>
-
-      <div className="flex flex-col gap-5">
+      <div className="flex flex-col gap-4">
         {items.map((item, itemIdx) => (
           <div
             key={`${item.id}-${itemIdx}`}
-            className="flex flex-col gap-4 rounded-[5px] border border-[var(--border-light)] bg-[var(--white)] p-4"
+            className="flex flex-col gap-4 rounded-[14px] border border-white/[0.07] bg-[#121217] p-4"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent-on-light)] tabular-nums">
+              <span className="text-[0.7rem] font-semibold uppercase tracking-[0.08em] text-[#ffd500] tabular-nums">
                 Pergunta {itemIdx + 1}
               </span>
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-1">
                 <Button
                   type="button"
-                  variant="outline"
-                  size="sm"
+                  variant="ghost"
+                  size="icon-sm"
                   aria-label={`Subir pergunta ${itemIdx + 1}`}
                   disabled={itemIdx === 0}
                   onClick={() =>
                     patchRoot({ items: moveItem(items, itemIdx, itemIdx - 1) })
                   }
-                  className="min-h-[36px]"
                 >
-                  <ArrowUp className="size-3.5" />
-                  Subir
+                  <ArrowUp className="size-3.5" aria-hidden="true" />
                 </Button>
                 <Button
                   type="button"
-                  variant="outline"
-                  size="sm"
+                  variant="ghost"
+                  size="icon-sm"
                   aria-label={`Descer pergunta ${itemIdx + 1}`}
                   disabled={itemIdx === items.length - 1}
                   onClick={() =>
                     patchRoot({ items: moveItem(items, itemIdx, itemIdx + 1) })
                   }
-                  className="min-h-[36px]"
                 >
-                  <ArrowDown className="size-3.5" />
-                  Descer
+                  <ArrowDown className="size-3.5" aria-hidden="true" />
                 </Button>
                 <Button
                   type="button"
-                  variant="outline"
-                  size="sm"
+                  variant="ghost"
+                  size="icon-sm"
                   aria-label={`Remover pergunta ${itemIdx + 1}`}
                   disabled={items.length <= 1}
                   onClick={() =>
@@ -163,18 +152,18 @@ export function FaqStructuredEditor({
                       items: items.filter((_, i) => i !== itemIdx),
                     })
                   }
-                  className="min-h-[36px] text-[var(--danger)]"
+                  className="text-red-400 hover:bg-red-500/15 hover:text-red-300"
                 >
-                  <Trash2 className="size-3.5" />
+                  <Trash2 className="size-3.5" aria-hidden="true" />
                 </Button>
               </div>
             </div>
 
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-1.5">
               <div className="flex items-center justify-between">
                 <Label htmlFor={`faq-q-${itemIdx}`}>Pergunta</Label>
-                <span className="text-xs tabular-nums text-[var(--muted)]">
-                  {item.question.length} / 200
+                <span className="text-xs text-[#8d8d98] tabular-nums">
+                  {item.question.length}/200
                 </span>
               </div>
               <Input
@@ -185,7 +174,6 @@ export function FaqStructuredEditor({
                 onChange={(event) =>
                   updateItem(itemIdx, { ...item, question: event.target.value })
                 }
-                className="min-h-[44px]"
               />
             </div>
 
@@ -193,16 +181,16 @@ export function FaqStructuredEditor({
               {item.paragraphs.map((paragraph, pIdx) => (
                 <div
                   key={pIdx}
-                  className="flex flex-col gap-3 rounded-[5px] border border-[var(--border-light)] bg-[var(--gray-bg)] p-3"
+                  className="flex flex-col gap-3 border-l border-white/[0.08] pl-3.5"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-[var(--text-soft)]">
+                    <span className="text-xs font-medium text-[#9e9ea9]">
                       Parágrafo {pIdx + 1}
                     </span>
                     <Button
                       type="button"
                       variant="ghost"
-                      size="sm"
+                      size="xs"
                       disabled={item.paragraphs.length <= 1}
                       onClick={() =>
                         updateItem(itemIdx, {
@@ -212,45 +200,44 @@ export function FaqStructuredEditor({
                           ),
                         })
                       }
-                      className="text-xs text-[var(--danger)]"
+                      className="text-red-400 hover:bg-red-500/15 hover:text-red-300"
                     >
-                      Remover parágrafo
+                      Remover
                     </Button>
                   </div>
 
                   {paragraph.segments.map((segment, sIdx) => (
                     <div
                       key={sIdx}
-                      className="flex flex-col gap-2 rounded-[5px] border border-[var(--border-light)] bg-[var(--white)] p-3"
+                      className="flex flex-col gap-2 rounded-[10px] border border-white/[0.06] bg-[#101014] p-3"
                     >
-                      <div className="flex flex-col gap-1.5">
-                        <Label htmlFor={`faq-seg-${itemIdx}-${pIdx}-${sIdx}`}>
-                          Texto do trecho {sIdx + 1}
-                        </Label>
-                        <textarea
-                          id={`faq-seg-${itemIdx}-${pIdx}-${sIdx}`}
-                          data-testid={`faq-segment-${itemIdx}-${pIdx}-${sIdx}`}
-                          value={segment.text}
-                          maxLength={600}
-                          rows={2}
-                          onChange={(event) => {
-                            const nextSegments = paragraph.segments.map(
-                              (seg, i) =>
-                                i === sIdx
-                                  ? { ...seg, text: event.target.value }
-                                  : seg,
-                            );
-                            updateParagraph(itemIdx, pIdx, {
-                              segments: nextSegments,
-                            });
-                          }}
-                          className="w-full rounded-[5px] border border-input bg-[var(--white)] px-3 py-2 text-sm text-[var(--text)] focus-visible:outline-2 focus-visible:outline-[var(--accent-on-light)]"
-                        />
-                      </div>
+                      <Label htmlFor={`faq-seg-${itemIdx}-${pIdx}-${sIdx}`}>
+                        Trecho {sIdx + 1}
+                      </Label>
+                      <textarea
+                        id={`faq-seg-${itemIdx}-${pIdx}-${sIdx}`}
+                        data-testid={`faq-segment-${itemIdx}-${pIdx}-${sIdx}`}
+                        value={segment.text}
+                        maxLength={600}
+                        rows={2}
+                        onChange={(event) => {
+                          const nextSegments = paragraph.segments.map(
+                            (seg, i) =>
+                              i === sIdx
+                                ? { ...seg, text: event.target.value }
+                                : seg,
+                          );
+                          updateParagraph(itemIdx, pIdx, {
+                            segments: nextSegments,
+                          });
+                        }}
+                        className="w-full rounded-[8px] border border-white/10 bg-[#0a0a0c] px-3 py-2 text-sm text-foreground outline-none focus-visible:border-[#ffd500] focus-visible:ring-2 focus-visible:ring-[#ffd500]/25"
+                      />
 
-                      <div className="flex flex-wrap items-center gap-4">
-                        <label className="flex items-center gap-2 text-xs text-[var(--text-soft)]">
+                      <div className="flex flex-wrap items-center gap-3">
+                        <label className="flex items-center gap-2 text-xs text-[#9e9ea9]">
                           <Switch
+                            size="sm"
                             checked={Boolean(segment.bold)}
                             onCheckedChange={(checked) => {
                               const nextSegments = paragraph.segments.map(
@@ -291,14 +278,14 @@ export function FaqStructuredEditor({
                               segments: nextSegments,
                             });
                           }}
-                          className="min-h-[38px] max-w-xs flex-1 text-xs"
+                          className="h-8 max-w-xs flex-1 text-xs"
                         />
 
                         {paragraph.segments.length > 1 && (
                           <Button
                             type="button"
                             variant="ghost"
-                            size="sm"
+                            size="xs"
                             onClick={() => {
                               updateParagraph(itemIdx, pIdx, {
                                 segments: paragraph.segments.filter(
@@ -306,7 +293,7 @@ export function FaqStructuredEditor({
                                 ),
                               });
                             }}
-                            className="text-xs text-[var(--danger)]"
+                            className="text-red-400 hover:bg-red-500/15 hover:text-red-300"
                           >
                             Remover trecho
                           </Button>
@@ -318,16 +305,16 @@ export function FaqStructuredEditor({
                   <Button
                     type="button"
                     variant="outline"
-                    size="sm"
+                    size="xs"
                     onClick={() => {
                       updateParagraph(itemIdx, pIdx, {
                         segments: [...paragraph.segments, { text: "" }],
                       });
                     }}
-                    className="w-fit min-h-[36px]"
+                    className="w-fit"
                   >
-                    <Plus className="size-3.5" />
-                    Adicionar trecho
+                    <Plus className="size-3" aria-hidden="true" />
+                    Trecho
                   </Button>
                 </div>
               ))}
@@ -335,7 +322,7 @@ export function FaqStructuredEditor({
               <Button
                 type="button"
                 variant="outline"
-                size="sm"
+                size="xs"
                 onClick={() => {
                   updateItem(itemIdx, {
                     ...item,
@@ -345,10 +332,10 @@ export function FaqStructuredEditor({
                     ],
                   });
                 }}
-                className="w-fit min-h-[36px]"
+                className="w-fit"
               >
-                <Plus className="size-3.5" />
-                Adicionar parágrafo
+                <Plus className="size-3" aria-hidden="true" />
+                Parágrafo
               </Button>
             </div>
           </div>
@@ -370,9 +357,9 @@ export function FaqStructuredEditor({
             ],
           })
         }
-        className="w-fit min-h-[44px]"
+        className="w-fit"
       >
-        <Plus className="size-4" />
+        <Plus className="size-4" aria-hidden="true" />
         Adicionar pergunta
       </Button>
     </div>

@@ -227,7 +227,7 @@ test("header dropdown menus open, close siblings and close on Escape", async ({
   await expect(frentesSummary).toBeFocused();
 });
 
-test("donation fields have accessible labels and event dates are stable", async ({
+test("donation page offers PIX and event dates are stable", async ({
   page,
 }) => {
   await page.goto("/socio.html");
@@ -238,20 +238,12 @@ test("donation fields have accessible labels and event dates are stable", async 
     .locator("[data-donation-carousel] .impact-img")
     .count();
   expect(donationSlides).toBeGreaterThan(0);
-  await expect(page.getByLabel("Nome *", { exact: true })).toBeEditable();
-  await expect(page.getByLabel("Sobrenome *", { exact: true })).toBeEditable();
-  await expect(page.getByLabel("E-mail *", { exact: true })).toHaveAttribute(
-    "type",
-    "email",
-  );
-  await expect(page.locator("form")).toHaveAttribute("method", "POST");
+  await expect(page.locator("#pixKey")).toHaveText(/\S/);
   await expect(page.locator("[data-copy-pix]")).toHaveAttribute(
     "type",
     "button",
   );
-  const phone = page.getByLabel("WhatsApp", { exact: true });
-  await phone.fill("65992237716");
-  await expect(phone).toHaveValue("(65) 99223-7716");
+  await expect(page.getByRole("button", { name: "Copiar Chave" })).toBeVisible();
   await page.goto("/");
   await expect(page.locator("h1")).toHaveCount(1);
   await page.goto("/cessao.html");

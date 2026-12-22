@@ -6,7 +6,6 @@ import { getSocioPageContent } from "../services/cms";
 import "../styles/pages/socio.css";
 
 const {
-  form: socioForm,
   header: socioHeader,
   pillars: socioPillars,
   pillarsHeader: socioPillarsHeader,
@@ -17,7 +16,7 @@ const {
 
 <SiteLayout
   title="Ajude a Obra | Missão Servos"
-  description="Contribua via PIX ou cadastre-se como benfeitor da Missão Servos do Espírito Santo."
+  description="Contribua via PIX com a Missão Servos do Espírito Santo."
   active="socio"
 >
   <div class="mises-container socio-page portal-stack">
@@ -75,110 +74,6 @@ const {
             <p>{pillar.description}</p>
           </article>
         ))}
-      </div>
-    </section>
-
-    <section
-      class="portal-band socio-form-section"
-      aria-label={socioForm.title}
-    >
-      <div class="socio-section-intro" data-reveal="up">
-        <h2 class="socio-section-intro__title">{socioForm.title}</h2>
-        <p class="socio-section-intro__subtitle">{socioForm.subtitle}</p>
-      </div>
-
-      <div class="donation-card-wide" data-reveal="up">
-        <form
-          action={socioForm.action}
-          method="POST"
-          class="smart-form"
-          data-benfeitor-form
-        >
-          <input type="hidden" name="_next" value={socioForm.nextUrl} />
-          <input type="hidden" name="_subject" value={socioForm.subject} />
-          <input type="hidden" name="_template" value="table" />
-          <input
-            type="text"
-            name="_honey"
-            class="sr-only"
-            tabindex="-1"
-            autocomplete="off"
-            aria-hidden="true"
-          />
-
-          <div class="form-group">
-            <div class="double-input">
-              <div>
-                <label for="nome">Nome *</label>
-                <input
-                  id="nome"
-                  type="text"
-                  name="nome"
-                  autocomplete="given-name"
-                  maxlength="100"
-                  class="form-input"
-                  required
-                />
-              </div>
-              <div>
-                <label for="sobrenome">Sobrenome *</label>
-                <input
-                  id="sobrenome"
-                  type="text"
-                  name="sobrenome"
-                  autocomplete="family-name"
-                  maxlength="100"
-                  class="form-input"
-                  required
-                />
-              </div>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="whatsapp">WhatsApp</label>
-            <input
-              id="whatsapp"
-              type="tel"
-              name="whatsapp"
-              autocomplete="tel"
-              maxlength="20"
-              class="form-input"
-              placeholder="(00) 90000-0000"
-            />
-          </div>
-
-          <div class="form-group">
-            <label for="email">E-mail *</label>
-            <input
-              id="email"
-              type="email"
-              name="email"
-              autocomplete="email"
-              maxlength="254"
-              class="form-input"
-              placeholder="seu@email.com"
-              required
-            />
-          </div>
-
-          <div class="form-group">
-            <label for="mensagem">Mensagem (opcional)</label>
-            <textarea
-              id="mensagem"
-              name="mensagem"
-              maxlength="3000"
-              class="form-input"
-              rows="3"
-              placeholder="Gostaria de dizer algo?"
-            ></textarea>
-          </div>
-
-          <p class="form-disclaimer">{socioForm.disclaimer}</p>
-          <button type="submit" class="btn-submit-wide" data-submit-benfeitor>
-            {socioForm.submitLabel}
-          </button>
-        </form>
       </div>
     </section>
   </div>

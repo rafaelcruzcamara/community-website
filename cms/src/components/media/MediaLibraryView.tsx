@@ -8,10 +8,10 @@ import {
 } from "@missao-servos/contracts";
 import {
   AlertCircle,
-  ArrowLeft,
   CheckCircle2,
   Copy,
   Film,
+  Images,
   Loader2,
   RefreshCw,
   Trash2,
@@ -25,7 +25,6 @@ import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -37,15 +36,13 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { GlassIcon } from "@/components/ui/glass-icon";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
-import { cn } from "@/lib/utils";
 import { safeJson } from "@/lib/formatters";
-import {
-  MEDIA_FOLDER_LABELS,
-  formatFileSize,
-} from "./focal-point";
+import { cn } from "@/lib/utils";
+import { MEDIA_FOLDER_LABELS, formatFileSize } from "./focal-point";
 import { uploadMediaFile } from "./upload-client";
 
 type LoadState =
@@ -53,6 +50,9 @@ type LoadState =
   | { status: "unauthenticated" }
   | { status: "error"; message: string }
   | { status: "ready"; items: MediaAsset[]; nextCursor: string | null };
+
+const SELECT_CLASSES =
+  "h-10 rounded-[11px] border border-white/[0.13] bg-white/[0.045] px-3 text-sm text-foreground backdrop-blur-md outline-none transition-colors focus-visible:border-[#ffd500] focus-visible:ring-2 focus-visible:ring-[#ffd500]/25";
 
 export function MediaLibraryView() {
   const [folderFilter, setFolderFilter] = useState<MediaFolder | "all">("all");
@@ -108,7 +108,7 @@ export function MediaLibraryView() {
             status: "error",
             message:
               payload?.error?.message ??
-              "Não foi possível carregar os arquivos da biblioteca.",
+              "Não foi possível carregar os arquivos.",
           });
           return;
         }
@@ -124,7 +124,7 @@ export function MediaLibraryView() {
         }
         setState({
           status: "error",
-          message: "Erro de conexão ao consultar a biblioteca de mídia.",
+          message: "Erro de conexão ao consultar a biblioteca.",
         });
       }
     },
@@ -149,7 +149,10 @@ export function MediaLibraryView() {
     if (state.status !== "ready" || !state.nextCursor) return;
     setLoadingMore(true);
     try {
-      const params = new URLSearchParams({ limit: "36", cursor: state.nextCursor });
+      const params = new URLSearchParams({
+        limit: "36",
+        cursor: state.nextCursor,
+      });
       if (folderFilter !== "all") params.set("folder", folderFilter);
       if (kindFilter !== "all") params.set("kind", kindFilter);
 
@@ -205,7 +208,7 @@ export function MediaLibraryView() {
       setUploadAlt("");
       setFeedback({
         type: "success",
-        message: `Arquivo enviado e validado em "${MEDIA_FOLDER_LABELS[asset.folder]}".`,
+        message: `Enviado para "${MEDIA_FOLDER_LABELS[asset.folder]}".`,
       });
       await loadMedia();
     } catch (error) {
@@ -261,11 +264,11 @@ export function MediaLibraryView() {
       setActiveAsset(payload.media);
       setFeedback({
         type: "success",
-        message: "Informações da mídia atualizadas.",
+        message: "Mídia atualizada.",
       });
       await loadMedia();
     } catch {
-      setDeleteError("Erro de conexão ao salvar as alterações.");
+      setDeleteError("Erro de conexão ao salvar.");
     } finally {
       setSavingEdit(false);
     }
@@ -294,8 +297,8 @@ export function MediaLibraryView() {
           .join(", ");
         setDeleteError(
           usageList
-            ? `${payload.error?.message ?? "Mídia em uso."} Uso atual: ${usageList}.`
-            : (payload.error?.message ?? "Não foi possível excluir a mídia."),
+            ? `${payload.error?.message ?? "Mídia em uso."} Uso: ${usageList}.`
+            : (payload.error?.message ?? "Não foi possível excluir."),
         );
         setConfirmDeleteOpen(false);
         return;
@@ -305,11 +308,11 @@ export function MediaLibraryView() {
       setActiveAsset(null);
       setFeedback({
         type: "success",
-        message: "Mídia removida da biblioteca.",
+        message: "Mídia removida.",
       });
       await loadMedia();
     } catch {
-      setDeleteError("Erro de conexão ao excluir a mídia.");
+      setDeleteError("Erro de conexão ao excluir.");
       setConfirmDeleteOpen(false);
     } finally {
       setDeleting(false);
@@ -321,80 +324,53 @@ export function MediaLibraryView() {
       await navigator.clipboard.writeText(url);
       setFeedback({
         type: "success",
-        message: "Link da mídia copiado.",
+        message: "Link copiado.",
       });
     } catch {
       setFeedback({
         type: "error",
-        message: "Não foi possível copiar o link automaticamente.",
+        message: "Não foi possível copiar o link.",
       });
     }
   }
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-8 px-6 py-10">
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <Link
-            href="/"
-            className="inline-flex min-h-[36px] items-center gap-1.5 text-sm font-medium text-[var(--accent-on-light)] hover:underline"
-          >
-            <ArrowLeft className="size-4" />
-            Voltar ao início
-          </Link>
-          <h1 className="mt-2 text-3xl font-extrabold tracking-[-0.025em] text-[var(--black)]">
-            Biblioteca de mídia
+    <main className="mx-auto flex w-full max-w-[1320px] flex-col gap-6 px-4 py-7 sm:px-6 lg:px-8">
+      <header className="flex items-center justify-between gap-4">
+        <div className="flex items-center gap-3.5">
+          <GlassIcon icon={Images} tone="violet" size="md" />
+          <h1 className="text-[1.85rem] font-bold tracking-[-0.03em] text-[#f5f6fa]">
+            Mídia
           </h1>
-          <p className="mt-1.5 max-w-[62ch] text-[0.94rem] leading-[1.6] text-[var(--text-soft)]">
-            Envie fotos e vídeos MP4, ajuste a descrição de acessibilidade e
-            teste o ponto focal antes de usar nas páginas.
-          </p>
         </div>
       </header>
 
       {feedback && (
-        <Alert
-          variant={feedback.type === "error" ? "destructive" : "default"}
-          className={
-            feedback.type === "success"
-              ? "border-[var(--border-light)] bg-[var(--success-bg)] text-[var(--success)]"
-              : undefined
-          }
-        >
-          {feedback.type === "success" ? <CheckCircle2 /> : <AlertCircle />}
+        <Alert variant={feedback.type === "error" ? "destructive" : "success"}>
+          {feedback.type === "success" ? (
+            <CheckCircle2 aria-hidden="true" />
+          ) : (
+            <AlertCircle aria-hidden="true" />
+          )}
           <AlertTitle>
             {feedback.type === "success" ? "Pronto" : "Atenção"}
           </AlertTitle>
-          <AlertDescription className="text-[var(--text-soft)]">
-            {feedback.message}
-          </AlertDescription>
+          <AlertDescription>{feedback.message}</AlertDescription>
         </Alert>
       )}
 
       {state.status === "unauthenticated" ? (
-        <Card>
-          <CardContent className="flex flex-col items-start gap-4">
-            <Alert>
-              <AlertCircle />
-              <AlertTitle>Sessão necessária</AlertTitle>
-              <AlertDescription>
-                Faça login para acessar e enviar arquivos para a biblioteca.
-              </AlertDescription>
-            </Alert>
-            <Button asChild className="min-h-[44px] font-semibold">
-              <Link href="/login">Ir para o login</Link>
-            </Button>
-          </CardContent>
+        <Card className="items-start p-6">
+          <p className="text-sm text-[#9e9ea9]">Faça login para continuar.</p>
+          <Button asChild>
+            <Link href="/login">Ir para o login</Link>
+          </Button>
         </Card>
       ) : (
         <>
           <Card>
             <CardHeader>
-              <CardTitle>Enviar novo arquivo</CardTitle>
-              <CardDescription>
-                Imagens JPEG, PNG, WebP ou AVIF até 10 MB; vídeos MP4 até 25 MB.
-                Arquivos SVG não são aceitos por segurança.
-              </CardDescription>
+              <CardTitle className="text-base">Enviar arquivo</CardTitle>
             </CardHeader>
             <CardContent className="flex flex-col gap-4">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -407,7 +383,7 @@ export function MediaLibraryView() {
                       setUploadFolder(event.target.value as MediaFolder)
                     }
                     disabled={uploading}
-                    className="min-h-[44px] rounded-[5px] border border-input bg-[var(--white)] px-3 py-2 text-sm"
+                    className={SELECT_CLASSES}
                   >
                     {MEDIA_FOLDERS.map((folder) => (
                       <option key={folder} value={folder}>
@@ -418,17 +394,14 @@ export function MediaLibraryView() {
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <Label htmlFor="media-upload-alt">
-                    Texto alternativo padrão (alt)
-                  </Label>
+                  <Label htmlFor="media-upload-alt">Descrição (alt)</Label>
                   <Input
                     id="media-upload-alt"
-                    placeholder="Descreva brevemente o que aparece na imagem"
+                    placeholder="Opcional"
                     maxLength={220}
                     value={uploadAlt}
                     onChange={(event) => setUploadAlt(event.target.value)}
                     disabled={uploading}
-                    className="min-h-[44px] bg-[var(--white)]"
                   />
                 </div>
               </div>
@@ -441,10 +414,10 @@ export function MediaLibraryView() {
                 onDragLeave={() => setDragActive(false)}
                 onDrop={handleDrop}
                 className={cn(
-                  "flex min-h-[140px] cursor-pointer flex-col items-center justify-center gap-2 rounded-[5px] border-2 border-dashed p-6 text-center transition-colors",
+                  "flex min-h-[128px] cursor-pointer flex-col items-center justify-center gap-2 rounded-[12px] border border-dashed p-6 text-center transition-colors",
                   dragActive
-                    ? "border-[var(--accent-on-light)] bg-[var(--surface-warm)]"
-                    : "border-[var(--border-strong)] bg-[var(--white)] hover:bg-[var(--surface-subtle)]",
+                    ? "border-[#ffd500] bg-[#ffd500]/[0.06]"
+                    : "border-white/15 bg-[#101014] hover:border-white/25",
                   uploading && "pointer-events-none opacity-75",
                 )}
               >
@@ -462,25 +435,31 @@ export function MediaLibraryView() {
                 />
                 {uploading ? (
                   <>
-                    <Loader2 className="size-6 animate-spin text-[var(--accent-on-light)]" />
-                    <span className="text-sm font-semibold tabular-nums text-[var(--black)]">
+                    <Loader2
+                      className="size-6 animate-spin text-[#ffd500]"
+                      aria-hidden="true"
+                    />
+                    <span className="text-sm font-medium text-[#f4f4f6] tabular-nums">
                       Enviando... {progress}%
                     </span>
-                    <div className="mt-1 h-2 w-full max-w-sm overflow-hidden rounded-[5px] bg-[var(--surface-subtle)]">
+                    <div className="mt-1 h-1.5 w-full max-w-sm overflow-hidden rounded-full bg-white/10">
                       <div
-                        className="h-full bg-[var(--yellow)] transition-all duration-150"
+                        className="h-full bg-[#ffd500] transition-all duration-150"
                         style={{ width: `${progress}%` }}
                       />
                     </div>
                   </>
                 ) : (
                   <>
-                    <Upload className="size-6 text-[var(--accent-on-light)]" />
-                    <span className="text-sm font-semibold text-[var(--black)]">
-                      Arraste um arquivo aqui ou clique para selecionar
+                    <Upload
+                      className="size-5 text-[#ffd500]"
+                      aria-hidden="true"
+                    />
+                    <span className="text-sm font-medium text-[#f4f4f6]">
+                      Arraste ou clique para enviar
                     </span>
-                    <span className="text-xs text-[var(--muted)]">
-                      O arquivo é verificado automaticamente antes de ficar disponível.
+                    <span className="text-xs text-[#8d8d98]">
+                      JPG, PNG, WebP, AVIF (10 MB) · MP4 (25 MB)
                     </span>
                   </>
                 )}
@@ -488,101 +467,89 @@ export function MediaLibraryView() {
             </CardContent>
           </Card>
 
-          <section className="flex flex-col gap-5">
-            <div className="flex flex-wrap items-center justify-between gap-4">
+          <section className="flex flex-col gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-3">
-                <div className="flex items-center gap-2">
-                  <Label htmlFor="media-filter-folder" className="text-xs">
-                    Pasta
-                  </Label>
-                  <select
-                    id="media-filter-folder"
-                    value={folderFilter}
-                    onChange={(event) =>
-                      setFolderFilter(event.target.value as MediaFolder | "all")
-                    }
-                    className="min-h-[40px] rounded-[5px] border border-input bg-[var(--white)] px-3 py-1.5 text-sm"
-                  >
-                    <option value="all">Todas</option>
-                    {MEDIA_FOLDERS.map((folder) => (
-                      <option key={folder} value={folder}>
-                        {MEDIA_FOLDER_LABELS[folder]}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+                <select
+                  aria-label="Filtrar por pasta"
+                  value={folderFilter}
+                  onChange={(event) =>
+                    setFolderFilter(event.target.value as MediaFolder | "all")
+                  }
+                  className={SELECT_CLASSES}
+                >
+                  <option value="all">Todas as pastas</option>
+                  {MEDIA_FOLDERS.map((folder) => (
+                    <option key={folder} value={folder}>
+                      {MEDIA_FOLDER_LABELS[folder]}
+                    </option>
+                  ))}
+                </select>
 
-                <div className="flex items-center gap-2">
-                  <Label htmlFor="media-filter-kind" className="text-xs">
-                    Tipo
-                  </Label>
-                  <select
-                    id="media-filter-kind"
-                    value={kindFilter}
-                    onChange={(event) =>
-                      setKindFilter(event.target.value as MediaKind | "all")
-                    }
-                    className="min-h-[40px] rounded-[5px] border border-input bg-[var(--white)] px-3 py-1.5 text-sm"
-                  >
-                    <option value="all">Todos</option>
-                    <option value="image">Imagens</option>
-                    <option value="video">Vídeos</option>
-                  </select>
-                </div>
+                <select
+                  aria-label="Filtrar por tipo"
+                  value={kindFilter}
+                  onChange={(event) =>
+                    setKindFilter(event.target.value as MediaKind | "all")
+                  }
+                  className={SELECT_CLASSES}
+                >
+                  <option value="all">Todos os tipos</option>
+                  <option value="image">Imagens</option>
+                  <option value="video">Vídeos</option>
+                </select>
               </div>
 
               {state.status === "ready" && (
-                <p className="text-xs font-medium tabular-nums text-[var(--muted)]">
+                <span className="text-xs font-medium text-[#8d8d98] tabular-nums">
                   {state.items.length}{" "}
-                  {state.items.length === 1 ? "arquivo" : "arquivos"} exibidos
-                </p>
+                  {state.items.length === 1 ? "arquivo" : "arquivos"}
+                </span>
               )}
             </div>
 
             {state.status === "loading" && (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                <Skeleton className="aspect-[4/3] w-full" />
-                <Skeleton className="aspect-[4/3] w-full" />
-                <Skeleton className="aspect-[4/3] w-full" />
+                <Skeleton className="aspect-[4/3] w-full rounded-[16px]" />
+                <Skeleton className="aspect-[4/3] w-full rounded-[16px]" />
+                <Skeleton className="aspect-[4/3] w-full rounded-[16px]" />
               </div>
             )}
 
             {state.status === "error" && (
-              <Card>
-                <CardContent className="flex flex-col items-start gap-4">
-                  <Alert variant="destructive">
-                    <AlertCircle />
-                    <AlertTitle>Erro ao carregar biblioteca</AlertTitle>
-                    <AlertDescription>{state.message}</AlertDescription>
-                  </Alert>
+              <Alert variant="destructive">
+                <AlertCircle aria-hidden="true" />
+                <AlertTitle>Erro ao carregar biblioteca</AlertTitle>
+                <AlertDescription className="flex flex-wrap items-center justify-between gap-3">
+                  <span>{state.message}</span>
                   <Button
                     type="button"
                     variant="outline"
+                    size="sm"
                     onClick={() => void loadMedia()}
-                    className="min-h-[44px]"
                   >
-                    <RefreshCw className="size-4" />
+                    <RefreshCw className="size-3.5" aria-hidden="true" />
                     Tentar novamente
                   </Button>
-                </CardContent>
-              </Card>
+                </AlertDescription>
+              </Alert>
             )}
 
             {state.status === "ready" && state.items.length === 0 && (
               <Card>
-                <CardContent className="flex flex-col items-start gap-3">
-                  <p className="text-sm text-[var(--text-soft)]">
-                    Nenhum arquivo encontrado com os filtros atuais.
+                <CardContent className="flex flex-wrap items-center justify-between gap-3 py-10">
+                  <p className="text-sm text-[#9e9ea9]">
+                    Nenhum arquivo encontrado.
                   </p>
                   {(folderFilter !== "all" || kindFilter !== "all") && (
                     <Button
                       type="button"
                       variant="outline"
+                      size="sm"
                       onClick={() => {
                         setFolderFilter("all");
                         setKindFilter("all");
                       }}
-                      className="min-h-[40px]"
                     >
                       Limpar filtros
                     </Button>
@@ -599,9 +566,9 @@ export function MediaLibraryView() {
                     type="button"
                     data-testid="media-card"
                     onClick={() => openAsset(asset)}
-                    className="group flex flex-col overflow-hidden rounded-[5px] border border-[var(--border-light)] bg-[var(--white)] text-left transition-colors hover:border-[var(--accent-on-light)] focus-visible:outline-2 focus-visible:outline-[var(--accent-on-light)]"
+                    className="group flex flex-col overflow-hidden rounded-[16px] border border-white/[0.07] bg-card text-left transition-colors hover:border-white/20 focus-visible:ring-2 focus-visible:ring-ring"
                   >
-                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#141311]">
+                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#101014]">
                       {asset.kind === "image" ? (
                         <img
                           src={asset.publicUrl}
@@ -609,20 +576,20 @@ export function MediaLibraryView() {
                           className="h-full w-full object-cover"
                         />
                       ) : (
-                        <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-[var(--white)]">
-                          <Film className="size-8" />
-                          <span className="text-xs font-semibold uppercase tracking-[0.14em]">
-                            Vídeo MP4
+                        <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-[#c9c9d2]">
+                          <Film className="size-8" aria-hidden="true" />
+                          <span className="text-xs font-medium uppercase tracking-wider">
+                            MP4
                           </span>
                         </div>
                       )}
                     </div>
                     <div className="flex flex-col gap-2 p-3.5">
-                      <span className="truncate text-sm font-semibold text-[var(--black)]">
+                      <span className="truncate text-sm font-medium text-[#f4f4f6]">
                         {asset.altDefault || asset.storageKey}
                       </span>
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted)]">
-                        <Badge variant="outline">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#8d8d98]">
+                        <Badge variant="secondary">
                           {MEDIA_FOLDER_LABELS[asset.folder]}
                         </Badge>
                         <span className="tabular-nums">
@@ -637,16 +604,16 @@ export function MediaLibraryView() {
                 ))}
               </div>
             )}
+
             {state.status === "ready" && state.nextCursor && (
-              <div className="mt-4 flex justify-center">
+              <div className="flex justify-center pt-2">
                 <Button
                   type="button"
                   variant="outline"
                   disabled={loadingMore}
                   onClick={() => void handleLoadMore()}
-                  className="min-h-[44px]"
                 >
-                  {loadingMore ? "Carregando..." : "Carregar mais mídias"}
+                  {loadingMore ? "Carregando..." : "Carregar mais"}
                 </Button>
               </div>
             )}
@@ -672,34 +639,29 @@ export function MediaLibraryView() {
                   {activeAsset.width && activeAsset.height
                     ? `${activeAsset.width}×${activeAsset.height} px · `
                     : ""}
-                  {formatFileSize(activeAsset.sizeBytes)} · {activeAsset.mimeType}
+                  {formatFileSize(activeAsset.sizeBytes)} ·{" "}
+                  {activeAsset.mimeType}
                 </DialogDescription>
               </DialogHeader>
 
               {deleteError && (
                 <Alert variant="destructive">
-                  <AlertCircle />
-                  <AlertTitle>Não foi possível concluir</AlertTitle>
+                  <AlertCircle aria-hidden="true" />
+                  <AlertTitle>Erro</AlertTitle>
                   <AlertDescription>{deleteError}</AlertDescription>
                 </Alert>
               )}
 
               {activeAsset.kind === "image" ? (
-                <div className="flex flex-col gap-2">
-                  <div className="overflow-hidden rounded-[5px] border border-[var(--border-light)] bg-[var(--black)]">
-                    <img
-                      src={activeAsset.publicUrl}
-                      alt={editAlt || activeAsset.storageKey}
-                      className="aspect-video w-full object-contain"
-                    />
-                  </div>
-                  <p className="text-xs text-[var(--muted)]">
-                    O ponto focal é ajustado diretamente em cada seção de página
-                    ou anúncio onde esta imagem for usada.
-                  </p>
+                <div className="overflow-hidden rounded-[12px] border border-white/[0.06] bg-[#0a0a0c]">
+                  <img
+                    src={activeAsset.publicUrl}
+                    alt={editAlt || activeAsset.storageKey}
+                    className="aspect-video w-full object-contain"
+                  />
                 </div>
               ) : (
-                <div className="overflow-hidden rounded-[5px] border border-[var(--border-light)] bg-[#141311]">
+                <div className="overflow-hidden rounded-[12px] border border-white/[0.06] bg-[#0a0a0c]">
                   <video
                     src={activeAsset.publicUrl}
                     controls
@@ -710,16 +672,13 @@ export function MediaLibraryView() {
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="flex flex-col gap-2">
-                  <Label htmlFor="detail-media-alt">
-                    Texto alternativo (alt)
-                  </Label>
+                  <Label htmlFor="detail-media-alt">Descrição (alt)</Label>
                   <Input
                     id="detail-media-alt"
                     value={editAlt}
                     maxLength={220}
                     onChange={(event) => setEditAlt(event.target.value)}
                     disabled={savingEdit || deleting}
-                    className="min-h-[44px] bg-[var(--white)]"
                   />
                 </div>
 
@@ -732,7 +691,7 @@ export function MediaLibraryView() {
                       setEditFolder(event.target.value as MediaFolder)
                     }
                     disabled={savingEdit || deleting}
-                    className="min-h-[44px] rounded-[5px] border border-input bg-[var(--white)] px-3 py-2 text-sm"
+                    className={SELECT_CLASSES}
                   >
                     {MEDIA_FOLDERS.map((folder) => (
                       <option key={folder} value={folder}>
@@ -744,32 +703,30 @@ export function MediaLibraryView() {
               </div>
 
               {confirmDeleteOpen ? (
-                <div className="flex flex-col gap-3 rounded-[5px] border border-[var(--danger)] bg-[var(--danger-bg)] p-4">
-                  <p className="text-sm font-semibold text-[var(--danger)]">
+                <div className="flex flex-col gap-3 rounded-[12px] border border-red-500/30 bg-red-500/10 p-4">
+                  <p className="text-sm font-medium text-red-200">
                     Excluir este arquivo da biblioteca?
-                  </p>
-                  <p className="text-xs text-[var(--text-soft)]">
-                    Se o arquivo estiver sendo usado em algum anúncio, evento ou
-                    página, a exclusão será bloqueada automaticamente.
                   </p>
                   <div className="flex flex-wrap gap-2">
                     <Button
                       type="button"
                       variant="outline"
+                      size="sm"
                       onClick={() => setConfirmDeleteOpen(false)}
                       disabled={deleting}
-                      className="min-h-[40px]"
                     >
                       Cancelar
                     </Button>
                     <Button
                       type="button"
                       variant="destructive"
+                      size="sm"
                       onClick={() => void handleDelete()}
                       disabled={deleting}
-                      className="min-h-[40px]"
                     >
-                      {deleting && <Loader2 className="animate-spin" />}
+                      {deleting && (
+                        <Loader2 className="animate-spin" aria-hidden="true" />
+                      )}
                       Confirmar exclusão
                     </Button>
                   </div>
@@ -781,29 +738,28 @@ export function MediaLibraryView() {
                       type="button"
                       variant="outline"
                       onClick={() => void handleCopyUrl(activeAsset.publicUrl)}
-                      className="min-h-[44px]"
                     >
-                      <Copy className="size-4" />
+                      <Copy className="size-4" aria-hidden="true" />
                       Copiar link
                     </Button>
                     <Button
                       type="button"
-                      variant="outline"
+                      variant="destructive"
                       onClick={() => setConfirmDeleteOpen(true)}
-                      className="min-h-[44px] text-[var(--danger)]"
                     >
-                      <Trash2 className="size-4" />
+                      <Trash2 className="size-4" aria-hidden="true" />
                       Excluir
                     </Button>
                   </div>
                   <Button
                     type="button"
-                    onClick={() => void handleSaveMetadata()}
                     disabled={savingEdit}
-                    className="min-h-[44px] font-semibold"
+                    onClick={() => void handleSaveMetadata()}
                   >
-                    {savingEdit && <Loader2 className="animate-spin" />}
-                    Salvar alterações
+                    {savingEdit && (
+                      <Loader2 className="animate-spin" aria-hidden="true" />
+                    )}
+                    Salvar
                   </Button>
                 </DialogFooter>
               )}

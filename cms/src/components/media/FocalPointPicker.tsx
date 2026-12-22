@@ -89,26 +89,25 @@ export function FocalPointPicker({
   }
 
   return (
-    <div className={cn("flex flex-col gap-3", className)}>
+    <div className={cn("flex flex-col gap-2.5", className)}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-xs font-medium text-[var(--text-soft)]">
-          Clique na foto (ou use as setas) para ajustar o ponto principal ({aspect}).
+        <p className="text-xs text-[#9e9ea9]">
+          Clique na imagem para ajustar o foco ({aspect}).
         </p>
         <div className="flex items-center gap-2">
           <span
             data-testid="focal-point-value"
-            className="rounded-[5px] border border-[var(--border-light)] bg-[var(--surface-warm)] px-2 py-1 text-xs font-semibold tabular-nums text-[var(--black)]"
+            className="rounded-[8px] border border-white/10 bg-[#101014] px-2.5 py-1 font-mono text-[0.7rem] font-medium text-[#e4e4e7] tabular-nums"
           >
             {formatObjectPosition(point)}
           </span>
           <Button
             type="button"
             variant="outline"
-            size="sm"
+            size="xs"
             onClick={() => onChange("50% 50%")}
-            className="min-h-[36px]"
           >
-            <RotateCcw className="size-3.5" />
+            <RotateCcw className="size-3" aria-hidden="true" />
             Centralizar
           </Button>
         </div>
@@ -129,7 +128,7 @@ export function FocalPointPicker({
         onPointerCancel={handlePointerUp}
         onKeyDown={handleKeyDown}
         className={cn(
-          "relative w-full cursor-crosshair overflow-hidden rounded-[5px] border border-[var(--border-strong)] bg-[#141311] select-none touch-none focus-visible:outline-2 focus-visible:outline-[var(--accent-on-light)]",
+          "relative w-full cursor-crosshair overflow-hidden rounded-[12px] border border-white/10 bg-[#0a0a0c] select-none touch-none focus-visible:ring-2 focus-visible:ring-ring",
           MEDIA_ASPECT_CLASSES[aspect],
         )}
       >
@@ -143,7 +142,7 @@ export function FocalPointPicker({
         <span
           aria-hidden="true"
           style={{ left: `${point.x}%`, top: `${point.y}%` }}
-          className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[var(--black)] bg-[var(--yellow)] p-1 text-[var(--black)]"
+          className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#0a0a0c] bg-[#ffd500] p-1 text-[#0a0a0c]"
         >
           <Crosshair className="size-4" />
         </span>

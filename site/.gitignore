@@ -5,6 +5,7 @@ dist-test/
 .env
 .env.*
 !.env.example
+!.env.production
 test-results/
 playwright-report/
 debug.log
