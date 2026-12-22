@@ -233,11 +233,16 @@ body.mises-layout--dark:has(.caminho-page) .mises-footer {
 }
 
 .caminho-album__row--top {
-  grid-template-columns: 1.5fr 0.75fr 0.666fr;
+  grid-template-columns: var(--row-cols-desktop, 1.5fr 0.75fr 0.666fr);
 }
 
 .caminho-album__row--bottom {
-  grid-template-columns: 0.5625fr 0.754fr 1.5fr;
+  grid-template-columns: var(--row-cols-desktop, 0.5625fr 0.754fr 1.5fr);
+}
+
+.caminho-album__row--single-portrait {
+  max-width: 520px;
+  margin-inline: auto;
 }
 
 .caminho-album__item {
@@ -348,12 +353,16 @@ body.mises-layout--dark:has(.caminho-page) .mises-footer {
     aspect-ratio: 3 / 4;
   }
 
+  .caminho-album__row {
+    grid-auto-flow: dense;
+  }
+
   .caminho-album__row--top {
-    grid-template-columns: 0.75fr 0.666fr;
+    grid-template-columns: var(--row-cols-mobile, 0.75fr 0.666fr);
   }
 
   .caminho-album__row--bottom {
-    grid-template-columns: 0.5625fr 0.754fr;
+    grid-template-columns: var(--row-cols-mobile, 0.5625fr 0.754fr);
   }
 
   .caminho-album__item--landscape {

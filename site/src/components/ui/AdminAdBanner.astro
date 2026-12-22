@@ -8,7 +8,9 @@ interface Props extends AdminAdSlotData {
 }
 
 const {
+  id,
   format,
+  visible = true,
   image,
   alt,
   ariaLabel,
@@ -36,21 +38,26 @@ const sizesByFormat = {
 } as const;
 ---
 
-<a
-  href={href}
-  target={external ? "_blank" : undefined}
-  rel={external ? "noopener noreferrer" : undefined}
-  aria-label={ariaLabel}
-  data-reveal={reveal}
-  class:list={["portal-ad", `portal-ad--${format}`, className]}
->
-  <ManagedImage
-    src={image}
-    alt={alt}
-    objectPosition={objectPosition}
-    widths={[...widthsByFormat[format]]}
-    sizes={sizesByFormat[format]}
-    quality={86}
-    class="portal-ad__img"
-  />
-</a>
+{
+  visible && (
+    <a
+      href={href}
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener noreferrer" : undefined}
+      aria-label={ariaLabel}
+      data-ad-slot={id}
+      data-reveal={reveal}
+      class:list={["portal-ad", `portal-ad--${format}`, className]}
+    >
+      <ManagedImage
+        src={image}
+        alt={alt}
+        objectPosition={objectPosition}
+        widths={[...widthsByFormat[format]]}
+        sizes={sizesByFormat[format]}
+        quality={86}
+        class="portal-ad__img"
+      />
+    </a>
+  )
+}

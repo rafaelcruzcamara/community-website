@@ -3,6 +3,12 @@ site/node_modules/
 site/.astro/
 site/dist/
 site/dist-test/
+cms/.next/
+cms/out/
+cms/public/local-media/
+cms/test-results/
+cms/playwright-report/
+site/public/local-media/
 .env
 .env.*
 !.env.example
@@ -10,3 +16,4 @@ site/test-results/
 site/playwright-report/
 .playwright-mcp/
 debug.log
+*.tsbuildinfo

@@ -26,13 +26,31 @@ const isLocalAsset = (source: ManagedImageSource): source is ImageMetadata =>
   typeof source.width === "number" &&
   typeof source.height === "number";
 
+const resolvePosterUrl = async (
+  source: ManagedImageSource | undefined,
+): Promise<string | undefined> => {
+  if (!source) return undefined;
+  if (!isLocalAsset(source)) return source.src;
+  const full = await getImage({
+    src: source,
+    width: 640,
+    format: "webp",
+    quality: 78,
+  });
+  return full.src;
+};
+
 const resolvedItems = await Promise.all(
   items.map(async (item) => {
     if (item.type === "video") {
-      return { ...item, lightboxSrc: item.src };
+      return {
+        ...item,
+        lightboxSrc: item.src,
+        posterUrl: await resolvePosterUrl(item.poster),
+      };
     }
     if (!isLocalAsset(item.image)) {
-      return { ...item, lightboxSrc: item.image.src };
+      return { ...item, lightboxSrc: item.image.src, posterUrl: undefined };
     }
     const full = await getImage({
       src: item.image,
@@ -40,7 +58,7 @@ const resolvedItems = await Promise.all(
       format: "webp",
       quality: 84,
     });
-    return { ...item, lightboxSrc: full.src };
+    return { ...item, lightboxSrc: full.src, posterUrl: undefined };
   }),
 );
 ---
@@ -76,6 +94,7 @@ const resolvedItems = await Promise.all(
         <ManagedImage
           src={item.image}
           alt={item.alt}
+          objectPosition={item.objectPosition}
           widths={[360, 640]}
           sizes="(max-width: 640px) 92vw, (max-width: 960px) 46vw, 400px"
           quality={80}
@@ -83,6 +102,7 @@ const resolvedItems = await Promise.all(
       ) : (
         <video
           src={`${item.src}#t=0.1`}
+          poster={item.posterUrl}
           muted
           loop
           playsinline

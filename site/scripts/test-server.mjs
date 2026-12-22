@@ -4,20 +4,37 @@ import { spawn } from "node:child_process";
 import { once } from "node:events";
 
 const event = {
-  id: 1,
+  id: "30000000-0000-4000-8000-000000000001",
   slug: "evento-de-teste",
-  name: "Evento de teste",
-  status: "published",
-  starts_at: "2030-05-12",
-  ends_at: "2030-05-13",
+  title: "Evento de teste",
   summary: "Evento fictício usado somente nos testes automatizados.",
+  cover: "",
+  coverObjectPosition: "50% 50%",
   description: "Descrição de teste",
-  venue_name: "Chácara São José",
-  city: "Livramento",
-  state: "MT",
-  registration_url: "https://example.org/inscricao",
-  registration_starts_at: "2020-01-01",
-  registration_ends_at: "2040-01-01",
+  schedule: "",
+  importantInfo: "",
+  location: {
+    name: "Chácara São José",
+    address: "Estrada de Santana",
+    city: "Livramento",
+    state: "MT",
+    maps: "",
+  },
+  startDate: "2030-05-12",
+  endDate: "2030-05-13",
+  startsAt: "2030-05-12T12:00:00.000Z",
+  endsAt: "2030-05-13T12:00:00.000Z",
+  displayStartsAt: "",
+  displayEndsAt: "",
+  registrationUrl: "https://example.org/inscricao",
+  registrationStarts: "2020-01-01",
+  registrationEnds: "2040-01-01",
+  registrationStartsAt: "2020-01-01T12:00:00.000Z",
+  registrationEndsAt: "2040-01-01T12:00:00.000Z",
+  status: "published",
+  featured: false,
+  fixed: false,
+  sortOrder: 0,
 };
 let failure = true;
 const api = createServer((_req, res) => {
@@ -29,7 +46,51 @@ const api = createServer((_req, res) => {
         : {
             events: [
               event,
-              { ...event, id: 2, slug: "rascunho", status: "draft" },
+              {
+                ...event,
+                id: "30000000-0000-4000-8000-000000000003",
+                slug: "retiro-em-destaque",
+                title: "Retiro em Destaque",
+                summary:
+                  "Um fim de semana de retiro, oração e fraternidade na Chácara São José.",
+                description:
+                  "Momentos de pregação, Santa Missa e adoração ao Santíssimo.\nVenha participar com sua família.",
+                schedule: "Sexta 19h — Abertura\nSábado 08h — Adoração",
+                importantInfo: "Levar Bíblia e garrafa de água.",
+                location: {
+                  name: "Chácara São José",
+                  address: "Estrada de Santana",
+                  city: "Livramento",
+                  state: "MT",
+                  maps: "https://maps.google.com/?q=Chacara+Sao+Jose",
+                },
+                startDate: "2030-06-20",
+                endDate: "2030-06-22",
+                startsAt: "2030-06-20T12:00:00.000Z",
+                endsAt: "2030-06-22T12:00:00.000Z",
+                registrationStarts: "",
+                registrationEnds: "",
+                registrationStartsAt: "",
+                registrationEndsAt: "",
+                featured: true,
+              },
+              {
+                ...event,
+                id: "30000000-0000-4000-8000-000000000004",
+                slug: "encontro-de-oracao",
+                title: "Encontro de Oração",
+                startDate: "2030-07-10",
+                endDate: "2030-07-10",
+                startsAt: "2030-07-10T12:00:00.000Z",
+                endsAt: "2030-07-10T20:00:00.000Z",
+                featured: false,
+              },
+              {
+                ...event,
+                id: "30000000-0000-4000-8000-000000000002",
+                slug: "rascunho",
+                status: "draft",
+              },
             ],
           },
     ),
@@ -39,6 +100,7 @@ api.listen(0, "127.0.0.1");
 await once(api, "listening");
 const env = {
   ...process.env,
+  PUBLIC_CMS_MODE: "local",
   PUBLIC_API_URL: `http://127.0.0.1:${api.address().port}/api`,
   ASTRO_OUT_DIR: "./dist-test",
   ASTRO_TELEMETRY_DISABLED: "1",
@@ -65,6 +127,7 @@ try {
   throw error;
 }
 api.close();
+const port = process.env.PLAYWRIGHT_PORT || "4321";
 const preview = spawn(
   process.execPath,
   [
@@ -73,7 +136,7 @@ const preview = spawn(
     "--host",
     "127.0.0.1",
     "--port",
-    "4321",
+    port,
   ],
   { env, stdio: "inherit" },
 );

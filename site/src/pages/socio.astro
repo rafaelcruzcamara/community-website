@@ -2,15 +2,17 @@
 import SiteLayout from "../layouts/SiteLayout.astro";
 import PixCard from "../components/sections/PixCard.astro";
 import ManagedImage from "../components/ui/ManagedImage.astro";
-import {
-  socioForm,
-  socioHeader,
-  socioPillars,
-  socioPillarsHeader,
-  socioPix,
-  socioSlides,
-} from "../data/socio";
+import { getSocioPageContent } from "../services/cms";
 import "../styles/pages/socio.css";
+
+const {
+  form: socioForm,
+  header: socioHeader,
+  pillars: socioPillars,
+  pillarsHeader: socioPillarsHeader,
+  pix: socioPix,
+  slides: socioSlides,
+} = await getSocioPageContent();
 ---
 
 <SiteLayout
@@ -47,7 +49,7 @@ import "../styles/pages/socio.css";
                 quality={82}
                 loading={index === 0 ? "eager" : "lazy"}
                 fetchpriority={index === 0 ? "high" : undefined}
-                objectPosition="center 20%"
+                objectPosition={slide.objectPosition ?? "center 20%"}
                 class="media-frame__img"
               />
             </div>

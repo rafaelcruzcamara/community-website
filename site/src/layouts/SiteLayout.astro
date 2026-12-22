@@ -1,12 +1,14 @@
 ﻿---
 import Header from "../components/layout/Header.astro";
 import Footer from "../components/layout/Footer.astro";
-import { siteConfig } from "../data/site";
+import { getSiteContent } from "../services/cms";
 import type { NavPageKey } from "../types/content";
 import "../styles/tokens.css";
 import "../styles/base.css";
 import "../styles/motion.css";
 import "../styles/components.css";
+
+const { global: siteConfig } = await getSiteContent();
 
 interface Props {
   title: string;

@@ -2,15 +2,21 @@
 import SiteLayout from "../layouts/SiteLayout.astro";
 import BannerCta from "../components/sections/BannerCta.astro";
 import ManagedImage from "../components/ui/ManagedImage.astro";
-import { siteConfig } from "../data/site";
-import {
+import { getFundacaoPageContent, getSiteContent } from "../services/cms";
+import "../styles/pages/fundacao.css";
+
+const [{ global: siteConfig }, fundacaoContent] = await Promise.all([
+  getSiteContent(),
+  getFundacaoPageContent(),
+]);
+
+const {
+  banner: fundacaoBanner,
   founders,
   foundersHeader,
-  fundacaoBanner,
-  fundacaoHeader,
-  fundacaoStory,
-} from "../data/fundacao";
-import "../styles/pages/fundacao.css";
+  header: fundacaoHeader,
+  story: fundacaoStory,
+} = fundacaoContent;
 ---
 
 <SiteLayout
@@ -63,6 +69,7 @@ import "../styles/pages/fundacao.css";
               <ManagedImage
                 src={founder.image}
                 alt={founder.alt}
+                objectPosition={founder.objectPosition}
                 widths={[320, 560]}
                 sizes="(max-width: 860px) 78vw, 340px"
                 class="founder-portrait__img"

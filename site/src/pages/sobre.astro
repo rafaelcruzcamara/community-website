@@ -3,18 +3,24 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 import BannerCta from "../components/sections/BannerCta.astro";
 import SocialBar from "../components/sections/SocialBar.astro";
 import ManagedImage from "../components/ui/ManagedImage.astro";
-import { siteConfig } from "../data/site";
-import {
+import { getSiteContent, getSobrePageContent } from "../services/cms";
+import "../styles/pages/sobre.css";
+
+const [{ global: siteConfig }, sobreContent] = await Promise.all([
+  getSiteContent(),
+  getSobrePageContent(),
+]);
+
+const {
   membershipCards,
   membershipsHeader,
-  sobreHero,
-  sobreMosaic,
-  sobreVideo,
+  hero: sobreHero,
+  mosaic: sobreMosaic,
+  video: sobreVideo,
   vocacionalBanner,
   vocationalHeader,
   vocationalSteps,
-} from "../data/sobre";
-import "../styles/pages/sobre.css";
+} = sobreContent;
 
 const youtubeHref =
   siteConfig.socialLinks.find((item) => item.className === "youtube")?.href ??
@@ -28,9 +34,12 @@ const youtubeHref =
         <h1 class="sobre-hero__title">{sobreHero.title}</h1>
 
         <p class="sobre-hero__desc">
-          {sobreHero.descriptionLines[0]}
-          <br />
-          {sobreHero.descriptionLines[1]}
+          {sobreHero.descriptionLines.map((line, index) => (
+            <>
+              {index > 0 && <br />}
+              {line}
+            </>
+          ))}
         </p>
 
         <dl class="sobre-hero__stats" aria-label="Números da missão">
@@ -47,6 +56,7 @@ const youtubeHref =
         <ManagedImage
           src={sobreHero.image}
           alt={sobreHero.imageAlt}
+          objectPosition={sobreHero.objectPosition}
           widths={[480, 840, 1280]}
           sizes="(max-width: 960px) 95vw, 720px"
           quality={85}
@@ -136,7 +146,7 @@ const youtubeHref =
                 widths={[400, 760, 1080]}
                 sizes="(max-width: 960px) 94vw, 560px"
                 quality={84}
-                objectPosition="center 22%"
+                objectPosition={card.objectPosition ?? "center 22%"}
                 class="membership-split__img"
               />
             </div>

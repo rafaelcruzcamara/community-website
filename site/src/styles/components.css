@@ -802,33 +802,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   4. CABEÇALHOS DE PÁGINA E SEÇÃO
-   -------------------------------------------------------------------------- */
-.section-header {
-  text-align: center;
-  max-width: 780px;
-  margin: 28px auto 48px;
-}
-
-.section-title {
-  margin: 0 0 16px;
-  font-size: clamp(2.4rem, 5.5vw, 4.4rem);
-  font-weight: 900;
-  line-height: 1.02;
-  letter-spacing: -0.04em;
-  color: var(--black);
-}
-
-.section-subtitle {
-  margin: 0 auto;
-  max-width: 58ch;
-  color: var(--muted);
-  font-size: 1.08rem;
-  line-height: 1.6;
-}
-
-/* --------------------------------------------------------------------------
-   5. CARROSSEL HERO E CARROSSÉIS DE FOTOS
+   4. CARROSSEL HERO E CARROSSÉIS DE FOTOS
    -------------------------------------------------------------------------- */
 .hero-carousel-section {
   margin-bottom: 0;

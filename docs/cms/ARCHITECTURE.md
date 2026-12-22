@@ -224,10 +224,10 @@ Regras por posição na Home (`site/src/pages/index.astro`):
 
 | Projeto | Provedor | `Root Directory` | Comando de Build | Filtro de Build (evita rebuild inútil) |
 | :--- | :--- | :--- | :--- | :--- |
-| **`site/`** | Cloudflare Pages (ou Vercel) | `site` | `npm run build` | Rebuild apenas em mudanças em `site/**` ou `packages/contracts/**` (ou via Deploy Hook) |
-| **`cms/`** | Vercel | `cms` | `npm run build` | Rebuild apenas em mudanças em `cms/**` ou `packages/contracts/**` |
-| **Mídia** | Cloudflare R2 | — | — | Bucket `missao-servos-media`, domínio customizado `media.servosdoespiritosanto.com`, lifecycle para limpar uploads pendentes órfãos após `24h` |
+| **`site/`** | Cloudflare Pages (ou Vercel) | `/` *(raiz do monorepo, para resolver `@missao-servos/contracts` via npm workspaces)* | `npm run build:site` *(output: `site/dist`)* | Rebuild apenas em mudanças em `site/**` ou `packages/contracts/**` (ou via Deploy Hook) |
+| **`cms/`** | Vercel | `cms` *(com "Include source files outside of the Root Directory" habilitado)* | `npm run build` | Rebuild apenas em mudanças em `cms/**` ou `packages/contracts/**` |
+| **Mídia** | **Cloudinary Free** (padrão, ADR-005) ou Cloudflare R2 | — | — | Entrega via `https://res.cloudinary.com/...` (sem cartão de crédito) ou `media.servosdoespiritosanto.com` |
 
 ### Variáveis de Ambiente Necessárias (Somente Nomes — Nunca Valores no Git)
-- **`cms/.env.example`:** `DATABASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET_NAME`, `R2_PUBLIC_BASE_URL`, `SITE_DEPLOY_HOOK_URL`, `CRON_SECRET`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, `RESEND_API_KEY`, `EMAIL_FROM`, `OWNER_BOOTSTRAP_EMAIL`.
-- **`site/.env.example`:** `PUBLIC_API_URL`, `PUBLIC_CMS_MODE` (`remote` em produção | `local` opcional em dev).
+- **`cms/.env.example`:** `DATABASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`, `CLOUDINARY_FOLDER_PREFIX` *(ou `R2_*`)*, `SITE_DEPLOY_HOOK_URL`, `CRON_SECRET`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, `RESEND_API_KEY`, `EMAIL_FROM`, `OWNER_BOOTSTRAP_EMAIL`.
+- **`site/.env.example`:** `PUBLIC_CMS_URL`, `PUBLIC_API_URL` *(opcional)*, `PUBLIC_CMS_MODE` (`remote` obrigatório em produção | `local` apenas dev/offline).

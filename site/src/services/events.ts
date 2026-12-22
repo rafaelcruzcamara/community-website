@@ -1,12 +1,35 @@
+import type { EventContract } from "@missao-servos/contracts";
 import type { Event } from "../types/event";
-import { API_URL } from "../lib/api";
+import { getConfiguredApiUrl, validateHttpBaseUrl } from "../lib/api";
 import { dateKey, timestamp, todayKey } from "../lib/dates";
+import { getCmsBootstrap, getCmsMode } from "./cms";
 
-const EVENTS_API_URL = `${API_URL}/events`;
 const API_TIMEOUT_MS = 10_000;
 let buildEventsPromise: Promise<Event[]> | undefined;
 
 type ApiRecord = Record<string, unknown>;
+
+function resolveEventsApiUrl(): string {
+  const explicitApiUrl = (
+    import.meta.env?.PUBLIC_API_URL ??
+    process.env.PUBLIC_API_URL ??
+    ""
+  ).trim();
+  if (explicitApiUrl) {
+    return `${validateHttpBaseUrl(explicitApiUrl, "PUBLIC_API_URL")}/events`;
+  }
+
+  const explicitCmsUrl = (
+    import.meta.env?.PUBLIC_CMS_URL ??
+    process.env.PUBLIC_CMS_URL ??
+    ""
+  ).trim();
+  if (explicitCmsUrl) {
+    return `${validateHttpBaseUrl(explicitCmsUrl, "PUBLIC_CMS_URL")}/api/v1/public/events`;
+  }
+
+  throw new EventsUnavailableError("missing-api-url");
+}
 
 function asRecord(value: unknown): ApiRecord | undefined {
   if (!value || typeof value !== "object" || Array.isArray(value)) {
@@ -49,6 +72,17 @@ function safeExternalUrl(value: unknown): string {
   }
 }
 
+function safeHref(value: unknown): string {
+  const text = asText(value);
+  if (!text || /[\u0000-\u001f\\]/.test(text) || text.startsWith("//")) {
+    return "";
+  }
+  if (text.startsWith("/") || text.startsWith("#")) {
+    return text;
+  }
+  return safeExternalUrl(text);
+}
+
 function safeImageSource(value: unknown): string {
   const text = asText(value);
   if (!text || /[\u0000-\u001f\\]/.test(text) || text.startsWith("//")) {
@@ -59,8 +93,11 @@ function safeImageSource(value: unknown): string {
     return safeExternalUrl(text);
   }
 
+  const baseUrl = getConfiguredApiUrl();
+  if (!baseUrl) return "";
+
   try {
-    return new URL(text, `${API_URL}/`).href;
+    return new URL(text, `${baseUrl}/`).href;
   } catch {
     return "";
   }
@@ -133,6 +170,53 @@ function eventIsVisible(event: Event): boolean {
   return true;
 }
 
+function mapContractEvent(item: EventContract): Event {
+  const startsAt = item.startsAt || item.startDate;
+  const endsAt = item.endsAt || item.endDate;
+  const registrationStartsAt =
+    item.registrationStartsAt || item.registrationStarts;
+  const registrationEndsAt = item.registrationEndsAt || item.registrationEnds;
+
+  return {
+    id: item.id,
+    slug: normalizeSlug(item.slug),
+    title: item.title,
+    summary: item.summary,
+    cover: safeImageSource(item.cover || item.coverMedia?.src),
+    ...(item.coverObjectPosition
+      ? { coverObjectPosition: item.coverObjectPosition }
+      : {}),
+    description: item.description,
+    schedule: item.schedule,
+    importantInfo: item.importantInfo,
+    location: {
+      name: item.location.name,
+      address: item.location.address,
+      city: item.location.city,
+      state: item.location.state,
+      maps: safeExternalUrl(item.location.maps),
+    },
+    startDate: item.startDate || dateKey(startsAt) || "",
+    endDate: item.endDate || dateKey(endsAt) || "",
+    startsAt,
+    endsAt,
+    displayStartsAt: item.displayStartsAt,
+    displayEndsAt: item.displayEndsAt,
+    registrationUrl: safeHref(item.registrationUrl) || "#",
+    registrationStarts:
+      item.registrationStarts || dateKey(registrationStartsAt) || "",
+    registrationEnds:
+      item.registrationEnds || dateKey(registrationEndsAt) || "",
+    registrationStartsAt,
+    registrationEndsAt,
+    status: item.status,
+    featured: item.featured,
+    fixed: item.fixed,
+    sortOrder: typeof item.sortOrder === "number" ? item.sortOrder : 0,
+    label: item.label,
+  };
+}
+
 function mapEvent(value: unknown): Event | undefined {
   const apiEvent = asRecord(value);
   if (!apiEvent) return undefined;
@@ -143,15 +227,30 @@ function mapEvent(value: unknown): Event | undefined {
   if (!title || !id || !slug) return undefined;
 
   const location = asRecord(apiEvent.location);
-  const startsAt = firstDateText(apiEvent.starts_at, apiEvent.start_at);
-  const endsAt = firstDateText(apiEvent.ends_at, apiEvent.end_at);
+  const coverMedia = asRecord(apiEvent.coverMedia);
+  const startsAt = firstDateText(
+    apiEvent.starts_at,
+    apiEvent.start_at,
+    apiEvent.startsAt,
+    apiEvent.startDate,
+  );
+  const endsAt = firstDateText(
+    apiEvent.ends_at,
+    apiEvent.end_at,
+    apiEvent.endsAt,
+    apiEvent.endDate,
+  );
   const registrationStartsAt = firstDateText(
     apiEvent.registration_starts_at,
     apiEvent.registrationStartAt,
+    apiEvent.registrationStartsAt,
+    apiEvent.registrationStarts,
   );
   const registrationEndsAt = firstDateText(
     apiEvent.registration_ends_at,
     apiEvent.registrationEndAt,
+    apiEvent.registrationEndsAt,
+    apiEvent.registrationEnds,
   );
 
   if (startsAt && endsAt && timestamp(endsAt)! < timestamp(startsAt)!)
@@ -163,15 +262,26 @@ function mapEvent(value: unknown): Event | undefined {
   )
     return undefined;
 
+  const coverObjectPosition = asText(apiEvent.coverObjectPosition);
+
   return {
     id,
     slug,
     title,
     summary: firstText(apiEvent.summary, apiEvent.description) ?? "",
-    cover: safeImageSource(firstText(apiEvent.cover_url, apiEvent.cover_path)),
+    cover: safeImageSource(
+      firstText(
+        apiEvent.cover_url,
+        apiEvent.cover_path,
+        apiEvent.cover,
+        coverMedia?.src,
+      ),
+    ),
+    ...(coverObjectPosition ? { coverObjectPosition } : {}),
     description: firstText(apiEvent.description, apiEvent.summary) ?? "",
     schedule: firstText(apiEvent.schedule, apiEvent.description) ?? "",
-    importantInfo: asText(apiEvent.important_information) ?? "",
+    importantInfo:
+      firstText(apiEvent.important_information, apiEvent.importantInfo) ?? "",
     location: {
       name: firstText(apiEvent.venue_name, location?.name) ?? "",
       address: firstText(apiEvent.address, location?.address) ?? "",
@@ -184,11 +294,19 @@ function mapEvent(value: unknown): Event | undefined {
     startsAt,
     endsAt,
     displayStartsAt:
-      firstText(apiEvent.display_starts_at, apiEvent.display_start_at) ?? "",
+      firstText(
+        apiEvent.display_starts_at,
+        apiEvent.display_start_at,
+        apiEvent.displayStartsAt,
+      ) ?? "",
     displayEndsAt:
-      firstText(apiEvent.display_ends_at, apiEvent.display_end_at) ?? "",
+      firstText(
+        apiEvent.display_ends_at,
+        apiEvent.display_end_at,
+        apiEvent.displayEndsAt,
+      ) ?? "",
     registrationUrl:
-      safeExternalUrl(
+      safeHref(
         firstText(apiEvent.registration_url, apiEvent.registrationUrl),
       ) || "#",
     registrationStarts: dateKey(registrationStartsAt) ?? "",
@@ -198,16 +316,29 @@ function mapEvent(value: unknown): Event | undefined {
       firstText(
         apiEvent.registration_starts_at,
         apiEvent.registrationStartAt,
+        apiEvent.registrationStartsAt,
       ) ||
       "",
     registrationEndsAt:
       registrationEndsAt ||
-      firstText(apiEvent.registration_ends_at, apiEvent.registrationEndAt) ||
+      firstText(
+        apiEvent.registration_ends_at,
+        apiEvent.registrationEndAt,
+        apiEvent.registrationEndsAt,
+      ) ||
       "",
     status: asText(apiEvent.status)?.toLowerCase() ?? "draft",
-    featured: asBoolean(apiEvent.is_featured),
-    fixed: asBoolean(apiEvent.is_fixed),
-    label: firstText(apiEvent.category, apiEvent.venue_name),
+    featured: asBoolean(apiEvent.is_featured ?? apiEvent.featured),
+    fixed: asBoolean(apiEvent.is_fixed ?? apiEvent.fixed),
+    sortOrder:
+      typeof apiEvent.sortOrder === "number" &&
+      Number.isFinite(apiEvent.sortOrder)
+        ? apiEvent.sortOrder
+        : typeof apiEvent.sort_order === "number" &&
+            Number.isFinite(apiEvent.sort_order)
+          ? apiEvent.sort_order
+          : 0,
+    label: firstText(apiEvent.category, apiEvent.label, apiEvent.venue_name),
   };
 }
 
@@ -220,9 +351,10 @@ export class EventsUnavailableError extends Error {
 
 async function fetchEventsFromApi(): Promise<Event[]> {
   const startedAt = performance.now();
+  const eventsApiUrl = resolveEventsApiUrl();
   let reason = "network";
   try {
-    const response = await fetch(EVENTS_API_URL, {
+    const response = await fetch(eventsApiUrl, {
       signal: AbortSignal.timeout(API_TIMEOUT_MS),
     });
     if (!response.ok) {
@@ -273,12 +405,46 @@ async function fetchEventsFromApi(): Promise<Event[]> {
   }
 }
 
+async function fetchEventsFromBootstrap(): Promise<Event[]> {
+  const startedAt = performance.now();
+  try {
+    const bootstrap = await getCmsBootstrap();
+    const mapped = bootstrap.events.map(mapContractEvent);
+    const slugs = new Set<string>();
+    for (const event of mapped) {
+      if (slugs.has(event.slug)) {
+        throw new EventsUnavailableError("duplicate-slug");
+      }
+      slugs.add(event.slug);
+    }
+    return mapped;
+  } catch (error) {
+    const reason =
+      error &&
+      typeof error === "object" &&
+      "reason" in error &&
+      typeof error.reason === "string"
+        ? error.reason
+        : "bootstrap";
+    console.error(
+      `Events API failed: ${reason}. Build cannot publish incomplete event data.`,
+      {
+        durationMs: Math.round(performance.now() - startedAt),
+      },
+    );
+    throw new EventsUnavailableError(reason);
+  }
+}
+
 function loadEvents(): Promise<Event[]> {
+  const loader =
+    getCmsMode() === "remote" ? fetchEventsFromBootstrap : fetchEventsFromApi;
+
   if (!import.meta.env.PROD) {
-    return fetchEventsFromApi();
+    return loader();
   }
 
-  buildEventsPromise ??= fetchEventsFromApi();
+  buildEventsPromise ??= loader();
   return buildEventsPromise;
 }
 
@@ -295,7 +461,8 @@ export async function getEvents(): Promise<Event[]> {
   return [...events].filter(eventIsVisible).sort((a, b) => {
     const aDate = parseTimestamp(a.startsAt || a.startDate) ?? Infinity;
     const bDate = parseTimestamp(b.startsAt || b.startDate) ?? Infinity;
-    return aDate - bDate;
+    if (aDate !== bDate) return aDate - bDate;
+    return (a.sortOrder ?? 0) - (b.sortOrder ?? 0);
   });
 }
 

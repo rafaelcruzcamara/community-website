@@ -4,14 +4,20 @@ import BannerCta from "../components/sections/BannerCta.astro";
 import SocialBar from "../components/sections/SocialBar.astro";
 import ButtonLink from "../components/ui/ButtonLink.astro";
 import ManagedImage from "../components/ui/ManagedImage.astro";
-import { siteConfig } from "../data/site";
-import {
-  contatoBanner,
-  contatoChannels,
-  contatoHeader,
-  contatoWelcome,
-} from "../data/contato";
+import { getContatoPageContent, getSiteContent } from "../services/cms";
 import "../styles/pages/contato.css";
+
+const [{ global: siteConfig }, contatoContent] = await Promise.all([
+  getSiteContent(),
+  getContatoPageContent(),
+]);
+
+const {
+  banner: contatoBanner,
+  channels: contatoChannels,
+  header: contatoHeader,
+  welcome: contatoWelcome,
+} = contatoContent;
 ---
 
 <SiteLayout
@@ -62,6 +68,7 @@ import "../styles/pages/contato.css";
           <ManagedImage
             src={contatoWelcome.image}
             alt={contatoWelcome.imageAlt}
+            objectPosition={contatoWelcome.objectPosition}
             widths={[480, 840, 1080]}
             sizes="(max-width: 960px) 94vw, 620px"
             quality={84}

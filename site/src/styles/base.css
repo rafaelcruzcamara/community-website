@@ -139,21 +139,6 @@ body.mises-layout--dark .mises-layout__content {
   background: var(--dark-bg);
 }
 
-/* Destaque editorial com amarelo da marca + contraste AA/AAA em fundo claro */
-.brand-mark {
-  color: var(--black);
-  background: linear-gradient(
-    transparent 58%,
-    var(--yellow) 58%,
-    var(--yellow) 92%,
-    transparent 92%
-  );
-  padding-inline: 0.08em;
-  border-radius: 5px;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-}
-
 .text-yellow {
   color: var(--yellow);
 }

@@ -4,24 +4,25 @@ import StoryTimeline from "../components/sections/StoryTimeline.astro";
 import ButtonLink from "../components/ui/ButtonLink.astro";
 import ManagedImage from "../components/ui/ManagedImage.astro";
 import {
-  caminhoAlbum,
-  caminhoChapters,
-  caminhoCta,
-  caminhoHero,
-  caminhoQuote,
-  caminhoStats,
-} from "../data/caminho";
+  computeAlbumRowGridTracks,
+  formatTileRatioCss,
+} from "../lib/caminho-album";
+import { getCaminhoPageContent } from "../services/cms";
 import "../styles/themes/caminho-dark.css";
+
+const {
+  album: caminhoAlbum,
+  chapters: caminhoChapters,
+  cta: caminhoCta,
+  hero: caminhoHero,
+  quote: caminhoQuote,
+  stats: caminhoStats,
+} = await getCaminhoPageContent();
 
 const topAlbumRow = caminhoAlbum.filter((photo) => photo.row === "top");
 const bottomAlbumRow = caminhoAlbum.filter((photo) => photo.row === "bottom");
-const getTileRatio = (photo: (typeof caminhoAlbum)[number]) =>
-  "width" in photo.image &&
-  "height" in photo.image &&
-  photo.image.width &&
-  photo.image.height
-    ? `${photo.image.width} / ${photo.image.height}`
-    : "4 / 3";
+const topRowTracks = computeAlbumRowGridTracks(topAlbumRow);
+const bottomRowTracks = computeAlbumRowGridTracks(bottomAlbumRow);
 ---
 
 <SiteLayout
@@ -88,64 +89,91 @@ const getTileRatio = (photo: (typeof caminhoAlbum)[number]) =>
     </blockquote>
 
     <section class="caminho-album" aria-label="Álbum do Caminho de São José">
-      <div class="caminho-album__row caminho-album__row--top" data-reveal-group>
-        {topAlbumRow.map((photo) => (
-          <div
-            class:list={[
-              "caminho-album__item",
-              {
-                "caminho-album__item--landscape":
-                  photo.orientation === "landscape",
-              },
-            ]}
-            style={`--tile-ratio: ${getTileRatio(photo)};`}
-            data-reveal="up"
-          >
-            <ManagedImage
-              src={photo.image}
-              alt={photo.alt}
-              widths={[400, 760, 1120]}
-              sizes={
-                photo.orientation === "landscape"
-                  ? "(max-width: 640px) 95vw, (max-width: 900px) 48vw, 640px"
-                  : "(max-width: 640px) 48vw, 360px"
-              }
-              quality={80}
-            />
-          </div>
-        ))}
-      </div>
+      {topAlbumRow.length > 0 && (
+        <div
+          class:list={[
+            "caminho-album__row",
+            "caminho-album__row--top",
+            {
+              "caminho-album__row--single-portrait":
+                topAlbumRow.length === 1 &&
+                topAlbumRow[0]?.orientation === "portrait",
+            },
+          ]}
+          style={`--row-cols-desktop: ${topRowTracks.desktop}; --row-cols-mobile: ${topRowTracks.mobile};`}
+          data-reveal-group
+        >
+          {topAlbumRow.map((photo) => (
+            <div
+              class:list={[
+                "caminho-album__item",
+                {
+                  "caminho-album__item--landscape":
+                    photo.orientation === "landscape",
+                },
+              ]}
+              style={`--tile-ratio: ${formatTileRatioCss(photo.image, photo.orientation)};`}
+              data-reveal="up"
+            >
+              <ManagedImage
+                src={photo.image}
+                alt={photo.alt}
+                objectPosition={photo.objectPosition}
+                widths={[400, 760, 1120]}
+                sizes={
+                  photo.orientation === "landscape"
+                    ? "(max-width: 640px) 95vw, (max-width: 900px) 48vw, 640px"
+                    : "(max-width: 640px) 48vw, 360px"
+                }
+                quality={80}
+              />
+            </div>
+          ))}
+        </div>
+      )}
 
-      <div
-        class="caminho-album__row caminho-album__row--bottom"
-        data-reveal-group
-      >
-        {bottomAlbumRow.map((photo) => (
-          <div
-            class:list={[
-              "caminho-album__item",
-              {
-                "caminho-album__item--landscape":
-                  photo.orientation === "landscape",
-              },
-            ]}
-            style={`--tile-ratio: ${getTileRatio(photo)};`}
-            data-reveal="up"
-          >
-            <ManagedImage
-              src={photo.image}
-              alt={photo.alt}
-              widths={[400, 760, 1120]}
-              sizes={
-                photo.orientation === "landscape"
-                  ? "(max-width: 640px) 95vw, (max-width: 900px) 48vw, 640px"
-                  : "(max-width: 640px) 48vw, 360px"
-              }
-              quality={80}
-            />
-          </div>
-        ))}
-      </div>
+      {bottomAlbumRow.length > 0 && (
+        <div
+          class:list={[
+            "caminho-album__row",
+            "caminho-album__row--bottom",
+            {
+              "caminho-album__row--single-portrait":
+                bottomAlbumRow.length === 1 &&
+                bottomAlbumRow[0]?.orientation === "portrait",
+            },
+          ]}
+          style={`--row-cols-desktop: ${bottomRowTracks.desktop}; --row-cols-mobile: ${bottomRowTracks.mobile};`}
+          data-reveal-group
+        >
+          {bottomAlbumRow.map((photo) => (
+            <div
+              class:list={[
+                "caminho-album__item",
+                {
+                  "caminho-album__item--landscape":
+                    photo.orientation === "landscape",
+                },
+              ]}
+              style={`--tile-ratio: ${formatTileRatioCss(photo.image, photo.orientation)};`}
+              data-reveal="up"
+            >
+              <ManagedImage
+                src={photo.image}
+                alt={photo.alt}
+                objectPosition={photo.objectPosition}
+                widths={[400, 760, 1120]}
+                sizes={
+                  photo.orientation === "landscape"
+                    ? "(max-width: 640px) 95vw, (max-width: 900px) 48vw, 640px"
+                    : "(max-width: 640px) 48vw, 360px"
+                }
+                quality={80}
+              />
+            </div>
+          ))}
+        </div>
+      )}
     </section>
 
     <section class="caminho-cta" aria-labelledby="caminho-cta-title">
@@ -162,7 +190,7 @@ const getTileRatio = (photo: (typeof caminhoAlbum)[number]) =>
         <div class="caminho-cta__actions">
           <ButtonLink
             href={caminhoCta.href}
-            external
+            external={caminhoCta.external ?? true}
             variant="yellow"
             shape="rounded"
             size="md"

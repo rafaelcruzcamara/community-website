@@ -9,16 +9,28 @@ import JournalCard from "../components/ui/JournalCard.astro";
 import LiveVideoCard from "../components/ui/LiveVideoCard.astro";
 import AdminAdBanner from "../components/ui/AdminAdBanner.astro";
 import ManagedImage from "../components/ui/ManagedImage.astro";
-import { siteConfig } from "../data/site";
-import { sobreMosaic } from "../data/sobre";
-import {
+import { getHomePageContent, getSiteContent } from "../services/cms";
+import "../styles/pages/home.css";
+
+const [{ global: siteConfig }, homeContent] = await Promise.all([
+  getSiteContent(),
+  getHomePageContent(),
+]);
+
+const {
+  ads: homeAds,
+  boletimSectionTitle,
+  carismaHeadline,
+  carismaSectionLinkHref,
+  carismaSectionLinkLabel,
+  carismaSectionTitle,
   carouselSlides,
   charismCards,
-  closingBannerAd,
   digitalChannels,
   digitalLeadArticle,
+  digitalSectionTitle,
   digitalStats,
-  frentesBannerAd,
+  frentesSectionTitle,
   heroCaminhoCard,
   heroStackedCards,
   journalArticles,
@@ -26,12 +38,10 @@ import {
   liveCards,
   missionBulletinItems,
   papalQuote,
-  retirosLeaderboardAd,
-  sidebarPortraitAd,
+  programacaoSectionTitle,
   sustenteStrip,
   weeklyScheduleItems,
-} from "../data/home";
-import "../styles/pages/home.css";
+} = homeContent;
 ---
 
 <SiteLayout title={siteConfig.name} active="index">
@@ -61,8 +71,8 @@ import "../styles/pages/home.css";
       </div>
     </section>
 
-    {/* Dobra 3 — Superbanner Horizontal 3:1 fixo (retiro locação.png) */}
-    <AdminAdBanner {...retirosLeaderboardAd} reveal="fade" />
+    {/* Dobra 3 — Superbanner Horizontal 3:1 fixo (retiro-locacao.png) */}
+    <AdminAdBanner {...homeAds["ad-leaderboard-retiros"]} reveal="fade" />
 
     {/* Dobra 4 — Caderno Editorial + Coluna Lateral Organizada */}
     <section
@@ -71,7 +81,7 @@ import "../styles/pages/home.css";
     >
       <div class="portal-journal__main">
         <div class="portal-section-head" data-reveal="up">
-          <h2 class="portal-section-head__title">Nossas Frentes</h2>
+          <h2 class="portal-section-head__title">{frentesSectionTitle}</h2>
         </div>
 
         <JournalLeadArticle {...journalLeadArticle} reveal="up" />
@@ -83,7 +93,7 @@ import "../styles/pages/home.css";
         </div>
 
         <AdminAdBanner
-          {...frentesBannerAd}
+          {...homeAds["ad-frentes-hallel"]}
           reveal="fade"
           class="portal-journal__banner"
         />
@@ -95,15 +105,15 @@ import "../styles/pages/home.css";
         data-reveal-group
       >
         <NewsSidebarFeed
-          title="Boletim da Missão"
+          title={boletimSectionTitle}
           items={missionBulletinItems}
           reveal="up"
         />
 
-        <AdminAdBanner {...sidebarPortraitAd} reveal="fade" />
+        <AdminAdBanner {...homeAds["ad-portrait-semana-jovem"]} reveal="fade" />
 
         <PortalScheduleCard
-          title="Programação e Casa"
+          title={programacaoSectionTitle}
           items={weeklyScheduleItems}
           houseLabel=""
           houseCity={siteConfig.contact.addressShortCity}
@@ -121,7 +131,7 @@ import "../styles/pages/home.css";
       aria-label="Evangelização no continente digital e lives"
     >
       <div class="portal-section-head" data-reveal="up">
-        <h2 class="portal-section-head__title">Continente Digital e Lives</h2>
+        <h2 class="portal-section-head__title">{digitalSectionTitle}</h2>
         <a
           href={digitalChannels.youtubeHref}
           target="_blank"
@@ -224,15 +234,17 @@ import "../styles/pages/home.css";
       aria-label="Carisma e formas de vida na comunidade"
     >
       <div class="portal-section-head" data-reveal="up">
-        <h2 class="portal-section-head__title">Carisma e Formas de Vida</h2>
-        <a href="/sobre.html" class="portal-section-head__link">
-          Sobre a comunidade
+        <h2 class="portal-section-head__title">{carismaSectionTitle}</h2>
+        <a href={carismaSectionLinkHref} class="portal-section-head__link">
+          {carismaSectionLinkLabel}
         </a>
       </div>
 
-      <p class="portal-section-lead" data-reveal="up">
-        {sobreMosaic.carisma.headline}
-      </p>
+      {carismaHeadline && (
+        <p class="portal-section-lead" data-reveal="up">
+          {carismaHeadline}
+        </p>
+      )}
 
       <div class="portal-editorial-grid" data-reveal-group>
         {charismCards.map((card) => (
@@ -242,7 +254,7 @@ import "../styles/pages/home.css";
     </section>
 
     {/* Dobra 7 — Último Banner de Ads 3:1 fixo (mesmo tamanho do banner de retiro) */}
-    <AdminAdBanner {...closingBannerAd} reveal="fade" />
+    <AdminAdBanner {...homeAds["ad-closing-www"]} reveal="fade" />
 
     {/* Dobra 8 — Benfeitor (acima do banner da citação, no mesmo padrão editorial) */}
     <section class="portal-band" aria-label="Sustente a Obra e seja benfeitor">
@@ -255,7 +267,7 @@ import "../styles/pages/home.css";
           <ManagedImage
             src={sustenteStrip.image}
             alt={sustenteStrip.imageAlt}
-            objectPosition="center 18%"
+            objectPosition={sustenteStrip.objectPosition ?? "center 18%"}
             widths={[480, 760, 1080]}
             sizes="(max-width: 960px) 94vw, 600px"
             quality={82}
@@ -269,7 +281,14 @@ import "../styles/pages/home.css";
           <p class="portal-benefactor__note">{sustenteStrip.note}</p>
 
           <div class="portal-benefactor__actions">
-            <a href={sustenteStrip.cta.href} class="portal-benefactor__cta">
+            <a
+              href={sustenteStrip.cta.href}
+              target={sustenteStrip.cta.external ? "_blank" : undefined}
+              rel={
+                sustenteStrip.cta.external ? "noopener noreferrer" : undefined
+              }
+              class="portal-benefactor__cta"
+            >
               {sustenteStrip.cta.label}
             </a>
             <a

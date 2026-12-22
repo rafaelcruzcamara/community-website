@@ -279,20 +279,50 @@ export const cessaoFaq: FaqItemData[] = [
   {
     id: "capacidade",
     question: "Qual a capacidade máxima de hospedagem?",
-    answerHtml:
-      "A chácara possui alojamentos equipados com beliches que comportam até <strong>80</strong> pessoas confortavelmente instaladas.",
+    paragraphs: [
+      {
+        segments: [
+          {
+            text: "A chácara possui alojamentos equipados com beliches que comportam até ",
+          },
+          { text: "80", bold: true },
+          { text: " pessoas confortavelmente instaladas." },
+        ],
+      },
+    ],
   },
   {
     id: "alimentacao",
     question: "A alimentação está inclusa no valor?",
-    answerHtml:
-      "Disponibilizamos toda a estrutura da cozinha (fogões, panelas grandes, freezers) e o refeitório. Os insumos e a preparação das refeições podem ficar por conta nossa.",
+    paragraphs: [
+      {
+        segments: [
+          {
+            text: "Disponibilizamos toda a estrutura da cozinha (fogões, panelas grandes, freezers) e o refeitório. Os insumos e a preparação das refeições podem ficar por conta nossa.",
+          },
+        ],
+      },
+    ],
   },
   {
     id: "passar-dia",
     question: "É possível alugar apenas para passar o dia?",
-    answerHtml:
-      "Sim! Nossa estrutura também atende encontros de um único dia sem pernoite. <br /> Consulte nossos missionários para verificar os valores diferenciados.",
+    paragraphs: [
+      {
+        segments: [
+          {
+            text: "Sim! Nossa estrutura também atende encontros de um único dia sem pernoite.",
+          },
+        ],
+      },
+      {
+        segments: [
+          {
+            text: "Consulte nossos missionários para verificar os valores diferenciados.",
+          },
+        ],
+      },
+    ],
   },
 ];
 

@@ -1,6 +1,9 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
 import ButtonLink from "../components/ui/ButtonLink.astro";
+import { getSiteContent } from "../services/cms";
+
+const { global: siteConfig } = await getSiteContent();
 ---
 
 <SiteLayout
@@ -18,7 +21,7 @@ import ButtonLink from "../components/ui/ButtonLink.astro";
       Esta página não recebe inscrições ou pagamentos. O atendimento poderá
       orientar você sobre os próximos passos.
     </p>
-    <ButtonLink href="https://wa.me/5565992237716" external>
+    <ButtonLink href={siteConfig.contact.whatsappUrl} external>
       Consultar inscrições pelo WhatsApp
     </ButtonLink>
     <p>

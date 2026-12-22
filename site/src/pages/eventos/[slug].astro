@@ -20,12 +20,61 @@ export async function getStaticPaths() {
 
 const { event } = Astro.props;
 
-function formatDate(dateString: string) {
-  return formatEventDate(dateString);
-}
+const rawStart = event.startsAt || event.startDate;
+const rawEnd = event.endsAt || event.endDate;
+const eventStart = rawStart ? formatEventDate(rawStart) : "";
+const eventEnd = rawEnd ? formatEventDate(rawEnd) : "";
+const eventDateLabel =
+  eventStart && eventEnd && eventEnd !== eventStart
+    ? `${eventStart} a ${eventEnd}`
+    : eventStart || "Data a confirmar";
 
-const eventStart = formatDate(event.startsAt || event.startDate);
-const eventEnd = formatDate(event.endsAt || event.endDate);
+const rawRegStart = event.registrationStartsAt || event.registrationStarts;
+const rawRegEnd = event.registrationEndsAt || event.registrationEnds;
+const regStartLabel = rawRegStart ? formatEventDate(rawRegStart) : "";
+const regEndLabel = rawRegEnd ? formatEventDate(rawRegEnd) : "";
+const hasValidRegStart = Boolean(
+  rawRegStart && regStartLabel && regStartLabel !== "Data a confirmar",
+);
+const hasValidRegEnd = Boolean(
+  rawRegEnd && regEndLabel && regEndLabel !== "Data a confirmar",
+);
+const hasRegistrationWindow = hasValidRegStart || hasValidRegEnd;
+const registrationWindowLabel =
+  hasValidRegStart && hasValidRegEnd
+    ? `${regStartLabel} até ${regEndLabel}`
+    : hasValidRegStart
+      ? `A partir de ${regStartLabel}`
+      : hasValidRegEnd
+        ? `Até ${regEndLabel}`
+        : "";
+
+const cityState = [event.location.city, event.location.state]
+  .filter(Boolean)
+  .join(" - ");
+const hasLocation = Boolean(
+  event.location.name || event.location.address || cityState,
+);
+const isExternalRegistration = /^https?:\/\//i.test(event.registrationUrl);
+
+const splitParagraphs = (value: string) =>
+  value
+    .split(/\r?\n+/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+
+const descriptionParagraphs = splitParagraphs(event.description);
+const scheduleParagraphs =
+  event.schedule.trim() && event.schedule.trim() !== event.description.trim()
+    ? splitParagraphs(event.schedule)
+    : [];
+const importantInfoParagraphs = splitParagraphs(event.importantInfo);
+const hasDetailSections =
+  descriptionParagraphs.length > 0 ||
+  scheduleParagraphs.length > 0 ||
+  importantInfoParagraphs.length > 0;
+const hasAside =
+  scheduleParagraphs.length > 0 || importantInfoParagraphs.length > 0;
 
 const registrationState = getRegistrationState(
   event.registrationUrl,
@@ -39,132 +88,224 @@ const registrationState = getRegistrationState(
   description={event.summary || `Informações e inscrições para ${event.title}.`}
   image={event.cover || undefined}
   active="eventos"
-  showHeader={false}
 >
-  <div class="event-detail-page">
-    <div class="event-detail-shell">
+  <div class="mises-container event-detail-page portal-stack">
+    <header class="event-detail-top">
       <nav class="event-detail-topbar" aria-label="Navegação do evento">
         <a href="/eventos.html" class="event-detail-back">
-          <i class="fa-solid fa-arrow-left"></i>
-          Voltar
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          Voltar para eventos
         </a>
       </nav>
 
-      <article class="event-detail-hero">
-        <figure class="event-detail-media-card">
+      <figure class="event-detail-banner">
+        {event.cover ? (
           <img
-            src={event.cover || "/legacy/img/download-removebg-preview.png"}
+            src={event.cover}
             alt={event.title}
+            class="event-detail-banner__img"
+            style={
+              event.coverObjectPosition
+                ? `object-position: ${event.coverObjectPosition};`
+                : undefined
+            }
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            width="1280"
+            height="720"
           />
-        </figure>
+        ) : (
+          <div
+            class="event-card__fallback event-card__fallback--hero"
+            aria-hidden="true"
+          >
+            <span class="event-card__fallback-title">{event.title}</span>
+            <span class="event-card__fallback-rule"></span>
+            <span class="event-card__fallback-date tabular-nums">
+              {eventDateLabel}
+            </span>
+          </div>
+        )}
+      </figure>
 
-        <div class="event-detail-header-card">
-          <h1>{event.title}</h1>
-          <p>{event.summary}</p>
+      <div class="event-detail-intro">
+        <div class="event-detail-lead">
+          <h1 class="event-detail-title">{event.title}</h1>
+          {event.summary && <p class="event-detail-summary">{event.summary}</p>}
+        </div>
 
-          <div class="event-detail-meta-grid">
-            <div class="event-detail-meta-box">
-              <span>Data</span>
-              <strong>
-                {eventStart} <br /> {eventEnd}
-              </strong>
-            </div>
-            <div class="event-detail-meta-box">
-              <span>Local</span>
-              <strong>{event.location.name}</strong>
-              <p>{event.location.address}</p>
-            </div>
+        <aside class="event-detail-panel" aria-label="Inscrições do evento">
+          <h2 class="event-detail-panel__title">Inscrições</h2>
+
+          <div class="event-detail-panel__meta">
+            <p class="event-detail-panel__date tabular-nums">
+              {eventDateLabel}
+            </p>
+            {(event.location.name || cityState) && (
+              <p class="event-detail-panel__place">
+                {event.location.name || cityState}
+              </p>
+            )}
           </div>
 
           <div
-            class="event-detail-header-actions"
+            class="event-detail-panel__actions"
             data-registration
             data-starts={event.registrationStartsAt}
             data-ends={event.registrationEndsAt}
           >
             <a
               data-registration-link
-              class="btn-highlight"
+              class="ui-button ui-button--yellow ui-button--md event-detail-panel__cta"
               href={event.registrationUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              target={isExternalRegistration ? "_blank" : undefined}
+              rel={isExternalRegistration ? "noopener noreferrer" : undefined}
               hidden={!registrationState.open}
             >
               Inscrever-se
             </a>
             <span
               data-registration-status
-              class="btn-white-outline btn-disabled"
+              class="event-detail-panel__status tabular-nums"
               role="status"
               hidden={registrationState.open}
             >
               {registrationState.label}
             </span>
-            <a class="btn-white-outline" href="/eventos.html">
-              Ver outros eventos
-            </a>
           </div>
-          <p>
-            Vagas e confirmação são informadas pelo sistema de inscrições.{" "}
-            <a href="/contato.html">Consulte a equipe</a> em caso de dúvida.
+
+          <p class="event-detail-panel__note">
+            Vagas e confirmação são informadas pelo sistema de inscrições. Em
+            caso de dúvida, <a href="/contato.html">fale com a equipe</a>.
           </p>
-        </div>
-      </article>
-
-      <section class="event-detail-body" data-reveal-group>
-        <article
-          class="event-detail-card event-detail-card--primary"
-          data-reveal="up"
-        >
-          <h2>Informações do evento</h2>
-          <dl class="event-detail-fields">
-            <div class="event-detail-field">
-              <dt>Datas</dt>
-              <dd>
-                {eventStart} — {eventEnd}
-              </dd>
-            </div>
-            <div class="event-detail-field">
-              <dt>Local</dt>
-              <dd>{event.location.name}</dd>
-              <dd>{event.location.address}</dd>
-              <dd>
-                {event.location.city}, {event.location.state}
-              </dd>
-            </div>
-            <div class="event-detail-field">
-              <dt>Inscrições</dt>
-              <dd>
-                {formatDate(event.registrationStarts)} até{" "}
-                {formatDate(event.registrationEnds)}
-              </dd>
-            </div>
-          </dl>
-        </article>
-
-        <aside class="event-detail-aside">
-          <div
-            class="event-detail-card event-detail-card--secondary"
-            data-reveal="up"
-          >
-            <h2>Descrição</h2>
-            <p>{event.description}</p>
-          </div>
-
-          <div
-            class="event-detail-card event-detail-card--secondary"
-            data-reveal="up"
-          >
-            <h2>Detalhes rápidos</h2>
-            <p>
-              {event.location.city}, {event.location.state}
-            </p>
-            <p>{event.location.address}</p>
-          </div>
         </aside>
+      </div>
+    </header>
+
+    <section class="portal-band" aria-label="Dados principais do evento">
+      <dl
+        class:list={[
+          "event-detail-facts",
+          { "event-detail-facts--two": !hasRegistrationWindow },
+        ]}
+        data-reveal="up"
+      >
+        <div class="event-detail-fact">
+          <dt>Data</dt>
+          <dd class="event-detail-fact__primary tabular-nums">
+            {eventDateLabel}
+          </dd>
+        </div>
+
+        <div class="event-detail-fact">
+          <dt>Local</dt>
+          {hasLocation ? (
+            <>
+              {event.location.name && (
+                <dd class="event-detail-fact__primary">
+                  {event.location.name}
+                </dd>
+              )}
+              {event.location.address && <dd>{event.location.address}</dd>}
+              {cityState && <dd>{cityState}</dd>}
+            </>
+          ) : (
+            <dd class="event-detail-fact__primary">Local a confirmar</dd>
+          )}
+          {event.location.maps && (
+            <dd class="event-detail-facts__action">
+              <a
+                href={event.location.maps}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="event-detail-map-link"
+              >
+                Ver no mapa
+              </a>
+            </dd>
+          )}
+        </div>
+
+        {hasRegistrationWindow && (
+          <div class="event-detail-fact">
+            <dt>Período de inscrições</dt>
+            <dd class="event-detail-fact__primary tabular-nums">
+              {registrationWindowLabel}
+            </dd>
+          </div>
+        )}
+      </dl>
+    </section>
+
+    {hasDetailSections && (
+      <section class="portal-band" aria-label="Detalhes do evento">
+        <div
+          class:list={[
+            "event-detail-body",
+            { "event-detail-body--single": !hasAside },
+          ]}
+          data-reveal-group
+        >
+          {descriptionParagraphs.length > 0 && (
+            <article
+              class="event-detail-section event-detail-section--primary"
+              data-reveal="up"
+            >
+              <h2>Sobre o evento</h2>
+              <div class="event-detail-prose">
+                {descriptionParagraphs.map((paragraph) => (
+                  <p>{paragraph}</p>
+                ))}
+              </div>
+            </article>
+          )}
+
+          {hasAside && (
+            <aside class="event-detail-aside">
+              {scheduleParagraphs.length > 0 && (
+                <div class="event-detail-card" data-reveal="up">
+                  <h2>Programação</h2>
+                  <div class="event-detail-prose">
+                    {scheduleParagraphs.map((line) => (
+                      <p>{line}</p>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {importantInfoParagraphs.length > 0 && (
+                <div
+                  class="event-detail-card event-detail-card--important"
+                  data-reveal="up"
+                >
+                  <h2>Informações importantes</h2>
+                  <div class="event-detail-prose">
+                    {importantInfoParagraphs.map((line) => (
+                      <p>{line}</p>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </aside>
+          )}
+        </div>
       </section>
-    </div>
+    )}
+
+    <nav class="event-detail-footer-actions" aria-label="Outras ações">
+      <a
+        href="/eventos.html"
+        class="ui-button ui-button--outline ui-button--md"
+      >
+        Ver outros eventos
+      </a>
+      <a href="/contato.html" class="ui-button ui-button--dark ui-button--md">
+        Falar com a equipe
+      </a>
+    </nav>
   </div>
+
   <script>
     import { registrationState } from "../../lib/registration";
     document

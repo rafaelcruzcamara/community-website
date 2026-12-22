@@ -1,3 +1,5 @@
+import { isSafeMediaUrl } from "./media-url";
+
 export function initializeCessaoGallery() {
   const filterBtns = [
     ...document.querySelectorAll<HTMLButtonElement>(".filter-btn"),
@@ -53,23 +55,16 @@ export function initializeCessaoGallery() {
     if (!src) return;
 
     lbContent.replaceChildren();
-    let url: URL;
-    try {
-      url = new URL(src, window.location.href);
-    } catch {
-      return;
-    }
-
-    if (
-      url.origin !== window.location.origin ||
-      !["http:", "https:"].includes(url.protocol)
-    ) {
-      return;
-    }
+    const safeUrl = isSafeMediaUrl(
+      src,
+      window.location.href,
+      window.location.origin,
+    );
+    if (!safeUrl) return;
 
     if (type === "image") {
       const image = document.createElement("img");
-      image.src = url.href;
+      image.src = safeUrl;
       image.alt =
         item.querySelector("img")?.alt ||
         item.querySelector(".overlay")?.textContent?.trim() ||
@@ -77,7 +72,7 @@ export function initializeCessaoGallery() {
       lbContent.append(image);
     } else if (type === "video") {
       const video = document.createElement("video");
-      video.src = url.href;
+      video.src = safeUrl;
       video.controls = true;
       video.playsInline = true;
       video.preload = "metadata";

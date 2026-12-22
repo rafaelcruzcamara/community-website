@@ -1,8 +1,10 @@
 ---
 import { Image } from "astro:assets";
-import logoImg from "../../assets/images/brand/logo 2.png";
-import { footerColumns } from "../../data/navigation";
-import { siteConfig } from "../../data/site";
+import logoImg from "../../assets/images/brand/logo-horizontal.png";
+import { getSiteContent } from "../../services/cms";
+
+const { global: siteConfig, navigation } = await getSiteContent();
+const { footerColumns } = navigation;
 ---
 
 <footer class="mises-footer">

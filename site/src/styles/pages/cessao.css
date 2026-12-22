@@ -468,6 +468,21 @@
   -webkit-hyphens: auto;
 }
 
+.faq-answer p {
+  margin: 0;
+}
+
+.faq-answer p + p {
+  margin-top: 0.65em;
+}
+
+.faq-answer a {
+  color: var(--black);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 /* Responsividade */
 @media (max-width: 960px) {
   .cessao-hero,

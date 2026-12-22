@@ -1,13 +1,8 @@
 ---
 import { Image } from "astro:assets";
-import logoImg from "../../assets/images/brand/logo 2.png";
+import logoImg from "../../assets/images/brand/logo-horizontal.png";
 import logoReduzidaImg from "../../assets/images/brand/LOGOREDUZIDA.png";
-import {
-  headerCta,
-  headerNavLeft,
-  headerNavRight,
-} from "../../data/navigation";
-import { siteConfig } from "../../data/site";
+import { getSiteContent } from "../../services/cms";
 import type { NavItem, NavPageKey } from "../../types/content";
 
 interface Props {
@@ -16,6 +11,8 @@ interface Props {
 }
 
 const { active, variant = "default" } = Astro.props;
+const { global: siteConfig, navigation } = await getSiteContent();
+const { headerCta, headerNavLeft, headerNavRight } = navigation;
 
 const isCompact = variant === "compact-dark";
 const isDark = variant === "glass-dark" || isCompact;

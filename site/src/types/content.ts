@@ -97,6 +97,7 @@ export interface CarouselSlideData {
   id: string;
   image: ManagedImageSource;
   alt: string;
+  objectPosition?: string;
   href?: string;
   external?: boolean;
 }
@@ -109,6 +110,7 @@ export interface BannerCtaData {
   description: string;
   image: ManagedImageSource;
   alt: string;
+  objectPosition?: string;
   cta: ActionLink;
   secondaryCta?: ActionLink;
 }
@@ -129,6 +131,7 @@ export interface FounderCardData {
   theme: "yellow" | "white" | "black";
   image: ManagedImageSource;
   alt: string;
+  objectPosition?: string;
 }
 
 export interface StoryChapterData {
@@ -153,6 +156,7 @@ export type GalleryMediaItem =
       image: ManagedImageSource;
       alt: string;
       label: string;
+      objectPosition?: string;
     }
   | {
       id: string;
@@ -160,12 +164,24 @@ export type GalleryMediaItem =
       category: Exclude<GalleryCategory, "all">;
       src: string;
       label: string;
+      poster?: ManagedImageSource;
     };
+
+export interface FaqSegmentData {
+  text: string;
+  bold?: boolean;
+  href?: string;
+  external?: boolean;
+}
+
+export interface FaqParagraphData {
+  segments: FaqSegmentData[];
+}
 
 export interface FaqItemData {
   id: string;
   question: string;
-  answerHtml: string;
+  paragraphs: FaqParagraphData[];
 }
 
 export interface VocationalStepData {
@@ -183,6 +199,7 @@ export interface MembershipCardData {
   theme: "dark" | "light";
   image: ManagedImageSource;
   alt: string;
+  objectPosition?: string;
 }
 
 export interface ContactChannelData {
@@ -257,6 +274,7 @@ export type AdminAdFormat =
 export interface AdminAdSlotData {
   id: string;
   format: AdminAdFormat;
+  visible?: boolean;
   image: ManagedImageSource;
   alt: string;
   ariaLabel: string;
@@ -290,6 +308,7 @@ export interface LiveVideoCardData {
   meta: string;
   image: ManagedImageSource;
   alt: string;
+  objectPosition?: string;
   href: string;
   external?: boolean;
 }

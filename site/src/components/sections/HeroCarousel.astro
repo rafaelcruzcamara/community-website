@@ -28,6 +28,7 @@ const { slides } = Astro.props;
             <ManagedImage
               src={slide.image}
               alt={slide.alt}
+              objectPosition={slide.objectPosition}
               widths={[480, 960, 1440, 1920]}
               sizes="(max-width: 960px) 95vw, 1280px"
               quality={85}
@@ -43,6 +44,7 @@ const { slides } = Astro.props;
             <ManagedImage
               src={slide.image}
               alt={slide.alt}
+              objectPosition={slide.objectPosition}
               widths={[480, 960, 1440, 1920]}
               sizes="(max-width: 960px) 95vw, 1280px"
               quality={85}

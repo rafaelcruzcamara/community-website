@@ -17,8 +17,8 @@ import liveEspecialImg from "../assets/images/home/live-especial.jpg";
 import benfeitorMissaoImg from "../assets/images/socio/missao-04.jpg";
 
 /* Artes de propaganda centralizadas na pasta src/assets/images/ads/ */
-import adLeaderboardRetirosImg from "../assets/images/home/retiro locação.png";
-import adPortraitSemanaJovemImg from "../assets/images/ads/SaveClip.App_918687833_18102957149543330_2065615290319176579_n.jpg";
+import adLeaderboardRetirosImg from "../assets/images/home/retiro-locacao.png";
+import adPortraitSemanaJovemImg from "../assets/images/ads/semana-jovem-portrait.jpg";
 import adFrentesHallelImg from "../assets/images/ads/duplo-hallel-900x400.jpg";
 import adClosingVidaFraternaImg from "../assets/images/home/vdafraterna.png";
 import vidaBannerImg from "../assets/images/home/vidabanner.png";

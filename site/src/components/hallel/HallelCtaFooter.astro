@@ -1,7 +1,20 @@
 ---
 import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
 import HallelMorphText from "./HallelMorphText.astro";
-import { hallelCta, hallelFooterLinks } from "../../data/hallel";
+
+interface Props {
+  cta: {
+    title: string;
+    description: string;
+    buttonLabel: string;
+    href: string;
+    external?: boolean;
+  };
+  footerLinks: { label: string; href: string }[];
+}
+
+const { cta: hallelCta, footerLinks: hallelFooterLinks } = Astro.props;
+const isExternal = hallelCta.external ?? true;
 ---
 
 <section
@@ -23,8 +36,8 @@ import { hallelCta, hallelFooterLinks } from "../../data/hallel";
         <p class="hallel-closing__desc">{hallelCta.description}</p>
         <a
           href={hallelCta.href}
-          target="_blank"
-          rel="noopener noreferrer"
+          target={isExternal ? "_blank" : undefined}
+          rel={isExternal ? "noopener noreferrer" : undefined}
           class="hallel-closing__btn"
         >
           <span>{hallelCta.buttonLabel}</span>

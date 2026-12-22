@@ -425,12 +425,6 @@
   transform: scale(1.02);
 }
 
-.portal-ad-pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-}
-
 /* Card de vídeo/live limpo (miniatura 16:9 sem texto sobreposto + legenda abaixo) */
 .live-video-card {
   display: flex;
@@ -997,7 +991,6 @@
   .portal-editorial-grid,
   .portal-digital-lead__grid,
   .portal-benefactor,
-  .portal-ad-pair,
   .journal-lead__link,
   .home-featured-grid {
     grid-template-columns: 1fr;

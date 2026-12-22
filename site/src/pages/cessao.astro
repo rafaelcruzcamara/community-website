@@ -5,17 +5,19 @@ import FaqAccordion from "../components/sections/FaqAccordion.astro";
 import MediaGallery from "../components/sections/MediaGallery.astro";
 import ButtonLink from "../components/ui/ButtonLink.astro";
 import ManagedImage from "../components/ui/ManagedImage.astro";
-import {
-  cessaoFaq,
-  cessaoFaqHeader,
-  cessaoGalleryFilters,
-  cessaoGalleryHeader,
-  cessaoGalleryItems,
-  cessaoHero,
-  cessaoLocationCta,
-  cessaoStructure,
-} from "../data/cessao";
+import { getCessaoPageContent } from "../services/cms";
 import "../styles/pages/cessao.css";
+
+const {
+  faq: cessaoFaq,
+  faqHeader: cessaoFaqHeader,
+  galleryFilters: cessaoGalleryFilters,
+  galleryHeader: cessaoGalleryHeader,
+  galleryItems: cessaoGalleryItems,
+  hero: cessaoHero,
+  locationCta: cessaoLocationCta,
+  structure: cessaoStructure,
+} = await getCessaoPageContent();
 ---
 
 <SiteLayout title="Chácara e Retiros | Missão Servos" active="cessao">
@@ -28,7 +30,7 @@ import "../styles/pages/cessao.css";
         <div class="cessao-hero__actions">
           <ButtonLink
             href={cessaoHero.ctaHref}
-            external
+            external={/^https?:\/\//i.test(cessaoHero.ctaHref)}
             variant="dark"
             size="md"
           >
@@ -48,6 +50,7 @@ import "../styles/pages/cessao.css";
         <ManagedImage
           src={cessaoHero.image}
           alt={cessaoHero.imageAlt}
+          objectPosition={cessaoHero.objectPosition}
           widths={[480, 840, 1280]}
           sizes="(max-width: 960px) 95vw, 680px"
           quality={84}
@@ -81,6 +84,7 @@ import "../styles/pages/cessao.css";
           <ManagedImage
             src={cessaoStructure.image}
             alt={cessaoStructure.imageAlt}
+            objectPosition={cessaoStructure.objectPosition}
             widths={[480, 840, 1080]}
             sizes="(max-width: 960px) 94vw, 620px"
             quality={82}

@@ -1,3 +1,4 @@
+import { isSafeMediaUrl } from "./media-url";
 import { initializeVisibleVideos } from "./video-autoplay";
 
 export function getNextLightboxIndex(
@@ -22,17 +23,7 @@ export function isSafeSameOriginMediaUrl(
   baseHref: string,
   origin: string,
 ): string | null {
-  if (!rawUrl.trim()) return null;
-  try {
-    const resolved = new URL(rawUrl, baseHref);
-    if (resolved.origin !== origin) return null;
-    if (resolved.protocol !== "http:" && resolved.protocol !== "https:") {
-      return null;
-    }
-    return resolved.href;
-  } catch {
-    return null;
-  }
+  return isSafeMediaUrl(rawUrl, baseHref, origin);
 }
 
 function formatCounter(index: number, total: number): string {

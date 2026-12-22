@@ -1,39 +1,78 @@
 ﻿---
 import SiteLayout from "../layouts/SiteLayout.astro";
 import EventCard from "../components/events/EventCard.astro";
+import { getEventosPageContent } from "../services/cms";
 import { getEvents } from "../services/events";
 
 import "../styles/pages/eventos.css";
 
-const events = await getEvents();
+const [{ header }, events] = await Promise.all([
+  getEventosPageContent(),
+  getEvents(),
+]);
+
+const featuredEvent = events.find((event) => event.featured);
+const regularEvents = featuredEvent
+  ? events.filter((event) => event.id !== featuredEvent.id)
+  : events;
 ---
 
-<SiteLayout title="Agenda e Eventos | Missão Servos" active="eventos">
-  <div class="events-page">
-    <section class="events-list-section">
-      <div class="events-section-heading">
-        <h1>Eventos e experiências</h1>
-        <p>
-          Escolha um evento para conhecer melhor, ver detalhes e acompanhar as
-          próximas informações.
-        </p>
-      </div>
-
-      <div class="events-grid" data-reveal-group>
-        {events.map((event) => (
-          <EventCard event={event} />
-        ))}
-      </div>
-      {events.length === 0 && (
-        <p class="events-empty" role="status">
-          Nenhum evento publicado no momento.{" "}
-          <a href="/contato.html">
-            Fale com a missão para consultar a programação.
-          </a>
-        </p>
+<SiteLayout title={header.metaTitle} active="eventos">
+  <div class="mises-container events-page portal-stack">
+    <header class="events-hero">
+      <h1 class="events-hero__title">{header.title}</h1>
+      {header.subtitle && (
+        <p class="events-hero__subtitle">{header.subtitle}</p>
       )}
-    </section>
+    </header>
 
-    <!-- <EventsCalendar events={events} /> -->
+    {featuredEvent && (
+      <section class="events-featured" aria-labelledby="featured-event-heading">
+        <div class="events-featured__head">
+          <h2 id="featured-event-heading" class="events-featured__title">
+            Evento em Destaque
+          </h2>
+          <a
+            href={`/eventos/${featuredEvent.slug}.html`}
+            class="events-featured__link"
+          >
+            Mais informações
+          </a>
+        </div>
+
+        <EventCard event={featuredEvent} featured priority />
+      </section>
+    )}
+
+    {regularEvents.length > 0 && (
+      <section
+        class="portal-band events-list-section"
+        aria-label="Agenda de eventos"
+      >
+        {featuredEvent && (
+          <div class="portal-section-head">
+            <h2 class="portal-section-head__title">Próximos Eventos</h2>
+          </div>
+        )}
+
+        <div class="events-grid" data-reveal-group>
+          {regularEvents.map((event) => (
+            <EventCard event={event} reveal="up" />
+          ))}
+        </div>
+      </section>
+    )}
+
+    {events.length === 0 && (
+      <section class="events-empty" role="status">
+        <p class="events-empty__text">{header.emptyMessage}</p>
+        <a
+          href={header.emptyCtaHref}
+          class="ui-button ui-button--dark ui-button--md"
+        >
+          {header.emptyCtaLabel}
+        </a>
+      </section>
+    )}
   </div>
 </SiteLayout>

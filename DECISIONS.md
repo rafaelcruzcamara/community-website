@@ -122,3 +122,45 @@ Modelar o conteúdo como um **Registro Tipado de Slots Fixos**, e **não** como 
 - **Prós:** impossível o usuário não técnico "quebrar o layout" ou fugir do Design System; validação estrita em borda; formulários do painel admin extremamente simples e diretos.
 - **Contras:** criar uma seção *nova* em uma página exige alteração no contrato Zod + componente Astro (mudança de layout é feita via código).
 - **Mitigação:** listas repetíveis já existentes (ex.: slides do carrossel, cards do álbum do Caminho, itens do FAQ, boletim, programação, galeria da chácara) permitem adicionar, remover e reordenar itens dentro da seção fixa.
+
+
+---
+
+## ADR-005 — Cloudinary Free como provedor padrão de mídia sem cartão de crédito (emenda ao ADR-003)
+
+- **Status:** `Aprovado`
+- **Data:** `2026-12-21`
+
+### Contexto
+Durante a configuração da `T-23`, o Cloudflare R2 passou a exigir cadastro de cartão de crédito ou PayPal para ativação, gerando risco de cobrança automática em caso de tráfego/uso acima da cota gratuita. Para uma obra sem fins lucrativos, a exigência explícita é **risco zero de cobrança automática**.
+
+### Decisão
+Adotar **Cloudinary Free** (sem cartão de crédito, 25 créditos/mês, CDN global e sem pausa por inatividade) como provedor padrão de mídia em `cms/`, por trás de uma interface plugável (`MediaStorageClient`) que **preserva compatibilidade integral com Cloudflare R2**.
+
+- Se `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` e `CLOUDINARY_API_SECRET` estiverem definidos → usa **Cloudinary** (upload direto assinado SHA-1 `POST_MULTIPART`, entrega via `https://res.cloudinary.com/...`).
+- Caso contrário, se `R2_*` estiver definido → usa **Cloudflare R2** (upload `PUT` presigned S3).
+- Todas as validações de borda permanecem idênticas: limites de `10 MB` (imagem) e `25 MB` (MP4), bloqueio de SVG, verificação real de *magic bytes* pós-upload e `409 CONFLICT` ao tentar excluir mídia em uso.
+
+### Consequências
+- **Prós:** zero cartão de crédito, zero risco de fatura inesperada, não pausa após 7 dias de inatividade, e zero lock-in (voltar para R2/S3 basta trocar env vars).
+- **Contras:** limite mensal de 25 créditos no plano gratuito; se excedido, o serviço pausa o excedente em vez de cobrar.
+- **Mitigação:** assets já otimizados em WebP/JPEG/MP4 e `Cache-Control` longo na CDN.
+
+---
+
+## ADR-006 — Lockfile único na raiz e `Root Directory = /` na Cloudflare Pages (emenda ao ADR-001)
+
+- **Status:** `Aprovado`
+- **Data:** `2026-12-21`
+
+### Contexto
+A auditoria (`AUD-05`) identificou que `site/` importa `@missao-servos/contracts` sem declará-lo em `site/package.json` e que o lockfile legado `site/package-lock.json` conflita com o `package-lock.json` da raiz. Configurar `Root Directory = site` na Cloudflare Pages isola o `npm install` fora do workspace raiz e quebra a resolução de `@missao-servos/contracts`.
+
+### Decisão
+1. Declarar explicitamente `"@missao-servos/contracts": "*"` em `site/package.json` e remover o lockfile duplicado `site/package-lock.json`, mantendo apenas o `package-lock.json` da raiz do monorepo.
+2. Na **Cloudflare Pages** (`site/`), configurar `Root Directory = /`, `Build command = npm run build:site` e `Build output directory = site/dist`.
+3. Na **Vercel** (`cms/`), manter `Root Directory = cms` com *"Include source files outside of the Root Directory"* habilitado.
+
+### Consequências
+- **Prós:** builds reproduzíveis com `npm ci` na raiz e resolução garantida de pacotes internos do workspace em ambos os provedores.
+- **Contras:** a Cloudflare Pages observa a raiz do repositório; usar filtro de paths (`site/**`, `packages/contracts/**`) ou Deploy Hook para evitar rebuilds desnecessários.

@@ -54,9 +54,7 @@ const {
       rel="noopener noreferrer"
       class="portal-schedule__meta-link"
     >
-      <span>
-        {houseLabel} · {houseCity}
-      </span>
+      <span>{[houseLabel, houseCity].filter(Boolean).join(" · ")}</span>
     </a>
     <a
       href={whatsappHref}

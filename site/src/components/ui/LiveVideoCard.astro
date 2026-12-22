@@ -6,7 +6,16 @@ interface Props extends LiveVideoCardData {
   reveal?: "up" | "fade";
 }
 
-const { title, meta, image, alt, href, external = true, reveal } = Astro.props;
+const {
+  title,
+  meta,
+  image,
+  alt,
+  objectPosition = "center center",
+  href,
+  external = true,
+  reveal,
+} = Astro.props;
 ---
 
 <article class="live-video-card" data-reveal={reveal}>
@@ -20,7 +29,7 @@ const { title, meta, image, alt, href, external = true, reveal } = Astro.props;
       <ManagedImage
         src={image}
         alt={alt}
-        objectPosition="center center"
+        objectPosition={objectPosition}
         widths={[360, 640, 880]}
         sizes="(max-width: 960px) 94vw, 410px"
         quality={84}

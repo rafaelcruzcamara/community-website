@@ -23,13 +23,43 @@ describe("hallel-gallery pure helpers", () => {
     }
   });
 
-  it("accepts only safe same-origin http/https media URLs", () => {
+  it("accepts safe same-origin and allowlisted HTTPS media URLs while blocking untrusted origins", () => {
     const base = "http://127.0.0.1:4321/hallel.html";
     const origin = "http://127.0.0.1:4321";
 
     expect(
       isSafeSameOriginMediaUrl("/media/videos/hallel-lual.mp4", base, origin),
     ).toBe("http://127.0.0.1:4321/media/videos/hallel-lual.mp4");
+    expect(
+      isSafeSameOriginMediaUrl(
+        "https://res.cloudinary.com/demo/image/upload/missao-servos/hallel/foto.webp",
+        base,
+        origin,
+      ),
+    ).toBe(
+      "https://res.cloudinary.com/demo/image/upload/missao-servos/hallel/foto.webp",
+    );
+    expect(
+      isSafeSameOriginMediaUrl(
+        "https://media.servosdoespiritosanto.com/cessao/auditorio.webp",
+        base,
+        origin,
+      ),
+    ).toBe("https://media.servosdoespiritosanto.com/cessao/auditorio.webp");
+    expect(
+      isSafeSameOriginMediaUrl(
+        "http://res.cloudinary.com/demo/image/upload/foto.webp",
+        base,
+        origin,
+      ),
+    ).toBeNull();
+    expect(
+      isSafeSameOriginMediaUrl(
+        "https://user:pass@res.cloudinary.com/demo/foto.webp",
+        base,
+        origin,
+      ),
+    ).toBeNull();
     expect(
       isSafeSameOriginMediaUrl("https://evil.example/a.jpg", base, origin),
     ).toBeNull();

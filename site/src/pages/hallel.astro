@@ -13,8 +13,17 @@ import HallelHero from "../components/hallel/HallelHero.astro";
 import HallelStatement from "../components/hallel/HallelStatement.astro";
 import HallelGallery from "../components/hallel/HallelGallery.astro";
 import HallelCtaFooter from "../components/hallel/HallelCtaFooter.astro";
-import { hallelMeta, hallelStatements } from "../data/hallel";
+import { getHallelPageContent } from "../services/cms";
 import "../styles/themes/hallel-urban.css";
+
+const {
+  cta: hallelCta,
+  footerLinks: hallelFooterLinks,
+  hero: hallelHero,
+  media: hallelMedia,
+  meta: hallelMeta,
+  statements: hallelStatements,
+} = await getHallelPageContent();
 ---
 
 <SiteLayout
@@ -27,15 +36,15 @@ import "../styles/themes/hallel-urban.css";
 >
   <div class="hallel-dark" id="topo">
     <HallelTopbar />
-    <HallelHero />
+    <HallelHero hero={hallelHero} />
     <HallelStatement
       quote={hallelStatements.opening.quote}
       author={hallelStatements.opening.author}
       align="center"
     />
-    <HallelGallery />
+    <HallelGallery items={hallelMedia} />
     <HallelStatement quote={hallelStatements.closing.quote} align="center" />
-    <HallelCtaFooter />
+    <HallelCtaFooter cta={hallelCta} footerLinks={hallelFooterLinks} />
   </div>
 
   <script>

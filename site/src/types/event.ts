@@ -4,6 +4,7 @@ export interface Event {
   title: string;
   summary: string;
   cover: string;
+  coverObjectPosition?: string;
   description: string;
   schedule: string;
   importantInfo: string;
@@ -28,5 +29,6 @@ export interface Event {
   status: string;
   featured: boolean;
   fixed: boolean;
+  sortOrder?: number;
   label?: string;
 }

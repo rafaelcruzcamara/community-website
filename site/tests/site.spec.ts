@@ -110,11 +110,24 @@ test("gallery opens matching media by keyboard, traps focus and restores it", as
     .getByText("Qual a capacidade máxima de hospedagem?", { exact: true })
     .click();
   await expect(page.locator("details[open]")).toHaveCount(1);
+  await expect(page.locator("details[open] .faq-answer p strong")).toHaveText(
+    "80",
+  );
+  await page
+    .getByText("É possível alugar apenas para passar o dia?", { exact: true })
+    .click();
+  const dayPassAnswer = page.locator("details", {
+    hasText: "É possível alugar apenas para passar o dia?",
+  });
+  await expect(dayPassAnswer.locator(".faq-answer p")).toHaveCount(2);
+  await expect(dayPassAnswer.locator(".faq-answer br")).toHaveCount(0);
 });
 
 test("content, banners, FAQ and final counters work without JavaScript", async ({
   browser,
+  baseURL,
 }) => {
+  const origin = baseURL ?? "http://127.0.0.1:4321";
   const context = await browser.newContext({ javaScriptEnabled: false });
   await context.route("**/*", (route) => {
     if (new URL(route.request().url()).hostname === "127.0.0.1")
@@ -122,7 +135,7 @@ test("content, banners, FAQ and final counters work without JavaScript", async (
     return route.abort();
   });
   const page = await context.newPage();
-  await page.goto("http://127.0.0.1:4321/", {
+  await page.goto(`${origin}/`, {
     waitUntil: "domcontentloaded",
   });
   const hallelSlide = page.locator(
@@ -132,7 +145,7 @@ test("content, banners, FAQ and final counters work without JavaScript", async (
   expect(await hallelSlide.evaluate((el) => el.hasAttribute("inert"))).toBe(
     false,
   );
-  await page.goto("http://127.0.0.1:4321/caminho.html", {
+  await page.goto(`${origin}/caminho.html`, {
     waitUntil: "domcontentloaded",
   });
   await expect(page.locator("h1")).toHaveCSS("opacity", "1");
@@ -144,7 +157,7 @@ test("content, banners, FAQ and final counters work without JavaScript", async (
     "O Trajeto",
     "A Graça",
   ]);
-  await page.goto("http://127.0.0.1:4321/cessao.html", {
+  await page.goto(`${origin}/cessao.html`, {
     waitUntil: "domcontentloaded",
   });
   await page.locator(".faq-item summary").first().click();
@@ -247,8 +260,13 @@ test("donation fields have accessible labels and event dates are stable", async 
     .count();
   expect(unsafeBlankLinks).toBe(0);
   await page.goto("/eventos.html");
-  await expect(page.locator(".event-card__meta")).toContainText("12/05/2030");
-  await page.locator(".event-card").click();
+  const testEventCard = page.locator(
+    '.event-card[href="/eventos/evento-de-teste.html"]',
+  );
+  await expect(testEventCard.locator(".event-card__meta")).toContainText(
+    "12/05/2030",
+  );
+  await testEventCard.click();
   await expect(page).toHaveURL(/evento-de-teste.html$/);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
@@ -312,4 +330,227 @@ test("footer logo is enlarged and editorial motion respects reduced motion", asy
     .first()
     .evaluate((el) => getComputedStyle(el).opacity);
   expect(revealOpacity).toBe("1");
+});
+
+test("home layout stays aligned and overflow-free when ad slots are hidden", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/");
+
+  // Confirma que os 4 slots existem com data-ad-slot estável.
+  await expect(page.locator("[data-ad-slot]")).toHaveCount(4);
+
+  const scenarios = [
+    ["ad-leaderboard-retiros", "ad-portrait-semana-jovem"],
+    ["ad-frentes-hallel"],
+    [
+      "ad-leaderboard-retiros",
+      "ad-portrait-semana-jovem",
+      "ad-frentes-hallel",
+      "ad-closing-www",
+    ],
+  ];
+
+  for (const vp of [
+    { width: 1280, height: 800 },
+    { width: 390, height: 844 },
+  ]) {
+    await page.setViewportSize(vp);
+    for (const hiddenIds of scenarios) {
+      await page.evaluate((ids) => {
+        document.querySelectorAll("[data-ad-slot]").forEach((el) => {
+          (el as HTMLElement).style.display = ids.includes(
+            el.getAttribute("data-ad-slot") ?? "",
+          )
+            ? "none"
+            : "";
+        });
+      }, hiddenIds);
+
+      const layout = await page.evaluate(() => {
+        const main = document.querySelector(".portal-journal__main");
+        const rail = document.querySelector(".portal-journal__rail");
+        return {
+          scrollWidth: document.documentElement.scrollWidth,
+          clientWidth: document.documentElement.clientWidth,
+          mainBottom: main
+            ? Math.round(main.getBoundingClientRect().bottom)
+            : 0,
+          railBottom: rail
+            ? Math.round(rail.getBoundingClientRect().bottom)
+            : 0,
+        };
+      });
+
+      expect(layout.scrollWidth).toBeLessThanOrEqual(layout.clientWidth);
+      if (vp.width >= 960) {
+        expect(
+          Math.abs(layout.mainBottom - layout.railBottom),
+        ).toBeLessThanOrEqual(4);
+      }
+    }
+  }
+});
+
+test("caminho puzzle gallery keeps natural aspect ratio within 0.01 and aligned row heights", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/caminho.html", { waitUntil: "domcontentloaded" });
+
+  const album = page.locator(".caminho-album");
+  await album.scrollIntoViewIfNeeded();
+
+  // Aguarda todas as imagens do álbum carregarem (loading="lazy").
+  await expect
+    .poll(async () =>
+      page.evaluate(() => {
+        const imgs = Array.from(
+          document.querySelectorAll<HTMLImageElement>(
+            ".caminho-album__item img",
+          ),
+        );
+        return (
+          imgs.length === 6 &&
+          imgs.every((img) => img.complete && img.naturalWidth > 0)
+        );
+      }),
+    )
+    .toBe(true);
+
+  const metrics = await page.evaluate(() => {
+    const rows = Array.from(
+      document.querySelectorAll<HTMLElement>(".caminho-album__row"),
+    );
+    return rows.map((row) => {
+      const items = Array.from(
+        row.querySelectorAll<HTMLElement>(".caminho-album__item"),
+      );
+      return items.map((item) => {
+        const img = item.querySelector<HTMLImageElement>("img")!;
+        const rect = item.getBoundingClientRect();
+        return {
+          alt: img.alt,
+          height: rect.height,
+          renderedRatio: rect.width / rect.height,
+          naturalRatio: img.naturalWidth / img.naturalHeight,
+        };
+      });
+    });
+  });
+
+  expect(metrics).toHaveLength(2);
+  for (const row of metrics) {
+    const heights = row.map((item) => item.height);
+    const maxDiffHeight = Math.max(...heights) - Math.min(...heights);
+    expect(maxDiffHeight).toBeLessThanOrEqual(2);
+
+    for (const item of row) {
+      expect(
+        Math.abs(item.renderedRatio - item.naturalRatio),
+        `${item.alt}: rendered=${item.renderedRatio.toFixed(4)} natural=${item.naturalRatio.toFixed(4)}`,
+      ).toBeLessThanOrEqual(0.01);
+    }
+  }
+});
+
+test("events page shows prominent featured banner, fixed-size banner cards, and editorial detail page", async ({
+  page,
+}) => {
+  const consoleErrors: string[] = [];
+  const pageErrors: string[] = [];
+  page.on("console", (msg) => {
+    if (msg.type() !== "error") return;
+    const url = msg.location().url;
+    const isAbortedExternal =
+      msg.text() === "Failed to load resource: net::ERR_FAILED" &&
+      Boolean(url) &&
+      !url.startsWith("http://127.0.0.1");
+    if (!isAbortedExternal) consoleErrors.push(`${msg.text()} (${url})`);
+  });
+  page.on("pageerror", (error) => {
+    pageErrors.push(error.message);
+  });
+
+  for (const vp of [
+    { width: 1440, height: 900 },
+    { width: 768, height: 1024 },
+    { width: 390, height: 844 },
+  ]) {
+    await page.setViewportSize(vp);
+    await page.goto("/eventos.html", { waitUntil: "domcontentloaded" });
+    await page.evaluate(() => document.fonts.ready);
+
+    const metrics = await page.evaluate(() => {
+      const h1 = document.querySelector("h1");
+      return {
+        h1Font: h1 ? getComputedStyle(h1).fontFamily : "",
+        scrollWidth: document.documentElement.scrollWidth,
+        clientWidth: document.documentElement.clientWidth,
+      };
+    });
+
+    expect(metrics.h1Font.toLowerCase()).toContain("montserrat");
+    expect(metrics.scrollWidth).toBeLessThanOrEqual(metrics.clientWidth);
+
+    if (vp.width === 1440) {
+      const featuredCard = page.locator(
+        ".events-featured .event-card--featured",
+      );
+      await expect(featuredCard).toBeVisible();
+      const featuredBox = await featuredCard.boundingBox();
+      expect(featuredBox).not.toBeNull();
+
+      const regularCards = page.locator(".events-grid .event-card");
+      await expect(regularCards).toHaveCount(2);
+      const box0 = await regularCards.nth(0).boundingBox();
+      const box1 = await regularCards.nth(1).boundingBox();
+      expect(box0).not.toBeNull();
+      expect(box1).not.toBeNull();
+
+      expect(featuredBox!.width).toBeGreaterThan(box0!.width * 1.5);
+      expect(Math.abs(box0!.width / box0!.height - 16 / 9)).toBeLessThanOrEqual(
+        0.04,
+      );
+      expect(Math.abs(box1!.width / box1!.height - 16 / 9)).toBeLessThanOrEqual(
+        0.04,
+      );
+      expect(Math.abs(box0!.height - box1!.height)).toBeLessThanOrEqual(2);
+    }
+  }
+
+  for (const vp of [
+    { width: 1440, height: 900 },
+    { width: 768, height: 1024 },
+    { width: 390, height: 844 },
+  ]) {
+    await page.setViewportSize(vp);
+    await page.goto("/eventos/retiro-em-destaque.html", {
+      waitUntil: "domcontentloaded",
+    });
+    await expect(page.locator("main")).toHaveCount(1);
+    const overflow = await page.evaluate(() => ({
+      scrollWidth: document.documentElement.scrollWidth,
+      clientWidth: document.documentElement.clientWidth,
+    }));
+    expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.clientWidth);
+  }
+
+  await expect(
+    page.getByRole("heading", { name: "Programação" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Informações importantes" }),
+  ).toBeVisible();
+  await expect(page.getByRole("link", { name: "Ver no mapa" })).toBeVisible();
+  await expect(page.locator("body")).not.toContainText(
+    "Data a confirmar até Data a confirmar",
+  );
+
+  await page.getByRole("link", { name: "Voltar para eventos" }).click();
+  await expect(page).toHaveURL(/\/eventos\.html$/);
+
+  expect(consoleErrors).toEqual([]);
+  expect(pageErrors).toEqual([]);
 });

@@ -8,15 +8,24 @@
     "packages/contracts"
   ],
   "engines": {
-    "node": ">=22.23.4",
+    "node": ">=22.0.0",
     "npm": ">=9.6.5"
   },
   "scripts": {
     "dev:site": "npm --workspace=site run dev",
+    "dev:cms": "npm --workspace=cms run dev",
     "build:site": "npm --workspace=site run build",
+    "build:cms": "npm --workspace=cms run build",
     "check:site": "npm --workspace=site run check",
+    "check:cms": "npm --workspace=cms run check",
+    "check:contracts": "npm --workspace=packages/contracts run check",
+    "check:all": "npm run check:contracts && npm run check:cms && npm run check:site",
     "test:site": "npm --workspace=site test",
+    "test:cms": "npm --workspace=cms test",
+    "test:contracts": "npm --workspace=packages/contracts test",
+    "test:all": "npm run test:contracts && npm run test:cms && npm run test:site",
     "test:e2e:site": "npm --workspace=site run test:e2e",
+    "test:e2e:cms": "npm --workspace=cms run test:e2e",
     "format:site": "npm --workspace=site run format",
     "format:check:site": "npm --workspace=site run format:check"
   }

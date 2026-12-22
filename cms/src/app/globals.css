@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+:root {
+  /* Paleta oficial — espelho de docs/design-system/tokens.md */
+  --yellow: #ffd500;
+  --accent-on-light: #8a6500;
+  --black: #111111;
+  --dark-bg: #050505;
+  --dark-surface: #141414;
+  --white: #ffffff;
+  --gray-bg: #f8f7f3;
+  --surface-subtle: #f1efe7;
+  --surface-warm: #f5f2e8;
+  --border-light: #e5e2d8;
+  --border-strong: #ccc7b8;
+  --border-dark: rgba(255, 255, 255, 0.14);
+
+  /* Texto com contraste WCAG AA */
+  --text: #141414;
+  --text-soft: #484640;
+  --muted: #59564e;
+  --muted-dark: #c4c1b8;
+
+  /* Estados semânticos discretos */
+  --success: #166534;
+  --success-bg: #f0fdf4;
+  --warning: #8a6500;
+  --warning-bg: #fef9e7;
+  --danger: #991b1b;
+  --danger-bg: #fef2f2;
+
+  /* Geometria oficial */
+  --radius-sm: 5px;
+  --radius-md: 5px;
+  --radius-lg: 5px;
+  --radius-xl: 5px;
+
+  /* Movimento editorial contido */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 220ms;
+
+  /* Sombras restritas a overlays reais */
+  --shadow-sm: 0 4px 16px rgba(20, 18, 12, 0.04);
+  --shadow-md: 0 12px 32px rgba(20, 18, 12, 0.09);
+
+  /* Compatibilidade shadcn/ui */
+  --background: var(--gray-bg);
+  --foreground: var(--text);
+  --card: var(--white);
+  --card-foreground: var(--text);
+  --popover: var(--white);
+  --popover-foreground: var(--text);
+  --primary: var(--black);
+  --primary-foreground: var(--white);
+  --secondary: var(--surface-warm);
+  --secondary-foreground: var(--text);
+  --muted-foreground: var(--muted);
+  --accent: var(--surface-subtle);
+  --accent-foreground: var(--black);
+  --destructive: var(--danger);
+  --destructive-foreground: var(--white);
+  --border: var(--border-light);
+  --input: var(--border-light);
+  --ring: var(--accent-on-light);
+  --radius: 5px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--surface-subtle);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand-yellow: var(--yellow);
+  --color-brand-accent: var(--accent-on-light);
+  --color-brand-black: var(--black);
+  --color-brand-paper: var(--gray-bg);
+  --color-surface-warm: var(--surface-warm);
+  --color-border-strong: var(--border-strong);
+  --font-sans: var(--font-montserrat), "Montserrat", Arial, sans-serif;
+  --radius-sm: 5px;
+  --radius-md: 5px;
+  --radius-lg: 5px;
+  --radius-xl: 5px;
+}
+
+html,
+body {
+  background-color: var(--gray-bg);
+  color: var(--text);
+  font-family: var(--font-montserrat), "Montserrat", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--yellow);
+  color: var(--black);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-on-light);
+  outline-offset: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

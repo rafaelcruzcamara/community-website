@@ -23,7 +23,31 @@ const { title, subtitle, items } = Astro.props;
           <span>{item.question}</span>
           <i class="fa-solid fa-plus" aria-hidden="true"></i>
         </summary>
-        <div class="faq-answer" set:html={item.answerHtml} />
+        <div class="faq-answer">
+          {item.paragraphs.map((paragraph) => (
+            <p>
+              {paragraph.segments.map((segment) =>
+                segment.href ? (
+                  <a
+                    href={segment.href}
+                    target={segment.external ? "_blank" : undefined}
+                    rel={segment.external ? "noopener noreferrer" : undefined}
+                  >
+                    {segment.bold ? (
+                      <strong>{segment.text}</strong>
+                    ) : (
+                      segment.text
+                    )}
+                  </a>
+                ) : segment.bold ? (
+                  <strong>{segment.text}</strong>
+                ) : (
+                  segment.text
+                ),
+              )}
+            </p>
+          ))}
+        </div>
       </details>
     ))}
   </div>
