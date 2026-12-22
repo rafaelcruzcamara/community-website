@@ -10,7 +10,7 @@ Space Grotesk identifica títulos e campos. JetBrains Mono é reservada para end
 
 | Elemento | Estrutura e dimensões | Interação e acesso |
 |---|---|---|
-| Login | Painel com raio de 32 px, formulário até 416 px, foto com raio de 22 px | E-mail, senha, alternância de visibilidade e Entrar nessa ordem. Preservar valores em erros |
+| Login | Painel com raio de 32 px, formulário até 416 px, relevo dourado em CSS com raio de 22 px | E-mail, senha, alternância de visibilidade e Entrar nessa ordem. Preservar valores em erros |
 | Formulário | Rótulo, controle, ajuda ou erro com 8 px entre itens. Grupos a 16 px e seções a 24 px | Associar rótulos e erros pelo identificador. Desabilitar envio durante gravação |
 | Destino | Um campo por imagem, até 500 caracteres | Aceitar HTTPS ou caminho iniciado por barra simples. Limpar remove o link da imagem e preserva os botões independentes |
 | Barra e navegação | Cabeçalho de 64 px e lateral recolhível. Gaveta até 320 px | Página ativa marcada por forma e aria-current. Escape fecha a gaveta e restaura o foco |
@@ -21,4 +21,4 @@ Space Grotesk identifica títulos e campos. JetBrains Mono é reservada para end
 
 ## Adaptação
 
-Abaixo de 768 px priorizar o formulário em uma coluna. A partir de 768 px exibir a foto do login. A partir de 1024 px apresentar a lateral permanente. Testar em 390, 768 e 1440 px com títulos longos e vazios. Verificar que nenhum aviso cobre a ação de salvar no fim do formulário.
+Abaixo de 768 px priorizar o formulário em uma coluna. A partir de 768 px exibir a arte decorativa do login. A partir de 1024 px apresentar a lateral permanente. Testar em 390, 768 e 1440 px com títulos longos e vazios. Verificar que nenhum aviso cobre a ação de salvar no fim do formulário.

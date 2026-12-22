@@ -100,6 +100,7 @@ test("login page has no public signup, shows error feedback, and fits desktop an
       page.getByRole("link", { name: /criar conta|cadastr|registr/i }),
     ).toHaveCount(0);
 
+    await expect(page.locator(".login-art")).toBeVisible({ visible: vp.width >= 768 });
     await page.evaluate(() => document.fonts.ready);
     const password = page.locator("#login-password");
     await expect(password).toHaveAttribute("type", "password");

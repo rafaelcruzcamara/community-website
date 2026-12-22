@@ -23,7 +23,7 @@ Manter Next.js no CMS, contratos Zod compartilhados e Astro estático no site. A
 
 ## Bloco visual
 
-Produto, painel denso. Usar Material Design 3 como referência de interação. Adaptar a composição de `image.png` com painel arredondado, formulário à esquerda e imagem da Missão à direita. Priorizar identificação do painel, campos e uma ação Entrar. Em telas compactas ocultar a imagem decorativa. Usar acervo local da Missão e preservar a identidade pública.
+Produto, painel denso. Usar Material Design 3 como referência de interação. Adaptar a composição de `image.png` com painel arredondado, formulário à esquerda e relevo abstrato dourado em CSS à direita. Priorizar identificação do painel, campos e uma ação Entrar. Em telas compactas ocultar a imagem decorativa. Preservar a identidade pública.
 
 Manter Space Grotesk e JetBrains Mono para dados técnicos. Proposta de tokens para fundo, superfície, texto, borda e destaque, respectivamente
 

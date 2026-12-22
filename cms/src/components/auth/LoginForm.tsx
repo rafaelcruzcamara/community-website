@@ -83,7 +83,7 @@ export function LoginForm() {
           name="email"
           type="email"
           autoComplete="email"
-          placeholder="nome@servosdoespiritosanto.com"
+          placeholder="nome@exemplo.com"
           value={email}
           onChange={(event) => {
             setEmail(event.target.value);

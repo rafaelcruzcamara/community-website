@@ -10,7 +10,7 @@ export default function LoginPage() {
     <main className="login-page">
       <div className="login-panel">
         <section aria-labelledby="login-title">
-          <p className="mb-2 font-semibold">MISES · CMS</p>
+          <p className="mb-2 font-semibold">Missão Servos · CMS</p>
           <h1
             id="login-title"
             className="mb-8 text-3xl font-bold tracking-tight"
@@ -19,7 +19,7 @@ export default function LoginPage() {
           </h1>
           <LoginForm />
         </section>
-        <div className="login-photo" aria-hidden="true" />
+        <div className="login-art" aria-hidden="true" />
       </div>
     </main>
   );

@@ -283,15 +283,54 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   place-self: center;
   min-width: 0;
 }
-.login-panel section > p { color: var(--fg-secondary); }
+.login-panel section > p {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: var(--fg-secondary);
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+}
+.login-panel section > p::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  border-radius: 100% 0 100% 0;
+  background: var(--yellow);
+  box-shadow: inset -5px -4px 0 #cc8900;
+}
 .login-panel :is(input, button) { border-radius: 24px; }
-.login-panel input { font-size: 16px; }
+.login-panel :is(input, button[type="submit"]) { font-size: 16px; }
+.login-panel input { padding-inline-start: 18px; }
+.login-art { display: none; }
 @media (min-width: 768px) {
   .login-panel { width: min(100%, 1060px); grid-template-columns: 1fr 1fr; }
-  .login-photo {
+  .login-art {
+    display: block;
+    position: relative;
+    overflow: hidden;
     min-height: clamp(520px, 70vh, 680px);
-    background: url("/caminho.webp") center / cover;
     border-radius: 22px;
+    background: radial-gradient(ellipse at 18% 14%, #fff6bf, #ffda45 50%, #ed9e04);
+  }
+  .login-art::before,
+  .login-art::after {
+    content: "";
+    position: absolute;
+    inset: -30% -65% -20% 12%;
+    border-radius: 50%;
+    transform: rotate(36deg);
+    box-shadow: -12px 10px 36px #80300045;
+    background:
+      linear-gradient(155deg, #fffbc7aa, transparent 35%, #8e330055 70%),
+      repeating-radial-gradient(ellipse closest-side, #ffbd04, #ffde40 20px, #fff4a7 23px, #b95600 25px, #f6a900 32px);
+  }
+  .login-art::after {
+    inset: 49% -45% -72% -58%;
+    transform: rotate(-23deg);
+    background:
+      linear-gradient(115deg, #ffdc1388, transparent 45%, #fff3b399 84%),
+      repeating-radial-gradient(ellipse closest-side, #d47104, #ffc500 25px, #fff493 30px, #a94c00 32px, #ea8e00 42px);
   }
 }
 [data-slot="dialog-content"].menu-drawer {

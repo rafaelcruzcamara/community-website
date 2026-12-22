@@ -10,7 +10,8 @@ Sem deploy, alterações de produção ou migrações nesta sessão.
 ## Última Sessão
 - Login local em http://localhost:3000/login. O teste de origem inválida passou no Playwright.
 - Rede do GitHub e escrita no Git original bloqueadas. Commit preparado em cópia para exportação.
-- Login em duas colunas com foto local e alternância de senha acessível.
+- Login com relevo dourado em CSS e alternância de senha acessível.
+- Login validado nos dois temas em 390, 768 e 1440 px com erro simulado e teclado.
 - Gaveta móvel com diálogo Radix e restauração do foco.
 - Estilos de painel, temas e medidas em cms/src/app/globals.css.
 - Guia de uso em docs/design-system/painel-v2.md.
