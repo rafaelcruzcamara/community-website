@@ -469,7 +469,7 @@ export function DashboardView({
                           {evt.coverUrl ? (
                             <img
                               src={evt.coverUrl}
-                              alt={evt.title}
+                              alt={evt.title || evt.slug}
                               className="size-full object-cover"
                             />
                           ) : (
@@ -480,7 +480,7 @@ export function DashboardView({
                         </div>
                         <div className="min-w-0 flex-1">
                           <p className="truncate text-sm font-medium text-[#f5f6fa]">
-                            {evt.title}
+                            {evt.title || evt.slug}
                           </p>
                           <p className="mt-0.5 text-xs text-[#9da3b4] tabular-nums">
                             {formatShortEventDate(evt.startsAt)}

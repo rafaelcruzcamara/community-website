@@ -8,7 +8,7 @@ import {
 
 export const FundacaoAberturaBlockSchema = z
   .object({
-    title: z.string().trim().min(1).max(80),
+    title: z.string().trim().max(80),
     subtitle: z.string().max(200),
     leadPrefix: z.string().trim().min(1).max(40),
     leadRest: z.string().trim().min(1).max(360),
@@ -33,7 +33,7 @@ export const FounderCardSchema = z
 
 export const FundacaoFundadoresBlockSchema = z
   .object({
-    title: z.string().trim().min(1).max(80),
+    title: z.string().trim().max(80),
     subtitle: z.string().max(180),
     items: z.tuple([FounderCardSchema, FounderCardSchema, FounderCardSchema]),
   })

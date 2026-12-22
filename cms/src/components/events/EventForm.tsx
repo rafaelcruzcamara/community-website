@@ -275,39 +275,42 @@ export function EventForm({ mode, eventId }: EventFormProps) {
     setErrorMessage(null);
   }
 
-  function validateLocally(): string | null {
-    if (values.title.trim().length < 3) {
-      return "Informe um título com pelo menos 3 caracteres.";
+  function validateLocally() {
+    if (values.title.trim() && values.title.trim().length < 3) {
+      return { field: "event-title", message: "Informe um título com pelo menos 3 caracteres." };
     }
     const cleanSlug = values.slug.trim();
-    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(cleanSlug)) {
-      return "Use apenas letras minúsculas, números e hífens no slug.";
+    if ((cleanSlug || mode === "edit") && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(cleanSlug)) {
+      return { field: "event-slug", message: "Use apenas letras minúsculas, números e hífens no slug." };
     }
     if (values.startsAt && values.endsAt && values.endsAt < values.startsAt) {
-      return "A data de término não pode ser anterior ao início.";
+      return { field: "event-ends-at", message: "A data de término não pode ser anterior ao início." };
     }
     if (
       values.displayStartsAt &&
       values.displayEndsAt &&
       values.displayEndsAt < values.displayStartsAt
     ) {
-      return "O fim da exibição não pode ser anterior ao início.";
+      return { field: "event-display-end", message: "O fim da exibição não pode ser anterior ao início." };
     }
     if (
       values.registrationStartsAt &&
       values.registrationEndsAt &&
       values.registrationEndsAt < values.registrationStartsAt
     ) {
-      return "O encerramento das inscrições não pode ser anterior à abertura.";
+      return { field: "event-reg-end", message: "O encerramento das inscrições não pode ser anterior à abertura." };
     }
     return null;
   }
+
+  const issue = validateLocally();
+  const invalidField = issue && issue.message === errorMessage ? issue.field : null;
 
   function buildPayload(statusOverride?: EventStatus) {
     const parsedOrder = Number.parseInt(values.sortOrder, 10);
     return {
       title: values.title.trim(),
-      slug: values.slug.trim(),
+      slug: values.slug.trim() || "evento-" + idempotencyKeyRef.current,
       categoryLabel: values.categoryLabel.trim() || null,
       summary: values.summary,
       description: values.description,
@@ -336,7 +339,7 @@ export function EventForm({ mode, eventId }: EventFormProps) {
   async function submitEvent(statusOverride?: EventStatus) {
     const localError = validateLocally();
     if (localError) {
-      setErrorMessage(localError);
+      setErrorMessage(localError.message);
       return;
     }
 
@@ -344,12 +347,12 @@ export function EventForm({ mode, eventId }: EventFormProps) {
     setErrorMessage(null);
     setSuccessMessage(null);
     try {
-      const payload = buildPayload(statusOverride);
       const isCreate = mode === "create";
       if (isCreate && !idempotencyKeyRef.current) {
         idempotencyKeyRef.current = crypto.randomUUID();
       }
 
+      const payload = buildPayload(statusOverride);
       const response = await fetch(
         isCreate ? "/api/v1/admin/events" : `/api/v1/admin/events/${eventId}`,
         {
@@ -485,7 +488,7 @@ export function EventForm({ mode, eventId }: EventFormProps) {
       </header>
 
       {successMessage && (
-        <Alert variant="success" className="mb-5">
+        <Alert floating key={successMessage} variant="success" className="mb-5">
           <CheckCircle2 aria-hidden="true" />
           <AlertTitle>Salvo</AlertTitle>
           <AlertDescription>{successMessage}</AlertDescription>
@@ -493,7 +496,7 @@ export function EventForm({ mode, eventId }: EventFormProps) {
       )}
 
       {errorMessage && (
-        <Alert variant="destructive" className="mb-5">
+        <Alert floating key={errorMessage} variant="destructive" className="mb-5">
           <AlertCircle aria-hidden="true" />
           <AlertTitle>Verifique os campos</AlertTitle>
           <AlertDescription>{errorMessage}</AlertDescription>
@@ -509,35 +512,37 @@ export function EventForm({ mode, eventId }: EventFormProps) {
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-2 sm:col-span-2">
                 <div className="flex items-center justify-between gap-2">
-                  <Label htmlFor="event-title">Título do evento *</Label>
+                  <Label htmlFor="event-title">Nome do evento (opcional)</Label>
                   <span className="text-xs text-[#8d8d98] tabular-nums">
                     {values.title.length}/160
                   </span>
                 </div>
                 <Input
-                  id="event-title"
+                  id="event-title" aria-invalid={invalidField === "event-title"} aria-describedby={invalidField === "event-title" ? "event-error" : "event-title-help"}
                   value={values.title}
                   onChange={(event) => handleTitleChange(event.target.value)}
                   maxLength={160}
-                  required
                   placeholder="Ex.: Retiro Jovem 2027"
                 />
+                <p id="event-title-help" className="text-sm">Use pelo menos 3 caracteres ou deixe o nome vazio.</p>
+                {invalidField === "event-title" && <p id="event-error" className="field-error">{errorMessage}</p>}
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="event-slug">Slug *</Label>
+                <Label htmlFor="event-slug">Slug {mode === "edit" ? "*" : "(automático se vazio)"}</Label>
                 <Input
-                  id="event-slug"
+                  id="event-slug" aria-invalid={invalidField === "event-slug"} aria-describedby={invalidField === "event-slug" ? "event-error" : undefined}
                   value={values.slug}
                   onChange={(event) => {
                     setSlugTouched(true);
                     updateField("slug", event.target.value.toLowerCase());
                   }}
                   maxLength={80}
-                  required
+                  required={mode === "edit"}
                   placeholder="retiro-jovem-2027"
                   className="font-mono text-xs"
                 />
+                {invalidField === "event-slug" && <p id="event-error" className="field-error">{errorMessage}</p>}
                 <p className="font-mono text-[0.7rem] text-[#8d8d98]">
                   /eventos/{values.slug || "slug"}.html
                 </p>
@@ -684,12 +689,13 @@ export function EventForm({ mode, eventId }: EventFormProps) {
             <div className="space-y-2">
               <Label htmlFor="event-ends-at">Término</Label>
               <Input
-                id="event-ends-at"
+                id="event-ends-at" aria-invalid={invalidField === "event-ends-at"} aria-describedby={invalidField === "event-ends-at" ? "event-error" : undefined}
                 type="date"
                 value={values.endsAt}
                 onChange={(event) => updateField("endsAt", event.target.value)}
                 className="tabular-nums"
               />
+              {invalidField === "event-ends-at" && <p id="event-error" className="field-error">{errorMessage}</p>}
             </div>
             <div className="space-y-2 sm:col-span-2">
               <Label htmlFor="event-venue">Local</Label>
@@ -779,7 +785,7 @@ export function EventForm({ mode, eventId }: EventFormProps) {
                 Encerramento das inscrições
               </Label>
               <Input
-                id="event-reg-end"
+                id="event-reg-end" aria-invalid={invalidField === "event-reg-end"} aria-describedby={invalidField === "event-reg-end" ? "event-error" : undefined}
                 type="date"
                 value={values.registrationEndsAt}
                 onChange={(event) =>
@@ -787,6 +793,7 @@ export function EventForm({ mode, eventId }: EventFormProps) {
                 }
                 className="tabular-nums"
               />
+              {invalidField === "event-reg-end" && <p id="event-error" className="field-error">{errorMessage}</p>}
             </div>
             <div className="space-y-2">
               <Label htmlFor="event-display-start">
@@ -805,7 +812,7 @@ export function EventForm({ mode, eventId }: EventFormProps) {
             <div className="space-y-2">
               <Label htmlFor="event-display-end">Ocultar após</Label>
               <Input
-                id="event-display-end"
+                id="event-display-end" aria-invalid={invalidField === "event-display-end"} aria-describedby={invalidField === "event-display-end" ? "event-error" : undefined}
                 type="date"
                 value={values.displayEndsAt}
                 onChange={(event) =>
@@ -813,6 +820,7 @@ export function EventForm({ mode, eventId }: EventFormProps) {
                 }
                 className="tabular-nums"
               />
+              {invalidField === "event-display-end" && <p id="event-error" className="field-error">{errorMessage}</p>}
             </div>
           </CardContent>
         </Card>

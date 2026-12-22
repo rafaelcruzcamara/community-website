@@ -164,3 +164,17 @@ A auditoria (`AUD-05`) identificou que `site/` importa `@missao-servos/contracts
 ### Consequências
 - **Prós:** builds reproduzíveis com `npm ci` na raiz e resolução garantida de pacotes internos do workspace em ambos os provedores.
 - **Contras:** a Cloudflare Pages observa a raiz do repositório; usar filtro de paths (`site/**`, `packages/contracts/**`) ou Deploy Hook para evitar rebuilds desnecessários.
+
+## 2026-12-22 — Separação entre painel e site público
+O CMS é administrativo. O painel bloqueia indexação, não anuncia sitemap e serve seu próprio favicon.
+O sitemap permanece no site Astro. Os caminhos HTML legados do relatório redirecionam para a origem
+de SITE_PUBLIC_URL, com o domínio de configuração do Astro como padrão. A rota /eventos continua privada.
+A renderização dinâmica fornece um nonce diferente a cada resposta HTML.
+Antes de promover rascunhos, o CMS valida a configuração HTTPS do hook e grava falhas no histórico.
+Uma resposta positiva do hook confirma apenas o disparo. A confirmação do build depende de /cms-build.json.
+
+## 2026-12-22 — Identificação de seções e destinos de imagens
+A identificação de uma seção no painel prioriza o título do rascunho. O vínculo continua associado às chaves fixas do ADR-004. O texto administrativo de apoio fica restrito ao CMS. O destino de uma imagem de carrossel é independente por slide e sua ausência preserva a imagem sem criar um link vazio.
+
+## 2026-12-22 — Nome opcional de evento
+O formulário reutiliza o identificador da tentativa de criação quando o slug está vazio. Na edição o endereço permanece independente do nome. O contrato de atualização distingue campo omitido de nome apagado. A persistência do nome vazio depende de alterar a restrição SQL com autorização.

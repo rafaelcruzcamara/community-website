@@ -495,7 +495,7 @@ test("events page shows prominent featured banner, fixed-size banner cards, and 
       expect(featuredBox).not.toBeNull();
 
       const regularCards = page.locator(".events-grid .event-card");
-      await expect(regularCards).toHaveCount(2);
+      await expect(regularCards).toHaveCount(3);
       const box0 = await regularCards.nth(0).boundingBox();
       const box1 = await regularCards.nth(1).boundingBox();
       expect(box0).not.toBeNull();
@@ -545,4 +545,37 @@ test("events page shows prominent featured banner, fixed-size banner cards, and 
 
   expect(consoleErrors).toEqual([]);
   expect(pageErrors).toEqual([]);
+});
+
+test("evento sem título preserva acesso e não reserva espaço", async ({page}) => {
+  await page.goto("/eventos.html");
+  const link = page.locator('a[href="/eventos/evento-sem-titulo.html"]');
+  await expect(link).toHaveAccessibleName(/Livramento/);
+  await expect(link.locator(".event-card__fallback-title, .event-card__title")).toHaveCount(0);
+  await link.press("Enter");
+  await expect(page).toHaveURL(/evento-sem-titulo.html$/);
+  await expect(page.locator(".event-detail-title, .event-detail-lead:empty, .event-card__fallback-title")).toHaveCount(0);
+  await expect(page).toHaveTitle(/Livramento/);
+});
+
+test("o carrossel ativa apenas o destino do slide selecionado", async ({ browser }) => {
+  for (const touch of [false, true]) {
+    const context = await browser.newContext({hasTouch:touch, reducedMotion:"reduce", viewport:{width:touch?390:1440,height:844}});
+    try {
+      const page = await context.newPage();
+      await page.route("**/*", route => new URL(route.request().url()).hostname === "127.0.0.1" ? route.continue() : route.abort());
+      await page.goto("/");
+      const root = page.locator("[data-home-carousel]");
+      await expect(root.locator(".active[data-slide]")).not.toHaveAttribute("href");
+      const selector = root.locator('[data-slide-index="2"]');
+      if (touch) await selector.tap();
+      else await selector.press("Enter");
+      const active = root.locator("a.active[data-slide]");
+      await expect(active).toBeVisible();
+      await expect(active).toHaveAttribute("href", "/hallel.html");
+      if (touch) await active.tap();
+      else await active.press("Enter");
+      await expect(page).toHaveURL(/hallel.html$/);
+    } finally { await context.close(); }
+  }
 });

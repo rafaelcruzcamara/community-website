@@ -1,3 +1,6 @@
+"use client";
+import { createPortal } from "react-dom";
+import { X } from "lucide-react";
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
@@ -21,18 +24,42 @@ const alertVariants = cva(
 );
 
 function Alert({
+  floating = false,
+  children,
   className,
   variant,
   ...props
-}: React.ComponentProps<"div"> & VariantProps<typeof alertVariants>) {
-  return (
+}: React.ComponentProps<"div"> &
+  VariantProps<typeof alertVariants> & { floating?: boolean }) {
+  const [host, setHost] = React.useState<HTMLElement | null>(null);
+  const [closed, setClosed] = React.useState(false);
+  React.useEffect(() => {
+    if (floating) setHost(document.getElementById("panel-notices"));
+  }, [floating]);
+  if (closed) return null;
+  const notice = (
     <div
       data-slot="alert"
-      role="alert"
+      role={variant === "success" ? "status" : "alert"}
+      aria-atomic="true"
       className={cn(alertVariants({ variant }), className)}
       {...props}
-    />
+    >
+      {children}
+      {floating && (
+        <button
+          type="button"
+          aria-label="Fechar aviso"
+          className="absolute right-0 top-0 grid size-12 place-items-center"
+          onClick={() => setClosed(true)}
+        >
+          <X size={18} />
+        </button>
+      )}
+    </div>
   );
+  if (!floating) return notice;
+  return host ? createPortal(notice, host) : null;
 }
 
 function AlertTitle({ className, ...props }: React.ComponentProps<"div">) {

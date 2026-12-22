@@ -22,7 +22,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   useCallback,
-  useEffect,
+  useEffect, useRef,
   useMemo,
   useState,
   type ReactNode,
@@ -137,6 +137,7 @@ export function AdminShell({
 }) {
   const pathname = usePathname();
   const [railExpanded, setRailExpanded] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [user, setUser] = useState<CurrentUser | null>(initialUser);
   const [signingOut, setSigningOut] = useState(false);
@@ -345,11 +346,10 @@ export function AdminShell({
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMobileMenuOpen(false);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    const desktop = matchMedia("(min-width: 1024px)");
+    const close = () => setMobileMenuOpen(false);
+    desktop.addEventListener("change", close);
+    return () => desktop.removeEventListener("change", close);
   }, [mobileMenuOpen]);
 
   async function handleConfirmPublish() {
@@ -735,20 +735,11 @@ export function AdminShell({
         </aside>
 
         {/* Gaveta mobile */}
-        {mobileMenuOpen && (
-          <div
-            className="fixed inset-0 z-50 flex lg:hidden"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Menu do painel"
-          >
-            <button
-              type="button"
-              className="fixed inset-0 bg-black/70 backdrop-blur-[2px]"
-              aria-label="Fechar menu"
-              onClick={() => setMobileMenuOpen(false)}
-            />
-            <aside className="glass-frosted relative z-10 flex w-72 max-w-[82vw] flex-col rounded-none border-y-0 border-l-0 bg-[#12141c]/90 text-foreground">
+        <Dialog open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+          <DialogContent showCloseButton={false} aria-describedby={undefined}
+            onCloseAutoFocus={(event) => { event.preventDefault(); menuButton.current?.focus(); }}
+            className="menu-drawer">
+            <DialogTitle className="sr-only">Menu do painel</DialogTitle>
               <div className="flex h-16 items-center justify-between border-b border-white/[0.08] px-4">
                 <Link
                   href="/"
@@ -770,7 +761,7 @@ export function AdminShell({
               </div>
 
               <nav
-                aria-label="Navegação mobile do painel"
+                aria-label="Navegação mobile do painel" onClick={(event) => { if ((event.target as Element).closest("a")) setMobileMenuOpen(false); }}
                 className="flex flex-1 flex-col gap-1.5 px-3 py-4"
               >
                 {visibleNavItems.map((item) => {
@@ -842,9 +833,8 @@ export function AdminShell({
                   </Link>
                 )}
               </div>
-            </aside>
-          </div>
-        )}
+            </DialogContent>
+        </Dialog>
 
         {/* Área principal */}
         <div className="flex min-w-0 flex-1 flex-col">
@@ -852,7 +842,7 @@ export function AdminShell({
             <div className="flex min-w-0 items-center gap-3">
               <button
                 type="button"
-                onClick={() => setMobileMenuOpen(true)}
+                ref={menuButton} aria-expanded={mobileMenuOpen} aria-haspopup="dialog" onClick={() => setMobileMenuOpen(true)}
                 aria-label="Abrir menu lateral"
                 className="inline-flex size-10 shrink-0 items-center justify-center rounded-[10px] border border-white/10 text-foreground hover:bg-white/[0.06] lg:hidden"
               >
@@ -915,7 +905,8 @@ export function AdminShell({
             {renderPublishStatus()}
           </div>
 
-          <div className="min-w-0 flex-1">{children}</div>
+          <div className="panel-body min-w-0 flex-1">{children}</div>
+          <div id="panel-notices" />
         </div>
 
         <Dialog open={publishOpen} onOpenChange={setPublishOpen}>
@@ -936,7 +927,7 @@ export function AdminShell({
                     PAGE_CATALOG[block.pageKey as keyof typeof PAGE_CATALOG];
                   const pageLabel = pageMeta?.label ?? block.pageKey;
                   const blockLabel =
-                    pageMeta?.blockLabels[block.blockKey] ?? block.blockKey;
+                    block.title?.trim() || pageMeta?.blockLabels[block.blockKey] || block.blockKey;
                   return (
                     <div
                       key={`${block.pageKey}.${block.blockKey}`}

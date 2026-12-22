@@ -15,7 +15,7 @@ import {
   Trash2,
 } from "lucide-react";
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -47,6 +47,10 @@ import {
   extractApiErrorMessage,
   formatShortEventDate,
 } from "./slug";
+
+function eventLabel(event: AdminEventView) {
+  return event.title.trim() || [formatShortEventDate(event.startsAt), event.venueName, event.city, event.slug].filter(Boolean).join(" · ");
+}
 
 type StatusFilter = "all" | EventStatus;
 
@@ -108,7 +112,10 @@ export function EventsListView() {
     }
   }, []);
 
+  const generation = useRef(0);
   const loadEvents = useCallback(async () => {
+    const current = ++generation.current;
+    setLoadingMore(false);
     setState({ status: "loading" });
     setActionError(null);
     try {
@@ -133,12 +140,14 @@ export function EventsListView() {
         items?: AdminEventView[];
         nextCursor?: string | null;
       };
+      if (current !== generation.current) return;
       setState({
         status: "ready",
         items: Array.isArray(payload.items) ? payload.items : [],
         nextCursor: payload.nextCursor ?? null,
       });
     } catch (error) {
+      if (current !== generation.current) return;
       setState({
         status: "error",
         message:
@@ -151,6 +160,7 @@ export function EventsListView() {
 
   useEffect(() => {
     void loadEvents();
+    return () => { generation.current++; };
   }, [loadEvents]);
 
   useEffect(() => {
@@ -178,8 +188,8 @@ export function EventsListView() {
       }
       setFeedback(
         nextStatus === "published"
-          ? `"${eventItem.title}" publicado.`
-          : `"${eventItem.title}" arquivado.`,
+          ? `"${eventLabel(eventItem)}" publicado.`
+          : `"${eventLabel(eventItem)}" arquivado.`,
       );
       window.dispatchEvent(new CustomEvent("cms:pending-changed"));
       await Promise.all([loadEvents(), loadCounts()]);
@@ -209,7 +219,7 @@ export function EventsListView() {
           extractApiErrorMessage(data, "Não foi possível excluir o evento."),
         );
       }
-      setFeedback(`"${deleteTarget.title}" removido.`);
+      setFeedback(`"${eventLabel(deleteTarget)}" removido.`);
       setDeleteTarget(null);
       window.dispatchEvent(new CustomEvent("cms:pending-changed"));
       await Promise.all([loadEvents(), loadCounts()]);
@@ -226,6 +236,7 @@ export function EventsListView() {
 
   async function handleLoadMore() {
     if (state.status !== "ready" || !state.nextCursor) return;
+    const current = generation.current;
     setLoadingMore(true);
     setActionError(null);
     try {
@@ -251,6 +262,7 @@ export function EventsListView() {
         items?: AdminEventView[];
         nextCursor?: string | null;
       };
+      if (current !== generation.current) return;
       const nextItems = Array.isArray(payload.items) ? payload.items : [];
       setState((prev) =>
         prev.status === "ready"
@@ -262,13 +274,14 @@ export function EventsListView() {
           : prev,
       );
     } catch (error) {
+      if (current !== generation.current) return;
       setActionError(
         error instanceof Error
           ? error.message
           : "Não foi possível carregar mais eventos.",
       );
     } finally {
-      setLoadingMore(false);
+      if (current === generation.current) setLoadingMore(false);
     }
   }
 
@@ -384,7 +397,7 @@ export function EventsListView() {
       </div>
 
       {feedback && (
-        <Alert variant="success">
+        <Alert floating key={feedback} variant="success">
           <CheckCircle2 aria-hidden="true" />
           <AlertTitle>Concluído</AlertTitle>
           <AlertDescription>{feedback}</AlertDescription>
@@ -392,7 +405,7 @@ export function EventsListView() {
       )}
 
       {actionError && (
-        <Alert variant="destructive">
+        <Alert floating key={actionError} variant="destructive">
           <AlertCircle aria-hidden="true" />
           <AlertTitle>Erro na ação</AlertTitle>
           <AlertDescription>{actionError}</AlertDescription>
@@ -428,7 +441,7 @@ export function EventsListView() {
       )}
 
       {state.status === "ready" && state.items.length === 0 && (
-        <Card>
+        <Card role="status">
           <CardContent className="flex flex-col items-center justify-center gap-3 py-14 text-center">
             <Calendar className="size-8 text-[#6e6e7a]" aria-hidden="true" />
             <p className="text-sm font-medium text-[#e4e4e7]">
@@ -493,7 +506,7 @@ export function EventsListView() {
                             {item.coverMedia ? (
                               <img
                                 src={item.coverMedia.publicUrl}
-                                alt={item.title}
+                                alt={eventLabel(item)}
                                 className="size-full object-cover"
                                 style={{
                                   objectPosition: item.coverObjectPosition,
@@ -514,7 +527,7 @@ export function EventsListView() {
                                 href={`/eventos/${item.id}`}
                                 className="max-w-[260px] truncate font-medium text-[#f4f4f6] hover:text-[#ffd500]"
                               >
-                                {item.title}
+                                {eventLabel(item)}
                               </Link>
                               {item.isFeatured && (
                                 <Star
@@ -574,7 +587,7 @@ export function EventsListView() {
                               variant="ghost"
                               size="icon-sm"
                               disabled={isBusy}
-                              aria-label={`Arquivar ${item.title}`}
+                              aria-label={`Arquivar ${eventLabel(item)}`}
                               onClick={() =>
                                 void handleQuickStatus(item, "archived")
                               }
@@ -590,7 +603,7 @@ export function EventsListView() {
                             variant="ghost"
                             size="icon-sm"
                             disabled={isBusy}
-                            aria-label={`Excluir evento ${item.title}`}
+                            aria-label={`Excluir evento ${eventLabel(item)}`}
                             onClick={() => setDeleteTarget(item)}
                             className="text-red-400 hover:bg-red-500/15 hover:text-red-300"
                           >
@@ -623,7 +636,7 @@ export function EventsListView() {
                       {item.coverMedia ? (
                         <img
                           src={item.coverMedia.publicUrl}
-                          alt={item.title}
+                          alt={eventLabel(item)}
                           className="size-full object-cover"
                           style={{ objectPosition: item.coverObjectPosition }}
                         />
@@ -654,7 +667,7 @@ export function EventsListView() {
                         )}
                       </div>
                       <h2 className="truncate text-sm font-semibold text-[#f4f4f6]">
-                        {item.title}
+                        {eventLabel(item)}
                       </h2>
                       <p className="text-xs text-[#9e9ea9] tabular-nums">
                         {dateLabel}
@@ -700,7 +713,7 @@ export function EventsListView() {
                       variant="ghost"
                       size="icon-sm"
                       disabled={isBusy}
-                      aria-label={`Excluir evento ${item.title}`}
+                      aria-label={`Excluir evento ${eventLabel(item)}`}
                       onClick={() => setDeleteTarget(item)}
                       className="text-red-400 hover:bg-red-500/15 hover:text-red-300"
                     >
@@ -735,7 +748,7 @@ export function EventsListView() {
       >
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Excluir {deleteTarget?.title}</DialogTitle>
+            <DialogTitle>Excluir {deleteTarget && eventLabel(deleteTarget)}</DialogTitle>
             <DialogDescription>
               O evento será removido da agenda e deixará de aparecer no site.
             </DialogDescription>

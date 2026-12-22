@@ -10,7 +10,7 @@ import {
 
 export const ContatoHeroBlockSchema = z
   .object({
-    title: z.string().trim().min(1).max(80),
+    title: z.string().trim().max(80),
     subtitle: z.string().trim().min(1).max(220),
   })
   .strict();
@@ -44,7 +44,7 @@ export const ContatoCanaisBlockSchema = z
 
 export const ContatoBoasVindasBlockSchema = z
   .object({
-    title: z.string().trim().min(1).max(100),
+    title: z.string().trim().max(100),
     subtitle: z.string().max(160),
     description: z.string().trim().min(1).max(500),
     image: PublicMediaRefSchema,

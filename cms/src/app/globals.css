@@ -247,3 +247,133 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     scroll-behavior: auto !important;
   }
 }
+
+/* Painel v2 */
+:root {
+  --space-field: 8px;
+  --space-group: 16px;
+  --space-section: 24px;
+  --gutter: clamp(16px, 3vw, 32px);
+  --touch: 48px;
+  --surface: #151720;
+  --control-border: #777d8c;
+  --focus-color: #ffd500;
+  --error-text: #ffb4ab;
+  --success-text: #98efc8;
+  --panel-shadow: 0 8px 28px #0002;
+}
+.login-page {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: var(--gutter);
+}
+.login-panel {
+  display: grid;
+  width: min(100%, 480px);
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 32px;
+  box-shadow: var(--panel-shadow);
+}
+.login-panel section {
+  width: min(100%, 416px);
+  padding: 40px clamp(12px, 3vw, 32px);
+  place-self: center;
+  min-width: 0;
+}
+.login-panel section > p { color: var(--fg-secondary); }
+.login-panel :is(input, button) { border-radius: 24px; }
+.login-panel input { font-size: 16px; }
+@media (min-width: 768px) {
+  .login-panel { width: min(100%, 1060px); grid-template-columns: 1fr 1fr; }
+  .login-photo {
+    min-height: clamp(520px, 70vh, 680px);
+    background: url("/caminho.webp") center / cover;
+    border-radius: 22px;
+  }
+}
+[data-slot="dialog-content"].menu-drawer {
+  display: flex;
+  flex-direction: column;
+  inset: 0 auto 0 0;
+  translate: none;
+  width: min(86vw, 320px);
+  max-height: 100dvh;
+  padding: 0;
+  gap: 0;
+  border-radius: 0 24px 24px 0;
+  background: var(--surface);
+  overflow-y: auto;
+}
+nav [aria-current="page"] { box-shadow: inset 4px 0 var(--yellow); font-weight: 700; }
+nav button[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
+.panel-body main { padding: var(--space-section) var(--gutter); }
+.panel-body main > header { flex-wrap: wrap; gap: var(--space-group); }
+.panel-body :is(h1,h2,h3,[data-slot="card-title"]), [data-slot="alert"] { overflow-wrap: anywhere; }
+.panel-body :is(form, [data-slot="card"], [data-slot="card-content"], main > header > *) { min-width: 0; }
+.panel-body form > [data-slot="card"]:not(:last-child) { margin-bottom: var(--space-section); }
+[data-slot="card-header"], [data-slot="card-content"], [data-slot="card-footer"] { padding-inline: min(var(--gutter), 24px); }
+[data-slot="table-cell"], [data-slot="table-head"] { padding: 12px var(--space-group); }
+[data-slot="input"], textarea, select { border-color: var(--control-border); }
+[data-slot="input"], select, [data-slot="button"]:not([data-size^="icon"]), nav a { min-height: var(--touch); }
+[data-slot="button"]:not([data-size^="icon"]) { white-space: normal; height: auto; max-width: 100%; }
+:where(form) .flex.flex-col:has(> label) { gap: var(--space-field); }
+:focus-visible { outline: 2px solid var(--focus-color) !important; outline-offset: 2px; }
+[aria-invalid="true"] { border-color: var(--error-text); }
+.field-error { color: var(--error-text); font-size: .875rem; }
+#panel-notices {
+  position: fixed;
+  top: calc(76px + env(safe-area-inset-top));
+  right: var(--gutter);
+  width: min(400px, 100% - 2 * var(--gutter));
+  max-height: 32dvh;
+  overflow-y: auto;
+  display: grid;
+  gap: var(--space-field);
+  z-index: 45;
+  border-radius: 12px;
+  box-shadow: var(--panel-shadow);
+}
+#panel-notices [data-slot="alert"] { margin: 0; padding-right: var(--touch); background: var(--surface); }
+[data-slot="alert"][role="alert"] { color: var(--error-text); }
+[data-slot="alert"][role="status"] { color: var(--success-text); }
+@media (max-width: 767px) {
+  [data-slot="button"][data-size^="icon"], .menu-drawer button, header button { min-width: var(--touch); min-height: var(--touch); }
+  .panel-body main > header > div { flex-wrap: wrap; }
+  #panel-notices { top: 108px; }
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --bg-canvas: #f5f5f2;
+    --surface: #fff;
+    --fg-primary: #0e0e11;
+    --fg-secondary: #30323b;
+    --fg-muted: #535663;
+    --control-border: #747474;
+    --border-subtle: #d4d6dc;
+    --focus-color: #765f00;
+    --error-text: #a12620;
+    --success-text: #116541;
+    --popover: #fff;
+  }
+  body { background: var(--bg-canvas); }
+  .glass-frosted, .glass-clear, .glass-blur, [data-slot="dialog-content"] {
+    background: var(--surface);
+    border-color: var(--border-subtle);
+    box-shadow: 0 1px 4px #17182912;
+  }
+  :is([class*="text-[#"], [class*="text-white"], [class*="text-zinc-"]) { color: var(--fg-secondary); }
+  :is([class*="text-emerald-"], [class*="text-green-"]) { color: var(--success-text); }
+  [class*="text-red-"] { color: var(--error-text); }
+  :is([class*="text-amber-"], [class*="text-yellow-"]) { color: #785400; }
+  :is([class*="bg-[#1"], [class*="bg-[#0"]):not([data-slot="dialog-overlay"]) {
+    background-color: #ebedf2;
+    color: var(--fg-primary);
+  }
+  input[type="date"]::-webkit-calendar-picker-indicator { filter: none; }
+  :is(input,textarea)::placeholder { color: var(--fg-muted); }
+  nav [aria-current="page"] { background: #fff2b3; }
+}

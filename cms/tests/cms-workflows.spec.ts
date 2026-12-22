@@ -44,6 +44,7 @@ function attachErrorGuards(page: Page) {
 async function assertNoOverflow(page: Page, label: string) {
   for (const vp of [
     { width: 1440, height: 900 },
+    { width: 768, height: 1024 },
     { width: 390, height: 844 },
   ]) {
     await page.setViewportSize(vp);
@@ -319,7 +320,7 @@ test("edits page block, publishes via global dialog, and records history", async
 
   await page.getByRole("button", { name: "Publicar no Site" }).first().click();
   await expect(
-    page.getByRole("dialog").getByText("Página Inicial · Citação Papal"),
+    page.getByRole("dialog").getByText("Página Inicial · Citação"),
   ).toBeVisible();
   await page
     .getByRole("dialog")
@@ -470,7 +471,7 @@ test("runs full event CRUD lifecycle with MediaPicker on desktop and mobile", as
         status: 200,
         contentType: "application/json",
         body: JSON.stringify({
-          items: store.filter((e) => !e.deleted),
+          items: url.searchParams.get("q") === "sem-resultado" ? [] : store.filter((e) => !e.deleted),
           nextCursor: null,
         }),
       });
@@ -528,7 +529,7 @@ test("runs full event CRUD lifecycle with MediaPicker on desktop and mobile", as
   });
 
   await page.goto("/eventos/novo", { waitUntil: "networkidle" });
-  await page.getByLabel("Título do evento *").fill("Encontro E2E 2027");
+  await page.getByLabel("Nome do evento").fill("Encontro E2E 2027");
   await page.getByRole("button", { name: "Escolher capa" }).click();
   await page
     .getByRole("dialog")
@@ -543,11 +544,17 @@ test("runs full event CRUD lifecycle with MediaPicker on desktop and mobile", as
   await page.waitForURL(/\/eventos\/30000000-0000-4000-8000-000000000001/);
 
   await page.goto("/eventos", { waitUntil: "networkidle" });
-  await expect(page.getByText("Encontro E2E 2027")).toBeVisible();
+  await expect(page.getByText("Encontro E2E 2027").filter({ visible: true })).toBeVisible();
+  const search = page.getByRole("searchbox", { name: "Buscar eventos" });
+  await search.fill("sem-resultado");
+  await expect(page.getByText("Nenhum evento encontrado para este filtro.")).toBeVisible();
+  await expect(page.getByText("Encontro E2E 2027")).toHaveCount(0);
+  await search.clear();
+  await expect(page.getByText("Encontro E2E 2027").filter({ visible: true })).toBeVisible();
   await assertNoOverflow(page, "/eventos");
 
   await page.getByRole("link", { name: "Editar" }).first().click();
-  await page.getByLabel("Título do evento *").fill("Encontro E2E Arquivado");
+  await page.getByLabel("Nome do evento").fill("Encontro E2E Arquivado");
   await page.getByRole("button", { name: "Arquivar" }).click();
   await expect(
     page.locator('[data-slot="alert"]', {
@@ -556,10 +563,18 @@ test("runs full event CRUD lifecycle with MediaPicker on desktop and mobile", as
   ).toBeVisible();
 
   await page.reload({ waitUntil: "networkidle" });
-  await expect(page.getByLabel("Título do evento *")).toHaveValue(
+  await expect(page.getByLabel("Nome do evento")).toHaveValue(
     "Encontro E2E Arquivado",
   );
   await expect(page.getByLabel("Status")).toHaveValue("archived");
+
+  await page.goto("/eventos/novo", { waitUntil: "networkidle" });
+  await page.getByLabel("Nome do evento").fill("   ");
+  await page.getByRole("button", { name: "Criar evento" }).click();
+  await page.waitForURL(/30000000-0000-4000-8000-000000000002/);
+  await page.reload({ waitUntil: "networkidle" });
+  await expect(page.getByLabel("Nome do evento")).toHaveValue("");
+  await expect(page.locator("#event-slug")).toHaveValue(/^evento-[a-f0-9-]{36}$/);
 
   expect(errors.pageErrors).toEqual([]);
   expect(errors.consoleErrors).toEqual([]);

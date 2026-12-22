@@ -4,7 +4,7 @@ import { CarouselSlideSchema } from "./home";
 
 export const SocioHeroBlockSchema = z
   .object({
-    title: z.string().trim().min(1).max(120),
+    title: z.string().trim().max(120),
     subtitle: z.string().trim().min(1).max(220),
     lead: z.string().trim().min(1).max(420),
   })
@@ -18,7 +18,7 @@ export const SocioFrutosBlockSchema = z
 
 export const SocioPixBlockSchema = z
   .object({
-    title: z.string().trim().min(1).max(80),
+    title: z.string().trim().max(80),
     description: z.string().trim().min(1).max(260),
     keyLabel: z.string().trim().min(1).max(60),
     keyValue: z.string().trim().min(1).max(120),
@@ -37,7 +37,7 @@ export const SocioPillarSchema = z
 
 export const SocioPilaresBlockSchema = z
   .object({
-    title: z.string().trim().min(1).max(80),
+    title: z.string().trim().max(80),
     subtitle: z.string().max(180),
     items: z.tuple([SocioPillarSchema, SocioPillarSchema, SocioPillarSchema]),
   })
@@ -66,7 +66,7 @@ const SocioFormActionSchema = SafeHttpsUrlSchema.refine((value) => {
 
 export const SocioFormularioBlockSchema = z
   .object({
-    title: z.string().trim().min(1).max(80),
+    title: z.string().trim().max(80),
     subtitle: z.string().trim().min(1).max(260),
     action: SocioFormActionSchema,
     nextUrl: SafeHttpsUrlSchema,

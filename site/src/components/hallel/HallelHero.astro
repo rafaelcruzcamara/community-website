@@ -5,6 +5,7 @@ import type { ManagedImageSource } from "../../types/content";
 interface Props {
   hero: {
     srTitle: string;
+    href?: string;
     bannerImage: ManagedImageSource;
     bannerAlt: string;
     objectPosition?: string;
@@ -28,4 +29,5 @@ const { hero: hallelHero } = Astro.props;
     class="hallel-hero__img"
   />
   <div class="hallel-hero__fade" aria-hidden="true"></div>
+  {hallelHero.href && <a class="banner-target" href={hallelHero.href} aria-label={hallelHero.bannerAlt}></a>}
 </section>

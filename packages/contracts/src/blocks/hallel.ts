@@ -11,6 +11,7 @@ export const HallelHeroBlockSchema = z
     metaTitle: z.string().trim().min(1).max(100),
     metaDescription: z.string().trim().min(1).max(260),
     srTitle: z.string().trim().min(1).max(100),
+    href: SafeHrefSchema.optional(),
     bannerImage: PublicMediaRefSchema,
     bannerAlt: z.string().trim().min(1).max(220),
     objectPosition: ObjectPositionSchema.optional(),
@@ -73,7 +74,7 @@ export const HallelGaleriaBlockSchema = z
 
 export const HallelCtaBlockSchema = z
   .object({
-    title: z.string().trim().min(1).max(120),
+    title: z.string().trim().max(120),
     description: z.string().trim().min(1).max(320),
     buttonLabel: z.string().trim().min(1).max(60),
     href: SafeHrefSchema,

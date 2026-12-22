@@ -11,7 +11,7 @@ const { title, items, reveal } = Astro.props;
 ---
 
 <div class="portal-bulletin" data-reveal={reveal}>
-  <h2 class="portal-rail-title">{title}</h2>
+  {title && <h2 class="portal-rail-title">{title}</h2>}
 
   <ul class="portal-bulletin__list">
     {items.map((item) => (

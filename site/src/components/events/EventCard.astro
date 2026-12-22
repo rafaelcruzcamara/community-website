@@ -29,7 +29,7 @@ const place = [event.location.city, event.location.state]
   .filter(Boolean)
   .join(" - ");
 
-const accessibleLabel = [event.title, dateLabel, place]
+const accessibleLabel = [event.title || "Evento", dateLabel, event.location.name, place, !event.title && !dateLabel && !place ? event.slug : ""]
   .filter(Boolean)
   .join(" — ");
 ---
@@ -58,7 +58,7 @@ const accessibleLabel = [event.title, dateLabel, place]
           width={featured ? "1280" : "640"}
           height={featured ? "720" : "360"}
         />
-        {!featured && (
+        {!featured && event.title && (
           <>
             <div class="event-card__scrim" aria-hidden="true"></div>
             <div class="event-card__caption">
@@ -69,8 +69,8 @@ const accessibleLabel = [event.title, dateLabel, place]
       </>
     ) : (
       <div class="event-card__fallback" aria-hidden="true">
-        <span class="event-card__fallback-title">{event.title}</span>
-        <span class="event-card__fallback-rule"></span>
+        {event.title && <><span class="event-card__fallback-title">{event.title}</span>
+        <span class="event-card__fallback-rule"></span></>}
         {dateLabel && (
           <span class="event-card__fallback-date tabular-nums">
             {dateLabel}
@@ -81,8 +81,6 @@ const accessibleLabel = [event.title, dateLabel, place]
   </div>
 
   <span class="sr-only event-card__meta">
-    {event.title}
-    {dateLabel && ` · ${dateLabel}`}
-    {place && ` · ${place}`}
+    {accessibleLabel}
   </span>
 </a>

@@ -6,7 +6,7 @@ import { requireSession } from "@/modules/identity/guards";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Início | Missão Servos · CMS",
+  title: "Início | MISES · CMS",
 };
 
 export default async function AdminDashboardPage() {

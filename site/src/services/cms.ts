@@ -304,6 +304,7 @@ export interface HallelPageContentView {
   };
   hero: {
     srTitle: string;
+    href?: string;
     bannerImage: ManagedImageSource;
     bannerAlt: string;
     objectPosition?: string;
@@ -763,6 +764,7 @@ export async function getHallelPageContent(): Promise<HallelPageContentView> {
     },
     hero: {
       srTitle: hallel.hero.srTitle,
+      href: hallel.hero.href,
       bannerImage: hallel.hero.bannerImage,
       bannerAlt: hallel.hero.bannerAlt,
       objectPosition: hallel.hero.objectPosition,

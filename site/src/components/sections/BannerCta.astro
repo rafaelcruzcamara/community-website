@@ -9,6 +9,7 @@ interface Props extends BannerCtaData {
 }
 
 const {
+  href,
   title,
   highlight,
   description,
@@ -37,6 +38,7 @@ const {
   />
   <div class="banner-cta__scrim" aria-hidden="true"></div>
 
+  {href && <a class="banner-target" href={href} aria-label={alt}></a>}
   <div class="banner-cta__content">
     <h2 class="banner-cta__title">
       {title}

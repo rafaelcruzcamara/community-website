@@ -250,8 +250,9 @@ export type StatItem = z.infer<typeof StatItemSchema>;
 export const BannerCtaSchema = z
   .object({
     id: SlugSchema,
+    href: SafeHrefSchema.optional(),
     badge: z.string().max(40),
-    title: z.string().trim().min(1).max(100),
+    title: z.string().trim().max(100),
     highlight: z.string().max(60).optional(),
     description: z.string().trim().min(1).max(320),
     image: PublicMediaRefSchema,

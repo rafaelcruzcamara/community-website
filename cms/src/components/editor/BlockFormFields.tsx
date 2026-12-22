@@ -1,10 +1,7 @@
 "use client";
 
-import type {
-  MediaAsset,
-  MediaKind,
-  PageKey,
-} from "@missao-servos/contracts";
+import { SafeHrefSchema } from "@missao-servos/contracts";
+import type { MediaAsset, MediaKind, PageKey } from "@missao-servos/contracts";
 import {
   ArrowDown,
   ArrowUp,
@@ -35,6 +32,8 @@ import {
 } from "./block-catalog";
 
 interface BlockFormFieldsProps {
+  invalidPath: string;
+  validationError: string | null;
   pageKey: PageKey;
   blockKey: string;
   value: Record<string, unknown>;
@@ -77,7 +76,8 @@ function setAtPath(
   }
   const leafKey = path[path.length - 1];
   if (leafKey !== undefined) {
-    cursor[leafKey] = nextValue;
+    if (nextValue === undefined) delete cursor[leafKey];
+    else cursor[leafKey] = nextValue;
   }
   return clone;
 }
@@ -98,6 +98,8 @@ const SELECT_CLASSES =
   "h-10 rounded-[11px] border border-white/[0.13] bg-white/[0.045] px-3 text-sm text-foreground backdrop-blur-md outline-none transition-colors focus-visible:border-[#ffd500] focus-visible:ring-2 focus-visible:ring-[#ffd500]/25";
 
 export function BlockFormFields({
+  invalidPath,
+  validationError,
   pageKey,
   blockKey,
   value,
@@ -138,6 +140,38 @@ export function BlockFormFields({
     onChange(updated);
   }
 
+  function destination(
+    obj: Record<string, unknown>,
+    parent: (string | number)[],
+  ) {
+    const path = [...parent, "href"];
+    const id = "field-" + path.join("-");
+    const href = typeof obj.href === "string" ? obj.href : "";
+    const error = href && !SafeHrefSchema.safeParse(href.trim()).success;
+    return (
+      <div key={id} className="flex flex-col gap-2">
+        <Label htmlFor={id}>Destino</Label>
+        <Input
+          id={id}
+          data-testid={"field-" + path.join(".")}
+          value={href}
+          maxLength={500}
+          placeholder="/eventos.html ou https://…"
+          aria-invalid={!!error}
+          aria-describedby={error ? id + "-error" : undefined}
+          onChange={({ target }) =>
+            updateField(path, target.value.trim() || undefined)
+          }
+        />
+        {error && (
+          <p className="field-error" id={id + "-error"} role="alert">
+            Use um caminho iniciado por / ou um endereço HTTPS válido.
+          </p>
+        )}
+      </div>
+    );
+  }
+
   function renderNode(
     node: unknown,
     fieldKey: string,
@@ -146,6 +180,10 @@ export function BlockFormFields({
   ) {
     const inputId = `field-${path.join("-")}`;
     const label = getFieldLabel(fieldKey);
+    const error = invalidPath === path.join(".") ? validationError : null;
+    const validation = error
+      ? { "aria-invalid": true, "aria-describedby": inputId + "-error" }
+      : {};
 
     if (
       typeof node === "string" &&
@@ -253,7 +291,9 @@ export function BlockFormFields({
             />
           </div>
           <p className="truncate font-mono text-[0.7rem] text-[#8d8d98] tabular-nums">
-            {node.width && node.height ? `${node.width}×${node.height} px` : "Imagem"}
+            {node.width && node.height
+              ? `${node.width}×${node.height} px`
+              : "Imagem"}
             {siblingObjectPosKey ? ` · ${currentPos}` : ""}
           </p>
         </div>
@@ -304,6 +344,7 @@ export function BlockFormFields({
             <Label htmlFor={inputId}>{label}</Label>
             <select
               id={inputId}
+              {...validation}
               value={node}
               onChange={(event) => updateField(path, event.target.value)}
               className={SELECT_CLASSES}
@@ -314,6 +355,11 @@ export function BlockFormFields({
                 </option>
               ))}
             </select>
+            {error && (
+              <p className="field-error" id={inputId + "-error"}>
+                {error}
+              </p>
+            )}
           </div>
         );
       }
@@ -341,6 +387,7 @@ export function BlockFormFields({
           {isMultiline ? (
             <textarea
               id={inputId}
+              {...validation}
               data-testid={`field-${path.join(".")}`}
               value={node}
               rows={3}
@@ -350,10 +397,16 @@ export function BlockFormFields({
           ) : (
             <Input
               id={inputId}
+              {...validation}
               data-testid={`field-${path.join(".")}`}
               value={node}
               onChange={(event) => updateField(path, event.target.value)}
             />
+          )}
+          {error && (
+            <p className="field-error" id={inputId + "-error"}>
+              {error}
+            </p>
           )}
         </div>
       );
@@ -379,10 +432,16 @@ export function BlockFormFields({
                 data-testid={`add-item-${path.join(".")}`}
                 onClick={() => {
                   const sample = node[0];
-                  updateField(path, [
-                    ...node,
-                    createDefaultListItem(sample, node.length),
-                  ]);
+                  const next = createDefaultListItem(sample, node.length);
+                  if (
+                    path.length === 1 &&
+                    fieldKey === "slides" &&
+                    next &&
+                    typeof next === "object"
+                  ) {
+                    delete (next as Record<string, unknown>).href;
+                  }
+                  updateField(path, [...node, next]);
                 }}
               >
                 <Plus className="size-3.5" aria-hidden="true" />
@@ -470,6 +529,7 @@ export function BlockFormFields({
 
     if (node && typeof node === "object") {
       const obj = node as Record<string, unknown>;
+      const slide = path.length === 2 && path[0] === "slides";
       return (
         <div
           key={inputId}
@@ -478,8 +538,11 @@ export function BlockFormFields({
           {path.length > 0 && !Number.isInteger(path[path.length - 1]) && (
             <h3 className="text-sm font-semibold text-[#f4f4f6]">{label}</h3>
           )}
+          {slide && destination(obj, path)}
           {Object.entries(obj).map(([childKey, childValue]) =>
-            renderNode(childValue, childKey, [...path, childKey], obj),
+            slide && childKey === "href"
+              ? null
+              : renderNode(childValue, childKey, [...path, childKey], obj),
           )}
         </div>
       );
@@ -488,14 +551,23 @@ export function BlockFormFields({
     return null;
   }
 
+  const banner =
+    "bannerImage" in value ||
+    ("image" in value &&
+      "cta" in value &&
+      blockKey === "cta" &&
+      ["sobre", "fundacao", "cessao", "contato"].includes(pageKey));
   const pickerStillValid = picker
     ? getAtPath(value, picker.path) !== undefined
     : false;
 
   return (
     <div className="flex flex-col gap-5">
+      {banner && destination(value, [])}
       {Object.entries(value).map(([key, fieldValue]) =>
-        renderNode(fieldValue, key, [key], value),
+        banner && key === "href"
+          ? null
+          : renderNode(fieldValue, key, [key], value),
       )}
 
       <MediaPicker

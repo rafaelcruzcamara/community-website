@@ -1177,3 +1177,8 @@
     width: 100%;
   }
 }
+
+.banner-target { position: absolute; inset: 0; z-index: 2; }
+.banner-target:focus-visible { outline: 3px solid #ffd500; outline-offset: -5px; }
+.banner-target + .banner-cta__content { z-index: 3; pointer-events: none; }
+.banner-target + .banner-cta__content :is(a,button) { pointer-events: auto; }

@@ -40,6 +40,7 @@ const {
               class:list={["impact-img", { active: index === 0 }]}
               data-slide
             >
+              {slide.href && <a class="banner-target" href={slide.href} aria-label={slide.alt} target={slide.external ? "_blank" : undefined} rel={slide.external ? "noopener noreferrer" : undefined}></a>}
               <ManagedImage
                 src={slide.image}
                 alt={slide.alt}

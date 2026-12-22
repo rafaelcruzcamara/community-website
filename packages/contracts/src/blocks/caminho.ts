@@ -73,7 +73,7 @@ export const CaminhoAlbumBlockSchema = z
 
 export const CaminhoCtaBlockSchema = z
   .object({
-    title: z.string().trim().min(1).max(120),
+    title: z.string().trim().max(120),
     description: z.string().trim().min(1).max(320),
     buttonLabel: z.string().trim().min(1).max(60),
     href: SafeHrefSchema,

@@ -1,23 +1,7 @@
 import type { NextConfig } from "next";
 
-const isDev = process.env.NODE_ENV !== "production";
-
-const cspDirectives = [
-  "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' https: data: blob:",
-  "media-src 'self' https: blob:",
-  "font-src 'self' data:",
-  "connect-src 'self' https://api.cloudinary.com https://*.r2.cloudflarestorage.com",
-  "frame-ancestors 'none'",
-  "base-uri 'self'",
-  "form-action 'self'",
-  "object-src 'none'",
-].join("; ");
-
 const securityHeaders = [
-  { key: "Content-Security-Policy", value: cspDirectives },
+  { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   {
@@ -34,6 +18,14 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   transpilePackages: ["@missao-servos/contracts"],
+  async redirects() {
+    const site = new URL(process.env.SITE_PUBLIC_URL?.trim() || "https://servosdoespiritosanto.com");
+    return ["socio", "hallel", "hallell", "cessao", "eventos"].map((slug) => ({
+      source: "/" + slug + ".html",
+      destination: site.origin + "/" + (slug === "hallell" ? "hallel" : slug) + ".html",
+      permanent: false,
+    }));
+  },
   async headers() {
     return [
       {

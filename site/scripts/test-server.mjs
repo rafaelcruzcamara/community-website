@@ -48,6 +48,13 @@ const api = createServer((_req, res) => {
               event,
               {
                 ...event,
+                id: "30000000-0000-4000-8000-000000000005",
+                slug: "evento-sem-titulo",
+                title: "   ",
+                summary: "",
+              },
+              {
+                ...event,
                 id: "30000000-0000-4000-8000-000000000003",
                 slug: "retiro-em-destaque",
                 title: "Retiro em Destaque",

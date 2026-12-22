@@ -42,11 +42,16 @@ export const EventLocationSchema = z
 
 export type EventLocation = z.infer<typeof EventLocationSchema>;
 
+const EventTitleSchema = z.string().trim().max(160).refine(
+  value => !value || value.length >= 3,
+  "Use pelo menos 3 caracteres ou deixe o nome vazio.",
+);
+
 export const EventSchema = z
   .object({
     id: z.string().trim().min(1).max(120),
     slug: SlugSchema,
-    title: z.string().trim().min(3).max(160),
+    title: EventTitleSchema.default(""),
     summary: z.string().max(400),
     cover: OptionalSafeHrefSchema,
     coverMedia: PublicMediaRefSchema.optional(),
@@ -151,7 +156,7 @@ function validateEventAdminDateRanges(
 
 const eventAdminInputBase = z.object({
   slug: SlugSchema,
-  title: z.string().trim().min(3).max(160),
+  title: EventTitleSchema,
   summary: z.string().max(400),
   description: z.string().max(5000),
   schedule: z.string().max(4000),
@@ -180,7 +185,7 @@ const eventAdminInputBase = z.object({
 export const CreateEventInputSchema = z
   .object({
     slug: SlugSchema,
-    title: z.string().trim().min(3).max(160),
+    title: EventTitleSchema.default(""),
     summary: z.string().max(400).default(""),
     description: z.string().max(5000).default(""),
     schedule: z.string().max(4000).default(""),

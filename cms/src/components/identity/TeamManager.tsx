@@ -365,7 +365,7 @@ export function TeamManager() {
       </header>
 
       {feedback && (
-        <Alert variant={feedback.type === "error" ? "destructive" : "success"}>
+        <Alert floating key={feedback.message} variant={feedback.type === "error" ? "destructive" : "success"}>
           {feedback.type === "success" ? (
             <CheckCircle2 aria-hidden="true" />
           ) : (

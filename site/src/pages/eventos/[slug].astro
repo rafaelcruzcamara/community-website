@@ -52,6 +52,7 @@ const registrationWindowLabel =
 const cityState = [event.location.city, event.location.state]
   .filter(Boolean)
   .join(" - ");
+const eventLabel = event.title || ["Evento", eventDateLabel, event.location.name, cityState].filter(Boolean).join(" · ");
 const hasLocation = Boolean(
   event.location.name || event.location.address || cityState,
 );
@@ -84,8 +85,8 @@ const registrationState = getRegistrationState(
 ---
 
 <SiteLayout
-  title={`${event.title} | Missão Servos`}
-  description={event.summary || `Informações e inscrições para ${event.title}.`}
+  title={`${eventLabel} | Missão Servos`}
+  description={event.summary || `Informações e inscrições para ${eventLabel}.`}
   image={event.cover || undefined}
   active="eventos"
   theme="dark"
@@ -103,11 +104,11 @@ const registrationState = getRegistrationState(
       </a>
     </nav>
 
-    <section class="event-detail-hero" aria-label={event.title}>
+    <section class="event-detail-hero" aria-label={eventLabel}>
       {event.cover ? (
         <img
           src={event.cover}
-          alt={event.title}
+          alt={eventLabel}
           class="event-detail-hero__img"
           style={
             event.coverObjectPosition
@@ -125,8 +126,8 @@ const registrationState = getRegistrationState(
           class="event-card__fallback event-card__fallback--hero event-detail-hero__fallback"
           aria-hidden="true"
         >
-          <span class="event-card__fallback-title">{event.title}</span>
-          <span class="event-card__fallback-rule"></span>
+          {event.title && <><span class="event-card__fallback-title">{event.title}</span>
+          <span class="event-card__fallback-rule"></span></>}
           <span class="event-card__fallback-date tabular-nums">
             {eventDateLabel}
           </span>
@@ -137,10 +138,10 @@ const registrationState = getRegistrationState(
 
     <div class="mises-container event-detail-content">
       <header class="event-detail-head">
-        <div class="event-detail-lead">
-          <h1 class="event-detail-title">{event.title}</h1>
+        {(event.title || event.summary) && <div class="event-detail-lead">
+          {event.title && <h1 class="event-detail-title">{event.title}</h1>}
           {event.summary && <p class="event-detail-summary">{event.summary}</p>}
-        </div>
+        </div>}
 
         <div
           class="event-detail-cta"

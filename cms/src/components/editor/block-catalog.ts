@@ -27,15 +27,15 @@ export const PAGE_CATALOG: Record<PageKey, PageMeta> = {
     defaultFolder: "home",
     blockLabels: {
       carousel: "Carrossel do Topo",
-      hero_showcase: "Viva a Missão (Destaques)",
-      frentes: "Nossas Frentes",
-      boletim: "Boletim da Missão",
+      hero_showcase: "Destaque da página inicial",
+      frentes: "Grade de destaques",
+      boletim: "Lista de notícias",
       programacao: "Programação e Casa",
-      digital: "Continente Digital",
+      digital: "Conteúdo digital",
       lives: "Transmissões (Lives)",
       carisma: "Carisma e Formas de Vida",
-      sustente: "Sustente a Obra",
-      citacao: "Citação Papal",
+      sustente: "Apoio à Missão",
+      citacao: "Citação",
     },
   },
   sobre: {
@@ -72,7 +72,7 @@ export const PAGE_CATALOG: Record<PageKey, PageMeta> = {
       hero: "Capa da Página",
       stats: "Números do Retiro",
       capitulos: "Capítulos da Caminhada",
-      citacao: "Citação de Santa Teresa",
+      citacao: "Citação",
       album: "Álbum de Fotos",
       cta: "Convite Final",
     },
@@ -111,7 +111,7 @@ export const PAGE_CATALOG: Record<PageKey, PageMeta> = {
       hero: "Abertura",
       frutos: "Fotos dos Frutos",
       pix: "Chave e QR Code PIX",
-      pilares: "O que o seu sim sustenta",
+      pilares: "Pilares",
       formulario: "Textos do Formulário",
     },
   },
@@ -149,7 +149,7 @@ export const FIELD_LABELS: Record<string, string> = {
   bannerAlt: "Texto alternativo do banner",
   qrAlt: "Texto alternativo do QR Code",
   ariaLabel: "Descrição de acessibilidade",
-  href: "Link de destino",
+  href: "Destino",
   external: "Abrir em nova aba",
   objectPosition: "Ponto focal",
   imageObjectPosition: "Ponto focal da imagem",
@@ -574,4 +574,12 @@ export function createDefaultListItem(
     return template;
   }
   return "";
+}
+
+export function sectionName(page: PageMeta, key: string, draft: Record<string, unknown>) {
+  for (const field of ["sectionTitle", "title", "srTitle", "heading"]) {
+    const label = draft[field];
+    if (typeof label === "string" && label.trim()) return label.trim();
+  }
+  return page.blockLabels[key] ?? key;
 }

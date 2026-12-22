@@ -4,6 +4,8 @@ import {
   RATE_LIMIT_POLICIES,
   checkRateLimit,
   enforceRateLimit,
+  enforceLoginIdentifier,
+  readLoginEmail,
   extractClientIp,
   hashRateLimitKey,
   resetInMemoryRateLimitStore,
@@ -11,6 +13,7 @@ import {
 
 afterEach(() => {
   resetInMemoryRateLimitStore();
+  vi.useRealTimers();
   vi.unstubAllEnvs();
 });
 
@@ -167,4 +170,32 @@ describe("rate limit helper", () => {
       status: 500,
     });
   });
+});
+
+it("limits the same email across IPs and slows repeated pairs", async () => {
+  vi.stubEnv("UPSTASH_REDIS_REST_URL", "");
+  vi.stubEnv("UPSTASH_REDIS_REST_TOKEN", "");
+  vi.useFakeTimers();
+  const attempt = (ip: number) => enforceLoginIdentifier(
+    new Request("https://example.org", { headers: { "x-real-ip": "192.0.2." + ip } }),
+    ip === 1 ? " User@example.org " : "user@example.org",
+  );
+  await attempt(1);
+  for (const delay of [250, 500, 1000, 2000]) {
+    const pending = attempt(1);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(vi.getTimerCount()).toBe(1);
+    await vi.advanceTimersByTimeAsync(delay);
+    await pending;
+  }
+  await expect(attempt(1)).rejects.toMatchObject({ status: 429 });
+  for (let ip = 2; ip <= 5; ip++) await attempt(ip);
+  await expect(attempt(6)).rejects.toMatchObject({ status: 429 });
+});
+
+it("extracts the login identifier from JSON and form submissions", async () => {
+  for (const body of [new URLSearchParams({ email: "user@example.org" }), JSON.stringify({ email: "user@example.org" })]) {
+    const request = new Request("https://example.org/api/auth/sign-in/email", { method: "POST", body });
+    expect(await readLoginEmail(request)).toBe("user@example.org");
+  }
 });

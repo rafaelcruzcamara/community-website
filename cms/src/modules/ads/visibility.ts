@@ -46,7 +46,7 @@ export function toPublicAdSlot(
     },
     alt: row.publishedAlt,
     ariaLabel: row.publishedAriaLabel,
-    href: row.publishedHref,
+    href: (row.publishedHref).replace(/^\/?hallell\.html(?=[?#]|$)/i, "/hallel.html"),
     external: row.publishedExternal,
     objectPosition: row.publishedObjectPosition,
   });

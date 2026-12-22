@@ -11,7 +11,7 @@ import {
 
 export const CessaoHeroBlockSchema = z
   .object({
-    title: z.string().trim().min(1).max(120),
+    title: z.string().trim().max(120),
     description: z.string().trim().min(1).max(500),
     quote: z.string().trim().min(1).max(260),
     cite: z.string().trim().min(1).max(120),
@@ -34,7 +34,7 @@ export const CessaoSpecSchema = z
 
 export const CessaoEstruturaBlockSchema = z
   .object({
-    title: z.string().trim().min(1).max(80),
+    title: z.string().trim().max(80),
     subtitle: z.string().max(180),
     description: z.string().trim().min(1).max(600),
     specs: z.tuple([
@@ -89,7 +89,7 @@ export const CessaoGalleryItemSchema = z.discriminatedUnion("type", [
 
 export const CessaoGaleriaBlockSchema = z
   .object({
-    title: z.string().trim().min(1).max(80),
+    title: z.string().trim().max(80),
     subtitle: z.string().max(220),
     items: z.array(CessaoGalleryItemSchema).min(1).max(40),
   })
@@ -140,7 +140,7 @@ export const CessaoFaqItemSchema = z
 
 export const CessaoFaqBlockSchema = z
   .object({
-    title: z.string().trim().min(1).max(80),
+    title: z.string().trim().max(80),
     subtitle: z.string().max(220),
     items: z.array(CessaoFaqItemSchema).min(1).max(20),
   })

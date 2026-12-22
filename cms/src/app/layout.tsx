@@ -17,8 +17,10 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
-  title: "Missão Servos · CMS",
+  title: "MISES · CMS",
   description:
     "Painel de gestão de conteúdo, anúncios, mídia e eventos da Missão Servos do Espírito Santo.",
   robots: {

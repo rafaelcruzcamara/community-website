@@ -89,15 +89,34 @@ test("login page has no public signup, shows error feedback, and fits desktop an
 
   for (const vp of [
     { width: 1440, height: 900 },
+    { width: 768, height: 1024 },
     { width: 390, height: 844 },
   ]) {
     await page.setViewportSize(vp);
-    await page.goto("/login", { waitUntil: "networkidle" });
+    await page.goto("/login", { waitUntil: "load" });
     await expect(page.getByLabel(/e-?mail/i)).toBeVisible();
     await expect(page.getByLabel(/senha/i)).toBeVisible();
     await expect(
       page.getByRole("link", { name: /criar conta|cadastr|registr/i }),
     ).toHaveCount(0);
+
+    await page.evaluate(() => document.fonts.ready);
+    const password = page.locator("#login-password");
+    await expect(password).toHaveAttribute("type", "password");
+    await page.locator("#login-email").focus();
+    await page.keyboard.press("Tab");
+    await expect(password).toBeFocused();
+    await password.fill("teste-local");
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("button", { name: "Mostrar senha" })).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(password).toHaveAttribute("type", "text");
+    await page.keyboard.press("Space");
+    await expect(password).toHaveAttribute("type", "password");
+    await expect(password).toHaveValue("teste-local");
+    await expect(page.locator("#login-error")).toHaveCount(0);
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("button", {name:"Entrar", exact:true})).toBeFocused();
 
     const overflow = await page.evaluate(
       () =>
@@ -114,4 +133,40 @@ test("login page has no public signup, shows error feedback, and fits desktop an
 
   expect(pageErrors).toEqual([]);
   expect(consoleErrors).toEqual([]);
+});
+
+test("diferencia endereço não autorizado de senha incorreta", async ({ page }) => {
+  await page.route("**/api/auth/sign-in/email", route => route.fulfill({
+    status: 403,
+    json: { code: "INVALID_ORIGIN", message: "Invalid origin" },
+  }));
+  await page.goto("/login");
+  await page.locator("#login-email").fill("teste@example.org");
+  await page.locator("#login-password").fill("teste-local");
+  await page.getByRole("button", { name: "Entrar", exact: true }).click();
+  await expect(page.locator("#login-error")).toContainText("Endereço do painel não autorizado");
+});
+
+test("login uses a fresh CSP nonce and denies indexing", async ({ request }) => {
+  const first = await request.get("/login");
+  const second = await request.get("/login");
+  const policy = first.headers()["content-security-policy"];
+  expect(policy).toMatch(/script-src 'self' 'nonce-/);
+  expect(policy).not.toMatch(/script-src[^;]*unsafe-inline/);
+  expect(second.headers()["content-security-policy"]).not.toBe(policy);
+  expect(await first.text()).toContain('nonce="' + policy?.match(/nonce-([a-f0-9]+)/)?.[1] + '"');
+  expect(first.headers()["access-control-allow-origin"]).not.toBe("*");
+  expect(first.headers()["x-robots-tag"]).toContain("noindex");
+  expect(await (await request.get("/robots.txt")).text()).toContain("Disallow: /");
+  expect((await request.get("/favicon.ico")).ok()).toBe(true);
+});
+
+test("public HTML routes redirect outside the CMS", async ({ request }) => {
+  for (const slug of ["socio", "hallel", "hallell", "cessao", "eventos"]) {
+    const response = await request.get("/" + slug + ".html", { maxRedirects: 0 });
+    expect(response.status()).toBe(307);
+    const target = new URL(response.headers().location ?? "");
+    expect(target.hostname).not.toBe("127.0.0.1");
+    expect(target.pathname).toBe("/" + (slug === "hallell" ? "hallel" : slug) + ".html");
+  }
 });

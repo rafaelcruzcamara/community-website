@@ -108,7 +108,7 @@ export function toPublicEventContract(
       ? row.displayStartsAt.toISOString()
       : "",
     displayEndsAt: row.displayEndsAt ? row.displayEndsAt.toISOString() : "",
-    registrationUrl: row.registrationUrl ?? "",
+    registrationUrl: (row.registrationUrl ?? "").replace(/^\/?hallell\.html(?=[?#]|$)/i, "/hallel.html"),
     registrationStarts: regStartKey,
     registrationEnds: regEndKey,
     registrationStartsAt: row.registrationStartsAt

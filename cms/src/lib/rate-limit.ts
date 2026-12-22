@@ -4,6 +4,8 @@ import { getOptionalUpstashEnv, type UpstashEnv } from "./env";
 
 export const RATE_LIMIT_POLICIES = {
   login: { limit: 10, windowSeconds: 900 },
+  loginEmail: { limit: 10, windowSeconds: 900 },
+  loginPair: { limit: 5, windowSeconds: 900 },
   invitationPreview: { limit: 30, windowSeconds: 600 },
   invitationAccept: { limit: 10, windowSeconds: 900 },
   mediaPresign: { limit: 30, windowSeconds: 600 },
@@ -177,7 +179,10 @@ export async function enforceRateLimit(
   }
 
   const ip = extractClientIp(request.headers);
-  const subject = extraSubject ? `${extraSubject}:${ip}` : ip;
+  let subject = ip;
+  if (extraSubject) {
+    subject = policy === "loginEmail" ? extraSubject : extraSubject + ":" + ip;
+  }
 
   let result: RateLimitResult;
   try {
@@ -219,4 +224,27 @@ export async function enforceRateLimit(
   }
 
   return result;
+}
+
+export async function enforceLoginIdentifier(request: Request, email: string) {
+  const subject = email.trim().toLowerCase();
+  await enforceRateLimit(request, "loginEmail", subject);
+  const pair = await enforceRateLimit(request, "loginPair", subject);
+  const attempts = RATE_LIMIT_POLICIES.loginPair.limit - pair.remaining;
+  if (attempts > 1) {
+    await new Promise((resolve) => setTimeout(resolve, 250 * 2 ** (attempts - 2)));
+  }
+}
+
+export async function readLoginEmail(request: Request): Promise<string | null> {
+  const type = request.headers.get("content-type")?.split(";")[0]?.trim().toLowerCase();
+  if (type === "application/x-www-form-urlencoded") {
+    const fields = new URLSearchParams(await request.text());
+    return fields.getAll("email").at(-1)?.trim() || null;
+  }
+  const body: unknown = await request.json().catch(() => null);
+  if (body && typeof body === "object" && "email" in body && typeof body.email === "string") {
+    return body.email.trim() || null;
+  }
+  return null;
 }

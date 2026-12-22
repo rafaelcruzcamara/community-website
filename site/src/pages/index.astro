@@ -81,7 +81,7 @@ const {
     >
       <div class="portal-journal__main">
         <div class="portal-section-head" data-reveal="up">
-          <h2 class="portal-section-head__title">{frentesSectionTitle}</h2>
+          {frentesSectionTitle && <h2 class="portal-section-head__title">{frentesSectionTitle}</h2>}
         </div>
 
         <JournalLeadArticle {...journalLeadArticle} reveal="up" />
@@ -131,7 +131,7 @@ const {
       aria-label="Evangelização no continente digital e lives"
     >
       <div class="portal-section-head" data-reveal="up">
-        <h2 class="portal-section-head__title">{digitalSectionTitle}</h2>
+        {digitalSectionTitle && <h2 class="portal-section-head__title">{digitalSectionTitle}</h2>}
         <a
           href={digitalChannels.youtubeHref}
           target="_blank"
@@ -234,7 +234,7 @@ const {
       aria-label="Carisma e formas de vida na comunidade"
     >
       <div class="portal-section-head" data-reveal="up">
-        <h2 class="portal-section-head__title">{carismaSectionTitle}</h2>
+        {carismaSectionTitle && <h2 class="portal-section-head__title">{carismaSectionTitle}</h2>}
         <a href={carismaSectionLinkHref} class="portal-section-head__link">
           {carismaSectionLinkLabel}
         </a>

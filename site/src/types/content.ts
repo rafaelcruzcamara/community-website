@@ -103,6 +103,7 @@ export interface CarouselSlideData {
 }
 
 export interface BannerCtaData {
+  href?: string;
   id: string;
   badge: string;
   title: string;

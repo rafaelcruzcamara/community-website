@@ -1,4 +1,5 @@
 "use client";
+import { SafeHrefSchema } from "@missao-servos/contracts";
 
 import type { AdFormat, MediaAsset } from "@missao-servos/contracts";
 import {
@@ -114,6 +115,27 @@ function fromCuiabaDateInput(value: string): string | null {
   return `${trimmed}T12:00:00Z`;
 }
 
+function AdImage({ src, alt, className, style }: React.ComponentProps<"img">) {
+  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
+  return (
+    <div className="relative h-full w-full">
+      {status !== "ready" && (
+        <span role="status" className="absolute inset-0 grid place-items-center p-2 text-center text-xs text-white">
+          {status === "loading" ? "Carregando imagem…" : "Imagem indisponível — " + alt}
+        </span>
+      )}
+      <img
+        src={src}
+        alt={alt}
+        style={style}
+        className={cn(className, status !== "ready" && "invisible")}
+        onLoad={() => setStatus("ready")}
+        onError={() => setStatus("error")}
+      />
+    </div>
+  );
+}
+
 export function AdsManager() {
   const [state, setState] = useState<LoadState>({ status: "loading" });
   const [feedback, setFeedback] = useState<{
@@ -129,6 +151,7 @@ export function AdsManager() {
   const [editAlt, setEditAlt] = useState("");
   const [editAriaLabel, setEditAriaLabel] = useState("");
   const [editHref, setEditHref] = useState("");
+  const invalidHref = !!editHref.trim() && !SafeHrefSchema.safeParse(editHref.trim()).success;
   const [editExternal, setEditExternal] = useState(false);
   const [editIsVisible, setEditIsVisible] = useState(true);
   const [editStartsAt, setEditStartsAt] = useState("");
@@ -266,7 +289,7 @@ export function AdsManager() {
 
   async function handleSaveEditor(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!editingAd) return;
+    if (!editingAd || invalidHref) return;
     setEditError(null);
 
     const startsIso = fromCuiabaDateInput(editStartsAt);
@@ -365,7 +388,7 @@ export function AdsManager() {
       </header>
 
       {feedback && (
-        <Alert variant={feedback.type === "error" ? "destructive" : "success"}>
+        <Alert floating key={feedback.message} variant={feedback.type === "error" ? "destructive" : "success"}>
           {feedback.type === "success" ? (
             <CheckCircle2 aria-hidden="true" />
           ) : (
@@ -450,9 +473,10 @@ export function AdsManager() {
                       ad.format === "portrait" && "mx-auto max-w-[200px]",
                     )}
                   >
-                    <img
+                    <AdImage
+                      key={ad.media.publicUrl}
                       src={ad.media.publicUrl}
-                      alt={ad.alt}
+                      alt={ad.alt.trim() || ad.media.altDefault || ad.label}
                       style={{ objectPosition: ad.objectPosition }}
                       className={cn(
                         "h-full w-full object-cover transition-opacity",
@@ -552,7 +576,8 @@ export function AdsManager() {
                           "mx-auto max-w-[160px]",
                       )}
                     >
-                      <img
+                      <AdImage
+                        key={editMedia.publicUrl}
                         src={editMedia.publicUrl}
                         alt={editAlt || editingAd.label}
                         style={{ objectPosition: editObjectPosition }}
@@ -599,13 +624,14 @@ export function AdsManager() {
                 <div className="flex flex-col gap-2">
                   <Label htmlFor="edit-ad-href">Destino</Label>
                   <Input
-                    id="edit-ad-href"
+                    id="edit-ad-href" aria-invalid={invalidHref} aria-describedby={invalidHref ? "ad-link-error" : undefined}
                     value={editHref}
                     maxLength={500}
                     placeholder="/cessao.html ou https://..."
                     onChange={(event) => setEditHref(event.target.value)}
                     required
                   />
+                  {invalidHref && <p className="field-error" role="alert" id="ad-link-error">Use um caminho iniciado por / ou um endereço HTTPS válido.</p>}
                   <label className="flex items-center gap-2 text-xs text-[#9e9ea9]">
                     <input
                       type="checkbox"

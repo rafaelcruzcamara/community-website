@@ -71,7 +71,7 @@ export const JournalArticleSchema = z
 
 export const HomeFrentesBlockSchema = z
   .object({
-    sectionTitle: z.string().trim().min(1).max(80),
+    sectionTitle: z.string().trim().max(80),
     leadArticle: JournalArticleSchema,
     articles: z.tuple([JournalArticleSchema, JournalArticleSchema]),
   })
@@ -89,7 +89,7 @@ export const NewsBulletSchema = z
 
 export const HomeBoletimBlockSchema = z
   .object({
-    sectionTitle: z.string().trim().min(1).max(60),
+    sectionTitle: z.string().trim().max(60),
     items: z.array(NewsBulletSchema).min(1).max(6),
   })
   .strict();
@@ -106,14 +106,14 @@ export const ScheduleItemSchema = z
 
 export const HomeProgramacaoBlockSchema = z
   .object({
-    sectionTitle: z.string().trim().min(1).max(60),
+    sectionTitle: z.string().trim().max(60),
     items: z.array(ScheduleItemSchema).min(1).max(6),
   })
   .strict();
 
 export const HomeDigitalBlockSchema = z
   .object({
-    sectionTitle: z.string().trim().min(1).max(80).optional(),
+    sectionTitle: z.string().trim().max(80).optional(),
     leadArticle: JournalArticleSchema,
     stats: z.tuple([StatItemSchema, StatItemSchema, StatItemSchema]),
     channels: z
@@ -142,7 +142,7 @@ export const LiveVideoCardSchema = z
 
 export const HomeLivesBlockSchema = z
   .object({
-    sectionTitle: z.string().trim().min(1).max(80).optional(),
+    sectionTitle: z.string().trim().max(80).optional(),
     cards: z.tuple([
       LiveVideoCardSchema,
       LiveVideoCardSchema,
@@ -153,7 +153,7 @@ export const HomeLivesBlockSchema = z
 
 export const HomeCarismaBlockSchema = z
   .object({
-    sectionTitle: z.string().trim().min(1).max(80),
+    sectionTitle: z.string().trim().max(80),
     sectionLinkLabel: z.string().trim().min(1).max(60).optional(),
     sectionLinkHref: SafeHrefSchema.optional(),
     cards: z.tuple([
@@ -166,7 +166,7 @@ export const HomeCarismaBlockSchema = z
 
 export const HomeSustenteBlockSchema = z
   .object({
-    title: z.string().trim().min(1).max(120),
+    title: z.string().trim().max(120),
     text: z.string().trim().min(1).max(360),
     note: z.string().max(260),
     image: PublicMediaRefSchema,

@@ -25,7 +25,7 @@ const {
 ---
 
 <div class="portal-schedule" data-reveal={reveal}>
-  <h2 class="portal-rail-title">{title}</h2>
+  {title && <h2 class="portal-rail-title">{title}</h2>}
 
   <ul class="portal-schedule__list">
     {items.map((item) => (

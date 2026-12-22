@@ -28,7 +28,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { safeJson } from "@/lib/formatters";
 import { useUnsavedChangesGuard } from "@/lib/use-unsaved-changes";
 import { cn } from "@/lib/utils";
-import { PAGE_CATALOG } from "./block-catalog";
+import { PAGE_CATALOG, sectionName } from "./block-catalog";
 import { BlockFormFields } from "./BlockFormFields";
 import { FaqStructuredEditor } from "./FaqStructuredEditor";
 import { RevisionsDialog } from "./RevisionsDialog";
@@ -63,6 +63,7 @@ export function PageBlocksEditor({ pageKey }: PageBlocksEditorProps) {
   const [dirty, setDirty] = useState(false);
   useUnsavedChangesGuard(dirty);
   const [saving, setSaving] = useState(false);
+  const [invalidPath, setInvalidPath] = useState("");
   const [validationError, setValidationError] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<{
     type: "success" | "error";
@@ -167,6 +168,7 @@ export function PageBlocksEditor({ pageKey }: PageBlocksEditorProps) {
       const checked = schema.safeParse(draft);
       if (!checked.success) {
         const firstIssue = checked.error.issues[0];
+        setInvalidPath(firstIssue?.path.join(".") ?? "");
         setValidationError(
           firstIssue
             ? `${firstIssue.message} (${firstIssue.path.join(".") || "bloco"})`
@@ -291,16 +293,16 @@ export function PageBlocksEditor({ pageKey }: PageBlocksEditorProps) {
           >
             {state.blocks.map((block) => {
               const blockLabel =
-                pageMeta.blockLabels[block.blockKey] ?? block.blockKey;
+                sectionName(pageMeta, block.blockKey, block.draftData);
               const isActive = block.blockKey === activeBlock?.blockKey;
               return (
                 <button
-                  key={block.blockKey}
+                  key={block.blockKey} aria-current={isActive ? "page" : undefined} title={blockLabel}
                   type="button"
                   data-testid={`block-tab-${block.blockKey}`}
                   onClick={() => handleSelectBlock(block.blockKey)}
                   className={cn(
-                    "flex h-10 shrink-0 items-center justify-between gap-2 rounded-[10px] px-3.5 text-left text-sm font-medium whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-ring lg:w-full",
+                    "flex min-h-12 max-w-full shrink-0 items-center justify-between gap-2 rounded-[10px] px-3.5 text-left text-sm font-medium whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-ring lg:w-full",
                     isActive
                       ? "bg-[#ffd500] font-semibold text-[#0a0a0c]"
                       : "text-[#9e9ea9] hover:bg-white/[0.06] hover:text-foreground",
@@ -327,8 +329,7 @@ export function PageBlocksEditor({ pageKey }: PageBlocksEditorProps) {
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex flex-wrap items-center gap-2.5">
                     <CardTitle className="text-lg">
-                      {pageMeta.blockLabels[activeBlock.blockKey] ??
-                        activeBlock.blockKey}
+                      {sectionName(pageMeta, activeBlock.blockKey, activeBlock.draftData)}
                     </CardTitle>
                     {activeBlock.hasUnpublishedChanges && (
                       <Badge variant="default">Rascunho</Badge>
@@ -348,7 +349,7 @@ export function PageBlocksEditor({ pageKey }: PageBlocksEditorProps) {
 
               <CardContent className="flex flex-col gap-5">
                 {validationError && (
-                  <Alert variant="destructive">
+                  <Alert floating key={validationError} variant="destructive">
                     <AlertCircle aria-hidden="true" />
                     <AlertTitle>Revise os dados</AlertTitle>
                     <AlertDescription>{validationError}</AlertDescription>
@@ -356,7 +357,7 @@ export function PageBlocksEditor({ pageKey }: PageBlocksEditorProps) {
                 )}
 
                 {feedback && (
-                  <Alert
+                  <Alert floating key={feedback.message}
                     variant={
                       feedback.type === "error" ? "destructive" : "success"
                     }
@@ -380,6 +381,8 @@ export function PageBlocksEditor({ pageKey }: PageBlocksEditorProps) {
                   />
                 ) : (
                   <BlockFormFields
+                    invalidPath={validationError ? invalidPath : ""}
+                    validationError={validationError}
                     pageKey={pageKey}
                     blockKey={activeBlock.blockKey}
                     value={draft}
@@ -427,7 +430,7 @@ export function PageBlocksEditor({ pageKey }: PageBlocksEditorProps) {
           pageKey={pageKey}
           blockKey={activeBlock.blockKey}
           blockLabel={
-            pageMeta.blockLabels[activeBlock.blockKey] ?? activeBlock.blockKey
+            sectionName(pageMeta, activeBlock.blockKey, activeBlock.draftData)
           }
           onRestored={(restoredDraft) => {
             setDraft(structuredClone(restoredDraft));

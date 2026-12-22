@@ -4,7 +4,7 @@ import { AcceptInviteForm } from "@/components/auth/AcceptInviteForm";
 import { GlassIcon } from "@/components/ui/glass-icon";
 
 export const metadata: Metadata = {
-  title: "Aceitar convite | Missão Servos · CMS",
+  title: "Aceitar convite | MISES · CMS",
 };
 
 interface InvitePageProps {
@@ -22,7 +22,7 @@ export default async function AcceptInvitePage({ params }: InvitePageProps) {
           <h1 className="text-2xl font-bold tracking-[-0.03em] text-[#f5f6fa]">
             Aceitar convite
           </h1>
-          <p className="text-sm text-[#b9c0d2]">Missão Servos · CMS</p>
+          <p className="text-sm text-[#b9c0d2]">MISES · CMS</p>
         </div>
       </div>
       <AcceptInviteForm token={token} />

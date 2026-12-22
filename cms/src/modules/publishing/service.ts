@@ -11,7 +11,7 @@ import {
   users,
 } from "@/db/schema";
 import { AppApiError } from "@/lib/api-error";
-import { getOptionalSitePublicUrl, getPublishEnv } from "@/lib/env";
+import { getOptionalSitePublicUrl, PublishEnvSchema } from "@/lib/env";
 import {
   resolveDeployStatus,
   type DeployStatusView,
@@ -159,6 +159,7 @@ async function resolveAuditTargets(
 }
 
 export interface PendingBlockSummary {
+  title?: string | null;
   pageKey: string;
   blockKey: string;
   updatedAt: string;
@@ -299,7 +300,11 @@ export async function publishSite(
     );
   }
 
+  const hook = PublishEnvSchema.safeParse({
+    SITE_DEPLOY_HOOK_URL: input.deployHookUrl ?? process.env.SITE_DEPLOY_HOOK_URL,
+  });
   let txResult:
+    | { kind: "unconfigured" }
     | {
         kind: "replay";
         job: typeof publishJobs.$inferSelect;
@@ -360,6 +365,29 @@ export async function publishSite(
         existingByKey?.status === "failed"
           ? `${normalizedKey}:retry:${now.getTime()}`.slice(0, 120)
           : normalizedKey;
+
+      if (!hook.success) {
+        const [failed] = await tx.insert(publishJobs).values({
+          idempotencyKey: effectiveKey,
+          triggerSource: input.triggerSource,
+          status: "failed",
+          changesCount: 0,
+          triggeredBy: input.actorId,
+          createdAt: now,
+          completedAt: now,
+          errorSummary: "SITE_DEPLOY_HOOK_URL ausente ou inválida. Rascunhos preservados.",
+        }).returning();
+        if (!failed) throw new AppApiError("INTERNAL_ERROR", "Falha ao registrar a publicação.");
+        await tx.insert(auditLogs).values({
+          actorId: input.actorId,
+          action: "site.publish.failed",
+          entityType: "publish",
+          entityId: failed.id,
+          requestId: input.requestId,
+          metadata: { reason: "missing_deploy_hook" },
+        });
+        return { kind: "unconfigured" as const };
+      }
 
       // 3) Promoção atômica de draft_* -> published_* + revisões + publish_job
       //    (somente quando shouldPromoteDrafts === true; cron nunca promove rascunhos).
@@ -493,38 +521,14 @@ export async function publishSite(
     };
   }
 
-  const job = txResult.job;
-
-  // 4) Disparo server-side do Deploy Hook (nunca expor a URL em respostas ou logs).
-  let hookUrl: string;
-  try {
-    hookUrl = input.deployHookUrl ?? getPublishEnv().SITE_DEPLOY_HOOK_URL;
-  } catch {
-    const errorSummary = "Deploy Hook não configurado no servidor.";
-    await db
-      .update(publishJobs)
-      .set({
-        status: "failed",
-        errorSummary,
-        completedAt: new Date(),
-      })
-      .where(eq(publishJobs.id, job.id));
-
-    await db.insert(auditLogs).values({
-      actorId: input.actorId,
-      action: "site.publish.failed",
-      entityType: "publish",
-      entityId: job.id,
-      requestId: input.requestId,
-      metadata: { reason: "missing_deploy_hook" },
-    });
-
+  if (txResult.kind === "unconfigured" || !hook.success) {
     throw new AppApiError(
       "INTERNAL_ERROR",
-      "As alterações foram salvas, mas o endereço de publicação do site não está configurado no servidor.",
+      "Configure SITE_DEPLOY_HOOK_URL com um endereço HTTPS válido. Os rascunhos foram preservados.",
     );
   }
-
+  const job = txResult.job;
+  const hookUrl = hook.data.SITE_DEPLOY_HOOK_URL;
   const fetchImpl = input.fetchImpl ?? fetch;
   try {
     const response = await fetchImpl(hookUrl, {
@@ -559,9 +563,15 @@ export async function publishSite(
     }
 
     let externalDeployId: string | null = null;
+    let buildUrl: string | undefined;
     try {
       const parsedBody: unknown = await response.json();
       externalDeployId = extractExternalDeployId(parsedBody);
+      if (parsedBody && typeof parsedBody === "object" && "url" in parsedBody &&
+          typeof parsedBody.url === "string" &&
+          /^https:\/\/[a-z0-9.-]+\.(pages\.dev|vercel\.app)\/?$/i.test(parsedBody.url)) {
+        buildUrl = new URL(parsedBody.url).origin;
+      }
     } catch {
       // Alguns deploy hooks respondem corpo vazio ou texto simples.
     }
@@ -584,6 +594,7 @@ export async function publishSite(
       entityId: job.id,
       requestId: input.requestId,
       metadata: {
+        ...(buildUrl ? { buildUrl } : {}),
         changesCount: job.changesCount,
         triggerSource: input.triggerSource,
       },
@@ -699,6 +710,10 @@ export async function getAdminOverview(
       .select({
         pageKey: contentBlocks.pageKey,
         blockKey: contentBlocks.blockKey,
+        title: sql<string | null>`coalesce(
+          ${contentBlocks.draftData}->>'sectionTitle', ${contentBlocks.draftData}->>'title',
+          ${contentBlocks.draftData}->>'srTitle', ${contentBlocks.draftData}->>'heading'
+        )`,
         hasUnpublishedChanges: contentBlocks.hasUnpublishedChanges,
         updatedAt: contentBlocks.updatedAt,
       })
@@ -758,6 +773,7 @@ export async function getAdminOverview(
     .map((row) => ({
       pageKey: row.pageKey,
       blockKey: row.blockKey,
+      title: row.title,
       updatedAt: row.updatedAt.toISOString(),
     }));
 

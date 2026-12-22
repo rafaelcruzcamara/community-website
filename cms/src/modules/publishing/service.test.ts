@@ -222,10 +222,26 @@ function makeSeedState() {
 }
 
 describe("publishing engine service", () => {
+  it("keeps drafts and records failure when the hook is invalid", async () => {
+    const state = makeSeedState();
+    await expect(publishSite(createFakePublishDb(state), {
+      actorId: null,
+      triggerSource: "manual",
+      requestId: "preflight",
+      idempotencyKey: "invalid-hook",
+      deployHookUrl: "",
+      fetchImpl: vi.fn().mockRejectedValue(new Error("unexpected request")),
+    })).rejects.toMatchObject({ code: "INTERNAL_ERROR" });
+    expect(state.blocks[0]?.hasUnpublishedChanges).toBe(true);
+    expect(state.ads[0]?.hasUnpublishedChanges).toBe(true);
+    expect(state.revisions).toHaveLength(0);
+    expect(state.jobs[0]?.status).toBe("failed");
+  });
+
   it("atomically promotes drafts, creates revisions, and triggers deploy hook", async () => {
     const state = makeSeedState();
     const fetchMock = vi.fn().mockResolvedValue(
-      new Response(JSON.stringify({ job: { id: "vercel-deploy-123" } }), {
+      new Response(JSON.stringify({ job: { id: "vercel-deploy-123" }, url: "https://demo.pages.dev/" }), {
         status: 201,
         headers: { "Content-Type": "application/json" },
       }),
@@ -245,6 +261,7 @@ describe("publishing engine service", () => {
     expect(result.debounced).toBe(false);
     expect(result.job.status).toBe("triggered");
     expect(result.job.changesCount).toBe(2);
+    expect(state.audits.at(-1)?.metadata).toMatchObject({ buildUrl: "https://demo.pages.dev" });
     expect(result.job.externalDeployId).toBe("vercel-deploy-123");
     expect(fetchMock).toHaveBeenCalledTimes(1);
 

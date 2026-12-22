@@ -180,7 +180,7 @@ function mapContractEvent(item: EventContract): Event {
   return {
     id: item.id,
     slug: normalizeSlug(item.slug),
-    title: item.title,
+    title: item.title.trim(),
     summary: item.summary,
     cover: safeImageSource(item.cover || item.coverMedia?.src),
     ...(item.coverObjectPosition
@@ -221,10 +221,10 @@ function mapEvent(value: unknown): Event | undefined {
   const apiEvent = asRecord(value);
   if (!apiEvent) return undefined;
 
-  const title = firstText(apiEvent.name, apiEvent.title);
+  const title = firstText(apiEvent.name, apiEvent.title) ?? "";
   const id = firstText(apiEvent.id, apiEvent.slug, title);
   const slug = normalizeSlug(firstText(apiEvent.slug, id, title));
-  if (!title || !id || !slug) return undefined;
+  if (!id || !slug) return undefined;
 
   const location = asRecord(apiEvent.location);
   const coverMedia = asRecord(apiEvent.coverMedia);
